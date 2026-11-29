@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SMN_RELEVO: ${{ secrets.SMN_RELEVO }}
         run: |
-          pip install -q pillow pypdf || true
+          pip install -q pillow pypdf googlenewsdecoder || true
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"
           INICIO=$(date +%s); N=0

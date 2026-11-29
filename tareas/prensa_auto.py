@@ -79,6 +79,20 @@ def main():
         print('prensa: sin notas nuevas en 48 horas')
         return 0
     nuevas.sort(key=lambda x: x['_t'], reverse=True)
+    # Reemplaza la redireccion de Google Noticias por la direccion real de la nota (si falla, conserva la original).
+    try:
+        from googlenewsdecoder import gnewsdecoder
+    except Exception:
+        gnewsdecoder = None
+    if gnewsdecoder:
+        for x in nuevas[:40]:
+            if 'news.google.com' in x['enlace']:
+                try:
+                    r = gnewsdecoder(x['enlace'], interval=1)
+                    if r.get('success') and str(r.get('decoded_url', '')).startswith('http'):
+                        x['enlace'] = r['decoded_url']
+                except Exception:
+                    pass
     for x in nuevas:
         x.pop('_t', None)
     D['prensa'] = (nuevas + prensa)[:60]
