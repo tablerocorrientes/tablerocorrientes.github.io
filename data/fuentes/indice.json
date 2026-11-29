@@ -1,6 +1,6 @@
 {
- "consultado": "29/11/2026, 19:28 h",
- "consultado_iso": "2026-11-29T19:28-03:00",
+ "consultado": "29/11/2026, 19:56 h",
+ "consultado_iso": "2026-11-29T19:56-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -50,7 +50,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8179,
+   "caracteres": 8336,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -130,6 +130,38 @@
    "archivo": "data/fuentes/coe_a_2026_0093_AT.txt"
   }
  },
+ "portales": {
+  "munired_municipio_corrientes": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
+  },
+  "munired_municipio_corrientes_p2": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
+  },
+  "diputados_corrientes": {
+   "url": "https://hcdcorrientes.gov.ar/",
+   "estado": 200,
+   "notas": 10,
+   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
+  },
+  "senado_corrientes": {
+   "url": "https://www.senadoctes.gov.ar/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/senado_corrientes.txt"
+  },
+  "eby_noticias": {
+   "url": "https://www.eby.gov.py/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
  "pedidas": {
   "https://examedia.com.ar/portada/post/88321993": {
    "url": "https://examedia.com.ar/portada/post/88321993",
@@ -164,38 +196,6 @@
    "url": "https://www.diarioepoca.com/1396218-el-senado-aprobo-el-presupuesto-2027-y-habilito-credito-para-obras",
    "estado": "error",
    "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "portales": {
-  "munired_municipio_corrientes": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
-  },
-  "munired_municipio_corrientes_p2": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
-  },
-  "diputados_corrientes": {
-   "url": "https://hcdcorrientes.gov.ar/",
-   "estado": 200,
-   "notas": 10,
-   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
-  },
-  "senado_corrientes": {
-   "url": "https://www.senadoctes.gov.ar/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/senado_corrientes.txt"
-  },
-  "eby_noticias": {
-   "url": "https://www.eby.gov.py/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
  "pedidas_consultado": "29/11/2026, 19:28 h"
