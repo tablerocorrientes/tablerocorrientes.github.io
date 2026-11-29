@@ -61,9 +61,10 @@ def main():
         print('prensa: no se pudo leer puertos.json (%s)' % e)
         return 0
     prensa = D.get('prensa') or []
+    corregidas = 0
     for x in prensa:
-        if x.get('auto'):
-            x['medio'] = nombre_medio(x.get('medio'))
+        if x.get('auto') and nombre_medio(x.get('medio')) != x.get('medio'):
+            x['medio'] = nombre_medio(x.get('medio')); corregidas += 1
     vistos = {norm(x.get('titulo', ''))[:70] for x in prensa} | {x.get('enlace') for x in prensa}
     ahora = datetime.now(ART)
     nuevas = []
@@ -98,7 +99,10 @@ def main():
             nuevas.append({'fecha': f.strftime('%d/%m/%Y'), 'medio': medio or 'Prensa', 'titulo': titulo, 'enlace': enlace,
                            'breve': titulo if len(titulo) <= 200 else titulo[:197] + '...', 'auto': True, '_t': f.isoformat()})
     if not nuevas:
-        print('prensa: sin notas nuevas en 48 horas')
+        if corregidas:
+            with open(P, 'w', encoding='utf-8') as fo:
+                json.dump(D, fo, ensure_ascii=False, indent=1)
+        print('prensa: sin notas nuevas en 48 horas' + (', %d nombres de medios corregidos' % corregidas if corregidas else ''))
         return 0
     nuevas.sort(key=lambda x: x['_t'], reverse=True)
     # Reemplaza la redireccion de Google Noticias por la direccion real de la nota (si falla, conserva la original).
