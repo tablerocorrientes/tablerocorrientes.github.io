@@ -10,7 +10,8 @@ var CANAL_SMN = 'https://ssl.smn.gob.ar/CAP/AR.php';
 var PERMITIDOS = ['ssl.smn.gob.ar', 'www.smn.gob.ar',
   'www.diarioepoca.com', 'diarioepoca.com', 'www.nortecorrientes.com', 'nortecorrientes.com',
   'www.radiodos.com.ar', 'radiodos.com.ar', 'www.13maxnoticias.com', '13maxnoticias.com',
-  'www.perfil.com', 'www.ellitoral.com.ar', 'www.corrienteshoy.com', 'boletinoficial.corrientes.gob.ar'];
+  'www.perfil.com', 'www.ellitoral.com.ar', 'www.corrienteshoy.com', 'boletinoficial.corrientes.gob.ar',
+  'contenidosweb.prefecturanaval.gob.ar'];
 
 function doGet(e) {
   var p = (e && e.parameter) || {};

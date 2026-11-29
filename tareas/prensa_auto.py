@@ -20,6 +20,23 @@ TEMA = re.compile(r'evacu|crecid|rio parana|rio uruguay|anega|inund|lluvia|torme
 LUGAR = re.compile(r'corrientes|yacyret|ayolas|itati|goya|esquina|bella vista|paso de la patria|empedrado|san cosme|ituzaingo|santo tome|paso de los libres|monte caseros|apipe|lavalle|saladas|alvear|la cruz|yapeyu|riachuelo|santa ana', re.I)
 FUERA = re.compile(r'momarandu com|futbol|torneo|clasific|velez|boca|river|basquet|horoscopo|receta|novela|farandula', re.I)
 
+MEDIOS = {'noticiero9.com.ar': 'Noticiero 9', 'actualidadparana.com.ar': 'Actualidad Paraná', 'infogoya.com': 'Info Goya',
+          'diarioya.ar': 'Diario Ya', 'abc.com.py': 'ABC Color', 'elheraldo.com.ar': 'El Heraldo', 'chacodiapordia.com': 'Chaco Día por Día'}
+
+
+def nombre_medio(m):
+    """Convierte un medio que llega como dirección web (www.ejemplo.com.ar) en un nombre legible."""
+    m = (m or '').strip()
+    d = re.sub(r'^https?://', '', m.lower()).split('/')[0]
+    d = re.sub(r'^www\.', '', d)
+    if d in MEDIOS:
+        return MEDIOS[d]
+    if m.isupper() and '.' in m and d.replace('.', '').replace('-', '').isalnum():
+        return MEDIOS.get(d, d.split('.')[0].capitalize())
+    if re.match(r'^(https?://|www\.)', m.lower()) or re.fullmatch(r'[a-z0-9.-]+\.(com|ar|net|org|py|info|news)(\.[a-z]{2})?', m.lower()):
+        return MEDIOS.get(d, d.split('.')[0].capitalize())
+    return m
+
 
 def norm(s):
     s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
@@ -44,6 +61,9 @@ def main():
         print('prensa: no se pudo leer puertos.json (%s)' % e)
         return 0
     prensa = D.get('prensa') or []
+    for x in prensa:
+        if x.get('auto'):
+            x['medio'] = nombre_medio(x.get('medio'))
     vistos = {norm(x.get('titulo', ''))[:70] for x in prensa} | {x.get('enlace') for x in prensa}
     ahora = datetime.now(ART)
     nuevas = []
@@ -55,9 +75,11 @@ def main():
             continue
         for it in r.iter('item'):
             titulo = (it.findtext('title') or '').strip()
-            medio = (it.findtext('source') or '').strip()
-            if medio and titulo.endswith(' - ' + medio):
-                titulo = titulo[:-len(' - ' + medio)].strip()
+            medio_crudo = (it.findtext('source') or '').strip()
+            medio = nombre_medio(medio_crudo)
+            for mm in (medio_crudo, medio):
+                if mm and titulo.endswith(' - ' + mm):
+                    titulo = titulo[:-len(' - ' + mm)].strip()
             enlace = (it.findtext('link') or '').strip()
             try:
                 f = email.utils.parsedate_to_datetime(it.findtext('pubDate')).astimezone(ART)
