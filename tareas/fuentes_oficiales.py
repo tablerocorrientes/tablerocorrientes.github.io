@@ -1,7 +1,8 @@
 """Descarga de solo lectura de las páginas oficiales de alertas (SMN y COE de Corrientes).
 Guarda el texto en data/fuentes/ para que las tareas lo lean sin depender del navegador web.
 Lo ejecuta la automatización "Fuentes oficiales" de GitHub."""
-import json, re, html, datetime, urllib.request, urllib.parse, os
+import json, re, html, datetime, urllib.request, urllib.parse, os, time
+LIMITE = time.time() + 12 * 60  # después de 12 minutos no se prueban vías alternativas (AMP, archivo)
 
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 (Tablero Ciudadano de Corrientes)',
       'Accept': 'text/html,application/json;q=0.9,*/*;q=0.8', 'Accept-Language': 'es-AR,es;q=0.9'}
@@ -49,8 +50,10 @@ def bajar(url, t=30, alternativas=False):
     intentos += [(base + '/amp', NAV), (base + '?amp=1', NAV), (base + '?outputType=amp', NAV)]
     intentos += [('https://web.archive.org/web/2026id_/' + url, UA)]
     for u, hd in intentos:
+        if time.time() > LIMITE:
+            break
         try:
-            st, h = _get(u, hd, t)
+            st, h = _get(u, hd, min(t, 12))
             if len(h) > 2000:
                 return st, ('<!-- leído desde: ' + u + ' -->') + h
         except Exception as e2:
@@ -202,11 +205,16 @@ if pedidas:
     WEB = os.path.join(OUT, 'web')
     os.makedirs(WEB, exist_ok=True)
     indice['pedidas'] = {}
+    t0 = time.time()
     for u in pedidas:
+        if time.time() - t0 > 420:
+            indice['pedidas'][u] = {'url': u, 'estado': 'error', 'detalle': 'sin tiempo en esta corrida (límite de 7 minutos para las páginas pedidas): volver a pedirla'}
+            print('pedida', u, 'sin tiempo')
+            continue
         nombre = re.sub(r'[^A-Za-z0-9]+', '_', re.sub(r'^https?://(www\.)?', '', u)).strip('_')[:90]
         r = {'url': u}
         try:
-            st, h = bajar(u, alternativas=True)
+            st, h = bajar(u, t=20, alternativas=True)
             via = re.match(r'<!-- leído desde: (\S+) -->', h)
             if via:
                 r['leido_desde'] = via.group(1)
