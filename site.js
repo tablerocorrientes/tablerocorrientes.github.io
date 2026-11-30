@@ -71,6 +71,7 @@
   '#tc-rep .env{margin-top:14px;font:800 1rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;background:#1f6f8b;color:#fff;cursor:pointer}'+
   '#tc-rep .s{font-size:.78rem;color:#4a5d64;margin:8px 0 0}'+
   '#tc-rep{border:3px solid #f0a020!important;box-shadow:0 8px 24px rgba(240,160,32,.25)}#tc-rep .rk{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#b86e00}#tc-rep h2{font-size:1.35rem!important}#tc-rep .ld{margin:4px 0 8px;font-size:.95rem;line-height:1.45}#tc-rep .vt{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:5px;font-size:.88rem}#tc-rep #tc-abrir{display:block;width:100%;font-size:1.08rem;padding:14px 18px;background:#f0a020;color:#2b1d00}'+
+  '#tc-rep .cer{display:block;margin:10px 0 0 auto;font:700 .85rem Archivo,system-ui,sans-serif;border:1px solid #9fb2b8;border-radius:999px;padding:6px 14px;background:transparent;color:inherit;cursor:pointer}#tc-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9998;background:#2f9e5b;color:#fff;font:800 .95rem Archivo,system-ui,sans-serif;border-radius:14px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px);text-align:center;transition:opacity .4s}'+
   '#tc-flot{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:11px 16px;background:#f0a020;color:#2b1d00;font:800 .9rem Archivo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}#tc-flot[hidden]{display:none}'+
   '@media (prefers-color-scheme:dark){#tc-rep .rk{color:#ffc24d}}'+
   '@media (prefers-color-scheme:dark){#tc-rep{background:#16252b;color:#e8f0f2;border-color:#2c444d}#tc-rep input,#tc-rep select,#tc-rep textarea{background:#0f1c21;color:#e8f0f2;border-color:#3b5862}#tc-rep .s{color:#a9bcc2}#tc-rep .av{background:#3a1d1d;border-color:#d64545}}'+
@@ -146,8 +147,8 @@
     if(locs.length)opts.push('<optgroup label="Provincia de Corrientes">'+locs.map(function(b){return '<option>'+b+'</option>';}).join('')+'</optgroup>');
     var URL_R=cfg.reportes_url||'';
     s.innerHTML='<div class="rk">REGISTRO CIUDADANO</div><h2>📣 Registre lo que pasa en su barrio</h2><p class="ld">Su registro <b>no es una denuncia pública</b>. Es un dato que ayuda al tablero a ser más preciso en sus análisis y le permite a nuestro equipo conocer lo que realmente ocurre en la ciudad y en la provincia de Corrientes, analizar el problema que usted informa y comunicarlo a quien corresponda o difundirlo de la manera más conveniente.</p><ul class="vt"><li>✅ <b>Sin cuenta de correo ni registro previo:</b> se completa en un minuto desde el celular.</li><li>✅ <b>Puede ser anónimo.</b> Sus datos personales nunca se publican.</li><li>✅ <b>Puede sumar hasta 4 fotos</b> de lo que observa.</li><li>✅ Cada registro se valida contra los datos oficiales y entra al <b>modo de aprendizaje</b> del tablero.</li></ul>'+
-      '<button class="env" id="tc-abrir" type="button">Registrar lo que observo ›</button>'+
-      '<div id="tc-form" hidden>'+
+      '<div id="tc-exito" class="av" role="status" hidden style="background:#e3f4ea;border-color:#2f9e5b;color:#13262d"></div>'+'<button class="env" id="tc-abrir" type="button">Registrar lo que observo ›</button>'+
+      '<div id="tc-form" hidden><button type="button" id="tc-cerrar" class="cer">Cerrar ✕</button>'+
       '<div class="av"><b>No es un servicio de emergencias ni un canal oficial.</b> Es una iniciativa ciudadana independiente. Si su vida o sus bienes corren peligro, llame a Defensa Civil al <b>103</b> o al <b>911</b>.</div>'+
       '<label for="tc-lu">Barrio o localidad</label><select id="tc-lu">'+opts.join('')+'</select>'+
       '<label for="tc-ti">Qué está pasando</label><select id="tc-ti"><option value="">Elija una opción</option>'+TIPOS.map(function(t){return '<option>'+t+'</option>';}).join('')+'</select>'+
@@ -163,7 +164,9 @@
     var fl=document.createElement('button');fl.id='tc-flot';fl.type='button';fl.className='tc-go-rep';var al=document.getElementById('alertL'),ta=function(){var t=al&&al.textContent||'';return /naranja|amarill|roja/i.test(t);};fl.textContent='📣 Registrar lo que observo';document.body.appendChild(fl);var nI=0,iv=setInterval(function(){nI++;al=al||document.getElementById('alertL');if(ta()){fl.textContent='📣 ¿Llueve? Regístrelo';clearInterval(iv);}else if(nI>12)clearInterval(iv);},2500);if('IntersectionObserver' in window)new IntersectionObserver(function(es){fl.hidden=es[0].isIntersecting;}).observe(s);
     var f=document.createElement('p');f.id='tc-foot';f.innerHTML='Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
     var ab=document.getElementById('tc-abrir'),fm=document.getElementById('tc-form');
-    function abrir(){fm.hidden=false;ab.hidden=true;}
+    function abrir(){fm.hidden=false;ab.hidden=true;var ex=document.getElementById('tc-exito');if(ex)ex.hidden=true;}
+    function cerrar(){fm.hidden=true;ab.hidden=false;s.scrollIntoView({behavior:'smooth',block:'start'});}
+    document.getElementById('tc-cerrar').onclick=cerrar;
     ab.onclick=abrir;if(location.hash==='#tc-rep')abrir();
     window.addEventListener('hashchange',function(){if(location.hash==='#tc-rep')abrir();});
     var fo=document.getElementById('tc-fo');if(fo)fo.onchange=function(){var n=fo.files.length;document.getElementById('tc-fon').textContent=n>4?'Se enviarán solo las primeras 4 fotos.':(n?n+' foto'+(n>1?'s':'')+' elegida'+(n>1?'s':'')+'.':'');};
@@ -184,8 +187,7 @@
         return fetch(URL_R,{method:'POST',body:JSON.stringify(datos)});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j||!j.ok)throw new Error((j&&j.error)||'error');
-        fm.innerHTML='<div class="av" style="background:#e3f4ea;border-color:#2f9e5b;color:#13262d"><b>¡Gracias! Recibimos su registro.</b> Nuestro equipo lo va a analizar junto con los datos oficiales. Si dejó un contacto, puede que le escribamos.</div><button class="env" type="button" onclick="location.reload()">Registrar otra situación</button>';
-      }).catch(function(){b.disabled=false;msg.innerHTML='No se pudo enviar. Revise la conexión e intente de nuevo, o escriba a <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>.';});
+        ['tc-lu','tc-ti','tc-de','tc-al','tc-co'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});if(fo){fo.value='';document.getElementById('tc-fon').textContent='';}document.getElementById('tc-ok').checked=false;b.disabled=false;msg.textContent='';var ex=document.getElementById('tc-exito');ex.innerHTML='<b>✅ Su registro se envió con éxito.</b> Gracias por colaborar. Nuestro equipo lo va a analizar junto con los datos oficiales'+(datos.contacto?' y, si hace falta, le vamos a escribir':'')+'.';ex.hidden=false;ab.textContent='Registrar otra situación ›';cerrar();var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='✅ Registro enviado con éxito. ¡Gracias!';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},5000);}).catch(function(){b.disabled=false;msg.innerHTML='No se pudo enviar. Revise la conexión e intente de nuevo, o escriba a <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>.';});
     };
   }
   function listas(){
