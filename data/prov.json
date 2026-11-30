@@ -1,8 +1,8 @@
 {
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "29/11/2026, 08:55 h",
-  "fuente": "SMN (canal oficial de alertas, lectura de las 08:48 h) y COE de Corrientes (lectura de las 08:48 h)"
+  "fecha": "30/11/2026, 12:20 h",
+  "fuente": "SMN (canal oficial de alertas, lectura de las 11:39 h)"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -1148,7 +1148,28 @@
   {
    "id_oficial": null,
    "tipo": "alerta",
-   "aviso": "Alerta amarilla por tormentas",
+   "aviso": "Alerta naranja por tormentas",
+   "nivel": "naranja",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    70,
+    90
+   ],
+   "zonas": "Bella Vista - Esquina - Goya - Lavalle",
+   "desde": "01/12/2026, 09:00 h",
+   "hasta": "01/12/2026, 14:59 h",
+   "desde_iso": "2026-12-01T09:00:00-03:00",
+   "hasta_iso": "2026-12-01T14:59:59-03:00",
+   "emision": "30/11/2026, 09:28 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 11:39 h"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "Alerta amarillo por tormentas",
    "nivel": "amarillo",
    "fenomeno": "tormentas",
    "rango_mm": [
@@ -1160,11 +1181,11 @@
    "hasta": "01/12/2026, 20:59 h",
    "desde_iso": "2026-12-01T15:00:00-03:00",
    "hasta_iso": "2026-12-01T20:59:59-03:00",
-   "emision": "29/11/2026, 21:21 h",
+   "emision": "30/11/2026, 09:28 h",
    "incluye_corrientes": true,
    "incluye_capital": true,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 06:17 h"
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 11:39 h"
   }
  ],
  "nota_alertas": "Alerta amarilla del SMN por tormentas para el martes 01/12/2026, de 15:00 a 20:59 h, que incluye a la Capital y a 23 departamentos más, con 20 a 40 mm posibles (emitida el 29/11, 08:46 h). El COE de Corrientes no tenía alertas vigentes en su lectura de las 08:48 h."

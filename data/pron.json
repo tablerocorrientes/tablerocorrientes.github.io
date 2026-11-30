@@ -1,10 +1,10 @@
 {
- "actualizado": "30/11/2026, 12:00 h",
+ "actualizado": "30/11/2026, 12:20 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "30/11/2026, 08:58 h",
-  "fuente": "SMN (canal oficial de alertas, lectura de las 06:17 h) y COE de Corrientes (lectura de las 06:33 h)"
+  "fecha": "30/11/2026, 12:20 h",
+  "fuente": "SMN (canal oficial de alertas, lectura de las 11:39 h)"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -17,7 +17,28 @@
   {
    "id_oficial": null,
    "tipo": "alerta",
-   "aviso": "Alerta amarilla por tormentas",
+   "aviso": "Alerta naranja por tormentas",
+   "nivel": "naranja",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    70,
+    90
+   ],
+   "zonas": "Bella Vista - Esquina - Goya - Lavalle",
+   "desde": "01/12/2026, 09:00 h",
+   "hasta": "01/12/2026, 14:59 h",
+   "desde_iso": "2026-12-01T09:00:00-03:00",
+   "hasta_iso": "2026-12-01T14:59:59-03:00",
+   "emision": "30/11/2026, 09:28 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 11:39 h"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "Alerta amarillo por tormentas",
    "nivel": "amarillo",
    "fenomeno": "tormentas",
    "rango_mm": [
@@ -29,11 +50,11 @@
    "hasta": "01/12/2026, 20:59 h",
    "desde_iso": "2026-12-01T15:00:00-03:00",
    "hasta_iso": "2026-12-01T20:59:59-03:00",
-   "emision": "29/11/2026, 21:21 h",
+   "emision": "30/11/2026, 09:28 h",
    "incluye_corrientes": true,
    "incluye_capital": true,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 06:17 h"
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 11:39 h"
   }
  ],
  "ciudades": {
@@ -90,7 +111,7 @@
     "mm": 49.9,
     "horas": 14
    },
-   "smn": "Alerta amarilla del SMN por tormenta para Corrientes desde las 12:00 h del 17/11 hasta las 11:59 h del 18/11, sin departamentos detallados. Alerta amarilla del COE de Corrientes (fuente SMN) que incluye a esta ciudad el miércoles 18/11 de 05:00 a 12:00 h, con 30 a 70 mm posibles.",
+   "smn": "Alerta amarilla del SMN por tormenta para Corrientes desde las 12:00 h del 17/11 hasta las 11:59 h del 18/11, sin departamentos detallados. Alerta amarilla del COE de Corrientes (fuente SMN) que incluye a esta ciudad el miércoles 18/11 de 05:00 a 12:00 h, con 30 a 70 mm posibles. Alerta naranja del SMN por tormentas para el martes 01/12/2026, de 09:00 a 14:59 h, para Bella Vista, Esquina, Goya y Lavalle, con 70 a 90 mm posibles, que pueden ser superados de manera puntual (emitida el 30/11, 09:28 h). Además rige la alerta amarilla de 15:00 a 20:59 h, con 20 a 60 mm posibles.",
    "modelos": {
     "hoy": [
      [
@@ -134,7 +155,7 @@
     "mm": 42.7,
     "horas": 12
    },
-   "smn": "Alerta amarilla del SMN por tormenta para Corrientes desde las 12:00 h del 17/11 hasta las 11:59 h del 18/11, sin departamentos detallados. Alerta amarilla del COE de Corrientes (fuente SMN) que incluye a esta ciudad el miércoles 18/11 de 05:00 a 12:00 h, con 30 a 70 mm posibles.",
+   "smn": "Alerta amarilla del SMN por tormenta para Corrientes desde las 12:00 h del 17/11 hasta las 11:59 h del 18/11, sin departamentos detallados. Alerta amarilla del COE de Corrientes (fuente SMN) que incluye a esta ciudad el miércoles 18/11 de 05:00 a 12:00 h, con 30 a 70 mm posibles. Alerta naranja del SMN por tormentas para el martes 01/12/2026, de 09:00 a 14:59 h, para Bella Vista, Esquina, Goya y Lavalle, con 70 a 90 mm posibles, que pueden ser superados de manera puntual (emitida el 30/11, 09:28 h). Además rige la alerta amarilla de 15:00 a 20:59 h, con 20 a 60 mm posibles.",
    "modelos": {
     "hoy": [
      [
@@ -178,7 +199,7 @@
     "mm": 41.6,
     "horas": 18
    },
-   "smn": "Alerta amarilla del SMN por tormenta para Corrientes desde las 12:00 h del 17/11 hasta las 11:59 h del 18/11, sin departamentos detallados. Alerta amarilla del COE de Corrientes (fuente SMN) que incluye a esta ciudad el miércoles 18/11 de 05:00 a 12:00 h, con 30 a 70 mm posibles.",
+   "smn": "Alerta amarilla del SMN por tormenta para Corrientes desde las 12:00 h del 17/11 hasta las 11:59 h del 18/11, sin departamentos detallados. Alerta amarilla del COE de Corrientes (fuente SMN) que incluye a esta ciudad el miércoles 18/11 de 05:00 a 12:00 h, con 30 a 70 mm posibles. Alerta naranja del SMN por tormentas para el martes 01/12/2026, de 09:00 a 14:59 h, para Bella Vista, Esquina, Goya y Lavalle, con 70 a 90 mm posibles, que pueden ser superados de manera puntual (emitida el 30/11, 09:28 h). Además rige la alerta amarilla de 15:00 a 20:59 h, con 20 a 60 mm posibles.",
    "modelos": {
     "hoy": [
      [
@@ -647,8 +668,8 @@
   ]
  },
  "horario_act": "30/11/2026, 12:00 h",
- "consultado": "30/11/2026, 09:12 h",
- "consulta_resultado": "sin alerta ni lluvia",
+ "consultado": "30/11/2026, 12:20 h",
+ "consulta_resultado": "datos nuevos",
  "extendido": {
   "actualizado": "30/11/2026, 12:00 h",
   "aviso": "Pronóstico extendido informativo. No se usa en los cálculos del simulador.",
