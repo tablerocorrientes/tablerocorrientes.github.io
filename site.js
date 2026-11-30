@@ -70,6 +70,9 @@
   '#tc-rep textarea{min-height:90px}#tc-rep .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}#tc-rep .ck input{width:auto;margin-top:3px}'+
   '#tc-rep .env{margin-top:14px;font:800 1rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;background:#1f6f8b;color:#fff;cursor:pointer}'+
   '#tc-rep .s{font-size:.78rem;color:#4a5d64;margin:8px 0 0}'+
+  '#tc-rep{border:3px solid #f0a020!important;box-shadow:0 8px 24px rgba(240,160,32,.25)}#tc-rep .rk{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#b86e00}#tc-rep h2{font-size:1.35rem!important}#tc-rep .ld{margin:4px 0 8px;font-size:.95rem;line-height:1.45}#tc-rep .vt{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:5px;font-size:.88rem}#tc-rep #tc-abrir{display:block;width:100%;font-size:1.08rem;padding:14px 18px;background:#f0a020;color:#2b1d00}'+
+  '#tc-flot{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:11px 16px;background:#f0a020;color:#2b1d00;font:800 .9rem Archivo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;max-width:calc(100vw - 170px)}#tc-flot[hidden]{display:none}'+
+  '@media (prefers-color-scheme:dark){#tc-rep .rk{color:#ffc24d}}'+
   '@media (prefers-color-scheme:dark){#tc-rep{background:#16252b;color:#e8f0f2;border-color:#2c444d}#tc-rep input,#tc-rep select,#tc-rep textarea{background:#0f1c21;color:#e8f0f2;border-color:#3b5862}#tc-rep .s{color:#a9bcc2}#tc-rep .av{background:#3a1d1d;border-color:#d64545}}'+
   '#tc-foot{text-align:center;font:400 .76rem Archivo,system-ui,sans-serif;color:#7d8e94;margin:0 12px 28px}';
   function estilo(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
@@ -142,8 +145,8 @@
     if(barrios.length)opts.push('<optgroup label="Corrientes Capital">'+barrios.map(function(b){return '<option>'+b+'</option>';}).join('')+'</optgroup>');
     if(locs.length)opts.push('<optgroup label="Provincia de Corrientes">'+locs.map(function(b){return '<option>'+b+'</option>';}).join('')+'</optgroup>');
     var URL_R=cfg.reportes_url||'';
-    s.innerHTML='<h2>📣 Informe lo que observa en su barrio</h2><p style="margin:0;font-size:.9rem">Envíenos fotos y lo que ve sobre lluvias, calles anegadas, agua en viviendas, desagües colapsados o la crecida. <b>Puede hacerlo en forma anónima.</b> Cada reporte se valida contra los datos oficiales y entra al <b>modo de aprendizaje</b> del tablero: mejora sus inferencias, proyecciones y estimaciones con inteligencia artificial, y muestra la situación real de cada barrio.</p>'+
-      '<button class="env" id="tc-abrir" type="button">Enviar fotos o un reporte</button>'+
+    s.innerHTML='<div class="rk">REGISTRO CIUDADANO</div><h2>📣 Registre lo que pasa en su barrio</h2><p class="ld">Su registro <b>no es una denuncia pública</b>. Es un dato que ayuda al tablero a ser más preciso en sus análisis y le permite a nuestro equipo conocer lo que realmente ocurre en la ciudad y en la provincia de Corrientes, analizar el problema que usted informa y comunicarlo a quien corresponda o difundirlo de la manera más conveniente.</p><ul class="vt"><li>✅ <b>Sin cuenta de correo ni registro previo:</b> se completa en un minuto desde el celular.</li><li>✅ <b>Puede ser anónimo.</b> Sus datos personales nunca se publican.</li><li>✅ <b>Puede sumar hasta 4 fotos</b> de lo que observa.</li><li>✅ Cada registro se valida contra los datos oficiales y entra al <b>modo de aprendizaje</b> del tablero.</li></ul>'+
+      '<button class="env" id="tc-abrir" type="button">Registrar lo que observo ›</button>'+
       '<div id="tc-form" hidden>'+
       '<div class="av"><b>No es un servicio de emergencias ni un canal oficial.</b> Es una iniciativa ciudadana independiente. Si su vida o sus bienes corren peligro, llame a Defensa Civil al <b>103</b> o al <b>911</b>.</div>'+
       '<label for="tc-lu">Barrio o localidad</label><select id="tc-lu">'+opts.join('')+'</select>'+
@@ -153,10 +156,11 @@
       '<label for="tc-al">Nombre o alias (opcional; si lo deja vacío, el reporte es anónimo)</label><input id="tc-al" maxlength="60" placeholder="Anónimo">'+
       '<label for="tc-co">Contacto (opcional, solo si acepta que le respondamos)</label><input id="tc-co" maxlength="80">'+
       '<input id="tc-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">'+
-      '<label class="ck"><input type="checkbox" id="tc-ok"> Acepto que la información y las fotos se usen, sin mis datos personales, para el análisis y la difusión sobre las lluvias y la crecida.</label>'+
-      '<button class="env" id="tc-env" type="button">'+(URL_R?'Enviar reporte':'Enviar reporte por correo')+'</button>'+
-      '<p class="s">'+(URL_R?'El reporte llega directamente a nuestro equipo; no hace falta tener correo en el celular.':'Se abrirá su aplicación de correo con el reporte listo; puede adjuntar fotos antes de enviarlo.')+' Una inteligencia artificial revisa cada reporte y sus fotos, y los compara con los datos oficiales; se publica solo un resumen, sin datos personales ni fotos. Datos tratados según la Ley 25.326 de Protección de Datos Personales.</p><p class="s" id="tc-msg" role="status" style="font-weight:700"></p></div>';
+      '<label class="ck"><input type="checkbox" id="tc-ok"> Acepto que la información y las fotos se usen, sin mis datos personales, para el análisis, para informar a los organismos que correspondan y para la difusión sobre las lluvias y la crecida.</label>'+
+      '<button class="env" id="tc-env" type="button">'+(URL_R?'Enviar registro':'Enviar registro por correo')+'</button>'+
+      '<p class="s">'+(URL_R?'El reporte llega directamente a nuestro equipo; no hace falta tener correo en el celular.':'Se abrirá su aplicación de correo con el reporte listo; puede adjuntar fotos antes de enviarlo.')+' Una inteligencia artificial revisa cada reporte y sus fotos, y los compara con los datos oficiales; en el tablero se publica solo un resumen, sin datos personales ni fotos. Datos tratados según la Ley 25.326 de Protección de Datos Personales.</p><p class="s" id="tc-msg" role="status" style="font-weight:700"></p></div>';
     var slot=document.getElementById('tc-rep-slot');if(slot)slot.appendChild(s);else document.body.appendChild(s);
+    var fl=document.createElement('button');fl.id='tc-flot';fl.type='button';fl.className='tc-go-rep';var al=document.getElementById('alertL'),ta=function(){var t=al&&al.textContent||'';return /naranja|amarill|roja/i.test(t);};fl.textContent='📣 Registrar lo que observo';document.body.appendChild(fl);var nI=0,iv=setInterval(function(){nI++;al=al||document.getElementById('alertL');if(ta()){fl.textContent='📣 ¿Llueve en su barrio? Regístrelo';clearInterval(iv);}else if(nI>12)clearInterval(iv);},2500);if('IntersectionObserver' in window)new IntersectionObserver(function(es){fl.hidden=es[0].isIntersecting;}).observe(s);
     var f=document.createElement('p');f.id='tc-foot';f.innerHTML='Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
     var ab=document.getElementById('tc-abrir'),fm=document.getElementById('tc-form');
     function abrir(){fm.hidden=false;ab.hidden=true;}
@@ -180,7 +184,7 @@
         return fetch(URL_R,{method:'POST',body:JSON.stringify(datos)});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j||!j.ok)throw new Error((j&&j.error)||'error');
-        fm.innerHTML='<div class="av" style="background:#e3f4ea;border-color:#2f9e5b;color:#13262d"><b>¡Gracias! Recibimos su reporte.</b> Lo vamos a revisar. Si dejó un contacto, puede que le escribamos.</div><button class="env" type="button" onclick="location.reload()">Enviar otro reporte</button>';
+        fm.innerHTML='<div class="av" style="background:#e3f4ea;border-color:#2f9e5b;color:#13262d"><b>¡Gracias! Recibimos su registro.</b> Nuestro equipo lo va a analizar junto con los datos oficiales. Si dejó un contacto, puede que le escribamos.</div><button class="env" type="button" onclick="location.reload()">Registrar otra situación</button>';
       }).catch(function(){b.disabled=false;msg.innerHTML='No se pudo enviar. Revise la conexión e intente de nuevo, o escriba a <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>.';});
     };
   }
