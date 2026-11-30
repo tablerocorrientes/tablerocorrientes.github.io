@@ -25,8 +25,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SMN_RELEVO: ${{ secrets.SMN_RELEVO }}
+          PUSH_FUENTE: ${{ secrets.PUSH_FUENTE }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
         run: |
-          pip install -q pillow pypdf googlenewsdecoder || true
+          pip install -q pillow pypdf googlenewsdecoder pywebpush || true
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"
           INICIO=$(date +%s); N=0
@@ -47,6 +49,8 @@ jobs:
               python3 tareas/resumenes_rios.py || true
               python3 tareas/esperado_dia.py || true
               python3 tareas/registro.py || true
+              python3 tareas/notificar.py || true
+              [ -f data/notif_estado.json ] && git add data/notif_estado.json
               git add data/esperado_dia.json data/bitacora data/registro data/lluvia.json data/obs.json data/sat.json assets/sat.jpg data/fuentes data/pron.json data/barrio.json data/prov.json data/puertos.json data/hist.json data/nino.json
               if git diff --cached --quiet; then echo "Ciclo $N ($MODO): sin cambios"; break; fi
               git commit -qm "Ciclo continuo ($MODO): lluvia, satélite, pronóstico, fuentes y ríos, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h"

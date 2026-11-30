@@ -72,6 +72,7 @@
   '#tc-rep .s{font-size:.78rem;color:#4a5d64;margin:8px 0 0}'+
   '#tc-rep{border:3px solid #f0a020!important;box-shadow:0 8px 24px rgba(240,160,32,.25)}#tc-rep .rk{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#b86e00}#tc-rep h2{font-size:1.35rem!important}#tc-rep .ld{margin:4px 0 8px;font-size:.95rem;line-height:1.45}#tc-rep .vt{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:5px;font-size:.88rem}#tc-rep #tc-abrir{display:block;width:100%;font-size:1.08rem;padding:14px 18px;background:#f0a020;color:#2b1d00}'+
   '#tc-rep .cer{display:block;margin:10px 0 0 auto;font:700 .85rem Archivo,system-ui,sans-serif;border:1px solid #9fb2b8;border-radius:999px;padding:6px 14px;background:transparent;color:inherit;cursor:pointer}#tc-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9998;background:#2f9e5b;color:#fff;font:800 .95rem Archivo,system-ui,sans-serif;border-radius:14px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px);text-align:center;transition:opacity .4s}'+
+  '#tc-push{position:fixed;inset:0;z-index:9997;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}@media(min-width:620px){#tc-push{align-items:center}}#tc-push .cx{background:#f6f8f8;color:#13262d;border-radius:20px;padding:16px;width:100%;max-width:520px;max-height:90vh;overflow:auto;font:400 .92rem/1.45 Archivo,system-ui,sans-serif;border:3px solid #1f6f8b}#tc-push h2{margin:0 0 6px;font-size:1.25rem}#tc-push p{margin:0 0 10px}#tc-push label{display:block;font-weight:700;margin:8px 0 4px}#tc-push select{width:100%;font:inherit;padding:9px 10px;border:1px solid #9fb2b8;border-radius:10px;background:#fff;color:#13262d}#tc-push fieldset{border:1px solid #c6d2d5;border-radius:12px;margin:10px 0;padding:6px 10px}#tc-push legend{font-weight:700;padding:0 4px}#tc-push .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}#tc-push .ck input{margin-top:4px}#tc-push .pri{display:block;width:100%;margin-top:8px;font:800 1.02rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:13px;background:#1f6f8b;color:#fff;cursor:pointer}#tc-push .sec2{display:block;width:100%;margin-top:8px;font:700 .92rem Archivo,system-ui,sans-serif;border:1px solid #9fb2b8;border-radius:999px;padding:10px;background:transparent;color:inherit;cursor:pointer}#tc-push .sec2[hidden]{display:none}#tc-push .nota{background:#fff4dd;border:1px solid #f0a020;border-radius:12px;padding:10px;margin:6px 0}#tc-push .msg{font-weight:700;margin:8px 0 0}#tc-push .ley{font-size:.76rem;color:#4a5d64;margin:8px 0 0}@media (prefers-color-scheme:dark){#tc-push .cx{background:#16252b;color:#e8f0f2}#tc-push select{background:#0f1c21;color:#e8f0f2;border-color:#3b5862}#tc-push .nota{background:#3a2c10}#tc-push .ley{color:#a9bcc2}}'+
   '#tc-flot{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:11px 16px;background:#f0a020;color:#2b1d00;font:800 .9rem Archivo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}#tc-flot[hidden]{display:none}'+
   '@media (prefers-color-scheme:dark){#tc-rep .rk{color:#ffc24d}}'+
   '@media (prefers-color-scheme:dark){#tc-rep{background:#16252b;color:#e8f0f2;border-color:#2c444d}#tc-rep input,#tc-rep select,#tc-rep textarea{background:#0f1c21;color:#e8f0f2;border-color:#3b5862}#tc-rep .s{color:#a9bcc2}#tc-rep .av{background:#3a1d1d;border-color:#d64545}}'+
@@ -189,6 +190,81 @@
         if(!j||!j.ok)throw new Error((j&&j.error)||'error');
         ['tc-lu','tc-ti','tc-de','tc-al','tc-co'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});if(fo){fo.value='';document.getElementById('tc-fon').textContent='';}document.getElementById('tc-ok').checked=false;b.disabled=false;msg.textContent='';var ex=document.getElementById('tc-exito');ex.innerHTML='<b>✅ Su registro se envió con éxito.</b> Gracias por colaborar. Nuestro equipo lo va a analizar junto con los datos oficiales'+(datos.contacto?' y, si hace falta, le vamos a escribir':'')+'.';ex.hidden=false;ab.textContent='Registrar otra situación ›';cerrar();var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='✅ Registro enviado con éxito. ¡Gracias!';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},5000);}).catch(function(){b.disabled=false;msg.innerHTML='No se pudo enviar. Revise la conexión e intente de nuevo, o escriba a <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>.';});
     };
+  }
+  /* 5. Alertas por notificación (Web Push) */
+  var DEPTOS=['Capital','Bella Vista','Berón de Astrada','Concepción','Curuzú Cuatiá','Empedrado','Esquina','General Alvear','General Paz','Goya','Itatí','Ituzaingó','Lavalle','Mburucuyá','Mercedes','Monte Caseros','Paso de los Libres','Saladas','San Cosme','San Luis del Palmar','San Martín','San Miguel','San Roque','Santo Tomé','Sauce'];
+  var TIPOS_P=[['alertas','Alertas y avisos meteorológicos del SMN'],['rio','Río: cotas de alerta y de evacuación'],['lluvia','Lluvia intensa medida por las estaciones'],['aneg','Anegamientos registrados']];
+  function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+  function b64u(t){var p='='.repeat((4-t.length%4)%4),r=atob((t+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+  function lsG(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function lsS(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function alertasPush(cfg){
+    var CLAVE=cfg.vapid_publica,URLP=cfg.reportes_url;if(!CLAVE||!URLP)return;
+    var nb=document.querySelector('#tc-nav .in');if(nb&&!document.getElementById('tc-push-btn')){var bt=document.createElement('button');bt.id='tc-push-btn';bt.className='inst';bt.type='button';bt.textContent='🔔 Alertas';nb.appendChild(bt);}
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#tc-push-btn,.tc-push-btn');if(!a)return;e.preventDefault();abrirP();});
+    function enviar(o){return fetch(URLP,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'error');return j;});}
+    function plataforma(){return (esIOS?'iPhone/iPad':esAnd?'Android':esWin?'Windows':esMac?'Mac':'otro')+(instalada?', instalada':', navegador');}
+    function suscActual(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(s){return [r,s];});});}
+    function cerrarP(){var m=document.getElementById('tc-push');if(m)m.remove();}
+    function abrirP(auto){
+      cerrarP();
+      var m=document.createElement('div');m.id='tc-push';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+      var cab='<h2>🔔 Alertas en este dispositivo</h2><p>Reciba un aviso en su celular o computadora cuando haya <b>alertas meteorológicas</b>, cuando el <b>río</b> supere las cotas de alerta o de evacuación, ante <b>lluvias intensas</b> medidas y <b>anegamientos</b> registrados. No necesita registrarse ni dar datos personales.</p>';
+      var pie='<button type="button" class="sec2" id="tc-p-no">'+(auto?'Ahora no':'Cerrar')+'</button>';
+      var cuerpo;
+      if(inApp)cuerpo='<div class="nota">Este navegador interno (Facebook o Instagram) no permite notificaciones. Abra el tablero en <b>Chrome</b> o <b>Safari</b> (menú ⋯, "Abrir en el navegador") y active allí las alertas.</div>';
+      else if(esIOS&&!instalada)cuerpo='<div class="nota">En iPhone y iPad las alertas funcionan con el tablero <b>instalado</b>: toque <b>Compartir</b> y luego <b>"Agregar a inicio"</b>. Después ábralo desde el ícono y active las alertas.</div><button type="button" class="pri" id="tc-p-inst">Ver cómo instalar</button>';
+      else if(!pushSoportado())cuerpo='<div class="nota">Este navegador no admite notificaciones. Pruebe con Chrome, Edge, Firefox o Safari actualizados.</div>';
+      else if(Notification.permission==='denied')cuerpo='<div class="nota">Las notificaciones del tablero están <b>bloqueadas</b> en este dispositivo. Para habilitarlas, abra los ajustes del sitio o de la aplicación (ícono del candado o Ajustes › Notificaciones), permita las notificaciones de <b>tablerocorrientes.github.io</b> y vuelva a tocar 🔔 Alertas.</div>';
+      else{
+        var pr=lsG('tc-push')||{deptos:'todos',tipos:'alertas,rio,lluvia,aneg'};
+        cuerpo='<label for="tc-p-dep">Zona de los avisos</label><select id="tc-p-dep"><option value="todos">Toda la provincia</option>'+DEPTOS.map(function(d){return '<option value="'+d+'"'+(pr.deptos===d?' selected':'')+'>Departamento '+d+(d==='Capital'?' (Corrientes Capital)':'')+'</option>';}).join('')+'</select>'+
+          '<fieldset><legend>Qué quiere recibir</legend>'+TIPOS_P.map(function(t){return '<label class="ck"><input type="checkbox" value="'+t[0]+'"'+(pr.tipos.indexOf(t[0])>=0?' checked':'')+'> '+t[1]+'</label>';}).join('')+'</fieldset>'+
+          '<button type="button" class="pri" id="tc-p-si">Activar alertas</button><button type="button" class="sec2" id="tc-p-baja" hidden>Desactivar alertas</button>';
+      }
+      m.innerHTML='<div class="cx">'+cab+cuerpo+'<p class="msg" id="tc-p-msg" role="status"></p><p class="ley">Es una iniciativa ciudadana independiente, no un canal oficial. Ante una emergencia, siga los avisos de Defensa Civil (103) y del SMN.</p>'+pie+'</div>';
+      document.body.appendChild(m);
+      m.addEventListener('click',function(e){if(e.target===m)cerrarP();});
+      document.getElementById('tc-p-no').onclick=function(){if(auto)lsS('tc-push-preg',Date.now());cerrarP();};
+      var ins=document.getElementById('tc-p-inst');if(ins)ins.onclick=function(){cerrarP();aviso(true);};
+      var si=document.getElementById('tc-p-si');if(!si)return;
+      var msg=document.getElementById('tc-p-msg'),baja=document.getElementById('tc-p-baja');
+      suscActual().then(function(x){if(x[1]){si.textContent='Guardar cambios';baja.hidden=false;msg.textContent='✅ Las alertas están activadas en este dispositivo.';}}).catch(function(){});
+      si.onclick=function(){
+        var dep=document.getElementById('tc-p-dep').value,tipos=[].map.call(m.querySelectorAll('fieldset input:checked'),function(i){return i.value;}).join(',');
+        if(!tipos){msg.textContent='Elija al menos un tipo de aviso.';return;}
+        si.disabled=true;msg.textContent='Activando…';
+        Notification.requestPermission().then(function(p){
+          if(p!=='granted')throw new Error('permiso');
+          return suscActual();
+        }).then(function(x){
+          return (x[1]?Promise.resolve(x[1]):x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLAVE)})).then(function(sub){
+            return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,tipos:tipos,plataforma:plataforma()}).then(function(){
+              lsS('tc-push',{deptos:dep,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
+              try{x[0].showNotification('🔔 Alertas activadas',{body:'Le avisaremos aquí sobre '+(dep==='todos'?'toda la provincia de Corrientes':'el departamento '+dep)+'.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-alta'});}catch(e){}
+              msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
+              var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas ✓';
+            });
+          });
+        }).catch(function(e){si.disabled=false;
+          msg.innerHTML=String(e&&e.message)==='permiso'?'No se otorgó el permiso de notificaciones. Si cambia de idea, vuelva a tocar 🔔 Alertas.':'No se pudieron activar las alertas. Revise la conexión e intente de nuevo.';});
+      };
+      baja.onclick=function(){baja.disabled=true;msg.textContent='Desactivando…';
+        suscActual().then(function(x){if(!x[1])return;var ep=x[1].toJSON();return x[1].unsubscribe().then(function(){return enviar({accion:'desuscribir',sub:ep}).catch(function(){});});})
+        .then(function(){try{localStorage.removeItem('tc-push');}catch(e){}msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';})
+        .catch(function(){baja.disabled=false;msg.textContent='No se pudo desactivar. Intente de nuevo.';});};
+    }
+    if(!pushSoportado())return;
+    suscActual().then(function(x){
+      var b=document.getElementById('tc-push-btn');
+      if(x[1]){if(b)b.textContent='🔔 Alertas ✓';var pr=lsG('tc-push');
+        /* refresco semanal de la suscripción en la planilla */
+        if(pr&&Date.now()-(pr.t||0)>7*864e5)enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,tipos:pr.tipos,plataforma:plataforma()}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
+        return;}
+      /* al usar el tablero instalado, preguntar una vez (y de nuevo a los 14 días si respondió "Ahora no") */
+      var pq=lsG('tc-push-preg');
+      if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>14*864e5))setTimeout(function(){if(!document.getElementById('tc-push'))abrirP(true);},5000);
+    }).catch(function(){});
   }
   function listas(){
     return fetch('/data/lugares.json').then(function(r){return r.json();}).then(function(d){return [d.barrios||[],d.localidades||[]];}).catch(function(){return [[],[]];});
@@ -385,7 +461,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     if(esIOS||inApp)aviso(false);
     cargarDatos().then(fusionarSMN).then(ejecutarPagina).then(function(){
       return Promise.all([fetch('/data/config.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};}),listas()]);
-    }).then(function(r){reportes(r[0],r[1][0],r[1][1]);});
+    }).then(function(r){reportes(r[0],r[1][0],r[1][1]);alertasPush(r[0]);});
     if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(function(reg){try{reg.update();}catch(e){}}).catch(function(){});
       /* si se publica una versión nueva del sitio, recargar una sola vez para mostrarla */
       var recargado=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(recargado)return;recargado=true;location.reload();});}

@@ -7,6 +7,8 @@
  *   1. guarda las fotos en una carpeta privada de Google Drive ("Tablero Ciudadano, fotos de reportes");
  *   2. agrega una fila a una planilla privada ("Tablero Ciudadano, reportes recibidos");
  *   3. avisa por correo al autor (a su propia cuenta; la dirección no se publica en el sitio).
+ * Además guarda las suscripciones a las alertas por notificación (pestaña "Suscripciones" de la misma
+ * planilla) y se las entrega solo a la automatización de GitHub, que presenta la clave CLAVE_PUSH.
  * Nada de esto es público: las fotos y la planilla quedan solo en el Drive del autor.
  *
  * Primera vez: elegir la función "probar" y pulsar Ejecutar para dar los permisos y crear la carpeta y la planilla.
@@ -16,11 +18,15 @@ var AVISAR_POR_CORREO = true;   // false para no recibir un correo por cada repo
 var MAX_FOTOS = 4;
 var MAX_BYTES_FOTO = 4 * 1024 * 1024;
 var MAX_POR_HORA = 40;          // límite de reportes por hora, contra envíos abusivos
+var CLAVE_PUSH = 'PEGAR_AQUI_LA_CLAVE';   // la misma clave que figura en el secreto PUSH_FUENTE de GitHub; no publicarla
+var MAX_SUSC_HORA = 300;        // límite de altas de suscripción por hora
 
 function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.web) return json_({ok: true});                       // campo trampa contra robots
+    if (d.accion === 'suscribir' || d.accion === 'desuscribir') return suscripcion_(d);
+    if (d.accion === 'baja') return baja_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -57,13 +63,68 @@ function doPost(e) {
   }
 }
 
-function doGet() { return json_({ok: true, servicio: 'recepción de reportes del Tablero Ciudadano'}); }
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.accion === 'suscripciones') {
+    if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
+    var h = susc_(), v = h.getDataRange().getValues(), subs = [];
+    for (var i = 1; i < v.length; i++) {
+      if (!v[i][1]) continue;
+      subs.push({endpoint: v[i][1], p256dh: v[i][2], auth: v[i][3], deptos: v[i][4] || 'todos', tipos: v[i][5] || 'alertas,rio,lluvia,aneg'});
+    }
+    return json_({ok: true, subs: subs});
+  }
+  return json_({ok: true, servicio: 'recepción de reportes del Tablero Ciudadano'});
+}
+
+/* Alta, cambio o baja de una suscripción enviada por el tablero desde el dispositivo del vecino */
+function suscripcion_(d) {
+  var s = d.sub || {}, k = s.keys || {}, ep = txt_(s.endpoint, 600);
+  if (!/^https:\/\//.test(ep)) return json_({ok: false, error: 'suscripción inválida'});
+  var cache = CacheService.getScriptCache(), ck = 's' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
+  var n = Number(cache.get(ck) || 0);
+  if (n >= MAX_SUSC_HORA) return json_({ok: false, error: 'intente más tarde'});
+  cache.put(ck, String(n + 1), 3700);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var h = susc_(), v = h.getDataRange().getValues(), fila = 0;
+  for (var i = 1; i < v.length; i++) if (v[i][1] === ep) { fila = i + 1; break; }
+  if (d.accion === 'desuscribir') { if (fila) h.deleteRow(fila); lock.releaseLock(); return json_({ok: true}); }
+  var datos = [fila ? v[fila - 1][0] : new Date(), ep, txt_(k.p256dh, 200), txt_(k.auth, 100),
+               txt_(d.deptos, 400) || 'todos', txt_(d.tipos, 100) || 'alertas,rio,lluvia,aneg', txt_(d.plataforma, 60), new Date()];
+  if (fila) h.getRange(fila, 1, 1, datos.length).setValues([datos]); else h.appendRow(datos);
+  lock.releaseLock();
+  return json_({ok: true});
+}
+
+/* La automatización de GitHub informa las suscripciones vencidas (el navegador las anuló) para borrarlas */
+function baja_(d) {
+  if (!clave_ok_(d.clave)) return json_({ok: false, error: 'clave'});
+  var quitar = {}; (d.endpoints || []).forEach(function (x) { quitar[String(x)] = 1; });
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var h = susc_(), v = h.getDataRange().getValues(), n = 0;
+  for (var i = v.length - 1; i >= 1; i--) if (quitar[v[i][1]]) { h.deleteRow(i + 1); n++; }
+  lock.releaseLock();
+  return json_({ok: true, borradas: n});
+}
+
+function susc_() {
+  var ss = hoja_().getParent(), h = ss.getSheetByName('Suscripciones');
+  if (!h) {
+    h = ss.insertSheet('Suscripciones');
+    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización']);
+    h.setFrozenRows(1);
+  }
+  return h;
+}
+
+function clave_ok_(c) { return CLAVE_PUSH && CLAVE_PUSH !== 'PEGAR_AQUI_LA_CLAVE' && String(c || '') === CLAVE_PUSH; }
 
 function probar() {
   var c = carpeta_(), h = hoja_();
   Logger.log('Carpeta de fotos: ' + c.getUrl());
   Logger.log('Planilla de reportes: ' + h.getParent().getUrl());
   Logger.log('Correo de aviso: ' + Session.getEffectiveUser().getEmail());
+  Logger.log('Suscripciones a alertas: ' + (susc_().getLastRow() - 1) + ' (pestaña "Suscripciones" de la misma planilla)');
 }
 
 function carpeta_() {
