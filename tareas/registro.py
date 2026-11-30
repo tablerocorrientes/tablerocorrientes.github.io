@@ -25,6 +25,8 @@ TABLAS = {
     'pronosticos_rio.csv': (['organismo', 'emision', 'rio', 'horizonte_dias', 'tipo', 'tendencia', 'url'], ['organismo', 'emision', 'rio']),
     'evacuados_localidad.csv': (['fecha', 'localidad', 'evacuados', 'autoevacuados', 'fuente', 'enlace'], ['fecha', 'localidad']),
     'evacuados_total.csv': (['fecha', 'personas', 'texto'], ['fecha']),
+    'reportes_vecinos.csv': (['id', 'fecha', 'localidad', 'zona', 'tipo', 'causa', 'verificacion', 'fotos', 'breve', 'analisis'], ['id']),
+    'anegamientos.csv': (['fecha', 'hora', 'localidad', 'zona', 'causa', 'descripcion', 'lluvia', 'fuente', 'enlace'], ['fecha', 'localidad', 'zona']),
     'resumen_diario_lluvia.csv': (['fecha', 'localidad', 'pronosticado_mm', 'llovido_mm', 'horas_medidas', 'hora_mas_lluviosa', 'alerta_maxima', 'rango_alerta_mm', 'alerta_cubrio_horas_de_mayor_lluvia'], ['fecha', 'localidad']),
 }
 
@@ -247,11 +249,24 @@ def de_historico_inicial(T):
                 poner(T, 'rios.csv', {'fecha_hora': str(r.get('fecha_hora_observacion', ''))[:16], 'rio': r.get('rio'), 'puerto': r.get('puerto'), 'altura_m': alt, 'alerta_m': r.get('cota_alerta_m'), 'evacuacion_m': r.get('cota_evacuacion_m'), 'estado': r.get('estado'), 'fuente': ((r.get('fuente') or '') + (' ' + r['url_fuente'] if r.get('url_fuente') else '')).strip()})
 
 
-ARCH = {'hist': 'data/hist.json', 'hist_propio': 'data/hist_propio.json', 'puertos': 'data/puertos.json', 'lluvia': 'data/lluvia.json', 'pron': 'data/pron.json', 'evac': 'data/evac.json', 'smn': 'data/fuentes/smn_alertas_local.json', 'esp': 'data/esperado_dia.json'}
+ARCH = {'reportes': 'data/reportes.json', 'aneg': 'data/anegamientos_lluvia.json', 'hist': 'data/hist.json', 'hist_propio': 'data/hist_propio.json', 'puertos': 'data/puertos.json', 'lluvia': 'data/lluvia.json', 'pron': 'data/pron.json', 'evac': 'data/evac.json', 'smn': 'data/fuentes/smn_alertas_local.json', 'esp': 'data/esperado_dia.json'}
+
+def de_reportes(T, D):
+    """Archivo permanente de los reportes de vecinos ya analizados y de todos los anegamientos registrados."""
+    for r in ((D.get('reportes') or {}).get('reportes') or []):
+        if r.get('id'):
+            poner(T, 'reportes_vecinos.csv', {'id': r.get('id'), 'fecha': r.get('fecha'), 'localidad': r.get('localidad') or r.get('lugar'),
+                  'zona': r.get('zona'), 'tipo': r.get('tipo'), 'causa': r.get('causa'), 'verificacion': r.get('verificacion'),
+                  'fotos': r.get('fotos'), 'breve': r.get('breve'), 'analisis': r.get('analisis')}, reemplazar=True)
+    for a in ((D.get('aneg') or {}).get('registros') or []):
+        if a.get('fecha') and a.get('localidad'):
+            poner(T, 'anegamientos.csv', {'fecha': a.get('fecha'), 'hora': a.get('hora'), 'localidad': a.get('localidad'), 'zona': a.get('zona'),
+                  'causa': a.get('causa') or 'lluvia', 'descripcion': a.get('descripcion'), 'lluvia': a.get('lluvia'),
+                  'fuente': a.get('fuente'), 'enlace': a.get('enlace')}, reemplazar=True)
 
 
 def procesar(T, D, visto):
-    for fn in (de_rios, de_lluvia, de_pronostico, de_evacuados):
+    for fn in (de_rios, de_lluvia, de_pronostico, de_evacuados, de_reportes):
         try:
             fn(T, D)
         except Exception as e:
