@@ -91,6 +91,17 @@ def ev_alertas():
         clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], ','.join(sorted(deps)))
         out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo,
                     'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600})
+        # recordatorio al comenzar: desde una hora antes del inicio hasta una hora y media después
+        try:
+            ini = datetime.fromisoformat(a.get('desde_iso'))
+        except Exception:
+            ini = None
+        if ini and ini - timedelta(minutes=60) <= AHORA <= ini + timedelta(minutes=90):
+            out.append({'clave': 'inicio|' + clave, 'tipo': 'alertas', 'deps': deps,
+                        'titulo': ('⏰ Comienza el aviso por ' if corto else '⏰ Comienza la alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas'),
+                        'cuerpo': 'Rige %s hasta las %s. %s.' % ('desde las ' + ini.strftime('%H:%M') + ' h' if AHORA < ini else 'desde las ' + ini.strftime('%H:%M') + ' h (ya comenzó)',
+                                                                 dia_txt(a.get('hasta_iso')).split(', ')[-1], ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else '')),
+                        'url': SITIO + '#capAle', 'tag': 'smn-ini-' + (a.get('desde_iso') or '')[:13], 'urgente': True, 'ttl': 2 * 3600})
     return out
 
 
