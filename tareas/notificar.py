@@ -80,7 +80,7 @@ def ev_alertas():
         except Exception:
             continue
         deps = a.get('departamentos') or [z.strip() for z in (a.get('zonas') or '').split(' - ') if z.strip()]
-        nivel = (a.get('nivel') or '').replace('amarillo', 'amarilla')
+        nivel = (a.get('nivel') or '').replace('amarillo', 'amarilla').replace('rojo', 'roja')
         corto = 'corto plazo' in (a.get('tipo') or '')
         titulo = ('⛈️ Aviso a muy corto plazo por ' if corto else '⚠️ Alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas')
         rango = a.get('rango_mm')
@@ -88,9 +88,11 @@ def ev_alertas():
                                                 'Departamento' if len(deps) == 1 else 'Departamentos', ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else ''))
         if rango and len(rango) == 2:
             cuerpo += ' Lluvia posible: %s a %s mm.' % tuple(rango)
-        clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], ','.join(sorted(deps)))
+        clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], (a.get('hasta_iso') or '')[:13])
         out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo,
-                    'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600})
+                    'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
+                    'meta': {'nivel': nivel, 'fen': a.get('fenomeno') or 'tormentas', 'corto': corto, 'desde': a.get('desde_iso'),
+                             'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo}})
         # recordatorio al comenzar: desde una hora antes del inicio hasta una hora y media después
         try:
             ini = datetime.fromisoformat(a.get('desde_iso'))
@@ -105,6 +107,81 @@ def ev_alertas():
     return out
 
 
+NIVEL_N = {'amarilla': 1, 'naranja': 2, 'roja': 3}
+
+
+def _solapa(a, b):
+    try:
+        return datetime.fromisoformat(a['desde']) < datetime.fromisoformat(b['hasta']) and datetime.fromisoformat(b['desde']) < datetime.fromisoformat(a['hasta'])
+    except Exception:
+        return False
+
+
+def ev_cambios(estado, actuales):
+    """Cambios de nivel y fin de las alertas del SMN, comparando con la lectura anterior.
+    Devuelve (eventos, claves_a_silenciar). Una alerta que desaparece del canal antes de su hora de fin solo se da por
+    levantada si falta en dos lecturas seguidas del SMN, porque a veces una parte del canal no responde."""
+    smn = leer('data/fuentes/smn_alertas_local.json')
+    consulta = smn.get('consultado_iso') or ''
+    try:
+        fresca = AHORA - datetime.fromisoformat(consulta) < timedelta(minutes=50)
+    except Exception:
+        fresca = False
+    prev = estado.get('vig') or {}
+    cur = {e['clave']: e for e in actuales if e.get('meta')}
+    eventos, silenciar, usados = [], set(), set()
+    deps_txt = lambda d: ', '.join(d[:12]) + (' y otros' if len(d) > 12 else '')
+    for k, e in cur.items():
+        if k in prev:
+            continue
+        m = e['meta']
+        for kp, p in prev.items():
+            if kp in cur or kp in usados or p.get('fen') != m['fen'] or p.get('corto') != m['corto']:
+                continue
+            if not _solapa(p, m) or not (set(p.get('deps') or []) & set(m['deps'])):
+                continue
+            usados.add(kp)
+            if p.get('nivel') == m['nivel']:
+                silenciar.add(k)            # la misma alerta, con horario o zonas corregidos: no se repite el aviso
+            else:
+                sube = NIVEL_N.get(m['nivel'], 0) > NIVEL_N.get(p.get('nivel'), 0)
+                silenciar.add(k)
+                eventos.append({'clave': 'cambio|' + k, 'tipo': 'alertas', 'deps': sorted(set(m['deps']) | set(p.get('deps') or [])),
+                                'titulo': '%s La alerta por %s %s de %s a %s' % ('⬆️' if sube else '⬇️', m['fen'], 'subió' if sube else 'bajó', p.get('nivel'), m['nivel']),
+                                'cuerpo': e['cuerpo'], 'url': SITIO + '#capAle', 'tag': 'smn-' + (m['desde'] or '')[:10], 'urgente': True, 'ttl': 6 * 3600})
+            break
+    nuevo_vig = {}
+    for kp, p in prev.items():
+        if kp in cur or kp in usados:
+            continue
+        try:
+            vencida = AHORA >= datetime.fromisoformat(p['hasta']) - timedelta(minutes=10)
+            empezo = AHORA >= datetime.fromisoformat(p['desde'])
+        except Exception:
+            vencida, empezo = True, True
+        if not vencida:
+            if not fresca:
+                nuevo_vig[kp] = p
+                continue
+            if p.get('falta_en') != consulta:
+                p['faltas'] = p.get('faltas', 0) + 1
+                p['falta_en'] = consulta
+            if p['faltas'] < 2:
+                nuevo_vig[kp] = p
+                continue
+        tit = (p.get('titulo') or 'Alerta').replace('⚠️ ', '').replace('⛈️ ', '')
+        if vencida and not empezo:
+            continue
+        eventos.append({'clave': 'fin|' + kp, 'tipo': 'alertas', 'deps': p.get('deps') or [],
+                        'titulo': ('✅ Terminó: ' if vencida else '✅ Se levantó: ') + tit[0].lower() + tit[1:],
+                        'cuerpo': ('Finalizó a las %s h.' % datetime.fromisoformat(p['hasta']).strftime('%H:%M') if vencida else 'El SMN ya no la incluye entre sus alertas vigentes.') + ' Departamentos: %s.' % deps_txt(p.get('deps') or []),
+                        'url': SITIO + '#capAle', 'tag': 'smn-fin-' + (p.get('desde') or '')[:13], 'urgente': False, 'ttl': 3 * 3600})
+    for k, e in cur.items():
+        nuevo_vig[k] = dict(e['meta'], faltas=0)
+    estado['vig'] = nuevo_vig
+    return eventos, silenciar
+
+
 def ev_rio(estado):
     out, niveles = [], estado.setdefault('rio', {})
     d = leer('data/puertos.json')
@@ -116,6 +193,18 @@ def ev_rio(estado):
             c = 2 if (ev is not None and h >= ev) else (1 if h >= al else 0)
             k = rio + '|' + nom
             antes = niveles.get(k)
+            if antes is not None and c < antes:
+                # bajada: se confirma recién 5 cm por debajo de la cota, para no avisar por oscilaciones
+                cota_b = ev if antes == 2 else al
+                if h > cota_b - 0.05:
+                    continue
+                niveles[k] = c
+                nomb = 'evacuación' if antes == 2 else 'alerta'
+                out.append({'clave': 'rio-baja|%s|%d|%s' % (k, c, AHORA.strftime('%Y%m%d%H')), 'tipo': 'rio', 'deps': [PUERTO_DEP.get(nom, '')],
+                            'titulo': '🌊 %s en %s bajó de la cota de %s' % (rio, nom, nomb),
+                            'cuerpo': 'Altura: %s m (cota de %s: %s m). Registro: %s.' % (fmt(h), nomb, fmt(cota_b), p.get('registro') or 'último parte'),
+                            'url': SITIO + '#capRio', 'tag': 'rio-' + nom, 'urgente': False, 'ttl': 12 * 3600})
+                continue
             niveles[k] = c
             if antes is None or c <= antes:
                 continue
@@ -229,11 +318,28 @@ def main():
         estado.setdefault('enviados', {}).update(r.get('enviados') or {})
         estado.setdefault('rio', {}).update(r.get('rio') or {})
         estado['conocidas'] = sorted(set(estado.get('conocidas') or []) | set(r.get('conocidas') or []))
+        if r.get('vig') is not None:
+            estado['vig'] = r['vig']
     except Exception:
         pass
     primera = not estado.get('enviados') and not estado.get('rio')
+    estado.setdefault('vig', {})
     enviados = estado.setdefault('enviados', {})
-    eventos = ev_alertas() + ev_rio(estado) + ev_lluvia() + ev_aneg()
+    # compatibilidad con el formato anterior de claves del SMN (incluía los departamentos)
+    for k in list(enviados):
+        q = k.split('|')
+        if q[0] == 'smn' and len(q) == 6 and not re.match(r'\d{4}-', q[5]):
+            enviados.setdefault('smn-viejo|' + '|'.join(q[1:5]), enviados[k])
+    alertas = ev_alertas()
+    for e in alertas:
+        if e.get('meta'):
+            q = e['clave'].split('|')
+            if 'smn-viejo|' + '|'.join(q[1:5]) in enviados:
+                enviados.setdefault(e['clave'], AHORA.isoformat(timespec='minutes'))
+    cambios, silenciar = ev_cambios(estado, alertas)
+    for k in silenciar:
+        enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
+    eventos = alertas + cambios + ev_rio(estado) + ev_lluvia() + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
@@ -271,7 +377,7 @@ def main():
 
             import hashlib
             conocidas = set(estado.get('conocidas') or [])
-            vigentes = [e for e in ev_alertas() if not e['clave'].startswith('inicio|')]
+            vigentes = [e for e in alertas if e.get('meta')]
             for s in subs:
                 hh = hashlib.sha1((s.get('endpoint') or '').encode()).hexdigest()[:16]
                 if hh in conocidas:

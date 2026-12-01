@@ -243,7 +243,7 @@
               lsS('tc-push',{deptos:dep,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
               try{x[0].showNotification('🔔 Alertas activadas',{body:'Le avisaremos aquí sobre '+(dep==='todos'?'toda la provincia de Corrientes':'el departamento '+dep)+'.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-alta'});}catch(e){}
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
-              var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas ✓';
+              var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas ✓';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
             });
           });
         }).catch(function(e){si.disabled=false;
@@ -251,7 +251,7 @@
       };
       baja.onclick=function(){baja.disabled=true;msg.textContent='Desactivando…';
         suscActual().then(function(x){if(!x[1])return;var ep=x[1].toJSON();return x[1].unsubscribe().then(function(){return enviar({accion:'desuscribir',sub:ep}).catch(function(){});});})
-        .then(function(){try{localStorage.removeItem('tc-push');}catch(e){}msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';})
+        .then(function(){try{localStorage.removeItem('tc-push');}catch(e){}msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';setTimeout(cerrarP,1800);})
         .catch(function(){baja.disabled=false;msg.textContent='No se pudo desactivar. Intente de nuevo.';});};
     }
     if(!pushSoportado())return;
