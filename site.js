@@ -295,6 +295,20 @@
       var selD=document.getElementById('tc-p-dep'),bw=document.getElementById('tc-p-barw'),selB=document.getElementById('tc-p-bar');
       fetch('/data/barrios.json').then(function(r){return r.json();}).then(function(j){(j.barrios||[]).map(function(b){return b[0];}).sort(function(a,b){return a.localeCompare(b,'es');}).forEach(function(n){var op=document.createElement('option');op.value=op.textContent=n;if((lsG('tc-push')||{}).barrio===n)op.selected=true;selB.appendChild(op);});}).catch(function(){});
       selD.addEventListener('change',function(){bw.hidden=selD.value!=='Capital';});
+      /* ubicación (opcional): si el vecino la comparte, se proponen su departamento y, en la Capital, su barrio */
+      var cbU=document.getElementById('tc-p-ubi'),POS=null,msgU=document.createElement('div');msgU.style.cssText='font-size:.85rem;margin:-4px 0 8px;color:var(--ink2)';if(cbU)cbU.parentNode.parentNode.insertBefore(msgU,cbU.parentNode.nextSibling);
+      function elegirOpc(sel,txt){if(!sel||!txt)return false;var t=nrm(txt).replace(/^(departamento|barrio|b°|bo\.?)\s+/,'').trim();var ops=[].slice.call(sel.options);
+        var op=ops.filter(function(o){return nrm(o.value)===t;})[0]||ops.filter(function(o){var v=nrm(o.value);return v.length>3&&(t.indexOf(v)>=0||v.indexOf(t)>=0);})[0];if(op){sel.value=op.value;sel.dispatchEvent(new Event('change'));return true;}return false;}
+      function detectar(){if(!navigator.geolocation)return;msgU.textContent='📍 Buscando tu ubicación…';
+        navigator.geolocation.getCurrentPosition(function(p){POS={lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),precision:Math.round(p.coords.accuracy)};
+          fetch(URLP+'?accion=zona&lat='+p.coords.latitude.toFixed(4)+'&lon='+p.coords.longitude.toFixed(4)).then(function(r){return r.json();}).then(function(z){
+            if(!z||!z.ok||!z.depto){msgU.textContent='📍 Ubicación tomada. No pudimos reconocer tu departamento: elegilo en la lista.';return;}
+            var okD=elegirOpc(selD,z.depto),okB=false;if(okD&&selD.value==='Capital'&&z.barrio)okB=elegirOpc(selB,z.barrio);
+            msgU.textContent=okD?'📍 Según tu ubicación: '+(selD.value==='Capital'?'Corrientes Capital':'departamento '+selD.value)+(okB?', barrio '+selB.value:selD.value==='Capital'?' (elegí tu barrio en la lista)':'')+'. Podés cambiarlo.':'📍 Estás fuera de la provincia de Corrientes según tu ubicación: elegí la zona en la lista.';
+          }).catch(function(){msgU.textContent='📍 Ubicación tomada. Elegí tu zona en la lista.';});
+        },function(){msgU.textContent='📍 No se pudo obtener la ubicación (permiso denegado o sin señal). Elegí tu zona en la lista.';if(cbU)cbU.checked=false;},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5});}
+      if(cbU){cbU.addEventListener('change',function(){if(cbU.checked)detectar();else{POS=null;msgU.textContent='';}});
+        if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='granted'&&!cbU.checked&&!(lsG('tc-push')||{}).deptos){cbU.checked=true;detectar();}}).catch(function(){});}
       var pru=document.getElementById('tc-p-prueba');
       suscActual().then(function(x){if(x[1]){si.textContent='Guardar cambios';baja.hidden=false;pru.hidden=false;msg.textContent='✅ Las alertas están activadas en este dispositivo.';}}).catch(function(){});
       pru.onclick=function(){suscActual().then(function(x){return x[0].showNotification('📳 Prueba del Tablero Ciudadano',{body:'Si ves este aviso, las notificaciones se muestran bien en este dispositivo.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-prueba',vibrate:[200,100,200]});}).then(function(){msg.innerHTML='Se envió la prueba. Si no apareció arriba de la pantalla, revisá los permisos de notificaciones del celular para <b>Chrome</b> y para <b>Tablero Ctes</b>.';}).catch(function(){msg.textContent='El celular no permitió mostrar la notificación: revisá los permisos de notificaciones.';});};
@@ -309,7 +323,7 @@
           return (x[1]?Promise.resolve(x[1]):x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLAVE)})).then(function(sub){
             var barrio=dep==='Capital'?(selB.value||''):'';
             var quiereUbi=document.getElementById('tc-p-ubi')&&document.getElementById('tc-p-ubi').checked;
-            var ubiP=!quiereUbi||!navigator.geolocation?Promise.resolve(null):new Promise(function(ok){navigator.geolocation.getCurrentPosition(function(p){ok({lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),precision:Math.round(p.coords.accuracy)});},function(){ok(null);},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5});});
+            var ubiP=Promise.resolve(quiereUbi?POS:null);
             return Promise.all([infoDisp(),ubiP]).then(function(z){var di=z[0];if(z[1])di.ubicacion=z[1];return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma(),disp:di});}).then(function(){
               lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,ubi:!!quiereUbi,t:Date.now()});lsS('tc-push-preg',Date.now());
               alertasAlActivar(x[0],dep,barrio);
@@ -585,7 +599,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
       if(DIAS.length){var p0=DIAS[0].split('-'),T0=new Date(+p0[0],+p0[1]-1,+p0[2]).getTime(),PRE=[];for(var tt0=T0;tt0<S[0].t.getTime();tt0+=36e5)PRE.push({t:new Date(tt0),obs:null,fc:null,past:true});S=PRE.concat(S);}
       S.forEach(function(x){if(!x.past)return;var r=RBD[kd(x.t)];if(!r)return;var ob=pkL(r.observado);if(ob&&ob[x.t.getHours()]!=null&&(x.obs==null||ob[x.t.getHours()]>x.obs))x.obs=ob[x.t.getHours()];if(n==='Corrientes Capital'&&r.horario_capital)x.fc=r.horario_capital[x.t.getHours()];});
       var vA={},ALL=[];[].concat(TODAS,[].concat.apply([],HREG.map(function(r){return (r&&(r.alertas_del_dia||r.alertas))||[];}))).forEach(function(a){var kk=a.nivel+a.desde_iso+a.hasta_iso+String(a.zonas);if(vA[kk]||!alcanza(a,dep))return;vA[kk]=1;ALL.push(a);});
-      function svg(big){var PPH=big?13:7,H=big?380:290,FS=big?11:9.5,N=S.length,X0=4,W=X0+N*PPH+8,X1=W-8,TOP=50,BOT=H-60,bw=PPH,xs=function(i){return X0+i*bw;};
+      function svg(big){var PPH=big?13:7,H=big?392:302,FS=big?11:9.5,N=S.length,X0=4,W=X0+N*PPH+8,X1=W-8,TOP=50,BOT=H-72,bw=PPH,xs=function(i){return X0+i*bw;};
         var mx=Math.max(2,Math.max.apply(null,S.map(function(x){return Math.max(x.obs||0,x.fc||0);}))),st=[0.5,1,1.5,2,3,4,5,10].filter(function(z){return z*4>=mx*1.2;})[0]||20;mx=st*4;var y=function(q){return BOT-(q/mx)*(BOT-TOP);};
         var T=function(x,yy,t,a,c,w,s2){return '<text x="'+x.toFixed(1)+'" y="'+yy.toFixed(1)+'" text-anchor="'+(a||'start')+'" font-size="'+(s2||FS)+'" font-weight="'+(w||500)+'" fill="'+(c||'var(--soft,#6b7c85)')+'" font-family="Archivo,sans-serif">'+t+'</text>';},g='',ax='';
         var t0=S[0].t.getTime(),tN=S[N-1].t.getTime()+36e5,xt=function(ms){return X0+(ms-t0)/(tN-t0)*(N*PPH);};
@@ -609,7 +623,10 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
           if(x0.getHours()===0)g+='<line x1="'+xa.toFixed(1)+'" y1="'+(TOP-20)+'" x2="'+xa.toFixed(1)+'" y2="'+(BOT+48)+'" stroke="var(--ink2,#3d4f57)" stroke-width=".8" stroke-dasharray="1 2"/>';
           var lx=xa+4;g+=T(lx,BOT+30,DS[x0.getDay()]+' '+x0.getDate()+'/'+(x0.getMonth()+1)+(hoyD?' (hoy)':''),'start','var(--ink,#13262d)',800,FS);
           var pz=pe!=null?pe:(d2.fn?d2.f:null),lin=(pz!=null?'pron. '+nfx(pz)+' mm':'')+(!fut&&d2.on?(pz!=null?' · ':'')+'cayó '+nfx(d2.o)+' mm':'');if(lin)g+=T(lx,BOT+43,lin,'start','var(--ink2,#3d4f57)',700,FS-1);});
-        S.forEach(function(x,i){var h=x.t.getHours();if(h!==0&&h%(big?3:6)===0&&Math.abs(xs(i)+bw/2-xn)>32)g+=T(xs(i)+bw/2,BOT+12,h+' h','middle');});
+        /* eje horizontal: marca en cada hora y la hora escrita cada 3 horas (cada 2 en la vista ampliada), para leer cuándo llovió y cuándo se espera */
+        S.forEach(function(x,i){var h=x.t.getHours(),cx=xs(i)+bw/2,cada=big?2:3;g+='<line x1="'+cx.toFixed(1)+'" y1="'+BOT+'" x2="'+cx.toFixed(1)+'" y2="'+(BOT+(h%cada===0?4:2))+'" stroke="var(--ink2,#3d4f57)" stroke-width="'+(h%cada===0?1:.5)+'"/>';
+          if(h%cada===0&&Math.abs(cx-xn)>27)g+=T(cx,BOT+14,(h<10?'0':'')+h+'h','middle','var(--ink2,#3d4f57)',800,FS);});
+        g+=T(X0,BOT+52+FS,'Hora del día (eje horizontal); barras: milímetros por hora','start','var(--soft,#6b7c85)',600,FS-1.5);
         g+='<line x1="'+X0+'" y1="'+BOT+'" x2="'+X1+'" y2="'+BOT+'" stroke="var(--ink2,#3d4f57)"/>';
         return '<div style="display:flex;align-items:stretch"><svg width="30" height="'+H+'" viewBox="0 0 30 '+H+'" style="flex:0 0 30px;display:block;max-width:none;width:30px;height:'+H+'px">'+ax+'</svg><div class="tcsc" data-xn="'+xn.toFixed(0)+'" style="overflow-x:auto;flex:1;-webkit-overflow-scrolling:touch;scrollbar-width:thin"><svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="display:block;max-width:none;width:'+W+'px;height:'+H+'px" role="img" aria-label="Lluvia caída y esperada en '+escx(n)+', días anteriores, hoy y mañana">'+g+'</svg></div></div>';}
       var alSc=function(root){[].forEach.call(root.querySelectorAll('.tcsc'),function(sc){var go=function(){var xn2=+sc.getAttribute('data-xn')||0;sc.scrollLeft=Math.max(0,xn2-sc.clientWidth*0.45);};if(sc.clientWidth)go();if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e2){if(e2.isIntersecting&&!sc.getAttribute('data-ok')){sc.setAttribute('data-ok','1');go();io.disconnect();}});});io.observe(sc);}});};

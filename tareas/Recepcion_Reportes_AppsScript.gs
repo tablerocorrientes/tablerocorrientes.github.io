@@ -98,6 +98,7 @@ function doGet(e) {
     }
     return json_({ok: true, subs: subs});
   }
+  if (p.accion === 'zona') return zona_(p);
   if (p.accion === 'estadisticas') {
     if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
     var cuenta = function (h, col) { var v = h.getDataRange().getValues(), o = {total: Math.max(0, v.length - 1)}; for (var i = 1; i < v.length; i++) { var k = String(v[i][col] || 'otro').split(',')[0]; o[k] = (o[k] || 0) + 1; } return o; };
@@ -280,6 +281,31 @@ function susc_() {
     h.setFrozenRows(1);
   }
   return h;
+}
+
+/* Zona a partir de las coordenadas que el vecino eligió compartir al activar las alertas: departamento, localidad y barrio
+   (geocodificación inversa de Google). No se guarda nada aquí; solo sirve para proponerle su zona en el panel de alertas. */
+function zona_(p) {
+  var la = Number(p.lat), lo = Number(p.lon);
+  if (!isFinite(la) || !isFinite(lo)) return json_({ok: false, error: 'coordenadas'});
+  var cache = CacheService.getScriptCache(), ck = 'z' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH'), n = Number(cache.get(ck) || 0);
+  if (n >= 300) return json_({ok: false, error: 'intente más tarde'});
+  cache.put(ck, String(n + 1), 3700);
+  var r = Maps.newGeocoder().setLanguage('es').reverseGeocode(la, lo), o = {ok: true};
+  if (!r || r.status !== 'OK') return json_({ok: false, error: 'sin resultado'});
+  (r.results || []).slice(0, 6).forEach(function (x) {
+    (x.address_components || []).forEach(function (c) {
+      var t = c.types || [];
+      if (t.indexOf('administrative_area_level_1') >= 0 && !o.provincia) o.provincia = c.long_name;
+      if (t.indexOf('administrative_area_level_2') >= 0 && !o.depto) o.depto = c.long_name;
+      if (t.indexOf('locality') >= 0 && !o.localidad) o.localidad = c.long_name;
+      if ((t.indexOf('neighborhood') >= 0 || t.indexOf('sublocality') >= 0 || t.indexOf('sublocality_level_1') >= 0) && !o.barrio) o.barrio = c.long_name;
+    });
+  });
+  if (!/corrientes/i.test(o.provincia || '')) { o.depto = ''; o.fuera = true; }
+  if (o.depto) o.depto = String(o.depto).replace(/^Departamento (de )?/i, '');
+  if (/^corrientes$/i.test(o.localidad || '') && !/capital/i.test(o.depto || '')) o.depto = o.depto || 'Capital';
+  return json_(o);
 }
 
 function ubicSusc_(u) {
