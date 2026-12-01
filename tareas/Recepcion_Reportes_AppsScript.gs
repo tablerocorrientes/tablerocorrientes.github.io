@@ -200,7 +200,7 @@ function videoParte_(d) {
 function ubicarPorTexto_(lugar, desc) {
   var esCap = /capital|corrientes capital/i.test(lugar) || !/,|localidad/i.test(lugar);
   var zona = String(lugar || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
-  var ciudad = /capital/i.test(lugar) ? 'Corrientes' : zona;
+  var ciudad = esCap ? 'Corrientes' : zona;   // los barrios de la Capital llegan sin la localidad (por ejemplo "Sur")
   var t = String(desc || '').replace(/\s+/g, ' ')
     .replace(/\bavda?\.? /gi, 'Avenida ').replace(/\bav\.? /gi, 'Avenida ').replace(/\bgral\.? /gi, 'General ').replace(/\bconstanera\b/gi, 'Costanera');
   var q = [], m;
@@ -217,6 +217,7 @@ function ubicarPorTexto_(lugar, desc) {
     if (!r || r.status !== 'OK' || !r.results.length) return null;
     var loc = r.results[0].geometry.location;
     if (loc.lat < -31.2 || loc.lat > -26.9 || loc.lng < -60 || loc.lng > -55.5) return null;
+    if (/capital/i.test(lugar) && (loc.lat < -27.6 || loc.lat > -27.38 || loc.lng < -58.92 || loc.lng > -58.68)) return null;   // un barrio de la Capital tiene que caer dentro de la ciudad
     return {lat: loc.lat, lon: loc.lng, tipo: (r.results[0].types || []).join(' ')};
   };
   var sufijo = ', ' + (ciudad && ciudad !== zona ? ciudad + ', ' : '') + 'Corrientes, Argentina';
@@ -227,7 +228,7 @@ function ubicarPorTexto_(lugar, desc) {
     for (var j = 0; j < vari.length; j++) {
       var p = geo(vari[j] + ', ' + zona + sufijo);
       if (!p || /^(locality|administrative_area|country|political)/.test(p.tipo)) continue;
-      if (centro && km(p, centro) > (/\(corrientes capital\)/i.test(lugar) ? 2.5 : 8)) continue;   // un punto lejos del barrio elegido es un error del geocodificador
+      if (centro && km(p, centro) > (esCap ? 2.5 : 8)) continue;   // un punto lejos del barrio elegido es un error del geocodificador
       return {lat: p.lat, lon: p.lon, ref: q[i]};
     }
   }
