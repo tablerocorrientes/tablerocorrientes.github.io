@@ -1,0 +1,18 @@
+name: Sondeo del SNIH
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sondeo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tareas/sondeo_snih.py
+      - run: |
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@users.noreply.github.com"
+          git add data/registro/sondeo_snih.json
+          git commit -m "Sondeo del SNIH: variables de las estaciones sin datos de lluvia" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 10; done
