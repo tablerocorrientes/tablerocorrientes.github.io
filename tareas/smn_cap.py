@@ -138,14 +138,31 @@ def main():
             return 0
     enlaces = [it.findtext('link') for it in canal.iter('item') if it.findtext('link')]
     alertas, vistos = [], set()
+    # cada aviso CAP tiene una dirección propia que no cambia: se guardan los ya leídos en /tmp (dura lo que dura el ciclo)
+    # y se pone un límite de tiempo; si no alcanza, se conserva la lectura anterior y la próxima vuelta completa lo que falta
+    CT = '/tmp/smn_cap_items.json'
+    try:
+        guard = json.load(open(CT, encoding='utf-8'))
+    except Exception:
+        guard = {}
+    t0, incompleto = time.time(), False
     for u in enlaces:
         try:
             if via == 'relevo':
                 if u not in cache:
                     continue
                 xml = cache[u].encode('utf-8')
+            elif u in guard:
+                xml = guard[u].encode('utf-8')
             else:
+                if time.time() - t0 > 130:
+                    incompleto = True
+                    continue
                 xml = bajar(u)
+                try:
+                    guard[u] = xml.decode('utf-8')
+                except Exception:
+                    pass
             a = leer_alerta(xml)
         except Exception as e:
             print('aviso: %s (%s)' % (u, e))
@@ -159,6 +176,13 @@ def main():
             continue
         vistos.add(k)
         alertas.append(a)
+    try:
+        json.dump({k: v for k, v in guard.items() if k in set(enlaces)}, open(CT, 'w', encoding='utf-8'))
+    except Exception:
+        pass
+    if incompleto:
+        print('SMN (CAP): lectura incompleta por demora del SMN (%d avisos guardados de %d). Se conserva la lectura anterior; se completa en la próxima vuelta.' % (len([u for u in enlaces if u in guard]), len(enlaces)))
+        return 0
     # unir las zonas de una misma alerta repartida en varios polígonos
     uni = {}
     for a in alertas:
