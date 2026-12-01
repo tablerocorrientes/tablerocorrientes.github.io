@@ -625,14 +625,20 @@ def main():
                     continue
                 conocidas.add(hh)
                 mias = [e for e in vigentes if corresponde(s, e)]
-                if not mias:
-                    continue
-                cuerpo = ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in mias)[:400]
+                if mias:
+                    titulo = '⚠️ Alertas del SMN para tu zona (%d)' % len(mias)
+                    cuerpo = ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in mias)[:400]
+                else:
+                    # bienvenida también sin alertas: el vecino confirma que las notificaciones le llegan
+                    dz = (s.get('deptos') or 'todos')
+                    zona = 'toda la provincia de Corrientes' if dz == 'todos' else ('el barrio %s, Corrientes Capital' % s['barrio'] if s.get('barrio') else 'el departamento ' + dz)
+                    titulo = '🔔 Alertas activadas'
+                    cuerpo = 'Te vamos a avisar acá sobre %s. Por ahora no hay alertas del SMN vigentes ni previstas para tu zona.' % zona
                 try:
                     webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
-                            json.dumps({'titulo': '⚠️ Alertas del SMN para tu zona (%d)' % len(mias), 'cuerpo': cuerpo, 'url': SITIO + '#capAle', 'tag': 'smn-bienvenida', 'renotificar': False}, ensure_ascii=False),
+                            json.dumps({'titulo': titulo, 'cuerpo': cuerpo, 'url': SITIO + '#capAle', 'tag': 'smn-bienvenida', 'renotificar': False}, ensure_ascii=False),
                             vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=6 * 3600, headers={'Urgency': 'high'}, timeout=20)
-                    cuenta['bienvenida con alertas vigentes'] = cuenta.get('bienvenida con alertas vigentes', 0) + 1
+                    cuenta['bienvenida'] = cuenta.get('bienvenida', 0) + 1
                 except Exception as e:
                     print('Bienvenida fallida:', str(e)[:120])
             estado['conocidas'] = sorted(conocidas)
