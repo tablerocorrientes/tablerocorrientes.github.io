@@ -72,8 +72,9 @@
   '#tc-rep .s{font-size:.78rem;color:#4a5d64;margin:8px 0 0}'+
   '#tc-rep{border:3px solid #f0a020!important;box-shadow:0 8px 24px rgba(240,160,32,.25)}#tc-rep .rk{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#b86e00}#tc-rep h2{font-size:1.35rem!important}#tc-rep .ld{margin:4px 0 8px;font-size:.95rem;line-height:1.45}#tc-rep .vt{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:5px;font-size:.88rem}#tc-rep #tc-abrir{display:block;width:100%;font-size:1.08rem;padding:14px 18px;background:#f0a020;color:#2b1d00}'+
   '#tc-rep .cer{display:block;margin:10px 0 0 auto;font:700 .85rem Archivo,system-ui,sans-serif;border:1px solid #9fb2b8;border-radius:999px;padding:6px 14px;background:transparent;color:inherit;cursor:pointer}#tc-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9998;background:#2f9e5b;color:#fff;font:800 .95rem Archivo,system-ui,sans-serif;border-radius:14px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px);text-align:center;transition:opacity .4s}'+
+  '#tc-aler-est{display:flex;align-items:center;gap:8px;margin:10px 12px 0;padding:10px 12px;border-radius:16px;font:400 .85rem/1.3 Archivo,system-ui,sans-serif}#tc-aler-est.on{background:#e3f4ea;color:#13262d;border:2px solid #2f9e5b}#tc-aler-est.off{background:#fff4dd;color:#2b1d00;border:2px solid #f0a020}#tc-aler-est .ic{font-size:1.5rem}#tc-aler-est .tx{flex:1;min-width:0}#tc-aler-est b{display:block;font-size:.92rem}#tc-aler-est small{display:block;font-size:.76rem;opacity:.85}#tc-aler-est button{flex:none;font:800 .8rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:8px 11px;background:#1f6f8b;color:#fff;cursor:pointer}#tc-aler-est button.b2{background:transparent;color:inherit;border:1px solid currentColor}@media (prefers-color-scheme:dark){#tc-aler-est.on{background:#123222;color:#e8f0f2}#tc-aler-est.off{background:#3a2c10;color:#f3e6c8}}'+
   '#tc-push{position:fixed;inset:0;z-index:9997;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}@media(min-width:620px){#tc-push{align-items:center}}#tc-push .cx{background:#f6f8f8;color:#13262d;border-radius:20px;padding:16px;width:100%;max-width:520px;max-height:90vh;overflow:auto;font:400 .92rem/1.45 Archivo,system-ui,sans-serif;border:3px solid #1f6f8b}#tc-push h2{margin:0 0 6px;font-size:1.25rem}#tc-push p{margin:0 0 10px}#tc-push label{display:block;font-weight:700;margin:8px 0 4px}#tc-push select{width:100%;font:inherit;padding:9px 10px;border:1px solid #9fb2b8;border-radius:10px;background:#fff;color:#13262d}#tc-push fieldset{border:1px solid #c6d2d5;border-radius:12px;margin:10px 0;padding:6px 10px}#tc-push legend{font-weight:700;padding:0 4px}#tc-push .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}#tc-push .ck input{margin-top:4px}#tc-push .pri{display:block;width:100%;margin-top:8px;font:800 1.02rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:13px;background:#1f6f8b;color:#fff;cursor:pointer}#tc-push .sec2{display:block;width:100%;margin-top:8px;font:700 .92rem Archivo,system-ui,sans-serif;border:1px solid #9fb2b8;border-radius:999px;padding:10px;background:transparent;color:inherit;cursor:pointer}#tc-push .sec2[hidden]{display:none}#tc-push .nota{background:#fff4dd;border:1px solid #f0a020;border-radius:12px;padding:10px;margin:6px 0}#tc-push .av-i{position:relative;border:1px solid #c6d2d5;border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}#tc-push .av-i.nv{border:2px solid #f0a020}#tc-push .av-i b{display:block;font-size:.98rem;padding-right:56px}#tc-push .av-i small{display:block;color:#4a5d64;font-size:.75rem;margin:2px 0 4px}#tc-push .av-i p{margin:0 0 6px;font-size:.88rem}#tc-push .av-i .ir{font:800 .82rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:7px 12px;background:#1f6f8b;color:#fff;cursor:pointer}#tc-push .nvk{position:absolute;right:10px;top:10px;background:#f0a020;color:#2b1d00;font-size:.65rem;font-weight:900;border-radius:999px;padding:2px 7px}@media (prefers-color-scheme:dark){#tc-push .av-i{background:#0f1c21;border-color:#2c444d}#tc-push .av-i small{color:#a9bcc2}}#tc-push .msg{font-weight:700;margin:8px 0 0}#tc-push .ley{font-size:.76rem;color:#4a5d64;margin:8px 0 0}@media (prefers-color-scheme:dark){#tc-push .cx{background:#16252b;color:#e8f0f2}#tc-push select{background:#0f1c21;color:#e8f0f2;border-color:#3b5862}#tc-push .nota{background:#3a2c10}#tc-push .ley{color:#a9bcc2}}'+
-  '#tc-flot{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:11px 16px;background:#f0a020;color:#2b1d00;font:800 .9rem Archivo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}#tc-flot[hidden]{display:none}'+
+  '#tc-flot{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:11px 16px;background:#f0a020;color:#2b1d00;font:800 .9rem Archivo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;transition:transform .25s,opacity .25s}#tc-flot.oc{transform:translateY(140%);opacity:0;pointer-events:none}#tc-flot[hidden]{display:none}'+
   '@media (prefers-color-scheme:dark){#tc-rep .rk{color:#ffc24d}}'+
   '@media (prefers-color-scheme:dark){#tc-rep{background:#16252b;color:#e8f0f2;border-color:#2c444d}#tc-rep input,#tc-rep select,#tc-rep textarea{background:#0f1c21;color:#e8f0f2;border-color:#3b5862}#tc-rep .s{color:#a9bcc2}#tc-rep .av{background:#3a1d1d;border-color:#d64545}}'+
   '#tc-foot{text-align:center;font:400 .76rem Archivo,system-ui,sans-serif;color:#7d8e94;margin:0 12px 28px}';
@@ -88,7 +89,9 @@
   /* 3. Aviso de instalación */
   var ua=navigator.userAgent||'',dPrompt=null;
   var esIOS=/iphone|ipad|ipod/i.test(ua),inApp=/FBAN|FBAV|Instagram|FB_IAB|Line\//i.test(ua);
-  var instalada=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  try{if(/[?&]app=1/.test(location.search))sessionStorage.setItem('tc-app','1');}catch(e){}
+  var instalada=['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(function(m){return window.matchMedia('(display-mode: '+m+')').matches;})||navigator.standalone===true||(function(){try{return sessionStorage.getItem('tc-app')==='1';}catch(e){return false;}})();
+  if(instalada)document.documentElement.classList.add('tc-app');
   function ocultadoReciente(){try{var t=+localStorage.getItem('tc-inst-no2');return t&&Date.now()-t<7*864e5;}catch(e){return false;}}
   var esAnd=/android/i.test(ua),esWin=/windows/i.test(ua),esMac=/macintosh/i.test(ua)&&!('ontouchend' in document);
   var SITIO='https://tablerocorrientes.github.io/';
@@ -113,6 +116,7 @@
       m.innerHTML='Si no se abrió, toque los <b>tres puntos</b> y elija <b>"Abrir en el navegador"</b>.';}
   }
   function aviso(forzar){
+    if(instalada&&!forzar)return;
     var g=document.getElementById('tc-inst');
     if(!g){
       g=document.createElement('section');g.id='tc-inst';g.className='tc-card';
@@ -162,7 +166,7 @@
       '<button class="env" id="tc-env" type="button">'+(URL_R?'Enviar registro':'Enviar registro por correo')+'</button>'+
       '<p class="s">'+(URL_R?'El reporte llega directamente a nuestro equipo; no hace falta tener correo en el celular.':'Se abrirá su aplicación de correo con el reporte listo; puede adjuntar fotos antes de enviarlo.')+' Una inteligencia artificial revisa cada reporte y sus fotos, y los compara con los datos oficiales; en el tablero se publica solo un resumen, sin datos personales ni fotos. Datos tratados según la Ley 25.326 de Protección de Datos Personales.</p><p class="s" id="tc-msg" role="status" style="font-weight:700"></p></div>';
     var slot=document.getElementById('tc-rep-slot');if(slot)slot.appendChild(s);else document.body.appendChild(s);
-    var fl=document.createElement('button');fl.id='tc-flot';fl.type='button';fl.className='tc-go-rep';var al=document.getElementById('alertL'),ta=function(){var t=al&&al.textContent||'';return /naranja|amarill|roja/i.test(t);};fl.textContent='📣 Registrar lo que observo';document.body.appendChild(fl);var nI=0,iv=setInterval(function(){nI++;al=al||document.getElementById('alertL');if(ta()){fl.textContent='📣 ¿Llueve? Regístrelo';clearInterval(iv);}else if(nI>12)clearInterval(iv);},2500);if('IntersectionObserver' in window)new IntersectionObserver(function(es){fl.hidden=es[0].isIntersecting;}).observe(s);
+    var fl=document.createElement('button');fl.id='tc-flot';fl.type='button';fl.className='tc-go-rep';fl.textContent='📣 Registrar lo que pasa';document.body.appendChild(fl);var enV=false,yA=window.scrollY;window.addEventListener('scroll',function(){var y=window.scrollY;fl.classList.toggle('oc',y>yA+4&&y>200);if(y<yA-4)fl.classList.remove('oc');yA=y;},{passive:true});if('IntersectionObserver' in window)new IntersectionObserver(function(es){fl.hidden=es[0].isIntersecting;}).observe(s);void enV;
     var f=document.createElement('p');f.id='tc-foot';f.innerHTML='Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
     var ab=document.getElementById('tc-abrir'),fm=document.getElementById('tc-form');
     function abrir(){fm.hidden=false;ab.hidden=true;var ex=document.getElementById('tc-exito');if(ex)ex.hidden=true;}
@@ -244,7 +248,7 @@
               lsS('tc-push',{deptos:dep,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
               try{x[0].showNotification('🔔 Alertas activadas',{body:'Le avisaremos aquí sobre '+(dep==='todos'?'toda la provincia de Corrientes':'el departamento '+dep)+'.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-alta'});}catch(e){}
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
-              suscripto=true;var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
+              suscripto=true;pintarEstado(true);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
             });
           });
         }).catch(function(e){si.disabled=false;
@@ -252,7 +256,7 @@
       };
       baja.onclick=function(){baja.disabled=true;msg.textContent='Desactivando…';
         suscActual().then(function(x){if(!x[1])return;var ep=x[1].toJSON();return x[1].unsubscribe().then(function(){return enviar({accion:'desuscribir',sub:ep}).catch(function(){});});})
-        .then(function(){try{localStorage.removeItem('tc-push');}catch(e){}msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';suscripto=false;var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';setTimeout(cerrarP,1800);})
+        .then(function(){try{localStorage.removeItem('tc-push');}catch(e){}msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';suscripto=false;pintarEstado(false);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';setTimeout(cerrarP,1800);})
         .catch(function(){baja.disabled=false;msg.textContent='No se pudo desactivar. Intente de nuevo.';});};
     }
     function irA(h){
@@ -283,13 +287,26 @@
     /* al llegar desde una notificación: panel de avisos y dirección limpia */
     var qs=new URLSearchParams(location.search);
     if(qs.has('avisos')){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}setTimeout(function(){abrirAvisos(true);},900);}
-    if(!pushSoportado())return;
+    /* franja fija arriba: estado de las alertas en este dispositivo */
+    function pintarEstado(activa){
+      var e=document.getElementById('tc-aler-est');
+      if(!e){e=document.createElement('div');e.id='tc-aler-est';var ref=document.getElementById('tc-inst')||document.getElementById('tc-nav');if(!ref)return;ref.parentNode.insertBefore(e,ref.nextSibling);
+        e.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button');if(!b)return;if(b.dataset.a==='av')abrirAvisos(false);else abrirP();});}
+      var pr=lsG('tc-push')||{},bloq=pushSoportado()&&Notification.permission==='denied';
+      var zona=pr.deptos&&pr.deptos!=='todos'?'Departamento '+pr.deptos:'Toda la provincia',n=(pr.tipos||'alertas,rio,lluvia,aneg').split(',').length;
+      if(activa)e.innerHTML='<span class="ic">🔔</span><span class="tx"><b>Alertas activadas en este dispositivo</b><small>'+zona+', '+(n===4?'todos los avisos':n+' tipos de aviso')+'</small></span><button type="button" data-a="av">Mis avisos</button><button type="button" data-a="cfg" class="b2">Ajustes</button>';
+      else if(bloq)e.innerHTML='<span class="ic">🔕</span><span class="tx"><b>Notificaciones bloqueadas</b><small>Toque para ver cómo habilitarlas</small></span><button type="button" data-a="cfg">Ver cómo</button>';
+      else e.innerHTML='<span class="ic">🔕</span><span class="tx"><b>Alertas desactivadas</b><small>Reciba avisos de alertas, río, lluvia y anegamientos</small></span><button type="button" data-a="cfg">Activar</button>';
+      e.className=activa?'on':'off';
+    }
+    if(!pushSoportado()){if(esIOS&&!instalada)pintarEstado(false);return;}
     suscActual().then(function(x){
       var b=document.getElementById('tc-push-btn');
-      if(x[1]){suscripto=true;if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
+      if(x[1]){suscripto=true;pintarEstado(true);if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
         /* refresco semanal de la suscripción en la planilla */
         if(pr&&Date.now()-(pr.t||0)>7*864e5)enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,tipos:pr.tipos,plataforma:plataforma()}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
         return;}
+      pintarEstado(false);
       /* al usar el tablero instalado, preguntar una vez (y de nuevo a los 14 días si respondió "Ahora no") */
       var pq=lsG('tc-push-preg');
       if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>14*864e5))setTimeout(function(){if(!document.getElementById('tc-push'))abrirP(true);},5000);
