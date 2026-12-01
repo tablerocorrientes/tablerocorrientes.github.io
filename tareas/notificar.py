@@ -529,6 +529,42 @@ def completar_planilla(fuente, estado):
     print('Planilla de reportes:', '; '.join('%s %s' % (r.get('id'), {x: r[x] for x in r if x != 'id'}) for r in d.get('resultado') or []))
 
 
+def informe_usuarios(fuente, estado):
+    """Una vez por día, desde las 8 h: pide al programa de recepción el informe de usuarios (sin identificadores),
+    que además lo envía por correo al autor, y guarda el resumen en data/registro/usuarios.json."""
+    hoy = AHORA.strftime('%Y-%m-%d')
+    if AHORA.hour < 8 or estado.get('informe_usuarios') == hoy:
+        return
+    base, _, qs = fuente.partition('?')
+    clave = urllib.parse.parse_qs(qs).get('clave', [''])[0]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(base, data=json.dumps({'accion': 'informe', 'clave': clave, 'correo': True}).encode('utf-8'),
+                                                           headers={'Content-Type': 'text/plain'}), timeout=90) as r:
+            d = json.loads(r.read().decode('utf-8'))
+    except Exception as e:
+        print('Informe de usuarios: sin respuesta:', e)
+        return
+    if not d.get('ok'):
+        print('Informe de usuarios:', d.get('error'))
+        return
+    ruta = 'data/registro/usuarios.json'
+    try:
+        prev = leer(ruta)
+    except Exception:
+        prev = {}
+    hist = [h for h in (prev.get('historial') or []) if h.get('fecha') != hoy]
+    I, S = d.get('instalaciones') or {}, d.get('suscripciones_alertas') or {}
+    hist.append({'fecha': hoy, 'instalaciones': I.get('total'), 'instalaciones_con_alertas': I.get('con_alertas'),
+                 'instalaciones_sin_alertas': I.get('sin_alertas'), 'dispositivos_con_alertas': S.get('total')})
+    salida = {'aviso': 'Resumen diario de usuarios del Tablero Ciudadano, sin datos personales ni identificadores. '
+                       'Lo genera el ciclo de GitHub a partir de la planilla privada; el detalle por dispositivo queda solo en la planilla.',
+              'generado': d.get('generado'), 'instalaciones': I, 'dispositivos_con_alertas': S, 'historial': hist[-365:]}
+    with open(ruta, 'w', encoding='utf-8') as f:
+        json.dump(salida, f, ensure_ascii=False, indent=1)
+    estado['informe_usuarios'] = hoy
+    print('Informe de usuarios: %s instalaciones, %s con alertas; correo enviado.' % (I.get('total'), I.get('con_alertas')))
+
+
 def corresponde(sub, ev):
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
@@ -552,6 +588,8 @@ def main():
         if r.get('vig') is not None:
             estado['vig'] = r['vig']
         estado.setdefault('planilla', {}).update(r.get('planilla') or {})
+        if r.get('informe_usuarios', '') > estado.get('informe_usuarios', ''):
+            estado['informe_usuarios'] = r['informe_usuarios']
     except Exception:
         pass
     primera = not estado.get('enviados') and not estado.get('rio')
@@ -563,6 +601,7 @@ def main():
         if q[0] == 'smn' and len(q) == 6 and not re.match(r'\d{4}-', q[5]):
             enviados.setdefault('smn-viejo|' + '|'.join(q[1:5]), enviados[k])
     completar_planilla(fuente, estado)
+    informe_usuarios(fuente, estado)
     alertas = ev_alertas()
     for e in alertas:
         if e.get('meta'):

@@ -272,7 +272,7 @@
     function abrirP(auto){
       cerrarP();
       var m=document.createElement('div');m.id='tc-push';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-      var cab='<h2>🔔 Alertas en este dispositivo</h2><p>Recibí un aviso en tu celular o computadora cuando haya <b>alertas meteorológicas</b>, cuando el <b>río</b> supere las cotas de alerta o de evacuación, ante <b>lluvias intensas</b> medidas y <b>anegamientos</b> registrados. No necesitás registrarte ni dar datos personales.</p>';
+      var cab=auto?'<h2>🔔 Activá las alertas del Tablero Ciudadano</h2><p>Instalaste el tablero: falta un paso para que te avise solo, sin tener que abrirlo.</p><ul style="margin:6px 0 10px;padding-left:18px;line-height:1.45"><li><b>Alertas del SMN</b> para tu zona apenas se emiten, con ráfagas, milímetros y granizo, y cuando cambian de nivel o terminan.</li><li><b>Riesgo de anegamiento antes de la lluvia</b>, por barrio en la Capital y por zona en el interior, con los teléfonos de urgencia.</li><li><b>Lluvia intensa</b> medida por las estaciones oficiales y <b>río</b> en cotas de alerta o evacuación.</li></ul><p style="font-size:.85rem;color:var(--ink2)">Alcance: toda la provincia de Corrientes, por departamento o barrio. Gratis, sin registrarte ni dar datos personales; lo desactivás cuando quieras.</p>':'<h2>🔔 Alertas en este dispositivo</h2><p>Recibí un aviso en tu celular o computadora cuando haya <b>alertas meteorológicas</b>, cuando el <b>río</b> supere las cotas de alerta o de evacuación, ante <b>lluvias intensas</b> medidas y <b>anegamientos</b> registrados. No necesitás registrarte ni dar datos personales.</p>';
       var pie='<button type="button" class="sec2" id="tc-p-no">'+(auto?'Ahora no':'Cerrar')+'</button>';
       var cuerpo;
       if(inApp)cuerpo='<div class="nota">Este navegador interno (Facebook o Instagram) no permite notificaciones. Abrí el tablero en <b>Chrome</b> o <b>Safari</b> (menú ⋯, "Abrir en el navegador") y activá allí las alertas.</div>';
@@ -326,7 +326,7 @@
             var quiereUbi=document.getElementById('tc-p-ubi')&&document.getElementById('tc-p-ubi').checked;
             var ubiP=Promise.resolve(quiereUbi?POS:null);
             return Promise.all([infoDisp(),ubiP]).then(function(z){var di=z[0];if(z[1])di.ubicacion=z[1];return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma(),disp:di});}).then(function(){
-              lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,ubi:!!quiereUbi,t:Date.now()});lsS('tc-push-preg',Date.now());
+              lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,ubi:!!quiereUbi,zonaUbi:quiereUbi&&POS&&POS.zona||'',t:Date.now()});if(instalada)setTimeout(function(){regInst(true);},1500);lsS('tc-push-preg',Date.now());
               alertasAlActivar(x[0],dep,barrio);
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
               suscripto=true;pintarEstado(true);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
@@ -400,10 +400,12 @@
       e.className=activa?'on':'off';
     }
     /* registro anónimo de la instalación (una vez por dispositivo) */
-    function regInst(){try{if(localStorage.getItem('tc-inst-reg'))return;var id=localStorage.getItem('tc-id');if(!id){id=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).toLowerCase();localStorage.setItem('tc-id',id);}
-      enviar({accion:'instalacion',id:id,plataforma:plataforma()}).then(function(){localStorage.setItem('tc-inst-reg','1');}).catch(function(){});}catch(e){}}
-    if(instalada)setTimeout(regInst,3000);
-    window.addEventListener('appinstalled',function(){instalada=true;setTimeout(regInst,1000);});
+    /* registro anónimo de la instalación, renovado una vez por día: si tiene alertas, qué zona eligió y la localidad de su ubicación si la compartió */
+    function regInst(forzar){try{var ult=+localStorage.getItem('tc-inst-ult')||0;if(!forzar&&Date.now()-ult<864e5)return;var id=localStorage.getItem('tc-id');if(!id){id=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).toLowerCase();localStorage.setItem('tc-id',id);}
+      var pr=lsG('tc-push')||{},act=!!suscripto;
+      enviar({accion:'instalacion',id:id,plataforma:plataforma(),alertas:act,zona:act?(pr.deptos==='todos'||!pr.deptos?'Toda la provincia':pr.deptos==='Capital'?'Capital'+(pr.barrio?', '+pr.barrio:''):pr.deptos):'',ubicacion:act&&pr.zonaUbi?pr.zonaUbi:''}).then(function(){localStorage.setItem('tc-inst-ult',String(Date.now()));}).catch(function(){});}catch(e){}}
+    if(instalada)setTimeout(function(){regInst(false);},6000);
+    window.addEventListener('appinstalled',function(){instalada=true;setTimeout(function(){regInst(true);},1000);});
     if(!pushSoportado()){if(esIOS&&!instalada)pintarEstado(false);return;}
     suscActual().then(function(x){
       var b=document.getElementById('tc-push-btn');
@@ -412,9 +414,9 @@
         if(pr&&Date.now()-(pr.t||0)>864e5)infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
         return;}
       pintarEstado(false);
-      /* al usar el tablero instalado, preguntar una vez (y de nuevo a los 14 días si respondió "Ahora no") */
+      /* al usar el tablero instalado sin alertas: invitación a activarlas, como máximo una vez por día */
       var pq=lsG('tc-push-preg');
-      if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>14*864e5))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='pregunta automática al usar el tablero instalado';abrirP(true);}},5000);
+      if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>864e5))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='pregunta automática al usar el tablero instalado';abrirP(true);}},5000);
     }).catch(function(){});
   }
   /* el lugar elegido de la lista lleva su localidad, para ubicarlo bien en la planilla */

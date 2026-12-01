@@ -33,6 +33,7 @@ function doPost(e) {
     if (d.accion === 'instalacion') return instalacion_(d);
     if (d.accion === 'video_parte') return videoParte_(d);
     if (d.accion === 'completar') return completar_(d);
+    if (d.accion === 'informe') return informe_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -122,16 +123,22 @@ function instalacion_(d) {
   if (n >= MAX_SUSC_HORA) return json_({ok: false, error: 'intente más tarde'});
   cache.put(ck, String(n + 1), 3700);
   var lock = LockService.getScriptLock(); lock.waitLock(20000);
-  var h = inst_(), v = h.getDataRange().getValues();
-  for (var i = 1; i < v.length; i++) if (v[i][1] === id) { lock.releaseLock(); return json_({ok: true, ya: true}); }
-  h.appendRow([new Date(), id, txt_(d.plataforma, 60)]);
+  var h = inst_(), v = h.getDataRange().getValues(), fila = 0;
+  for (var i = 1; i < v.length; i++) if (v[i][1] === id) { fila = i + 1; break; }
+  var tieneDatos = d.alertas !== undefined;
+  var datos = [fila ? v[fila - 1][0] : new Date(), id, txt_(d.plataforma, 60) || (fila ? v[fila - 1][2] : ''), new Date(),
+               tieneDatos ? (d.alertas ? 'Sí' : 'No') : (fila ? v[fila - 1][4] || '' : ''),
+               tieneDatos ? txt_(d.zona, 80) : (fila ? v[fila - 1][5] || '' : ''),
+               txt_(d.ubicacion, 120) || (fila ? v[fila - 1][6] || '' : ''),
+               fila ? (Number(v[fila - 1][7]) || 1) + 1 : 1];
+  if (fila) h.getRange(fila, 1, 1, datos.length).setValues([datos]); else h.appendRow(datos);
   lock.releaseLock();
   return json_({ok: true});
 }
 
 function inst_() {
   var ss = hoja_().getParent(), h = ss.getSheetByName('Instalaciones');
-  if (!h) { h = ss.insertSheet('Instalaciones'); h.appendRow(['Fecha', 'Identificador anónimo', 'Dispositivo']); h.setFrozenRows(1); }
+  if (!h) { h = ss.insertSheet('Instalaciones'); h.appendRow(['Fecha', 'Identificador anónimo', 'Dispositivo', 'Última apertura', 'Alertas activadas', 'Zona de los avisos', 'Localidad por ubicación', 'Aperturas registradas']); h.setFrozenRows(1); }
   return h;
 }
 
@@ -312,6 +319,41 @@ function zona_(p) {
   if (o.depto) o.depto = String(o.depto).replace(/^Departamento (de )?/i, '');
   if (/^corrientes$/i.test(o.localidad || '') && !/capital/i.test(o.depto || '')) o.depto = o.depto || 'Capital';
   return json_(o);
+}
+
+/* Informe de usuarios, sin identificadores: lo pide una vez por día la automatización de GitHub (con la clave),
+   que guarda el resumen en el repositorio; además lo envía por correo al autor. */
+function informe_(d) {
+  if (!clave_ok_(d.clave)) return json_({ok: false, error: 'clave'});
+  var suma = function (o, k) { k = k || 'sin dato'; o[k] = (o[k] || 0) + 1; };
+  var iv = inst_().getDataRange().getValues(), I = {total: 0, con_alertas: 0, sin_alertas: 0, sin_dato_aun: 0, activas_7_dias: 0,
+      por_ubicacion: {}, por_zona_elegida_sin_ubicacion: {}, por_dispositivo: {}}, ahora = Date.now();
+  for (var i = 1; i < iv.length; i++) {
+    if (!iv[i][1]) continue; I.total++; suma(I.por_dispositivo, String(iv[i][2] || 'otro').split(',')[0]);
+    var ua = iv[i][3] instanceof Date ? iv[i][3].getTime() : 0; if (ua && ahora - ua < 7 * 864e5) I.activas_7_dias++;
+    var al = String(iv[i][4] || '');
+    if (al === 'Sí') { I.con_alertas++; var ub = String(iv[i][6] || ''); if (ub) suma(I.por_ubicacion, ub); else suma(I.por_zona_elegida_sin_ubicacion, String(iv[i][5] || 'sin zona')); }
+    else if (al === 'No') I.sin_alertas++; else I.sin_dato_aun++;
+  }
+  var sv = susc_().getDataRange().getValues(), S = {total: 0, por_ubicacion: {}, por_zona_elegida_sin_ubicacion: {}, por_dispositivo: {}};
+  for (var j = 1; j < sv.length; j++) {
+    if (!sv[j][1]) continue; S.total++; suma(S.por_dispositivo, String(sv[j][6] || 'otro'));
+    var zu = String(sv[j][14] || ''), zl = zu.indexOf(':') > 0 ? zu.slice(0, zu.indexOf(':')) : '';
+    var ze = sv[j][4] === 'todos' || !sv[j][4] ? 'Toda la provincia' : sv[j][4] === 'Capital' ? 'Capital' + (sv[j][8] ? ', ' + sv[j][8] : '') : String(sv[j][4]);
+    if (zl) suma(S.por_ubicacion, zl); else suma(S.por_zona_elegida_sin_ubicacion, ze);
+  }
+  var res = {ok: true, generado: Utilities.formatDate(new Date(), 'GMT-3', 'dd/MM/yyyy HH:mm') + ' h', instalaciones: I, suscripciones_alertas: S};
+  if (d.correo) {
+    var L = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).map(function (k) { return '  ' + k + ': ' + o[k]; }).join('\n') || '  (sin datos)'; };
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Tablero Ciudadano: informe diario de usuarios (' + res.generado + ')',
+      'INSTALACIONES DEL TABLERO: ' + I.total + '\n  con alertas activadas: ' + I.con_alertas + '\n  sin alertas: ' + I.sin_alertas + '\n  todavía sin dato (instalaron antes del registro diario): ' + I.sin_dato_aun +
+      '\n  abrieron el tablero en los últimos 7 días: ' + I.activas_7_dias +
+      '\n\nCon alertas, por localidad o barrio según su ubicación:\n' + L(I.por_ubicacion) + '\n\nCon alertas, sin ubicación, por zona elegida:\n' + L(I.por_zona_elegida_sin_ubicacion) +
+      '\n\nPor dispositivo:\n' + L(I.por_dispositivo) +
+      '\n\nDISPOSITIVOS CON ALERTAS (incluye los que las activaron desde el navegador, sin instalar): ' + S.total + '\nPor localidad o barrio según su ubicación:\n' + L(S.por_ubicacion) + '\nSin ubicación, por zona elegida:\n' + L(S.por_zona_elegida_sin_ubicacion) +
+      '\n\nDetalle por dispositivo en las pestañas Instalaciones y Suscripciones de la planilla: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
+  }
+  return json_(res);
 }
 
 function ubicSusc_(u) {
