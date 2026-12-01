@@ -35,7 +35,10 @@
   "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-01T12|2026-12-01T20": "2026-12-01T10:19-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-01T12|2026-12-01T14": "2026-12-01T10:19-03:00",
   "riesgo|Capital|2026120112|3111": "2026-12-01T11:07-03:00",
-  "riesgo|Santo Tomé|2026120112": "2026-12-01T11:07-03:00"
+  "riesgo|Santo Tomé|2026120112": "2026-12-01T11:07-03:00",
+  "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-01T12|2026-12-01T14": "2026-12-01T11:15-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-01T12|2026-12-01T20": "2026-12-01T11:15-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-01T12|2026-12-01T14": "2026-12-01T11:15-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -56,7 +59,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "01/12/2026, 11:07 h",
+ "actualizado": "01/12/2026, 11:15 h",
  "conocidas": [
   "22a683d425c90f1c",
   "306ca015f26f490a",
@@ -68,75 +71,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-01T09|2026-12-01T14": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-01T09:11:51-03:00",
-   "hasta": "2026-12-01T14:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "Monte Caseros",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "faltas": 1,
-   "falta_en": "2026-12-01T10:16:50-03:00"
-  },
-  "smn|alerta|naranja|tormentas|2026-12-01T09|2026-12-01T14": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-01T09:11:51-03:00",
-   "hasta": "2026-12-01T14:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "faltas": 1,
-   "falta_en": "2026-12-01T10:16:50-03:00"
-  },
-  "smn|alerta|naranja|tormentas|2026-12-01T09|2026-12-01T20": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-01T09:11:51-03:00",
-   "hasta": "2026-12-01T20:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "faltas": 1,
-   "falta_en": "2026-12-01T10:16:50-03:00"
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T11|2026-12-01T12": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-01T11:31:00-03:00",
-   "hasta": "2026-12-01T12:31:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "San Roque"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "faltas": 1,
-   "falta_en": "2026-12-01T10:16:50-03:00"
-  },
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-01T12|2026-12-01T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -216,6 +150,20 @@
     "San Martín",
     "San Roque",
     "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T13|2026-12-01T16": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-01T13:26:00-03:00",
+   "hasta": "2026-12-01T16:26:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Empedrado",
+    "Saladas"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "faltas": 0
@@ -302,12 +250,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "01/12/2026, 11:07 h",
+  "fecha": "01/12/2026, 11:15 h",
   "detalle": [
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 12 a 21 h: 5 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 12 a 21 h: 2 dispositivos",
-   "🏘️ Sur: Agua en la calle, de 12 a 21 h: 1 dispositivos",
-   "🏘️ Pirayui: Agua en la calle, de 12 a 21 h: 1 dispositivos"
+   "⏰ Comienza el aviso por tormentas: 22 dispositivos"
   ]
  },
  "pron": {
