@@ -429,16 +429,19 @@ def personalizar(ev, s, B):
     bar = (s.get('barrio') or '').strip()
     if not ev.get('por_barrio') or not bar:
         return ev
-    fila = next((b for b in B if b[0] == bar), None)
+    import unicodedata
+    nb = lambda t: unicodedata.normalize('NFKD', str(t)).encode('ascii', 'ignore').decode().lower().strip()
+    fila = next((b for b in B if nb(b[0]) == nb(bar)), None)
     if not fila:
-        return ev
+        return ev  # barrio desconocido: recibe el aviso de toda la Capital
     sec = fila[1]
     n = max(nivel_cm(simular_sector(sec, ev['lluvia'], ev['H'], bar)), nivel_cm(simular_sector(sec, ev['conc'], ev['H'], bar)))
     e = dict(ev)
     e['titulo'] = '%s %s: %s, de %s' % ('🚨' if n >= 2 else '🏘️', bar, NIVEL_TXT[n].capitalize() if n else 'atención a la tormenta', ev['franja'])
     est = NIVEL_TXT[n] if n else 'sin anegamiento generalizado, aunque en una tormenta muy concentrada pueden anegarse las partes bajas'
-    e['cuerpo'] = 'Según el simulador, si caen los %d mm de la alerta, en tu barrio (%s): %s.%s %s.' % (
-        ev['mm'], SECTOR_NOM.get(sec, sec), est, (' ' + fila[3]) if fila[3] else '', TEL_CAP)
+    resto = ev['cuerpo'].split(': ', 1)[1].split(TEL_CAP)[0].strip().rstrip('.') if ': ' in ev['cuerpo'] else ''
+    e['cuerpo'] = 'Según el simulador, si caen los %d mm de la alerta, en tu barrio (%s): %s.%s%s %s.' % (
+        ev['mm'], SECTOR_NOM.get(sec, sec), est, (' ' + fila[3]) if fila[3] else '', (' En toda la Capital: ' + resto + '.') if resto else '', TEL_CAP)
     e['grave'] = n >= 2
     return e
 
