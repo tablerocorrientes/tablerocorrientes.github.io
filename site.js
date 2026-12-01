@@ -299,12 +299,15 @@
       var cbU=document.getElementById('tc-p-ubi'),POS=null,msgU=document.createElement('div');msgU.style.cssText='font-size:.85rem;margin:-4px 0 8px;color:var(--ink2)';if(cbU)cbU.parentNode.parentNode.insertBefore(msgU,cbU.parentNode.nextSibling);
       function elegirOpc(sel,txt){if(!sel||!txt)return false;var t=nrm(txt).replace(/^(departamento|barrio|b°|bo\.?)\s+/,'').trim();var ops=[].slice.call(sel.options);
         var op=ops.filter(function(o){return nrm(o.value)===t;})[0]||ops.filter(function(o){var v=nrm(o.value);return v.length>3&&(t.indexOf(v)>=0||v.indexOf(t)>=0);})[0];if(op){sel.value=op.value;sel.dispatchEvent(new Event('change'));return true;}return false;}
+      var COORD=null;fetch('/data/coordenadas_lugares.json').then(function(r){return r.ok?r.json():null;}).then(function(j){COORD=j;}).catch(function(){});
       function detectar(){if(!navigator.geolocation)return;msgU.textContent='📍 Buscando tu ubicación…';
         navigator.geolocation.getCurrentPosition(function(p){POS={lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),precision:Math.round(p.coords.accuracy)};
           fetch(URLP+'?accion=zona&lat='+p.coords.latitude.toFixed(4)+'&lon='+p.coords.longitude.toFixed(4)).then(function(r){return r.json();}).then(function(z){
             if(z&&z.ok&&POS)POS.zona=[z.localidad,z.depto&&!/capital/i.test(z.depto)?'dpto. '+z.depto:'',z.barrio,z.fuera?(z.provincia||'fuera de Corrientes'):''].filter(Boolean).join(', ');
             if(!z||!z.ok||!z.depto){msgU.textContent='📍 Ubicación tomada. No pudimos reconocer tu departamento: elegilo en la lista.';return;}
             var okD=elegirOpc(selD,z.depto),okB=false;if(okD&&selD.value==='Capital'&&z.barrio)okB=elegirOpc(selB,z.barrio);
+            if(okD&&selD.value==='Capital'&&!okB&&COORD&&COORD.barrios){var mejor=null,dm=1e9;Object.keys(COORD.barrios).forEach(function(b){var c=COORD.barrios[b],dy=(c[0]-p.coords.latitude)*111,dx=(c[1]-p.coords.longitude)*111*0.887,d=Math.sqrt(dx*dx+dy*dy);if(d<dm){dm=d;mejor=b;}});
+              if(mejor&&dm<=1.5){okB=elegirOpc(selB,mejor);if(okB&&POS)POS.zona=(POS.zona||'Corrientes')+(POS.zona&&POS.zona.indexOf(mejor)>=0?'':', '+mejor+' (el más cercano)');}}
             msgU.textContent=okD?'📍 Según tu ubicación: '+(selD.value==='Capital'?'Corrientes Capital':'departamento '+selD.value)+(okB?', barrio '+selB.value:selD.value==='Capital'?' (elegí tu barrio en la lista)':'')+'. Podés cambiarlo.':'📍 Estás fuera de la provincia de Corrientes según tu ubicación: elegí la zona en la lista.';
           }).catch(function(){msgU.textContent='📍 Ubicación tomada. Elegí tu zona en la lista.';});
         },function(){msgU.textContent='📍 No se pudo obtener la ubicación (permiso denegado o sin señal). Elegí tu zona en la lista.';if(cbU)cbU.checked=false;},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5});}
