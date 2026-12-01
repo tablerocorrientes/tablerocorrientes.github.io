@@ -547,7 +547,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
       +(rf?'<div class="ag-xl">💨 Ráfagas de hasta '+rf+' km/h</div>':'')
       +(mm?'<div class="ag-xl">'+(tor?'⛈️':'🌧️')+' '+mm[0]+' a '+mm[1]+' mm de lluvia'+(intensa?', intensa en poco tiempo':'')+'</div>':'')
       +(gz?'<div class="ag-big">🧊 Posible caída de granizo</div>':'')
-      +'<div class="tc-ahora"></div><div class="ag-sat"></div>'
+      +'<div class="tc-ahora"></div>'
       +riesgoHorario(pron,[ciudad,nombre,'Corrientes Capital'===nombre?nombre:null],d,f,rf)
       +(vivo?'<div class="ag-r ag-ini" data-dep="'+(dep||'')+'" data-loc="'+(nombre||'')+'" data-cur="'+(d&&f&&(f-d)<=12*36e5?hh(f):'')+'"></div>':'')
       +(tor?'<div class="ag-k">No circules por calles anegadas'+(rf?', asegurá objetos sueltos y alejate de árboles y cables':'')+'. Emergencias: <b>103</b>.</div>':'')
@@ -713,7 +713,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   function hora(s){return String(s||'').replace(/^.*?,\s*/,'');}
   function dur(n){var m=n*10,h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r+' min':'')):m+' min';}
   /* sin alerta vigente: el satélite va arriba de todo, en su propio recuadro */
-  function sinAlerta(){var top=document.getElementById('inicioTop'),hay=document.querySelector('.ag'),na=document.getElementById('satNoAl');
+  function sinAlerta(){var v0=document.getElementById('satNoAl');if(v0)v0.remove();return;var top=document.getElementById('inicioTop'),hay=document.querySelector('.ag'),na=document.getElementById('satNoAl');
     if(hay&&na){na.remove();return;}if(!top||hay||na||!document.getElementById('capRes'))return;
     na=document.createElement('div');na.id='satNoAl';na.style.cssText='margin:12px 0;padding:12px;border-radius:18px;background:linear-gradient(135deg,#0c3f52,#1f6f8b);color:#fff';
     na.innerHTML='<div style="font-weight:900;font-size:1.05rem;margin-bottom:2px">🛰️ El cielo sobre Corrientes, ahora</div><div class="ag-sat"></div>';top.insertBefore(na,top.firstChild);}
@@ -852,6 +852,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   function previo(el){var p=el&&el.previousElementSibling;return p&&p.classList.contains('sth')?p:null;}
   function compactar(){
     var top=document.getElementById('inicioTop'),ag=top&&top.querySelector(':scope > .ag');if(ag&&top.firstElementChild!==ag)top.insertBefore(ag,top.firstChild);
+    var stp=document.getElementById('satTop'),sfg=document.getElementById('satFig');if(stp&&sfg&&sfg.parentNode!==stp&&!sfg.hidden)stp.appendChild(sfg);if(sfg&&!sfg.dataset.tcOrd){var bx=sfg.firstElementChild,rb=sfg.querySelector('a[href*="smn.gob.ar/radar"]'),bw=rb&&rb.parentNode;if(bx&&bw&&bw.parentNode===bx){var vb=[].filter.call(bx.children,function(c){return c!==bw&&/Ver cómo avanzaron|Ampliar/.test(c.textContent)&&c.textContent.length<80;})[0];if(vb){sfg.dataset.tcOrd='1';bx.insertBefore(bw,vb.nextSibling);}}}if(top&&stp){var ag0=top.querySelector(':scope > .ag');if(ag0){if(ag0.nextElementSibling!==stp)top.insertBefore(stp,ag0.nextSibling);}else if(top.firstElementChild!==stp)top.insertBefore(stp,top.firstChild);}
     var ll=document.querySelector('.ag .ag-ll');if(ll&&ll.textContent.trim().length>20)envolver([ll],'<span class="tc-pi" style="--pc:#3b9eff"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M11 16V8"/><path d="M15 16v-6"/><path d="M19 16V5"/></svg></span>Lluvia caída y esperada, hora por hora','gráfico e indicadores');
     var cb=document.querySelector('#capRes .capb'),rg=document.getElementById('resumenG'),sit=document.getElementById('sitG'),kp=document.getElementById('kpiG');
     if(cb&&rg&&sit&&kp&&!cb.dataset.tcComp&&rg.textContent.trim().length>30){cb.dataset.tcComp='1';
