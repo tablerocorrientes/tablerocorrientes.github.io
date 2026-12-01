@@ -253,6 +253,19 @@
     var suscripto=false;
     document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#tc-push-btn,.tc-push-btn');if(!a)return;e.preventDefault();if(suscripto)abrirAvisos(false);else abrirP();});
     function enviar(o){return fetch(URLP,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'error');return j;});}
+    /* datos del dispositivo para la planilla privada de suscripciones (sin datos personales): modelo, navegador, cómo se activó y desde dónde llegó al tablero */
+    try{if(!localStorage.getItem('tc-lleg')){var rf=document.referrer||'',hs='';try{hs=rf?new URL(rf).hostname:'';}catch(e){}
+      var q=new URLSearchParams(location.search),fb=/fbclid/.test(location.search);
+      localStorage.setItem('tc-lleg',/facebook|fb\.|fbclid/i.test(hs)||fb||/FBAN|FBAV/.test(ua)?'Facebook':/instagram/i.test(hs)||/Instagram/.test(ua)?'Instagram':/whatsapp|wa\.me/i.test(hs)?'WhatsApp':/google\./i.test(hs)?'Google':hs&&hs.indexOf('tablerocorrientes')<0?hs:q.get('utm_source')||'directo (enlace o favorito)');}}catch(e){}
+    var ORIGEN_ACT='botón de alertas';
+    function infoDisp(){
+      var nav=/Edg\//.test(ua)?'Edge':/SamsungBrowser/.test(ua)?'Samsung Internet':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/CriOS|Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'otro';
+      var m=/Android ([\d.]+);\s*([^;)]+)/.exec(ua),base={modelo:m&&m[2]&&!/^K$/.test(m[2].trim())?m[2].trim():'',sistema:esAnd?'Android '+(m?m[1]:''):esIOS?'iOS':esWin?'Windows':esMac?'macOS':'otro',
+        navegador:nav+(instalada?', tablero instalado':', en el navegador'),origen:ORIGEN_ACT,llego:(function(){try{return localStorage.getItem('tc-lleg')||'';}catch(e){return '';}})()};
+      var hev=navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues;
+      if(!hev)return Promise.resolve(base);
+      return navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(h){if(h.model)base.modelo=h.model;if(esAnd&&h.platformVersion)base.sistema='Android '+h.platformVersion.split('.')[0];return base;}).catch(function(){return base;});
+    }
     function plataforma(){return (esIOS?'iPhone/iPad':esAnd?'Android':esWin?'Windows':esMac?'Mac':'otro')+(instalada?', instalada':', navegador');}
     function suscActual(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(s){return [r,s];});});}
     function cerrarP(){var m=document.getElementById('tc-push');if(m)m.remove();}
@@ -295,7 +308,7 @@
         }).then(function(x){
           return (x[1]?Promise.resolve(x[1]):x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLAVE)})).then(function(sub){
             var barrio=dep==='Capital'?(selB.value||''):'';
-            return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma()}).then(function(){
+            return infoDisp().then(function(di){return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma(),disp:di});}).then(function(){
               lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
               alertasAlActivar(x[0],dep,barrio);
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
@@ -379,12 +392,12 @@
       var b=document.getElementById('tc-push-btn');
       if(x[1]){suscripto=true;pintarEstado(true);if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
         /* refresco semanal de la suscripción en la planilla */
-        if(pr&&Date.now()-(pr.t||0)>7*864e5)enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma()}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
+        if(pr&&Date.now()-(pr.t||0)>864e5)infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
         return;}
       pintarEstado(false);
       /* al usar el tablero instalado, preguntar una vez (y de nuevo a los 14 días si respondió "Ahora no") */
       var pq=lsG('tc-push-preg');
-      if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>14*864e5))setTimeout(function(){if(!document.getElementById('tc-push'))abrirP(true);},5000);
+      if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>14*864e5))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='pregunta automática al usar el tablero instalado';abrirP(true);}},5000);
     }).catch(function(){});
   }
   /* el lugar elegido de la lista lleva su localidad, para ubicarlo bien en la planilla */

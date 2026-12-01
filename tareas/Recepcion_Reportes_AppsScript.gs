@@ -140,8 +140,14 @@ function suscripcion_(d) {
   var h = susc_(), v = h.getDataRange().getValues(), fila = 0;
   for (var i = 1; i < v.length; i++) if (v[i][1] === ep) { fila = i + 1; break; }
   if (d.accion === 'desuscribir') { if (fila) h.deleteRow(fila); lock.releaseLock(); return json_({ok: true}); }
+  var di = d.disp || {}, ant = fila ? v[fila - 1] : [];
   var datos = [fila ? v[fila - 1][0] : new Date(), ep, txt_(k.p256dh, 200), txt_(k.auth, 100),
-               txt_(d.deptos, 400) || 'todos', txt_(d.tipos, 100) || 'alertas,rio,lluvia,aneg', txt_(d.plataforma, 60), new Date(), txt_(d.barrio, 80)];
+               txt_(d.deptos, 400) || 'todos', txt_(d.tipos, 100) || 'alertas,rio,lluvia,aneg', txt_(d.plataforma, 60), new Date(), txt_(d.barrio, 80),
+               (txt_(di.modelo, 60) + (di.sistema ? ' (' + txt_(di.sistema, 40) + ')' : '')).trim() || ant[9] || '',
+               txt_(di.navegador, 60) || ant[10] || '',
+               txt_(di.origen, 80) || ant[11] || '',          // cómo se activó: se conserva el del alta
+               ant[12] || txt_(di.llego, 80) || '',           // desde dónde llegó al tablero: el primero registrado
+               fila ? (Number(ant[13]) || 0) + 1 : 1];       // cantidad de actualizaciones (el tablero se abre y confirma que sigue activa)
   if (fila) h.getRange(fila, 1, 1, datos.length).setValues([datos]); else h.appendRow(datos);
   lock.releaseLock();
   return json_({ok: true});
@@ -269,7 +275,7 @@ function susc_() {
   var ss = hoja_().getParent(), h = ss.getSheetByName('Suscripciones');
   if (!h) {
     h = ss.insertSheet('Suscripciones');
-    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización', 'Barrio']);
+    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización', 'Barrio', 'Modelo y sistema', 'Navegador', 'Cómo se activó', 'Llegó al tablero desde', 'Confirmaciones']);
     h.setFrozenRows(1);
   }
   return h;
