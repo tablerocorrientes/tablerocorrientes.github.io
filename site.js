@@ -355,7 +355,7 @@
         var pr=lsG('tc-push'),zona=pr?(pr.deptos==='todos'?'toda la provincia':'el departamento '+pr.deptos):'';
         var m=document.createElement('div');m.id='tc-push';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
         var lista=l.length?l.map(function(a,i){return '<div class="av-i'+(nuevo&&i===0?' nv':'')+'">'+(nuevo&&i===0?'<span class="nvk">NUEVO</span>':'')+'<b>'+escH(a.titulo)+'</b><small>'+hora(a.t)+'</small><p>'+escH(a.cuerpo)+'</p><button type="button" class="ir" data-u="'+escH(a.url)+'">Ver en el tablero ›</button></div>';}).join(''):'<div class="nota">No recibiste avisos en las últimas 72 horas.</div>';
-        m.innerHTML='<div class="cx"><h2>🔔 Sus avisos</h2><p>Los avisos que recibiste en este dispositivo'+(zona?', para '+zona:'')+', del más reciente al más antiguo (últimas 72 horas).</p>'+lista+
+        m.innerHTML='<div class="cx"><h2>🔔 Tus avisos</h2><p>Los avisos que recibiste en este dispositivo'+(zona?', para '+zona:'')+', del más reciente al más antiguo (últimas 72 horas).</p>'+lista+
           '<button type="button" class="pri" id="tc-av-ale">Ver las alertas vigentes ahora</button><button type="button" class="sec2" id="tc-av-cfg">⚙️ Cambiar mis alertas</button><button type="button" class="sec2" id="tc-p-no">Cerrar</button></div>';
         document.body.appendChild(m);
         m.addEventListener('click',function(e){if(e.target===m)cerrarP();var b=e.target.closest&&e.target.closest('.ir');if(b){cerrarP();irA(b.getAttribute('data-u'));}});
@@ -400,12 +400,24 @@
       e.className=activa?'on':'off';
     }
     /* registro anónimo de la instalación (una vez por dispositivo) */
-    /* registro anónimo de la instalación, renovado una vez por día: si tiene alertas, qué zona eligió y la localidad de su ubicación si la compartió */
+    /* registro anónimo de cada dispositivo que usa el tablero (instalado o desde el navegador), renovado una vez por día con la cantidad de aperturas: si tiene alertas, qué zona eligió y la localidad de su ubicación si la compartió */
     function regInst(forzar){try{var ult=+localStorage.getItem('tc-inst-ult')||0;if(!forzar&&Date.now()-ult<864e5)return;var id=localStorage.getItem('tc-id');if(!id){id=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).toLowerCase();localStorage.setItem('tc-id',id);}
       var pr=lsG('tc-push')||{},act=!!suscripto;
-      enviar({accion:'instalacion',id:id,plataforma:plataforma(),alertas:act,zona:act?(pr.deptos==='todos'||!pr.deptos?'Toda la provincia':pr.deptos==='Capital'?'Capital'+(pr.barrio?', '+pr.barrio:''):pr.deptos):'',ubicacion:act&&pr.zonaUbi?pr.zonaUbi:''}).then(function(){localStorage.setItem('tc-inst-ult',String(Date.now()));}).catch(function(){});}catch(e){}}
-    if(instalada)setTimeout(function(){regInst(false);},6000);
+      enviar({accion:'instalacion',id:id,plataforma:plataforma()+(inApp?', dentro de '+(/Instagram/i.test(ua)?'Instagram':'Facebook'):''),aperturas:+localStorage.getItem('tc-aper')||1,alertas:act,zona:act?(pr.deptos==='todos'||!pr.deptos?'Toda la provincia':pr.deptos==='Capital'?'Capital'+(pr.barrio?', '+pr.barrio:''):pr.deptos):'',ubicacion:act&&pr.zonaUbi?pr.zonaUbi:''}).then(function(){localStorage.setItem('tc-inst-ult',String(Date.now()));}).catch(function(){});}catch(e){}}
+    try{localStorage.setItem('tc-aper',String((+localStorage.getItem('tc-aper')||0)+1));}catch(e){}
+    setTimeout(function(){regInst(false);},6000);
     window.addEventListener('appinstalled',function(){instalada=true;setTimeout(function(){regInst(true);},1000);});
+    /* desde el navegador, sin instalar: invitación a instalar el tablero, como máximo una vez por día */
+    (function(){if(instalada||inApp)return;var ui=lsG('tc-inst-inv');if(ui&&Date.now()-ui<864e5)return;
+      setTimeout(function(){if(instalada||document.getElementById('tc-push'))return;lsS('tc-inst-inv',Date.now());
+        var m=document.createElement('div');m.id='tc-push';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+        m.innerHTML='<div class="cx"><h2>📲 Instalá el Tablero Ciudadano</h2><p>Tenelo a un toque, como una aplicación, sin tienda ni registro.</p><ul style="margin:6px 0 10px;padding-left:18px;line-height:1.45"><li><b>Abre directo</b> desde tu pantalla de inicio, con los datos oficiales del río, la lluvia y las alertas de toda la provincia.</li><li><b>Alertas en tu celular o computadora</b>: el SMN, el río, la lluvia intensa y el riesgo de anegamiento de tu barrio o zona, aunque no tengas el tablero abierto.</li><li><b>Registrá lo que pasa</b> en tu barrio con fotos o video y ayudá a que el análisis sea más preciso.</li></ul><p style="font-size:.85rem;color:var(--ink2)">Gratis. Ocupa muy poco espacio y se actualiza solo.</p><button type="button" id="tc-ii-si">Instalar ahora</button><button type="button" class="sec2" id="tc-ii-no">Ahora no</button><div id="tc-ii-msg" style="margin-top:8px;font-size:.9rem"></div></div>';
+        document.body.appendChild(m);
+        document.getElementById('tc-ii-no').onclick=function(){m.remove();};
+        document.getElementById('tc-ii-si').onclick=function(){var msg=document.getElementById('tc-ii-msg');
+          if(dPrompt){var dp=dPrompt;dPrompt=null;dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==='accepted'){m.remove();}else msg.textContent='Instalación cancelada. Podés hacerlo cuando quieras desde el cartel amarillo de arriba.';});return;}
+          m.remove();var d=document.getElementById('tc-inst');if(d){d.open=true;window.scrollTo({top:d.getBoundingClientRect().top+scrollY-50,behavior:'smooth'});}};
+      },25000);})();
     if(!pushSoportado()){if(esIOS&&!instalada)pintarEstado(false);return;}
     suscActual().then(function(x){
       var b=document.getElementById('tc-push-btn');

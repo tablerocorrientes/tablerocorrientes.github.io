@@ -554,7 +554,7 @@ def informe_usuarios(fuente, estado):
         prev = {}
     hist = [h for h in (prev.get('historial') or []) if h.get('fecha') != hoy]
     I, S = d.get('instalaciones') or {}, d.get('suscripciones_alertas') or {}
-    hist.append({'fecha': hoy, 'instalaciones': I.get('total'), 'instalaciones_con_alertas': I.get('con_alertas'),
+    hist.append({'fecha': hoy, 'dispositivos': I.get('total'), 'instalados': I.get('instalados'), 'solo_navegador': I.get('solo_navegador'), 'aperturas_totales': I.get('aperturas_totales'), 'instalaciones_con_alertas': I.get('con_alertas'),
                  'instalaciones_sin_alertas': I.get('sin_alertas'), 'dispositivos_con_alertas': S.get('total')})
     salida = {'aviso': 'Resumen diario de usuarios del Tablero Ciudadano, sin datos personales ni identificadores. '
                        'Lo genera el ciclo de GitHub a partir de la planilla privada; el detalle por dispositivo queda solo en la planilla.',
