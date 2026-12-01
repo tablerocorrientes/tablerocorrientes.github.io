@@ -1,6 +1,6 @@
 {
- "consultado": "01/12/2026, 08:58 h",
- "consultado_iso": "2026-12-01T08:58-03:00",
+ "consultado": "01/12/2026, 09:16 h",
+ "consultado_iso": "2026-12-01T09:16-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -54,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8250,
+   "caracteres": 8246,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -133,29 +133,6 @@
    "archivo": "data/fuentes/coe_a_2026_0166_CP.txt"
   }
  },
- "pedidas": {
-  "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.corrienteshoy.com/info-general/las-costas-itatenias-en-corrientes-nuevamente-comprometidas-por-la-creciente-del-rio-parana.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/las-costas-itatenias-en-corrientes-nuevamente-comprometidas-por-la-creciente-del-rio-parana.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 429: Too Many Requests"
-  },
-  "https://www.corrienteshoy.com/info-general/yacyreta-anticipa-descenso-de-los-rios-pero-intensas-lluvias-para-los-proximos-dias.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/yacyreta-anticipa-descenso-de-los-rios-pero-intensas-lluvias-para-los-proximos-dias.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://laredcorrientes.com/noticia/02007_crece-nuevamente-el-ro-paran-y-defensa-civil-mantiene-el-monitoreo-en-toda-la-provincia-de-corrientes.htm": {
-   "url": "https://laredcorrientes.com/noticia/02007_crece-nuevamente-el-ro-paran-y-defensa-civil-mantiene-el-monitoreo-en-toda-la-provincia-de-corrientes.htm",
-   "estado": 200,
-   "caracteres": 7543,
-   "archivo": "data/fuentes/web/laredcorrientes_com_noticia_02007_crece_nuevamente_el_ro_paran_y_defensa_civil_mantiene_el.txt"
-  }
- },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -186,6 +163,29 @@
    "estado": 200,
    "notas": 6,
    "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
+ "pedidas": {
+  "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.corrienteshoy.com/info-general/las-costas-itatenias-en-corrientes-nuevamente-comprometidas-por-la-creciente-del-rio-parana.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/las-costas-itatenias-en-corrientes-nuevamente-comprometidas-por-la-creciente-del-rio-parana.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 429: Too Many Requests"
+  },
+  "https://www.corrienteshoy.com/info-general/yacyreta-anticipa-descenso-de-los-rios-pero-intensas-lluvias-para-los-proximos-dias.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/yacyreta-anticipa-descenso-de-los-rios-pero-intensas-lluvias-para-los-proximos-dias.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://laredcorrientes.com/noticia/02007_crece-nuevamente-el-ro-paran-y-defensa-civil-mantiene-el-monitoreo-en-toda-la-provincia-de-corrientes.htm": {
+   "url": "https://laredcorrientes.com/noticia/02007_crece-nuevamente-el-ro-paran-y-defensa-civil-mantiene-el-monitoreo-en-toda-la-provincia-de-corrientes.htm",
+   "estado": 200,
+   "caracteres": 7543,
+   "archivo": "data/fuentes/web/laredcorrientes_com_noticia_02007_crece_nuevamente_el_ro_paran_y_defensa_civil_mantiene_el.txt"
   }
  },
  "pedidas_consultado": "01/12/2026, 08:58 h"
