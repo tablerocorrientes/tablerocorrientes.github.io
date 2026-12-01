@@ -212,16 +212,26 @@ function ubicarPorTexto_(lugar, desc) {
   if ((m = new RegExp(Q + P + ' (?:al|n°|nro\\.?|número) ?(\\d{2,5})', 'i').exec(t))) q.push(limpia(m[1]) + ' ' + m[2]);
   q.push(zona);
   var g = Maps.newGeocoder().setRegion('ar').setLanguage('es');
-  for (var i = 0; i < q.length; i++) {
-    if (!q[i]) continue;
-    var dir = q[i] + (q[i] === zona ? '' : ', ' + zona) + ', ' + (ciudad && ciudad !== zona ? ciudad + ', ' : '') + 'Corrientes, Argentina';
-    var r = g.geocode(dir);
-    if (!r || r.status !== 'OK' || !r.results.length) continue;
-    var loc = r.results[0].geometry.location, tipo = (r.results[0].types || []).join(' ');
-    if (loc.lat < -31.2 || loc.lat > -26.9 || loc.lng < -60 || loc.lng > -55.5) continue;
-    if (/^(locality|administrative_area|country|political)/.test(tipo) && q[i] !== zona) continue;
-    return {lat: loc.lat, lon: loc.lng, ref: q[i] + (i === q.length - 1 ? ', centro del barrio o localidad' : '')};
+  var geo = function (txt) {
+    var r = g.geocode(txt);
+    if (!r || r.status !== 'OK' || !r.results.length) return null;
+    var loc = r.results[0].geometry.location;
+    if (loc.lat < -31.2 || loc.lat > -26.9 || loc.lng < -60 || loc.lng > -55.5) return null;
+    return {lat: loc.lat, lon: loc.lng, tipo: (r.results[0].types || []).join(' ')};
+  };
+  var sufijo = ', ' + (ciudad && ciudad !== zona ? ciudad + ', ' : '') + 'Corrientes, Argentina';
+  var centro = zona ? geo(zona + sufijo) : null;
+  var km = function (p1, p2) { var dy = (p1.lat - p2.lat) * 111, dx = (p1.lon - p2.lon) * 111 * Math.cos(p1.lat * Math.PI / 180); return Math.sqrt(dx * dx + dy * dy); };
+  for (var i = 0; i < q.length - 1; i++) {
+    var vari = [q[i], q[i].replace(' y ', ' & ')];
+    for (var j = 0; j < vari.length; j++) {
+      var p = geo(vari[j] + ', ' + zona + sufijo);
+      if (!p || /^(locality|administrative_area|country|political)/.test(p.tipo)) continue;
+      if (centro && km(p, centro) > (/\(corrientes capital\)/i.test(lugar) ? 2.5 : 8)) continue;   // un punto lejos del barrio elegido es un error del geocodificador
+      return {lat: p.lat, lon: p.lon, ref: q[i]};
+    }
   }
+  if (centro) return {lat: centro.lat, lon: centro.lon, ref: zona + ', centro del barrio o localidad'};
   return null;
 }
 
