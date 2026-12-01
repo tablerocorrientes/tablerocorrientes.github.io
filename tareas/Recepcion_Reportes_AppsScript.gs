@@ -65,6 +65,9 @@ function doPost(e) {
     var u = d.ubicacion || {}, ulat = Number(u.lat), ulon = Number(u.lon), ubic = '';
     if (isFinite(ulat) && isFinite(ulon) && Math.abs(ulat) <= 90 && Math.abs(ulon) <= 180 && (ulat || ulon))
       ubic = ulat.toFixed(5) + ', ' + ulon.toFixed(5) + ' (' + (u.origen === 'foto' ? 'foto' : 'celular') + (Number(u.precision) > 0 ? ', ±' + Math.round(Number(u.precision)) + ' m' : '') + ')';
+    if (!ubic) {
+      try { var est = ubicarPorTexto_(lugar, desc); if (est) { ulat = est.lat; ulon = est.lon; ubic = ulat.toFixed(5) + ', ' + ulon.toFixed(5) + ' (estimada por la descripción: ' + est.ref + ')'; } } catch (eg) {}
+    }
     hoja.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Anónimo', lugar, tipo, desc,
                     txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión', '', ubic]);
     lock.releaseLock();
@@ -190,6 +193,32 @@ function videoParte_(d) {
     return json_({ok: true, parte: n, listo: true});
   }
   return json_({ok: false, error: 'carga de video: ' + cod});
+}
+
+/* Ubicación estimada a partir del lugar elegido y de la descripción (esquinas "X y Y", "X al 1234"), con el geocodificador de Google.
+   Solo se acepta un resultado dentro de la provincia de Corrientes. Es una referencia para análisis e informes, no una dirección verificada. */
+function ubicarPorTexto_(lugar, desc) {
+  var esCap = /capital|corrientes capital/i.test(lugar) || !/,|localidad/i.test(lugar);
+  var zona = String(lugar || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+  var ciudad = /capital/i.test(lugar) ? 'Corrientes' : zona;
+  var t = String(desc || '').replace(/\s+/g, ' ');
+  var q = [], m;
+  var P = '([A-ZÁÉÍÓÚÑ0-9][\\wÁÉÍÓÚÑáéíóúñ.]*(?: (?:de |del |la |las |los )?[A-ZÁÉÍÓÚÑ0-9][\\wÁÉÍÓÚÑáéíóúñ.]*){0,3})';
+  if ((m = new RegExp(P + ' (?:y|esquina|esq\\.?) ' + P).exec(t))) q.push(m[1] + ' y ' + m[2]);
+  if ((m = new RegExp(P + ' (?:al|N°|nro\\.?|número) ?(\\d{2,5})').exec(t))) q.push(m[1] + ' ' + m[2]);
+  q.push(zona);
+  var g = Maps.newGeocoder().setRegion('ar').setLanguage('es');
+  for (var i = 0; i < q.length; i++) {
+    if (!q[i]) continue;
+    var dir = q[i] + (q[i] === zona ? '' : ', ' + zona) + ', ' + (ciudad && ciudad !== zona ? ciudad + ', ' : '') + 'Corrientes, Argentina';
+    var r = g.geocode(dir);
+    if (!r || r.status !== 'OK' || !r.results.length) continue;
+    var loc = r.results[0].geometry.location, tipo = (r.results[0].types || []).join(' ');
+    if (loc.lat < -31.2 || loc.lat > -26.9 || loc.lng < -60 || loc.lng > -55.5) continue;
+    if (/^(locality|administrative_area|country|political)/.test(tipo) && q[i] !== zona) continue;
+    return {lat: loc.lat, lon: loc.lng, ref: q[i] + (i === q.length - 1 ? ', centro del barrio o localidad' : '')};
+  }
+  return null;
 }
 
 function susc_() {
