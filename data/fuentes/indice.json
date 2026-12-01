@@ -1,6 +1,6 @@
 {
- "consultado": "01/12/2026, 11:34 h",
- "consultado_iso": "2026-12-01T11:34-03:00",
+ "consultado": "01/12/2026, 11:59 h",
+ "consultado_iso": "2026-12-01T11:59-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0175-CP",
     "https://coe.corrientes.gob.ar/a/2026-0174-CP",
     "https://coe.corrientes.gob.ar/a/2026-0172-CP",
     "https://coe.corrientes.gob.ar/a/2026-0171-CP",
@@ -30,7 +31,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0031-NT"
    ],
    "estado": 200,
-   "caracteres": 3801,
+   "caracteres": 4123,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -53,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8177,
+   "caracteres": 8224,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -95,6 +96,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0175_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0175-CP",
+   "estado": 200,
+   "caracteres": 2236,
+   "archivo": "data/fuentes/coe_a_2026_0175_CP.txt"
+  },
   "coe_a_2026_0174_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0174-CP",
    "estado": 200,
@@ -124,12 +131,6 @@
    "estado": 200,
    "caracteres": 2132,
    "archivo": "data/fuentes/coe_a_2026_0169_CP.txt"
-  },
-  "coe_a_2026_0168_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0168-CP",
-   "estado": 200,
-   "caracteres": 2253,
-   "archivo": "data/fuentes/coe_a_2026_0168_CP.txt"
   }
  },
  "portales": {
@@ -148,7 +149,7 @@
   "diputados_corrientes": {
    "url": "https://hcdcorrientes.gov.ar/",
    "estado": 200,
-   "notas": 10,
+   "notas": 9,
    "archivo": "data/fuentes/portales/diputados_corrientes.txt"
   },
   "senado_corrientes": {
