@@ -1,6 +1,6 @@
 {
- "consultado": "01/12/2026, 15:04 h",
- "consultado_iso": "2026-12-01T15:04-03:00",
+ "consultado": "01/12/2026, 15:37 h",
+ "consultado_iso": "2026-12-01T15:37-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -44,7 +44,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11352,
+   "caracteres": 11353,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -55,7 +55,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8164,
+   "caracteres": 8207,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -137,8 +137,9 @@
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": "error",
-   "detalle": "The read operation timed out"
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
   },
   "munired_municipio_corrientes_p2": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
