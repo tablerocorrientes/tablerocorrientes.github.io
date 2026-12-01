@@ -4,7 +4,7 @@
  * Se instala en Google Apps Script con la cuenta del autor y se publica como aplicación web.
  * El formulario del tablero envía cada reporte aquí (texto y hasta 4 fotos reducidas).
  * Este programa:
- *   1. guarda las fotos en una carpeta privada de Google Drive ("Tablero Ciudadano, fotos de reportes");
+ *   1. guarda las fotos (y un video corto, si lo hay) en una carpeta privada de Google Drive ("Tablero Ciudadano, fotos de reportes");
  *   2. agrega una fila a una planilla privada ("Tablero Ciudadano, reportes recibidos");
  *   3. avisa por correo al autor (a su propia cuenta; la dirección no se publica en el sitio).
  * Además guarda las suscripciones a las alertas por notificación (pestaña "Suscripciones" de la misma
@@ -20,6 +20,9 @@ var MAX_BYTES_FOTO = 4 * 1024 * 1024;
 var MAX_POR_HORA = 40;          // límite de reportes por hora, contra envíos abusivos
 var CLAVE_PUSH = 'PEGAR_AQUI_LA_CLAVE';   // la misma clave que figura en el secreto PUSH_FUENTE de GitHub; no publicarla
 var MAX_SUSC_HORA = 300;        // límite de altas de suscripción por hora
+var MAX_VIDEO = 20 * 1024 * 1024;   // un video por reporte, hasta 20 MB
+var PARTE_VIDEO = 3 * 1024 * 1024;  // el tablero envía el video en partes de 3 MB (múltiplo de 256 KB, exigido por Drive)
+var MAX_PARTES_HORA = 400;
 
 function doPost(e) {
   try {
@@ -28,6 +31,7 @@ function doPost(e) {
     if (d.accion === 'suscribir' || d.accion === 'desuscribir') return suscripcion_(d);
     if (d.accion === 'baja') return baja_(d);
     if (d.accion === 'instalacion') return instalacion_(d);
+    if (d.accion === 'video_parte') return videoParte_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -46,8 +50,20 @@ function doPost(e) {
       var a = carpeta.createFile(Utilities.newBlob(bytes, 'image/jpeg', id + '-foto' + (i + 1) + '.jpg'));
       enlaces.push(a.getUrl());
     });
+    var video = '';
+    if (d.video && d.video.id) {
+      var vid = CacheService.getScriptCache().get('v_' + txt_(d.video.id, 40));
+      if (vid) {
+        try {
+          var fv = DriveApp.getFileById(vid), ext = (String(d.video.ext || 'mp4').replace(/[^a-z0-9]/gi, '') || 'mp4').slice(0, 5);
+          fv.setName(id + '-video.' + ext);
+          video = fv.getUrl();
+          enlaces.push('Video: ' + video);
+        } catch (ev) {}
+      }
+    }
     hoja.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Anónimo', lugar, tipo, desc,
-                    txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length, enlaces.join('\n'), 'en revisión']);
+                    txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión']);
     lock.releaseLock();
 
     if (AVISAR_POR_CORREO) {
@@ -55,7 +71,7 @@ function doPost(e) {
         'Tablero Ciudadano: nuevo reporte, ' + tipo + ', ' + lugar,
         'Lugar: ' + lugar + '\nQué está pasando: ' + tipo + '\nDescripción: ' + desc +
         '\nNombre o alias: ' + (txt_(d.nombre, 60) || 'Anónimo') + '\nContacto: ' + (txt_(d.contacto, 80) || 'no informado') +
-        '\nFecha informada: ' + txt_(d.fecha, 40) + '\nFotos: ' + enlaces.length + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
+        '\nFecha informada: ' + txt_(d.fecha, 40) + '\nFotos: ' + (enlaces.length - (video ? 1 : 0)) + (video ? '\nVideo: sí' : '') + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
         '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
     }
     return json_({ok: true, id: id});
@@ -135,6 +151,44 @@ function baja_(d) {
   return json_({ok: true, borradas: n});
 }
 
+/* Video del reporte, recibido en partes de 3 MB y subido a Drive con una carga reanudable (sin armarlo en memoria).
+   Cada parte llega en orden; la última completa el archivo en la carpeta de fotos. Al llegar el reporte se le pone el nombre definitivo. */
+function videoParte_(d) {
+  var id = txt_(d.id, 40), n = Number(d.n), total = Number(d.total), tam = Number(d.tam);
+  if (!/^[a-z0-9]{10,40}$/.test(id) || !(n >= 0) || !(total >= 1) || n >= total || !(tam > 0) || tam > MAX_VIDEO || total > Math.ceil(MAX_VIDEO / PARTE_VIDEO))
+    return json_({ok: false, error: 'parte inválida'});
+  var cache = CacheService.getScriptCache(), ck = 'vp' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
+  var c = Number(cache.get(ck) || 0);
+  if (c >= MAX_PARTES_HORA) return json_({ok: false, error: 'intente más tarde'});
+  cache.put(ck, String(c + 1), 3700);
+  var bytes = Utilities.base64Decode(String(d.datos || ''));
+  var ini = n * PARTE_VIDEO, fin = ini + bytes.length - 1;
+  if (bytes.length === 0 || (n < total - 1 && bytes.length !== PARTE_VIDEO) || fin >= tam) return json_({ok: false, error: 'tamaño de parte inválido'});
+  var tok = ScriptApp.getOAuthToken(), tipo = /^video\/[a-z0-9.+-]+$/i.test(d.tipo || '') ? d.tipo : 'video/mp4';
+  var ses = cache.get('vs_' + id);
+  if (n === 0 && !ses) {
+    var r0 = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable', {
+      method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true,
+      headers: {Authorization: 'Bearer ' + tok, 'X-Upload-Content-Type': tipo, 'X-Upload-Content-Length': String(tam)},
+      payload: JSON.stringify({name: 'video-en-curso-' + id, parents: [carpeta_().getId()]})});
+    var h = r0.getHeaders();
+    ses = h.Location || h.location;
+    if (!ses) return json_({ok: false, error: 'no se pudo iniciar la carga'});
+    cache.put('vs_' + id, ses, 21600);
+  }
+  if (!ses) return json_({ok: false, error: 'carga no iniciada'});
+  var r = UrlFetchApp.fetch(ses, {method: 'put', contentType: tipo, payload: bytes, muteHttpExceptions: true,
+    headers: {Authorization: 'Bearer ' + tok, 'Content-Range': 'bytes ' + ini + '-' + fin + '/' + tam}});
+  var cod = r.getResponseCode();
+  if (cod === 308) return json_({ok: true, parte: n});
+  if (cod === 200 || cod === 201) {
+    var f = JSON.parse(r.getContentText() || '{}');
+    if (f.id) cache.put('v_' + id, f.id, 21600);
+    return json_({ok: true, parte: n, listo: true});
+  }
+  return json_({ok: false, error: 'carga de video: ' + cod});
+}
+
 function susc_() {
   var ss = hoja_().getParent(), h = ss.getSheetByName('Suscripciones');
   if (!h) {
@@ -154,6 +208,7 @@ function probar() {
   Logger.log('Correo de aviso: ' + Session.getEffectiveUser().getEmail());
   Logger.log('Suscripciones a alertas: ' + (susc_().getLastRow() - 1) + ' (pestaña "Suscripciones" de la misma planilla)');
   Logger.log('Instalaciones registradas: ' + (inst_().getLastRow() - 1) + ' (pestaña "Instalaciones")');
+  Logger.log('Permiso para videos: ' + (ScriptApp.getOAuthToken() ? 'listo' : 'pendiente') + ', ' + UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/about?fields=user', {headers: {Authorization: 'Bearer ' + ScriptApp.getOAuthToken()}, muteHttpExceptions: true}).getResponseCode());
 }
 
 function carpeta_() {
