@@ -256,7 +256,7 @@
     /* datos del dispositivo para la planilla privada de suscripciones (sin datos personales): modelo, navegador, cómo se activó y desde dónde llegó al tablero */
     try{if(!localStorage.getItem('tc-lleg')){var rf=document.referrer||'',hs='';try{hs=rf?new URL(rf).hostname:'';}catch(e){}
       var q=new URLSearchParams(location.search),fb=/fbclid/.test(location.search);
-      localStorage.setItem('tc-lleg',/facebook|fb\.|fbclid/i.test(hs)||fb||/FBAN|FBAV/.test(ua)?'Facebook':/instagram/i.test(hs)||/Instagram/.test(ua)?'Instagram':/whatsapp|wa\.me/i.test(hs)?'WhatsApp':/google\./i.test(hs)?'Google':hs&&hs.indexOf('tablerocorrientes')<0?hs:q.get('utm_source')||'directo (enlace o favorito)');}}catch(e){}
+      localStorage.setItem('tc-lleg',/facebook|fb\.|fbclid/i.test(hs)||fb||/FBAN|FBAV/.test(ua)?'Facebook':/instagram/i.test(hs)||/Instagram/.test(ua)?'Instagram':/whatsapp|wa\.me/i.test(hs)?'WhatsApp':/google\./i.test(hs)?'Google':hs&&hs!==location.hostname&&hs.indexOf('tablerocorrientes')<0?hs:q.get('utm_source')||'directo (enlace o favorito)');}}catch(e){}
     var ORIGEN_ACT='botón de alertas';
     function infoDisp(){
       var nav=/Edg\//.test(ua)?'Edge':/SamsungBrowser/.test(ua)?'Samsung Internet':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/CriOS|Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'otro';
@@ -282,7 +282,7 @@
       else{
         var pr=lsG('tc-push')||{deptos:'todos',tipos:'alertas,rio,lluvia,aneg'};
         cuerpo='<label for="tc-p-dep">Zona de los avisos</label><select id="tc-p-dep"><option value="todos">Toda la provincia</option>'+DEPTOS.map(function(d){return '<option value="'+d+'"'+(pr.deptos===d?' selected':'')+'>Departamento '+d+(d==='Capital'?' (Corrientes Capital)':'')+'</option>';}).join('')+'</select>'+
-          '<div id="tc-p-barw"'+(pr.deptos==='Capital'?'':' hidden')+'><label for="tc-p-bar">Tu barrio (opcional): recibís el riesgo de anegamiento de tu barrio</label><select id="tc-p-bar"><option value="">Toda la Capital</option></select></div>'+'<fieldset><legend>Qué querés recibir</legend>'+TIPOS_P.map(function(t){return '<label class="ck"><input type="checkbox" value="'+t[0]+'"'+(pr.tipos.indexOf(t[0])>=0?' checked':'')+'> '+t[1]+'</label>';}).join('')+'</fieldset>'+
+          '<div id="tc-p-barw"'+(pr.deptos==='Capital'?'':' hidden')+'><label for="tc-p-bar">Tu barrio (opcional): recibís el riesgo de anegamiento de tu barrio</label><select id="tc-p-bar"><option value="">Toda la Capital</option></select></div>'+'<label class="tc-p-ubi" style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" id="tc-p-ubi"'+(pr.ubi?' checked':'')+'><span>Compartir la ubicación de este dispositivo (opcional). Se guarda en privado y aproximada, a unos 100 m, solo para mejorar los avisos de tu zona. No se publica.</span></label>'+'<fieldset><legend>Qué querés recibir</legend>'+TIPOS_P.map(function(t){return '<label class="ck"><input type="checkbox" value="'+t[0]+'"'+(pr.tipos.indexOf(t[0])>=0?' checked':'')+'> '+t[1]+'</label>';}).join('')+'</fieldset>'+
           '<button type="button" class="pri" id="tc-p-si">Activar alertas</button><button type="button" class="sec2" id="tc-p-prueba" hidden>📳 Probar una notificación en este celular</button><button type="button" class="sec2" id="tc-p-baja" hidden>Desactivar alertas</button>';
       }
       m.innerHTML='<div class="cx">'+cab+cuerpo+'<p class="msg" id="tc-p-msg" role="status"></p><p class="ley">Es una iniciativa ciudadana independiente, no un canal oficial. Ante una emergencia, seguí los avisos de Defensa Civil (103) y del SMN.</p>'+pie+'</div>';
@@ -308,8 +308,10 @@
         }).then(function(x){
           return (x[1]?Promise.resolve(x[1]):x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLAVE)})).then(function(sub){
             var barrio=dep==='Capital'?(selB.value||''):'';
-            return infoDisp().then(function(di){return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma(),disp:di});}).then(function(){
-              lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
+            var quiereUbi=document.getElementById('tc-p-ubi')&&document.getElementById('tc-p-ubi').checked;
+            var ubiP=!quiereUbi||!navigator.geolocation?Promise.resolve(null):new Promise(function(ok){navigator.geolocation.getCurrentPosition(function(p){ok({lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),precision:Math.round(p.coords.accuracy)});},function(){ok(null);},{enableHighAccuracy:false,timeout:12000,maximumAge:6e5});});
+            return Promise.all([infoDisp(),ubiP]).then(function(z){var di=z[0];if(z[1])di.ubicacion=z[1];return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma(),disp:di});}).then(function(){
+              lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,ubi:!!quiereUbi,t:Date.now()});lsS('tc-push-preg',Date.now());
               alertasAlActivar(x[0],dep,barrio);
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
               suscripto=true;pintarEstado(true);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);

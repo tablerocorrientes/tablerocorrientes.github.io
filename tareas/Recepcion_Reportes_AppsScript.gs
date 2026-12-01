@@ -147,7 +147,8 @@ function suscripcion_(d) {
                txt_(di.navegador, 60) || ant[10] || '',
                txt_(di.origen, 80) || ant[11] || '',          // cómo se activó: se conserva el del alta
                ant[12] || txt_(di.llego, 80) || '',           // desde dónde llegó al tablero: el primero registrado
-               fila ? (Number(ant[13]) || 0) + 1 : 1];       // cantidad de actualizaciones (el tablero se abre y confirma que sigue activa)
+               fila ? (Number(ant[13]) || 0) + 1 : 1,
+               ubicSusc_(di.ubicacion) || ant[14] || ''];   // ubicación aproximada (3 decimales), solo si el vecino la compartió       // cantidad de actualizaciones (el tablero se abre y confirma que sigue activa)
   if (fila) h.getRange(fila, 1, 1, datos.length).setValues([datos]); else h.appendRow(datos);
   lock.releaseLock();
   return json_({ok: true});
@@ -275,10 +276,16 @@ function susc_() {
   var ss = hoja_().getParent(), h = ss.getSheetByName('Suscripciones');
   if (!h) {
     h = ss.insertSheet('Suscripciones');
-    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización', 'Barrio', 'Modelo y sistema', 'Navegador', 'Cómo se activó', 'Llegó al tablero desde', 'Confirmaciones']);
+    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización', 'Barrio', 'Modelo y sistema', 'Navegador', 'Cómo se activó', 'Llegó al tablero desde', 'Confirmaciones', 'Ubicación aproximada (privada)']);
     h.setFrozenRows(1);
   }
   return h;
+}
+
+function ubicSusc_(u) {
+  u = u || {}; var la = Number(u.lat), lo = Number(u.lon);
+  if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180 || (!la && !lo)) return '';
+  return la.toFixed(3) + ', ' + lo.toFixed(3) + (Number(u.precision) > 0 ? ' (±' + Math.round(Number(u.precision)) + ' m)' : '') + ', ' + Utilities.formatDate(new Date(), 'GMT-3', 'dd/MM/yyyy');
 }
 
 function clave_ok_(c) { return CLAVE_PUSH && CLAVE_PUSH !== 'PEGAR_AQUI_LA_CLAVE' && String(c || '') === CLAVE_PUSH; }
