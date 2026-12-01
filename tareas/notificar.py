@@ -296,6 +296,153 @@ def ev_pron(estado):
     return out
 
 
+# ---------- riesgo de anegamiento por lluvia (mismo modelo que el simulador por barrio) ----------
+CAPD, C0, UMBRAL, AHOGADO = 65, 0.80, 5.00, 7.02
+CALIB = {'Centro': {'conc': 5, 'kc': 0.15, 'rb': 0.10, 'H': 6.36}}
+SECTOR_NOM = {'CEN': 'Centro', 'RIB': 'zona ribereña', 'NOR': 'zona norte', 'SUR': 'zona sur'}
+NIVEL_TXT = ['sin anegamiento', 'agua en la calle', 'calle anegada', 'el agua puede entrar a las casas bajas']
+TEL_CAP = 'Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768'
+TEL_PROV = 'Defensa Civil 103 · Emergencias 911 · Bomberos 100'
+
+
+def _factor(h):
+    if h <= UMBRAL:
+        return 1
+    if h >= AHOGADO:
+        return 0.05
+    return 1 - 0.95 * ((h - UMBRAL) / (AHOGADO - UMBRAL)) ** 0.7
+
+
+def simular_sector(sec, lluvia, H, barrio=None):
+    """Agua máxima en la calzada (cm) para un sector, con calzada pavimentada. lluvia: mm por hora."""
+    f = (1 - 0.5 * (1 - _factor(H))) if sec == 'SUR' else _factor(H)
+    rf = sec == 'RIB' and H >= AHOGADO
+    cap = 0 if rf else CAPD * C0 * f
+    back = CAPD * C0 * 0.05 if rf else 0
+    capb, conc = cap, 1
+    cb = CALIB.get(barrio or '')
+    if cb:
+        gk = min(1, max(0, (H - UMBRAL) / (cb['H'] - UMBRAL)))
+        conc = cb['conc']
+        cap = cap * (1 - (1 - cb['kc']) * gk)
+        back = max(back, CAPD * C0 * cb['rb'] * gk)
+    S = mx = 0
+    rh = 0
+    for r in lluvia:
+        if r > 0.05:
+            rh += 1
+        C = min(0.9, C0 + 0.02 * max(0, rh - 1))
+        S = max(0, S + C * r * conc + (back if r > 0.05 else 0) - (cap if r > 0.05 else capb))
+        mx = max(mx, S)
+    return mx / 10
+
+
+def nivel_cm(cm):
+    return 3 if cm >= 15 else 2 if cm >= 5 else 1 if cm >= 1 else 0
+
+
+def ev_riesgo_aneg(estado):
+    """Aviso de riesgo de anegamiento por lluvia antes de una alerta: por sector (y por barrio, si el vecino lo eligió) en la Capital,
+    y por zonas que ya se anegaron con lluvias parecidas en el resto de la provincia. Se envía desde 6 horas antes del inicio."""
+    out = []
+    P = leer('data/pron.json')
+    R = (P.get('riesgo_horario') or {}).get('ciudades') or {}
+    H = None
+    for pu in leer('data/puertos.json').get('puertos') or []:
+        if pu.get('puerto') == 'Corrientes':
+            H = num(pu.get('altura'))
+    H = H or 5.0
+    zr = leer('data/zonas_rio.json').get('lluvia') or {}
+    regs = leer('data/anegamientos_lluvia.json').get('registros') or []
+    B = leer('data/barrios.json').get('barrios') or []
+    grupos = {}
+    for a in leer('data/fuentes/smn_alertas_local.json').get('alertas') or []:
+        try:
+            d, f = datetime.fromisoformat(a['desde_iso']), datetime.fromisoformat(a['hasta_iso'])
+        except Exception:
+            continue
+        if f < AHORA or d - AHORA > timedelta(hours=6) or not a.get('rango_mm'):
+            continue
+        for dep in a.get('departamentos') or []:
+            g = grupos.setdefault(dep, {'mm': 0, 'd': d, 'f': f})
+            if a['rango_mm'][1] > g['mm']:
+                g.update(mm=a['rango_mm'][1], d=d, f=f)
+    for dep, g in grupos.items():
+        mm, d, f = g['mm'], g['d'], g['f']
+        franja = '%s a %s h' % (d.strftime('%H'), (f + timedelta(minutes=1)).strftime('%H'))
+        if dep == 'Capital':
+            # lluvia de la alerta repartida según la forma horaria de los modelos dentro de la franja
+            c = R.get('Corrientes Capital') or {}
+            forma = []
+            for i, hh in enumerate(c.get('horas') or []):
+                t = datetime.fromisoformat(hh + ':00').replace(tzinfo=ART)
+                if d <= t <= f:
+                    forma.append(max(0.1, c['lluvia_prom'][i] or 0))
+            if not forma:
+                forma = [1] * max(1, int((f - d).total_seconds() // 3600))
+            tot = sum(forma)
+            lluvia = [x * mm / tot for x in forma]
+            # la alerta habla de lluvia intensa en cortos períodos: también se evalúa una tormenta concentrada
+            # (60 % de la lluvia en la hora de mayor intensidad prevista) y se toma el peor de los dos casos
+            pico = forma.index(max(forma))
+            conc = [mm * 0.4 / max(1, len(forma) - 1)] * len(forma)
+            conc[pico] = mm * 0.6
+            sect = {k: max(nivel_cm(simular_sector(k, lluvia, H)), nivel_cm(simular_sector(k, conc, H))) for k in SECTOR_NOM}
+            cen = max(nivel_cm(simular_sector('CEN', lluvia, H, 'Centro')), nivel_cm(simular_sector('CEN', conc, H, 'Centro')))
+            sect['CEN'] = max(sect['CEN'], cen)
+            if max(sect.values()) < 1:
+                continue
+            orden = sorted(sect, key=lambda k: -sect[k])
+            resumen = '; '.join('%s: %s' % (SECTOR_NOM[k], NIVEL_TXT[sect[k]]) for k in orden if sect[k] >= 1)
+            clave = 'riesgo|Capital|%s|%s' % (d.strftime('%Y%m%d%H'), ''.join(str(sect[k]) for k in sorted(sect)))
+            grave = max(sect.values()) >= 2
+            out.append({'clave': clave, 'tipo': 'aneg', 'deps': ['Capital'], 'grave': grave, 'por_barrio': True,
+                        'sectores': sect, 'mm': mm, 'franja': franja, 'lluvia': lluvia, 'conc': conc, 'H': H,
+                        'titulo': '%s Riesgo de anegamiento en Corrientes Capital, de %s' % ('🚨' if grave else '🏘️', franja),
+                        'cuerpo': 'Según el simulador del tablero, si caen los %d mm de la alerta: %s. %s.' % (mm, resumen, TEL_CAP),
+                        'url': SITIO + 'barrio/', 'tag': 'riesgo-cap', 'urgente': True, 'ttl': 8 * 3600})
+        else:
+            zonas = []
+            for loc, evs in zr.items():
+                if loc == 'Corrientes':
+                    continue
+                if PUERTO_DEP.get(loc, loc) != dep and loc != dep:
+                    continue
+                for e in evs:
+                    if num(e.get('mm')) is not None and num(e.get('mm')) <= mm * 1.5:
+                        zonas += e.get('zonas') or []
+            for r in regs:
+                if (deps_de_localidades().get(r.get('localidad') or '') == dep) and r.get('zona'):
+                    zonas.append(r['zona'].split(',')[0])
+            zonas = list(dict.fromkeys(zonas))[:6]
+            if not zonas or mm < 40:
+                continue
+            out.append({'clave': 'riesgo|%s|%s' % (dep, d.strftime('%Y%m%d%H')), 'tipo': 'aneg', 'deps': [dep], 'grave': mm >= 70,
+                        'titulo': '🏘️ Zonas que podrían anegarse en %s, de %s' % (dep, franja),
+                        'cuerpo': 'Con hasta %d mm de lluvia ya se anegaron: %s. %s.' % (mm, ', '.join(zonas), TEL_PROV),
+                        'url': SITIO + 'provincia/', 'tag': 'riesgo-' + dep, 'urgente': True, 'ttl': 8 * 3600})
+    return out
+
+
+def personalizar(ev, s, B):
+    """Versión por barrio del aviso de riesgo de la Capital, para quien eligió su barrio."""
+    bar = (s.get('barrio') or '').strip()
+    if not ev.get('por_barrio') or not bar:
+        return ev
+    fila = next((b for b in B if b[0] == bar), None)
+    if not fila:
+        return ev
+    sec = fila[1]
+    n = max(nivel_cm(simular_sector(sec, ev['lluvia'], ev['H'], bar)), nivel_cm(simular_sector(sec, ev['conc'], ev['H'], bar)))
+    e = dict(ev)
+    e['titulo'] = '%s %s: %s, de %s' % ('🚨' if n >= 2 else '🏘️', bar, NIVEL_TXT[n].capitalize() if n else 'atención a la tormenta', ev['franja'])
+    est = NIVEL_TXT[n] if n else 'sin anegamiento generalizado, aunque en una tormenta muy concentrada pueden anegarse las partes bajas'
+    e['cuerpo'] = 'Según el simulador, si caen los %d mm de la alerta, en tu barrio (%s): %s.%s %s.' % (
+        ev['mm'], SECTOR_NOM.get(sec, sec), est, (' ' + fila[3]) if fila[3] else '', TEL_CAP)
+    e['grave'] = n >= 2
+    return e
+
+
 def ev_aneg():
     out, deps = [], deps_de_localidades()
     limite = (AHORA - timedelta(days=2)).date()
@@ -397,7 +544,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_aneg()
+    eventos = alertas + cambios + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
@@ -418,10 +565,11 @@ def main():
             subs = None
         if subs is not None:
             muertas, cuenta = set(), {}
+            BAR = leer('data/barrios.json').get('barrios') or []
             ORDEN = {'roja': 0, 'naranja': 1, 'amarilla': 2}
 
             def paquetes(s):
-                mios = [ev for ev in nuevos if corresponde(s, ev)]
+                mios = [personalizar(ev, s, BAR) for ev in nuevos if corresponde(s, ev)]
                 al = [ev for ev in mios if ev['tipo'] == 'alertas']
                 otros = [ev for ev in mios if ev['tipo'] != 'alertas']
                 if len(al) > 1:

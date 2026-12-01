@@ -93,7 +93,7 @@ function doGet(e) {
     var h = susc_(), v = h.getDataRange().getValues(), subs = [];
     for (var i = 1; i < v.length; i++) {
       if (!v[i][1]) continue;
-      subs.push({endpoint: v[i][1], p256dh: v[i][2], auth: v[i][3], deptos: v[i][4] || 'todos', tipos: v[i][5] || 'alertas,rio,lluvia,aneg'});
+      subs.push({endpoint: v[i][1], p256dh: v[i][2], auth: v[i][3], deptos: v[i][4] || 'todos', tipos: v[i][5] || 'alertas,rio,lluvia,aneg', barrio: v[i][8] || ''});
     }
     return json_({ok: true, subs: subs});
   }
@@ -140,7 +140,7 @@ function suscripcion_(d) {
   for (var i = 1; i < v.length; i++) if (v[i][1] === ep) { fila = i + 1; break; }
   if (d.accion === 'desuscribir') { if (fila) h.deleteRow(fila); lock.releaseLock(); return json_({ok: true}); }
   var datos = [fila ? v[fila - 1][0] : new Date(), ep, txt_(k.p256dh, 200), txt_(k.auth, 100),
-               txt_(d.deptos, 400) || 'todos', txt_(d.tipos, 100) || 'alertas,rio,lluvia,aneg', txt_(d.plataforma, 60), new Date()];
+               txt_(d.deptos, 400) || 'todos', txt_(d.tipos, 100) || 'alertas,rio,lluvia,aneg', txt_(d.plataforma, 60), new Date(), txt_(d.barrio, 80)];
   if (fila) h.getRange(fila, 1, 1, datos.length).setValues([datos]); else h.appendRow(datos);
   lock.releaseLock();
   return json_({ok: true});
@@ -239,7 +239,7 @@ function susc_() {
   var ss = hoja_().getParent(), h = ss.getSheetByName('Suscripciones');
   if (!h) {
     h = ss.insertSheet('Suscripciones');
-    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización']);
+    h.appendRow(['Alta', 'Endpoint', 'p256dh', 'auth', 'Departamentos', 'Tipos de aviso', 'Dispositivo', 'Última actualización', 'Barrio']);
     h.setFrozenRows(1);
   }
   return h;

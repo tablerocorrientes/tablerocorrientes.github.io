@@ -268,7 +268,7 @@
       else{
         var pr=lsG('tc-push')||{deptos:'todos',tipos:'alertas,rio,lluvia,aneg'};
         cuerpo='<label for="tc-p-dep">Zona de los avisos</label><select id="tc-p-dep"><option value="todos">Toda la provincia</option>'+DEPTOS.map(function(d){return '<option value="'+d+'"'+(pr.deptos===d?' selected':'')+'>Departamento '+d+(d==='Capital'?' (Corrientes Capital)':'')+'</option>';}).join('')+'</select>'+
-          '<fieldset><legend>Qué querés recibir</legend>'+TIPOS_P.map(function(t){return '<label class="ck"><input type="checkbox" value="'+t[0]+'"'+(pr.tipos.indexOf(t[0])>=0?' checked':'')+'> '+t[1]+'</label>';}).join('')+'</fieldset>'+
+          '<div id="tc-p-barw"'+(pr.deptos==='Capital'?'':' hidden')+'><label for="tc-p-bar">Tu barrio (opcional): recibís el riesgo de anegamiento de tu barrio</label><select id="tc-p-bar"><option value="">Toda la Capital</option></select></div>'+'<fieldset><legend>Qué querés recibir</legend>'+TIPOS_P.map(function(t){return '<label class="ck"><input type="checkbox" value="'+t[0]+'"'+(pr.tipos.indexOf(t[0])>=0?' checked':'')+'> '+t[1]+'</label>';}).join('')+'</fieldset>'+
           '<button type="button" class="pri" id="tc-p-si">Activar alertas</button><button type="button" class="sec2" id="tc-p-prueba" hidden>📳 Probar una notificación en este celular</button><button type="button" class="sec2" id="tc-p-baja" hidden>Desactivar alertas</button>';
       }
       m.innerHTML='<div class="cx">'+cab+cuerpo+'<p class="msg" id="tc-p-msg" role="status"></p><p class="ley">Es una iniciativa ciudadana independiente, no un canal oficial. Ante una emergencia, seguí los avisos de Defensa Civil (103) y del SMN.</p>'+pie+'</div>';
@@ -278,6 +278,9 @@
       var ins=document.getElementById('tc-p-inst');if(ins)ins.onclick=function(){cerrarP();aviso(true);};
       var si=document.getElementById('tc-p-si');if(!si)return;
       var msg=document.getElementById('tc-p-msg'),baja=document.getElementById('tc-p-baja');
+      var selD=document.getElementById('tc-p-dep'),bw=document.getElementById('tc-p-barw'),selB=document.getElementById('tc-p-bar');
+      fetch('/data/barrios.json').then(function(r){return r.json();}).then(function(j){(j.barrios||[]).map(function(b){return b[0];}).sort(function(a,b){return a.localeCompare(b,'es');}).forEach(function(n){var op=document.createElement('option');op.value=op.textContent=n;if((lsG('tc-push')||{}).barrio===n)op.selected=true;selB.appendChild(op);});}).catch(function(){});
+      selD.addEventListener('change',function(){bw.hidden=selD.value!=='Capital';});
       var pru=document.getElementById('tc-p-prueba');
       suscActual().then(function(x){if(x[1]){si.textContent='Guardar cambios';baja.hidden=false;pru.hidden=false;msg.textContent='✅ Las alertas están activadas en este dispositivo.';}}).catch(function(){});
       pru.onclick=function(){suscActual().then(function(x){return x[0].showNotification('📳 Prueba del Tablero Ciudadano',{body:'Si ves este aviso, las notificaciones se muestran bien en este dispositivo.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-prueba',vibrate:[200,100,200]});}).then(function(){msg.innerHTML='Se envió la prueba. Si no apareció arriba de la pantalla, revisá los permisos de notificaciones del celular para <b>Chrome</b> y para <b>Tablero Ctes</b>.';}).catch(function(){msg.textContent='El celular no permitió mostrar la notificación: revisá los permisos de notificaciones.';});};
@@ -290,8 +293,9 @@
           return suscActual();
         }).then(function(x){
           return (x[1]?Promise.resolve(x[1]):x[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLAVE)})).then(function(sub){
-            return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,tipos:tipos,plataforma:plataforma()}).then(function(){
-              lsS('tc-push',{deptos:dep,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
+            var barrio=dep==='Capital'?(selB.value||''):'';
+            return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma()}).then(function(){
+              lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
               try{x[0].showNotification('🔔 Alertas activadas',{body:'Te avisaremos acá sobre '+(dep==='todos'?'toda la provincia de Corrientes':'el departamento '+dep)+'.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-alta'});}catch(e){}
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
               suscripto=true;pintarEstado(true);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
@@ -339,7 +343,7 @@
       if(!e){e=document.createElement('div');e.id='tc-aler-est';var ref=document.getElementById('tc-inst')||document.getElementById('tc-nav');if(!ref)return;ref.parentNode.insertBefore(e,ref.nextSibling);
         e.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button');if(!b)return;if(b.dataset.a==='av')abrirAvisos(false);else abrirP();});}
       var pr=lsG('tc-push')||{},bloq=pushSoportado()&&Notification.permission==='denied';
-      var zona=pr.deptos&&pr.deptos!=='todos'?'Departamento '+pr.deptos:'Toda la provincia',n=(pr.tipos||'alertas,rio,lluvia,aneg').split(',').length;
+      var zona=pr.deptos&&pr.deptos!=='todos'?(pr.barrio?'Barrio '+pr.barrio+', Capital':'Departamento '+pr.deptos):'Toda la provincia',n=(pr.tipos||'alertas,rio,lluvia,aneg').split(',').length;
       if(activa)e.innerHTML='<span class="ic">🔔</span><span class="tx"><b>Alertas activadas en este dispositivo</b><small>'+zona+', '+(n===4?'todos los avisos':n+' tipos de aviso')+'</small></span><button type="button" data-a="av">Mis avisos</button><button type="button" data-a="cfg" class="b2">Ajustes</button>';
       else if(bloq)e.innerHTML='<span class="ic">🔕</span><span class="tx"><b>Notificaciones bloqueadas</b><small>Tocá para ver cómo habilitarlas</small></span><button type="button" data-a="cfg">Ver cómo</button>';
       else e.innerHTML='<span class="ic">🔕</span><span class="tx"><b>Alertas desactivadas</b><small>Recibí avisos de alertas, río, lluvia y anegamientos</small></span><button type="button" data-a="cfg">Activar</button>';
@@ -355,7 +359,7 @@
       var b=document.getElementById('tc-push-btn');
       if(x[1]){suscripto=true;pintarEstado(true);if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
         /* refresco semanal de la suscripción en la planilla */
-        if(pr&&Date.now()-(pr.t||0)>7*864e5)enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,tipos:pr.tipos,plataforma:plataforma()}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
+        if(pr&&Date.now()-(pr.t||0)>7*864e5)enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma()}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
         return;}
       pintarEstado(false);
       /* al usar el tablero instalado, preguntar una vez (y de nuevo a los 14 días si respondió "Ahora no") */
