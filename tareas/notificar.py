@@ -245,7 +245,7 @@ def ev_lluvia():
             # lluvia intensa sostenida: dos horas seguidas con 20 mm o más
             out.append({'clave': 'll-sost|%s|%s|%d' % (loc, dia, bloque), 'tipo': 'lluvia', 'deps': [deps.get(loc, '')], 'grave': True,
                         'titulo': '🚨 Lluvia intensa sostenida en %s: posible anegamiento' % loc,
-                        'cuerpo': 'Dos horas seguidas con más de 20 mm: %s mm y %s mm (estación %s, SNIH). Evite circular por calles anegadas. Emergencias: 103.'
+                        'cuerpo': 'Dos horas seguidas con más de 20 mm: %s mm y %s mm (estación %s, SNIH). Evitá circular por calles anegadas. Emergencias: 103.'
                                   % (fmt(h0).replace(',00', ''), fmt(h1).replace(',00', ''), e.get('estacion') or ''),
                         'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
             continue
