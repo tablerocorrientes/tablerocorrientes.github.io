@@ -144,3 +144,10 @@ if __name__ == '__main__':
         main()
     except Exception as e:
         print('pronóstico por modelos: error (%s)' % e)
+    # horario probable de la lluvia más intensa y de las ráfagas (se calcula siempre, aunque se conserve el pronóstico de una tarea)
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import riesgo_horario
+        riesgo_horario.main()
+    except Exception as e:
+        print('riesgo horario: error (%s)' % e)

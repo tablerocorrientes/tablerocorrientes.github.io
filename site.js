@@ -49,7 +49,7 @@
   '#tc-reset{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;border:0;border-radius:999px;padding:11px 16px;background:#0c3f52;color:#fff;font:800 .88rem Archivo,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}#tc-reset[hidden]{display:none}'+
   '.ag{border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:left}.ag{animation:agP 1.4s ease-in-out infinite}.ag-amarillo{animation-name:agPa}.ag-t{animation:agT 1.1s ease-in-out infinite}'+
   '.ag-t{font:900 2rem/1.05 Archivo,system-ui,sans-serif;letter-spacing:.01em}.ag-s{font-weight:900;font-size:1rem;margin:4px 0 8px;letter-spacing:.03em}.ag-r{font-size:1rem;margin-top:6px;line-height:1.35}'+
-  '.ag-k{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.18);font-size:1.05rem;font-weight:700;line-height:1.35}.ag-big{font-size:1.3rem;font-weight:800;line-height:1.3;margin-top:8px}.ag-xl{font-size:1.7rem;font-weight:900;line-height:1.2;margin-top:10px;background:rgba(0,0,0,.16);border-radius:12px;padding:8px 10px}.ag-ll .tcgl-g svg{min-height:230px}.ag-ll{background:var(--card,#fff);color:var(--ink,#13262d);border-radius:14px;padding:10px;margin-top:12px;animation:none!important}.ag-ll:empty{display:none}.ag-d{margin-top:10px}.ag-d>summary{cursor:pointer;display:inline-block;font-weight:800;font-size:.95rem;border:2px solid currentColor;border-radius:999px;padding:6px 14px;list-style:none}.ag-d>summary::-webkit-details-marker{display:none}.ag-d[open]>summary{margin-bottom:4px}.ag-o{margin:8px 0 0;padding-left:18px;font-size:.88rem}.ag-f{margin-top:8px;font-size:.72rem;opacity:.85}'+
+  '.ag-k{margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.18);font-size:1.05rem;font-weight:700;line-height:1.35}.ag-big{font-size:1.3rem;font-weight:800;line-height:1.3;margin-top:8px}.ag-xl{font-size:1.7rem;font-weight:900;line-height:1.2;margin-top:10px;background:rgba(0,0,0,.16);border-radius:12px;padding:8px 10px}.ag-ll .tcgl-g svg{min-height:230px}.ag-hr{margin-top:10px;background:rgba(255,255,255,.95);color:#13262d;border-radius:14px;padding:10px 12px;font-size:1.05rem;line-height:1.35}.ag-hr .t{font-weight:900;font-size:1.15rem;margin-bottom:4px}.ag-hr div{margin-top:4px}.ag-hr small{display:block;margin-top:6px;font-size:.78rem;color:#4a5d64}.ag-ll{background:var(--card,#fff);color:var(--ink,#13262d);border-radius:14px;padding:10px;margin-top:12px;animation:none!important}.ag-ll:empty{display:none}.ag-d{margin-top:10px}.ag-d>summary{cursor:pointer;display:inline-block;font-weight:800;font-size:.95rem;border:2px solid currentColor;border-radius:999px;padding:6px 14px;list-style:none}.ag-d>summary::-webkit-details-marker{display:none}.ag-d[open]>summary{margin-bottom:4px}.ag-o{margin:8px 0 0;padding-left:18px;font-size:.88rem}.ag-f{margin-top:8px;font-size:.72rem;opacity:.85}'+
   '.ag-ini small,.ag-r small{display:block;font-size:.72rem;opacity:.85;margin-top:2px}.ag-z{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#ccd);font-size:.86rem}.ag-zr{border-left:5px solid;padding:6px 8px;margin-top:8px;border-radius:6px;background:rgba(0,0,0,.03)}'+
   '.tc-amp{display:inline-block;margin:6px 0 4px;padding:4px 10px;border-radius:999px;background:#ffd27a;color:#2b1d00;font:800 .76rem Archivo,system-ui,sans-serif;animation:tcAmp 1.6s ease-in-out infinite}@keyframes tcAmp{50%{opacity:.45;transform:scale(.97)}}@media (prefers-reduced-motion:reduce){.tc-amp{animation:none}}'+
   '.ag-h{display:flex;align-items:flex-end;gap:2px;height:36px;margin-top:6px}.ag-h i{flex:1;background:currentColor;opacity:.85;border-radius:2px 2px 0 0}.ag-hx{display:flex;justify-content:space-between;font-size:.66rem;opacity:.8}'+
@@ -418,8 +418,24 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     else el.innerHTML=pre+'🌦️ <b>Tiempo inestable: se alternarán lluvias intermitentes o lloviznas con momentos sin lluvia</b> mientras rija la alerta. <small>El modelo numérico del SMN (estación '+EST_NOM[st]+') no cuantifica estas lluvias; para seguirlas minuto a minuto, usá el radar.</small>';});};
   window.tcAlcanza=function(a,dep){try{return alcanza(a,dep);}catch(e){return false;}};
   window.tcAlertasDe=function(smn,dep,incluirFuturas){var now=new Date(),ORD={rojo:3,naranja:2,amarillo:1};return (smn||[]).filter(function(a){if(a.incluye_corrientes===false)return false;var h=a.hasta_iso?Date.parse(a.hasta_iso):NaN;return isNaN(h)||h>now;}).filter(function(a){return alcanza(a,dep);}).sort(function(x,y){return (ORD[y.nivel]||0)-(ORD[x.nivel]||0);});};
-  function rafaga(a){var m=/r[áa]fagas?[^.]{0,20}?(?:de )?hasta (\d{2,3})\s*km/i.exec(a?[a.texto,a.aviso,a.descripcion].join(' '):'');return m?+m[1]:null;}
-  function granizo(a){return /granizo/i.test(a?[a.texto,a.aviso,a.descripcion].join(' '):'');}
+  function txtAl(a){if(!a)return '';var t=[a.texto,a.aviso,a.descripcion].join(' ');if(/r[áa]faga|granizo/i.test(t))return t;
+    try{var P=JSON.parse(document.getElementById('pron-data').textContent);(P.smn||[]).forEach(function(x){var xt=[x.texto,x.aviso].join(' ');if(/r[áa]faga|granizo/i.test(xt)&&String(x.nivel).toLowerCase()===String(a.nivel).toLowerCase()&&String(x.desde_iso||'').slice(0,13)===String(a.desde_iso||'').slice(0,13))t+=' '+xt;});}catch(e){}return t;}
+  function rafaga(a){var m=/r[áa]fagas?[^.]{0,20}?(?:de )?hasta (\d{2,3})\s*km/i.exec(txtAl(a));return m?+m[1]:null;}
+  function granizo(a){return /granizo/i.test(txtAl(a));}
+  /* horario probable de lo más intenso (lluvia y ráfagas), según los modelos GFS, ICON y ECMWF (data/pron.json, riesgo_horario) */
+  function riesgoHorario(pron,nombres,d,f,rfAl){
+    var R=pron&&pron.riesgo_horario;if(!R){try{R=JSON.parse(document.getElementById('pron-data').textContent).riesgo_horario;}catch(e){}}
+    if(!R||!R.ciudades)return '';var C=null;nombres.forEach(function(n){if(!C&&n&&R.ciudades[n])C=R.ciudades[n];});if(!C)return '';
+    var now=new Date(),a=d?new Date(d.getTime()-2*36e5):now,b=f||new Date(now.getTime()+24*36e5);if(a<now)a=new Date(now.getTime()-36e5);
+    var H=[];C.horas.forEach(function(h,i){var t=new Date(h+':00:00-03:00');if(t>=a&&t<=b)H.push({t:t,ll:C.lluvia_max[i]||0,rf:C.rafaga_max[i]||0});});if(!H.length)return '';
+    var pk=H.reduce(function(m,x){return x.ll>m.ll?x:m;},H[0]),pr=H.reduce(function(m,x){return x.rf>m.rf?x:m;},H[0]),hh=function(t){return t.getHours()+' h';};
+    var txt='';
+    if(pk.ll>=2){var u=Math.max(2,pk.ll*0.5),V=H.filter(function(x){return x.ll>=u;}),v1=V[0].t,v2=new Date(V[V.length-1].t.getTime()+36e5);
+      txt+='<div>☔ Lluvia más fuerte: <b>de '+v1.getHours()+' a '+(v2.getHours()||24)+' h</b>, con hasta <b>'+String(pk.ll).replace('.',',')+' mm en una hora</b> cerca de las '+hh(pk.t)+'.</div>';}
+    else txt+='<div>☔ Los modelos no muestran lluvia fuerte en esa franja: puede ser una tormenta aislada, difícil de ubicar con anticipación.</div>';
+    if(pr.rf>0)txt+='<div>💨 Ráfagas más fuertes: <b>cerca de las '+hh(pr.t)+'</b> (los modelos calculan '+pr.rf+' km/h'+(rfAl&&rfAl>pr.rf?'; en la tormenta pueden llegar a '+rfAl+' km/h':'')+').</div>';
+    return '<div class="ag-hr"><div class="t">🕒 Horario más probable de lo peor</div>'+txt+'<small>Modelos '+(R.modelos||[]).join(', ')+', actualizado '+(R.actualizado||'').split(', ')[1]+'. Es una estimación: la tormenta puede adelantarse o atrasarse.</small></div>';
+  }
   window.tcAlertaGrande=function(smn,dep,nombre,pron,ciudad){setTimeout(function(){[].forEach.call(document.querySelectorAll('.ag-ll:empty'),function(el){if(window.tcLluviaComp&&el.getAttribute('data-n'))tcLluviaComp(el,{n:el.getAttribute('data-n'),dep:el.getAttribute('data-dep')});});[].forEach.call(document.querySelectorAll('.ag-ini:empty'),function(el){tcInicioLluvia(el.getAttribute('data-dep'),el,el.getAttribute('data-loc'),el.getAttribute('data-cur'));});},50);
     var now=new Date(),S=(smn||[]).filter(function(a){if(a.incluye_corrientes===false)return false;var h=a.hasta_iso?Date.parse(a.hasta_iso):NaN;return isNaN(h)||h>now;}).filter(function(a){return alcanza(a,dep);});
     if(!S.length)return '';var ORD={rojo:3,naranja:2,amarillo:1};S.sort(function(x,y){return (ORD[y.nivel]||0)-(ORD[x.nivel]||0)||Date.parse(x.desde_iso||0)-Date.parse(y.desde_iso||0);});
@@ -442,7 +458,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     var z=[].concat(a.zonas||[]).join('; ');
     var cuando='';if(d&&f){cuando=now>=d?'<b>EN CURSO</b> hasta las '+hh(f)+' h':(d.toDateString()===f.toDateString()?dn(d).replace(/^./,function(c){return c.toUpperCase();})+', de '+hh(d)+' a '+(f.getMinutes()>=59?f.getHours()+1:hh(f))+' h':dn(d)+' '+hh(d)+' h a '+dn(f)+' '+hh(f)+' h');}
     var vivo=d&&now>=d;
-    var rf=null,gz=false,intensa=false;S.forEach(function(x){var r=rafaga(x);if(r&&(!rf||r>rf))rf=r;if(granizo(x))gz=true;if(/intensas? en cortos/i.test([x.texto,x.aviso].join(' ')))intensa=true;});
+    var rf=null,gz=false,intensa=false;S.forEach(function(x){var r=rafaga(x);if(r&&(!rf||r>rf))rf=r;if(granizo(x))gz=true;if(/intensas? en cortos/i.test(txtAl(x)))intensa=true;});
     return '<div class="ag ag-'+(a.nivel||'amarillo')+'" style="background:'+c[0]+';color:'+c[1]+'">'
       +'<div class="ag-t">⚠️ ALERTA '+({amarillo:'AMARILLA',naranja:'NARANJA',rojo:'ROJA'}[a.nivel]||String(a.nivel||'').toUpperCase())+'</div><div class="ag-s">POR '+String(fen).toUpperCase()+'</div>'
       +(cuando?'<div class="ag-big">🕒 '+cuando+'</div>':'')
@@ -450,6 +466,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
       +(rf?'<div class="ag-xl">💨 Ráfagas de hasta '+rf+' km/h</div>':'')
       +(mm?'<div class="ag-xl">'+(tor?'⛈️':'🌧️')+' '+mm[0]+' a '+mm[1]+' mm de lluvia'+(intensa?', intensa en poco tiempo':'')+'</div>':'')
       +(gz?'<div class="ag-big">🧊 Posible caída de granizo</div>':'')
+      +riesgoHorario(pron,[ciudad,nombre,'Corrientes Capital'===nombre?nombre:null],d,f,rf)
       +'<div class="ag-ll" data-n="'+(nombre||'')+'" data-dep="'+(dep||'')+'"></div>'
       +(vivo?'<div class="ag-r ag-ini" data-dep="'+(dep||'')+'" data-loc="'+(nombre||'')+'" data-cur="'+(d&&f&&(f-d)<=12*36e5?hh(f):'')+'"></div>':'')
       +(tor?'<div class="ag-k">No circules por calles anegadas'+(rf?', asegurá objetos sueltos y alejate de árboles y cables':'')+'. Emergencias: <b>103</b>.</div>':'')
