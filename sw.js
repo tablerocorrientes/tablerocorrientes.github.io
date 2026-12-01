@@ -1,8 +1,8 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v120';
+var VERSION='tc-v121';
 var BASE=['/','/barrio/','/provincia/','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
   var u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
@@ -17,17 +17,26 @@ self.addEventListener('fetch',function(e){
   e.respondWith(fetch(rq).then(function(r){var c=r.clone();caches.open(VERSION).then(function(ca){ca.put(e.request,c);});return r;}).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match('/');});}));
 });
 
-/* Alertas por notificación (Web Push): las envía la automatización del tablero en GitHub */
+/* Alertas por notificación (Web Push): las envía la automatización del tablero en GitHub.
+   Cada aviso recibido se guarda en este dispositivo (últimos 30) para mostrarlo en el panel "Sus avisos". */
+function guardarAviso(d){
+  return caches.open('tc-avisos').then(function(c){return c.match('/avisos.json').then(function(r){return r?r.json():[];}).catch(function(){return [];}).then(function(l){
+    l.unshift({t:Date.now(),titulo:d.titulo||'',cuerpo:d.cuerpo||'',url:d.url||'/',tag:d.tag||''});l=l.slice(0,30);
+    return c.put('/avisos.json',new Response(JSON.stringify(l),{headers:{'Content-Type':'application/json'}}));});});
+}
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{};}catch(x){d={cuerpo:e.data?e.data.text():''};}
   var t=d.titulo||'Tablero Ciudadano de Corrientes';
-  e.waitUntil(self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:!!d.tag,data:{url:d.url||'/'}}));
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:!!d.tag,data:{url:d.url||'/'}}),
+    guardarAviso(d).catch(function(){})]));
 });
+/* al tocar un aviso: se abre (o se recarga, si ya estaba abierto) el tablero con el panel "Sus avisos" */
 self.addEventListener('notificationclick',function(e){
   e.notification.close();
-  var u=(e.notification.data&&e.notification.data.url)||'/';
+  var u='/?avisos='+Date.now();
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
-    for(var i=0;i<cs.length;i++){if(cs[i].url.indexOf(self.location.origin)===0&&'focus' in cs[i]){cs[i].navigate(u).catch(function(){});return cs[i].focus();}}
+    for(var i=0;i<cs.length;i++){var c=cs[i];if(c.url.indexOf(self.location.origin)===0&&'navigate' in c){return c.navigate(u).then(function(w){return (w||c).focus();}).catch(function(){return self.clients.openWindow(u);});}}
     return self.clients.openWindow(u);
   }));
 });
