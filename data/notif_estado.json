@@ -42,7 +42,8 @@
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T13|2026-12-01T16": "2026-12-01T11:22-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T12|2026-12-01T14": "2026-12-01T11:28-03:00",
   "riesgo|Goya|2026120112": "2026-12-01T11:28-03:00",
-  "an|2026-12-01|10:30|Goya|Calles de distintas zonas de la ciudad, ": "2026-12-01T11:28-03:00"
+  "an|2026-12-01|10:30|Goya|Calles de distintas zonas de la ciudad, ": "2026-12-01T11:28-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T14|2026-12-01T16": "2026-12-01T12:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -63,7 +64,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "01/12/2026, 12:00 h",
+ "actualizado": "01/12/2026, 12:07 h",
  "conocidas": [
   "1e1a09d658ac3098",
   "22a683d425c90f1c",
@@ -76,6 +77,32 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T12|2026-12-01T14": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-01T12:23:00-03:00",
+   "hasta": "2026-12-01T14:23:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "Saladas",
+    "San Martín",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "faltas": 1,
+   "falta_en": "2026-12-01T12:07:18-03:00"
+  },
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-01T12|2026-12-01T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -134,31 +161,6 @@
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
    "faltas": 0
   },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T12|2026-12-01T14": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-01T12:23:00-03:00",
-   "hasta": "2026-12-01T14:23:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "Saladas",
-    "San Martín",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "faltas": 0
-  },
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T13|2026-12-01T16": {
    "nivel": "naranja",
    "fen": "tormentas fuertes",
@@ -171,6 +173,47 @@
     "Saladas"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T14|2026-12-01T16": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-01T14:34:00-03:00",
+   "hasta": "2026-12-01T16:34:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Mercedes",
+    "Paso de los Libres",
+    "Saladas",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-01T15|2026-12-02T02": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-01T15:00:00-03:00",
+   "hasta": "2026-12-02T02:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
    "faltas": 0
   },
   "smn|alerta|naranja|tormentas|2026-12-01T15|2026-12-01T20": {
@@ -196,17 +239,22 @@
    "titulo": "⚠️ Alerta naranja por tormentas",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-01T15|2026-12-02T02": {
+  "smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T02": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-01T15:00:00-03:00",
+   "desde": "2026-12-01T21:00:00-03:00",
    "hasta": "2026-12-02T02:59:59-03:00",
    "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "faltas": 0
@@ -232,32 +280,12 @@
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T02": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-01T21:00:00-03:00",
-   "hasta": "2026-12-02T02:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "General Alvear",
-    "Mercedes",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "01/12/2026, 12:00 h",
+  "fecha": "01/12/2026, 12:07 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 2 dispositivos"
   ]
  },
  "pron": {
