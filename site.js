@@ -132,7 +132,7 @@
       var BT={and:'📥 Instalar ahora en Android',ios:'📤 Abrir "Compartir" para agregar a inicio',win:'📥 Instalar ahora en la computadora',fb:'🌐 Abrir en el navegador'};
       var mio=inApp?'fb':esIOS?'ios':esAnd?'and':(esWin||esMac)?'win':'and';
       var orden=[mio].concat(['and','ios','win','fb'].filter(function(k){return k!==mio;}));
-      g.innerHTML='<details id="tc-inst-d"><summary class="tc-blink"><span class="ic">📲</span><span><b>INSTALÁ EL TABLERO EN TU CELULAR O COMPUTADORA</b><small>Gratis, sin tienda de aplicaciones. Tocá acá y seguí el paso a paso.</small></span><span class="fl">›</span></summary>'+
+      g.innerHTML='<details id="tc-inst-d">'+(inApp?'<summary class="tc-blink" id="tc-fb-sum"><span class="ic">🌐</span><span><b>ESTÁS VIENDO EL TABLERO DENTRO DE '+(/Instagram/i.test(ua)?'INSTAGRAM':'FACEBOOK')+'</b><small>Acá no funcionan las alertas ni la aplicación instalada. Tocá acá para abrirlo en '+(esIOS?'Safari':'Chrome o en tu tablero instalado')+'.</small></span><span class="fl">›</span></summary>':'<summary class="tc-blink"><span class="ic">📲</span><span><b>INSTALÁ EL TABLERO EN TU CELULAR O COMPUTADORA</b><small>Gratis, sin tienda de aplicaciones. Tocá acá y seguí el paso a paso.</small></span><span class="fl">›</span></summary>')+
         '<div id="tc-inst-ya" style="margin:10px 0 0"></div>'+
         orden.map(function(k,i){return '<details class="tc-dev"'+(i===0?' open':'')+' style="margin-top:8px;border:1px solid #c9d8de;border-radius:12px;padding:8px 10px;background:#fff"><summary style="cursor:pointer;font-weight:800">'+P[k][0]+(i===0?' <small style="font-weight:600;color:#2f9e5b">(tu dispositivo)</small>':'')+'</summary>'+P[k][1]+'<button class="si tc-act" type="button" data-k="'+k+'">'+BT[k]+'</button><p class="tc-msg" role="status"></p></details>';}).join('')+
         '<p class="s" style="margin-top:8px">Una vez instalado, se abre con un toque como cualquier aplicación y se actualiza solo.</p></details>';
@@ -146,6 +146,7 @@
   function guiaInicial(){aviso(location.hash==='#instalar');}
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dPrompt=e;if(document.getElementById('tc-inst'))aviso(false);});
   window.addEventListener('appinstalled',function(){instalada=true;var d=document.getElementById('tc-inst');if(d)d.remove();});
+  document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#tc-fb-sum');if(!sm)return;var m=document.getElementById('tc-inst-ya');if(m)setTimeout(function(){accion('fb',m);},50);});
   /* 4. Reportes ciudadanos */
   var TIPOS=['Calle anegada','Agua dentro de viviendas','Desagüe tapado o colapsado','Evacuados o autoevacuados','Corte de calle o ruta','Crecida del río','Otro, vinculado a lluvias o crecida'];
   function reducir(file){return new Promise(function(ok,mal){var fr=new FileReader();fr.onerror=mal;fr.onload=function(){var im=new Image();im.onerror=mal;im.onload=function(){var M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.8).split(',')[1]);};im.src=fr.result;};fr.readAsDataURL(file);});}
