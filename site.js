@@ -228,7 +228,11 @@
         msg.textContent='Si no se abrió tu correo, escribí a '+(cfg.email||EMAIL)+'.';return;}
       b.disabled=true;msg.textContent='Enviando… (con fotos puede tardar unos segundos)';
       var fs=fo?[].slice.call(fo.files,0,4):[],fv=vi&&vi.files[0],sinVideo=false;
-      var ub=UBIF||UBI;if(ub)datos.ubicacion={lat:Math.round(ub.lat*1e5)/1e5,lon:Math.round(ub.lon*1e5)/1e5,precision:ub.precision?Math.round(ub.precision):null,origen:ub.origen};
+      var ub=UBIF||UBI;
+      /* si la ubicación (de la foto o del celular) queda lejos del lugar elegido, no es la del hecho: se deja que el programa la estime por la descripción */
+      if(ub&&COORDL){var lg=String(datos.lugar||'').replace(/\s*\(.*$/,'').trim(),cl=COORDL.localidades&&COORDL.localidades[lg]||(/capital/i.test(datos.lugar||'')||(COORDL.barrios&&COORDL.barrios[lg])?(COORDL.barrios&&COORDL.barrios[lg])||[-27.4692,-58.8306]:null);
+        if(cl){var dy=(cl[0]-ub.lat)*111,dx=(cl[1]-ub.lon)*111*Math.cos(cl[0]*Math.PI/180),dk=Math.sqrt(dx*dx+dy*dy),lim=COORDL.localidades&&COORDL.localidades[lg]?20:8;if(dk>lim)ub=null;}}
+      if(ub)datos.ubicacion={lat:Math.round(ub.lat*1e5)/1e5,lon:Math.round(ub.lon*1e5)/1e5,precision:ub.precision?Math.round(ub.precision):null,origen:ub.origen};
       var pr=document.getElementById('tc-prog');if(!pr){pr=document.createElement('div');pr.id='tc-prog';pr.innerHTML='<i></i>';msg.parentNode.insertBefore(pr,msg);}pr.hidden=!fv;pr.firstChild.style.width='0%';
       (fv?subirVideo(fv,function(i,t){var p=Math.round(i/t*100);pr.firstChild.style.width=p+'%';msg.textContent='Subiendo el video: '+p+' %. No cierres esta pantalla.';}).catch(function(){sinVideo=true;return null;}):Promise.resolve(null)).then(function(v){
         if(v){datos.video=v;pr.firstChild.style.width='100%';msg.textContent='Video subido. Enviando el registro…';}else if(sinVideo){pr.hidden=true;msg.textContent='No se pudo subir el video; enviamos el registro sin él…';}
@@ -434,6 +438,7 @@
       if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>864e5))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='pregunta automática al usar el tablero instalado';abrirP(true);}},5000);
     }).catch(function(){});
   }
+  var COORDL=null;fetch('/data/coordenadas_lugares.json').then(function(r){return r.ok?r.json():null;}).then(function(j){COORDL=j;}).catch(function(){});
   /* el lugar elegido de la lista lleva su localidad, para ubicarlo bien en la planilla */
   var LUG=null;listas().then(function(x){LUG=x;});
   function marcarLugar(v){if(!LUG||/\(|,/.test(v))return v;var n=nrm(v).trim(),b=LUG[0].some(function(x){return nrm(x)===n;}),l=LUG[1].some(function(x){return nrm(x)===n;});
