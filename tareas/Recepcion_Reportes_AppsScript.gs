@@ -204,7 +204,7 @@ function ubicarPorTexto_(lugar, desc) {
   var t = String(desc || '').replace(/\s+/g, ' ');
   var q = [], m;
   var P = '([A-ZÁÉÍÓÚÑ0-9][\\wÁÉÍÓÚÑáéíóúñ.]*(?: (?:de |del |la |las |los )?[A-ZÁÉÍÓÚÑ0-9][\\wÁÉÍÓÚÑáéíóúñ.]*){0,3})';
-  if ((m = new RegExp(P + ' (?:y|esquina|esq\\.?) ' + P).exec(t))) q.push(m[1] + ' y ' + m[2]);
+  if ((m = new RegExp(P + ' (?:y|esquina|esq\\.?) ' + P).exec(t))) q.push(m[1] + ' y ' + m[2].split(/\.(\s|$)/)[0]);
   if ((m = new RegExp(P + ' (?:al|N°|nro\\.?|número) ?(\\d{2,5})').exec(t))) q.push(m[1] + ' ' + m[2]);
   q.push(zona);
   var g = Maps.newGeocoder().setRegion('ar').setLanguage('es');
