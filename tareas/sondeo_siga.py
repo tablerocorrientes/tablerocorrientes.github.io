@@ -12,7 +12,19 @@ try:
     if url and not url.startswith('http'):
         url = 'http://siga.inta.gob.ar/' + url.lstrip('/')
     res['url_estaciones'] = url
-    est = json.loads(get(url).decode('utf-8', 'replace'))
+    est = None; res['intentos'] = {}
+    for u in [url, 'http://siga.inta.gob.ar/sigarest/webresources/entity.estacion/', 'https://siga.inta.gob.ar/sigarest/webresources/entity.estacion/',
+              'http://siga.inta.gob.ar:8080/sigarest/webresources/entity.estacion/', 'https://siga.inta.gob.ar/rest/estaciones', 'http://siga.inta.gob.ar/document/estaciones.json']:
+        try:
+            b = get(u, 40); res['intentos'][u] = 'ok %d bytes: %s' % (len(b), b[:150].decode('utf-8', 'replace'))
+            try:
+                est = json.loads(b.decode('utf-8', 'replace')); res['url_estaciones'] = u; break
+            except Exception:
+                pass
+        except Exception as ex:
+            res['intentos'][u] = str(ex)[:120]
+    if est is None:
+        raise Exception('sin lista de estaciones')
     lista = est if isinstance(est, list) else est.get('estaciones') or est.get('data') or est
     res['ejemplo'] = lista[:2] if isinstance(lista, list) else str(lista)[:800]
     cor = [e for e in lista if 'corrientes' in json.dumps(e, ensure_ascii=False).lower()] if isinstance(lista, list) else []
