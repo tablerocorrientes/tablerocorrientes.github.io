@@ -102,7 +102,13 @@ function doGet(e) {
   if (p.accion === 'estadisticas') {
     if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
     var cuenta = function (h, col) { var v = h.getDataRange().getValues(), o = {total: Math.max(0, v.length - 1)}; for (var i = 1; i < v.length; i++) { var k = String(v[i][col] || 'otro').split(',')[0]; o[k] = (o[k] || 0) + 1; } return o; };
-    return json_({ok: true, suscripciones: cuenta(susc_(), 6), instalaciones: cuenta(inst_(), 2)});
+    var hz = susc_(), vz = hz.getDataRange().getValues(), zonas = {}, depar = {};
+    for (var iz = 1; iz < vz.length; iz++) {
+      var zz = String(vz[iz][14] || ''), kz = zz.indexOf(':') > 0 ? zz.slice(0, zz.indexOf(':')).split(',')[0].trim() : 'sin ubicación compartida';
+      zonas[kz] = (zonas[kz] || 0) + 1;
+      var dz = String(vz[iz][4] || 'todos') + (vz[iz][8] ? ', ' + vz[iz][8] : ''); depar[dz] = (depar[dz] || 0) + 1;
+    }
+    return json_({ok: true, suscripciones: cuenta(susc_(), 6), instalaciones: cuenta(inst_(), 2), localidades_por_ubicacion: zonas, zona_elegida: depar});
   }
   return json_({ok: true, servicio: 'recepción de reportes del Tablero Ciudadano'});
 }
@@ -311,7 +317,7 @@ function zona_(p) {
 function ubicSusc_(u) {
   u = u || {}; var la = Number(u.lat), lo = Number(u.lon);
   if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180 || (!la && !lo)) return '';
-  return la.toFixed(3) + ', ' + lo.toFixed(3) + (Number(u.precision) > 0 ? ' (±' + Math.round(Number(u.precision)) + ' m)' : '') + ', ' + Utilities.formatDate(new Date(), 'GMT-3', 'dd/MM/yyyy');
+  return (u.zona ? txt_(u.zona, 120) + ': ' : '') + la.toFixed(3) + ', ' + lo.toFixed(3) + (Number(u.precision) > 0 ? ' (±' + Math.round(Number(u.precision)) + ' m)' : '') + ', ' + Utilities.formatDate(new Date(), 'GMT-3', 'dd/MM/yyyy');
 }
 
 function clave_ok_(c) { return CLAVE_PUSH && CLAVE_PUSH !== 'PEGAR_AQUI_LA_CLAVE' && String(c || '') === CLAVE_PUSH; }

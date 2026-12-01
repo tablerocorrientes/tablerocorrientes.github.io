@@ -302,6 +302,7 @@
       function detectar(){if(!navigator.geolocation)return;msgU.textContent='📍 Buscando tu ubicación…';
         navigator.geolocation.getCurrentPosition(function(p){POS={lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),precision:Math.round(p.coords.accuracy)};
           fetch(URLP+'?accion=zona&lat='+p.coords.latitude.toFixed(4)+'&lon='+p.coords.longitude.toFixed(4)).then(function(r){return r.json();}).then(function(z){
+            if(z&&z.ok&&POS)POS.zona=[z.localidad,z.depto&&!/capital/i.test(z.depto)?'dpto. '+z.depto:'',z.barrio,z.fuera?(z.provincia||'fuera de Corrientes'):''].filter(Boolean).join(', ');
             if(!z||!z.ok||!z.depto){msgU.textContent='📍 Ubicación tomada. No pudimos reconocer tu departamento: elegilo en la lista.';return;}
             var okD=elegirOpc(selD,z.depto),okB=false;if(okD&&selD.value==='Capital'&&z.barrio)okB=elegirOpc(selB,z.barrio);
             msgU.textContent=okD?'📍 Según tu ubicación: '+(selD.value==='Capital'?'Corrientes Capital':'departamento '+selD.value)+(okB?', barrio '+selB.value:selD.value==='Capital'?' (elegí tu barrio en la lista)':'')+'. Podés cambiarlo.':'📍 Estás fuera de la provincia de Corrientes según tu ubicación: elegí la zona en la lista.';
