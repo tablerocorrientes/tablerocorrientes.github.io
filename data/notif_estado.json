@@ -16,7 +16,8 @@
   "smn|alerta|naranja|tormentas|2026-12-01T15|2026-12-01T20": "2026-11-30T23:07-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T08": "2026-11-30T23:07-03:00",
   "pron|Bella Vista|20261201|2": "2026-12-01T02:46-03:00",
-  "pron|Goya|20261201|2": "2026-12-01T03:56-03:00"
+  "pron|Goya|20261201|2": "2026-12-01T03:56-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T09|2026-12-01T10": "2026-12-01T06:44-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -37,7 +38,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "01/12/2026, 06:33 h",
+ "actualizado": "01/12/2026, 06:44 h",
  "conocidas": [
   "22a683d425c90f1c",
   "306ca015f26f490a",
@@ -79,6 +80,19 @@
     "Lavalle"
    ],
    "titulo": "⚠️ Alerta naranja por tormentas",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T09|2026-12-01T10": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-01T09:23:00-03:00",
+   "hasta": "2026-12-01T10:23:00-03:00",
+   "deps": [
+    "Esquina",
+    "Goya"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "faltas": 0
   },
   "smn|alerta|amarilla|tormentas|2026-12-01T15|2026-12-01T20": {
@@ -152,9 +166,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "01/12/2026, 06:33 h",
+  "fecha": "01/12/2026, 06:44 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 3 dispositivos"
   ]
  },
  "pron": {
