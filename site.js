@@ -217,7 +217,7 @@
       if(!g('tc-lu')||!g('tc-ti')||!g('tc-de')){msg.textContent='Completá el lugar, qué está pasando y la descripción.';return;}
       if(!document.getElementById('tc-ok').checked){msg.textContent='Para enviar el reporte, marcá la autorización.';return;}
       var cu=g('tc-cu'),cuD=cu?new Date(cu):null;if(cuD&&cuD>new Date(Date.now()+5*60000)){msg.textContent='La fecha y hora del hecho no puede ser posterior a este momento.';return;}
-      var datos={nombre:g('tc-al')||'Anónimo',lugar:g('tc-lu'),tipo:g('tc-ti'),descripcion:g('tc-de'),contacto:g('tc-co'),web:g('tc-web'),fecha:(cuD&&!isNaN(cuD)?cuD:new Date()).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+(cuD&&!isNaN(cuD)?' (hecho)':''),pagina:location.pathname};
+      var datos={nombre:g('tc-al')||'Anónimo',lugar:g('tc-lu'),tipo:g('tc-ti'),descripcion:g('tc-de'),contacto:g('tc-co'),web:g('tc-web'),fecha:(cuD&&!isNaN(cuD)?cuD:new Date()).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+(cuD&&!isNaN(cuD)?' h (hecho)':' h'),pagina:location.pathname};
       if(!URL_R){
         var asunto='Reporte ciudadano: '+datos.tipo+', '+datos.lugar;
         var cuerpo='Nombre o alias: '+datos.nombre+'\nLugar: '+datos.lugar+'\nQué está pasando: '+datos.tipo+'\nDescripción: '+datos.descripcion+'\nContacto: '+(datos.contacto||'no informado')+'\nAutorización de uso sin datos personales: sí\nFecha y hora del reporte: '+datos.fecha+'\n\n(Podés adjuntar fotos a este correo.)';
