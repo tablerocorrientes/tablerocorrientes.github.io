@@ -27,6 +27,7 @@ function doPost(e) {
     if (d.web) return json_({ok: true});                       // campo trampa contra robots
     if (d.accion === 'suscribir' || d.accion === 'desuscribir') return suscripcion_(d);
     if (d.accion === 'baja') return baja_(d);
+    if (d.accion === 'instalacion') return instalacion_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -74,7 +75,34 @@ function doGet(e) {
     }
     return json_({ok: true, subs: subs});
   }
+  if (p.accion === 'estadisticas') {
+    if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
+    var cuenta = function (h, col) { var v = h.getDataRange().getValues(), o = {total: Math.max(0, v.length - 1)}; for (var i = 1; i < v.length; i++) { var k = String(v[i][col] || 'otro').split(',')[0]; o[k] = (o[k] || 0) + 1; } return o; };
+    return json_({ok: true, suscripciones: cuenta(susc_(), 6), instalaciones: cuenta(inst_(), 2)});
+  }
   return json_({ok: true, servicio: 'recepción de reportes del Tablero Ciudadano'});
+}
+
+/* Registro anónimo de instalaciones del tablero: un identificador al azar por dispositivo, sin datos personales */
+function instalacion_(d) {
+  var id = txt_(d.id, 40);
+  if (!/^[a-z0-9]{8,40}$/.test(id)) return json_({ok: false, error: 'identificador inválido'});
+  var cache = CacheService.getScriptCache(), ck = 'i' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
+  var n = Number(cache.get(ck) || 0);
+  if (n >= MAX_SUSC_HORA) return json_({ok: false, error: 'intente más tarde'});
+  cache.put(ck, String(n + 1), 3700);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var h = inst_(), v = h.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (v[i][1] === id) { lock.releaseLock(); return json_({ok: true, ya: true}); }
+  h.appendRow([new Date(), id, txt_(d.plataforma, 60)]);
+  lock.releaseLock();
+  return json_({ok: true});
+}
+
+function inst_() {
+  var ss = hoja_().getParent(), h = ss.getSheetByName('Instalaciones');
+  if (!h) { h = ss.insertSheet('Instalaciones'); h.appendRow(['Fecha', 'Identificador anónimo', 'Dispositivo']); h.setFrozenRows(1); }
+  return h;
 }
 
 /* Alta, cambio o baja de una suscripción enviada por el tablero desde el dispositivo del vecino */
@@ -125,6 +153,7 @@ function probar() {
   Logger.log('Planilla de reportes: ' + h.getParent().getUrl());
   Logger.log('Correo de aviso: ' + Session.getEffectiveUser().getEmail());
   Logger.log('Suscripciones a alertas: ' + (susc_().getLastRow() - 1) + ' (pestaña "Suscripciones" de la misma planilla)');
+  Logger.log('Instalaciones registradas: ' + (inst_().getLastRow() - 1) + ' (pestaña "Instalaciones")');
 }
 
 function carpeta_() {

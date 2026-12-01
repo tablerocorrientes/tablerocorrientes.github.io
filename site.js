@@ -301,6 +301,11 @@
       else e.innerHTML='<span class="ic">🔕</span><span class="tx"><b>Alertas desactivadas</b><small>Reciba avisos de alertas, río, lluvia y anegamientos</small></span><button type="button" data-a="cfg">Activar</button>';
       e.className=activa?'on':'off';
     }
+    /* registro anónimo de la instalación (una vez por dispositivo) */
+    function regInst(){try{if(localStorage.getItem('tc-inst-reg'))return;var id=localStorage.getItem('tc-id');if(!id){id=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).toLowerCase();localStorage.setItem('tc-id',id);}
+      enviar({accion:'instalacion',id:id,plataforma:plataforma()}).then(function(){localStorage.setItem('tc-inst-reg','1');}).catch(function(){});}catch(e){}}
+    if(instalada)setTimeout(regInst,3000);
+    window.addEventListener('appinstalled',function(){instalada=true;setTimeout(regInst,1000);});
     if(!pushSoportado()){if(esIOS&&!instalada)pintarEstado(false);return;}
     suscActual().then(function(x){
       var b=document.getElementById('tc-push-btn');
