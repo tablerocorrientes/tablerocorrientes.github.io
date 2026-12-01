@@ -38,7 +38,7 @@
   '#tc-nav a,#tc-nav button{flex:none;color:#fff;text-decoration:none;font:700 .82rem Archivo,system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:0;background:transparent;cursor:pointer;white-space:nowrap}'+
   '#tc-nav a[aria-current=page]{background:#fff;color:#0c3f52}'+
   '#tc-nav .brand{font-weight:800;margin-right:4px;padding-left:2px;white-space:nowrap;flex:none}'+
-  '#tc-nav .inst{background:#f29c38;color:#2a1600}'+
+  '#tc-nav .inst{background:#f29c38;color:#2a1600}#tc-nav a.sim{border:1.5px solid #5ec8e5;background:rgba(94,200,229,.16);line-height:1.05;padding:3px 10px 4px;text-align:center}#tc-nav a.sim small{display:block;font-size:.56rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9fe3f5}#tc-nav a.sim[aria-current=page]{background:#fff;border-color:#fff}#tc-nav a.sim[aria-current=page] small{color:#1f6f8b}@media(max-width:480px){#tc-nav .brand{display:none}}'+
   '.tc-card{font-family:Archivo,system-ui,sans-serif;max-width:760px;margin:12px auto;border-radius:18px;padding:16px;box-sizing:border-box}'+
   '#tc-inst{background:linear-gradient(135deg,#0c3f52,#1f6f8b);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);margin:12px}'+
   '#tc-inst h2{margin:0 0 6px;font-size:1.15rem;letter-spacing:.02em}#tc-inst p{margin:0 0 10px;font-size:.9rem;line-height:1.4}'+
@@ -85,9 +85,9 @@
   function estilo(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
   var path=location.pathname.replace(/index\.html$/,'');
   function menu(){
-    var items=[['/','Tablero'],['/barrio/','Mi barrio'],['/provincia/','Mi localidad']];
+    var items=[['/','Tablero'],['/barrio/','Mi barrio',1],['/provincia/','Mi localidad',1]];
     var n=document.createElement('nav');n.id='tc-nav';n.setAttribute('aria-label','Menú principal');
-    n.innerHTML='<div class="in"><span class="brand">Tablero Ctes</span>'+items.map(function(i){return '<a href="'+i[0]+'"'+(path===i[0]?' aria-current="page"':'')+'>'+i[1]+'</a>';}).join('')+'<a href="#tc-rep">Reportar</a><button class="inst" id="tc-inst-btn" type="button">📲 Instalar</button></div>';
+    n.innerHTML='<div class="in"><span class="brand">Tablero Ctes</span>'+items.map(function(i){return '<a href="'+i[0]+'"'+(i[2]?' class="sim"':'')+(path===i[0]?' aria-current="page"':'')+'>'+(i[2]?'<small>Simulador</small>':'')+i[1]+'</a>';}).join('')+'<a href="#tc-rep">Reportar</a><button class="inst" id="tc-inst-btn" type="button">📲 Instalar</button></div>';
     document.body.insertBefore(n,document.body.firstChild);
   }
   /* 3. Aviso de instalación */
@@ -819,7 +819,8 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   function poner(){var top=document.getElementById('inicioTop');if(!top||document.getElementById('tc-regTop'))return;
     var b=document.createElement('button');b.type='button';b.id='tc-regTop';b.className='tc-go-rep';
     b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Registrá lo que pasa en tu barrio o localidad</b><small>Calle anegada, desagüe tapado, agua en tu casa: con fotos o un video corto. No es una denuncia pública.</small></span><span class="fl">›</span>';
-    var tm=document.getElementById('temas');if(tm&&tm.parentNode===top)top.insertBefore(b,tm);else top.insertBefore(b,top.firstChild);}
+    top.insertBefore(b,top.firstChild);}
+  setInterval(function(){var b=document.getElementById('tc-regTop'),top=document.getElementById('inicioTop');if(b&&top&&top.firstElementChild!==b)top.insertBefore(b,top.firstChild);},1500);
   new MutationObserver(poner).observe(document.documentElement,{childList:true,subtree:true});poner();
 })();
 
@@ -851,8 +852,8 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   function envolver(nodos,titulo,sub){nodos=nodos.filter(Boolean);if(!nodos.length||nodos[0].closest('.tc-plg'))return null;var d=document.createElement('details');d.className='tc-plg';d.innerHTML='<summary>'+titulo+(sub?' <small>'+sub+'</small>':'')+'</summary><div class="tc-plgc"></div>';nodos[0].parentNode.insertBefore(d,nodos[0]);var c=d.lastChild;nodos.forEach(function(n){c.appendChild(n);});return d;}
   function previo(el){var p=el&&el.previousElementSibling;return p&&p.classList.contains('sth')?p:null;}
   function compactar(){
-    var top=document.getElementById('inicioTop'),ag=top&&top.querySelector(':scope > .ag');if(ag&&top.firstElementChild!==ag)top.insertBefore(ag,top.firstChild);
-    var stp=document.getElementById('satTop'),sfg=document.getElementById('satFig');if(stp&&sfg&&sfg.parentNode!==stp&&!sfg.hidden)stp.appendChild(sfg);if(sfg&&!sfg.dataset.tcOrd){var bx=sfg.firstElementChild,rb=sfg.querySelector('a[href*="smn.gob.ar/radar"]'),bw=rb&&rb.parentNode;if(bx&&bw&&bw.parentNode===bx){var vb=[].filter.call(bx.children,function(c){return c!==bw&&/Ver cómo avanzaron|Ampliar/.test(c.textContent)&&c.textContent.length<80;})[0];if(vb){sfg.dataset.tcOrd='1';bx.insertBefore(bw,vb.nextSibling);}}}if(top&&stp){var ag0=top.querySelector(':scope > .ag');if(ag0){if(ag0.nextElementSibling!==stp)top.insertBefore(stp,ag0.nextSibling);}else if(top.firstElementChild!==stp)top.insertBefore(stp,top.firstChild);}
+    var top=document.getElementById('inicioTop'),ag=top&&top.querySelector(':scope > .ag'),rgt=top&&top.querySelector(':scope > #tc-regTop'),pri=rgt?rgt.nextElementSibling:top&&top.firstElementChild;if(ag&&pri!==ag)top.insertBefore(ag,pri);
+    var stp=document.getElementById('satTop'),sfg=document.getElementById('satFig');if(stp&&sfg&&sfg.parentNode!==stp&&!sfg.hidden)stp.appendChild(sfg);if(sfg&&!sfg.dataset.tcOrd){var bx=sfg.firstElementChild,rb=sfg.querySelector('a[href*="smn.gob.ar/radar"]'),bw=rb&&rb.parentNode;if(bx&&bw&&bw.parentNode===bx){var vb=[].filter.call(bx.children,function(c){return c!==bw&&/evolución completa|Ver cómo avanzaron|Ampliar/.test(c.textContent)&&c.textContent.length<80;})[0];if(vb){sfg.dataset.tcOrd='1';bx.insertBefore(bw,vb.nextSibling);}}}if(top&&stp){var ag0=top.querySelector(':scope > .ag');if(ag0){if(ag0.nextElementSibling!==stp)top.insertBefore(stp,ag0.nextSibling);}else{var pr2=rgt?rgt.nextElementSibling:top.firstElementChild;if(pr2!==stp)top.insertBefore(stp,pr2);}}
     var ll=document.querySelector('.ag .ag-ll');if(ll&&ll.textContent.trim().length>20)envolver([ll],'<span class="tc-pi" style="--pc:#3b9eff"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4"/><path d="M11 16V8"/><path d="M15 16v-6"/><path d="M19 16V5"/></svg></span>Lluvia caída y esperada, hora por hora','gráfico e indicadores');
     var cb=document.querySelector('#capRes .capb'),rg=document.getElementById('resumenG'),sit=document.getElementById('sitG'),kp=document.getElementById('kpiG');
     if(cb&&rg&&sit&&kp&&!cb.dataset.tcComp&&rg.textContent.trim().length>30){cb.dataset.tcComp='1';
