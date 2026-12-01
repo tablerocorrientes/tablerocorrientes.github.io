@@ -228,6 +228,9 @@ def ev_rio(estado):
     return out
 
 
+ALERTA_DEPS = set()
+
+
 def ev_lluvia():
     out, deps = [], deps_de_localidades()
     l = leer('data/lluvia.json')
@@ -245,9 +248,10 @@ def ev_lluvia():
             continue
         h1 = num(v[ult]) or 0
         h3 = sum(num(x) or 0 for x in v[max(0, ult - 2):ult + 1])
-        if h1 < 20 and h3 < 40:
-            continue
         loc = re.sub(r'\s*\(.*\)$', '', e.get('localidad') or '').strip()
+        en_alerta = deps.get(loc, '') in ALERTA_DEPS
+        if h1 < (10 if en_alerta else 20) and h3 < (25 if en_alerta else 40):
+            continue
         bloque = AHORA.hour // 6
         h0 = num(v[ult - 1]) if ult >= 1 else None
         if h1 >= 20 and h0 is not None and h0 >= 20:
@@ -263,6 +267,32 @@ def ev_lluvia():
                     'cuerpo': '%s mm en la hora de las %s h y %s mm en las últimas tres horas, según la estación %s (SNIH).'
                               % (fmt(h1).replace(',00', ''), etiqueta.split(' ')[-2] if ' ' in etiqueta else etiqueta, fmt(h3).replace(',00', ''), e.get('estacion') or ''),
                     'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
+    return out
+
+
+def ev_pron(estado):
+    """Subida del pronóstico de lluvia de hoy en una ciudad: avisa al pasar de 20 mm y de 50 mm."""
+    nuevo = 'pron' not in estado
+    out, niv = [], estado.setdefault('pron', {})
+    deps = deps_de_localidades()
+    dia = AHORA.strftime('%Y%m%d')
+    for ciu, c in (leer('data/pron.json').get('ciudades') or {}).items():
+        mm = num((c.get('hoy') or {}).get('mm'))
+        if mm is None:
+            continue
+        cl = 2 if mm >= 50 else (1 if mm >= 20 else 0)
+        k = ciu + '|' + dia
+        antes = niv.get(k, 0)
+        niv[k] = max(antes, cl)
+        if cl <= antes or nuevo:
+            continue
+        out.append({'clave': 'pron|%s|%d' % (k, cl), 'tipo': 'lluvia', 'deps': [deps.get(ciu, 'Capital' if 'Capital' in ciu else ciu)], 'grave': cl == 2,
+                    'titulo': '%s Subió el pronóstico de lluvia para %s' % ('🚨' if cl == 2 else '📈', ciu),
+                    'cuerpo': 'Ahora se esperan %s mm para hoy. Seguí la lluvia hora por hora en el tablero.' % fmt(mm).replace(',00', ''),
+                    'url': SITIO + '#blkPrn', 'tag': 'pron-' + ciu, 'urgente': cl == 2, 'ttl': 6 * 3600})
+    for k in list(niv):
+        if not k.endswith(dia):
+            del niv[k]
     return out
 
 
@@ -358,9 +388,16 @@ def main():
             if 'smn-viejo|' + '|'.join(q[1:5]) in enviados:
                 enviados.setdefault(e['clave'], AHORA.isoformat(timespec='minutes'))
     cambios, silenciar = ev_cambios(estado, alertas)
+    for e in alertas:
+        m = e.get('meta')
+        try:
+            if m and datetime.fromisoformat(m['desde']) <= AHORA + timedelta(hours=1):
+                ALERTA_DEPS.update(m['deps'])
+        except Exception:
+            pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_rio(estado) + ev_lluvia() + ev_aneg()
+    eventos = alertas + cambios + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
