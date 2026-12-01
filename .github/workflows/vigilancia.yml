@@ -45,6 +45,7 @@ jobs:
               timeout 300 python3 tareas/satelite.py || true
               timeout 300 python3 tareas/lluvia_prensa.py || true
               timeout 120 python3 tareas/lluvia_synop.py || true
+              timeout 90 python3 tareas/tiempo_presente.py || true
               if [ $HACER_FU = 1 ]; then timeout 900 python3 tareas/fuentes_oficiales.py || true; timeout 900 python3 tareas/nino_auto.py || true; timeout 900 python3 tareas/prensa_auto.py || true; fi
               if [ $HACER_PR = 1 ]; then timeout 900 python3 tareas/extendido_ciudades.py || true; timeout 900 python3 tareas/pronostico_modelos.py || true; fi
               if [ $HACER_RI = 1 ]; then timeout 900 python3 tareas/actualizar_rios.py || true; fi
@@ -53,7 +54,7 @@ jobs:
               timeout 300 python3 tareas/registro.py || true
               timeout 300 python3 tareas/notificar.py || true
               [ -f data/notif_estado.json ] && git add data/notif_estado.json
-              git add data/esperado_dia.json data/bitacora data/registro data/lluvia.json data/obs.json data/sat.json assets/sat.jpg assets/sat data/observacion_lluvia.json data/anegamientos_lluvia.json data/lluvia_synop.json data/fuentes data/pron.json data/barrio.json data/prov.json data/puertos.json data/hist.json data/nino.json
+              git add data/esperado_dia.json data/bitacora data/registro data/lluvia.json data/obs.json data/sat.json assets/sat.jpg assets/sat data/observacion_lluvia.json data/anegamientos_lluvia.json data/lluvia_synop.json data/tiempo_presente.json data/fuentes data/pron.json data/barrio.json data/prov.json data/puertos.json data/hist.json data/nino.json
               if git diff --cached --quiet; then echo "Ciclo $N ($MODO): sin cambios"; break; fi
               git commit -qm "Ciclo continuo ($MODO): lluvia, satélite, pronóstico, fuentes y ríos, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h"
               git push -q origin HEAD:main && { echo "Ciclo $N ($MODO) publicado"; break; }

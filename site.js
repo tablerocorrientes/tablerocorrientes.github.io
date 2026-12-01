@@ -547,7 +547,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
       +(rf?'<div class="ag-xl">💨 Ráfagas de hasta '+rf+' km/h</div>':'')
       +(mm?'<div class="ag-xl">'+(tor?'⛈️':'🌧️')+' '+mm[0]+' a '+mm[1]+' mm de lluvia'+(intensa?', intensa en poco tiempo':'')+'</div>':'')
       +(gz?'<div class="ag-big">🧊 Posible caída de granizo</div>':'')
-      +'<div class="ag-sat"></div>'
+      +'<div class="tc-ahora"></div><div class="ag-sat"></div>'
       +riesgoHorario(pron,[ciudad,nombre,'Corrientes Capital'===nombre?nombre:null],d,f,rf)
       +(vivo?'<div class="ag-r ag-ini" data-dep="'+(dep||'')+'" data-loc="'+(nombre||'')+'" data-cur="'+(d&&f&&(f-d)<=12*36e5?hh(f):'')+'"></div>':'')
       +(tor?'<div class="ag-k">No circules por calles anegadas'+(rf?', asegurá objetos sueltos y alejate de árboles y cables':'')+'. Emergencias: <b>103</b>.</div>':'')
@@ -783,4 +783,21 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   window.tcSatAbrir=abrir;
   new MutationObserver(function(){pintar();}).observe(document.documentElement,{childList:true,subtree:true});
   pintar();
+})();
+
+/* Tiempo presente según los aeropuertos (METAR del SMN): si está lloviendo ahora, aunque las estaciones de lluvia
+   todavía no hayan publicado la hora en curso. Se muestra en el cartel de alerta y arriba de la lluvia medida. */
+(function(){
+  var st=document.createElement('style');st.textContent='.tc-ahora:not(:empty){margin:10px 0;padding:9px 11px;border-radius:12px;background:rgba(0,0,0,.22);font-size:.92rem;line-height:1.4}.tc-ahora b{font-size:1rem}.tc-ahora .ah{display:block}.tc-ahora small{display:block;opacity:.8;font-size:.75rem;margin-top:3px}#blkMed .tc-ahora:not(:empty){background:rgba(31,111,139,.10);color:var(--ink)}';document.head.appendChild(st);
+  var P=null;
+  function datos(){if(!P)P=fetch('/data/tiempo_presente.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});return P;}
+  function pintar(){var L=document.querySelectorAll('.tc-ahora:empty');if(!L.length)return;datos().then(function(j){if(!j||!j.aeropuertos)return;
+    var A=Object.keys(j.aeropuertos).map(function(k){return j.aeropuertos[k];}).filter(function(a){var h=Date.parse(a.hora_iso);return !h||Date.now()-h<3*36e5;});
+    if(!A.length)return;A.sort(function(a,b){return (/^Corrientes/.test(b.lugar)?1:0)-(/^Corrientes/.test(a.lugar)?1:0)||(b.lloviendo?1:0)-(a.lloviendo?1:0);});
+    var ll=A.filter(function(a){return a.lloviendo||a.tormenta;});
+    var html='<b>'+(ll.length?'🌧️ Ahora, según los aeropuertos':'🌤️ Ahora, según los aeropuertos')+'</b>'+A.map(function(a){var ic=a.tormenta?'⛈️':a.lloviendo?'🌧️':'·';return '<span class="ah">'+ic+' <b>'+a.lugar+'</b>: '+a.estado+(a.rafagas_kmh?', ráfagas de '+a.rafagas_kmh+' km/h':a.viento_kmh>=30?', viento de '+a.viento_kmh+' km/h':'')+' <span style="opacity:.75">('+a.hora+' h)</span></span>';}).join('')+
+      '<small>Partes oficiales de los aeropuertos (SMN), cada 30 a 60 minutos. Indican si llueve, no cuánto: los milímetros los publican las estaciones al cerrar cada hora.</small>';
+    [].forEach.call(document.querySelectorAll('.tc-ahora:empty'),function(el){el.innerHTML=html;});});}
+  function enMed(){var b=document.getElementById('lTit');if(b&&!document.getElementById('tcAhoraMed')){var d=document.createElement('div');d.className='tc-ahora';d.id='tcAhoraMed';b.parentNode.insertBefore(d,b);}}
+  new MutationObserver(function(){enMed();pintar();}).observe(document.documentElement,{childList:true,subtree:true});enMed();pintar();
 })();
