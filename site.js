@@ -70,6 +70,7 @@
   '#tc-rep textarea{min-height:90px}#tc-rep .ck{display:flex;gap:8px;align-items:flex-start;font-weight:400}#tc-rep .ck input{width:auto;margin-top:3px}'+
   '#tc-rep .env{margin-top:14px;font:800 1rem Archivo,system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;background:#1f6f8b;color:#fff;cursor:pointer}'+
   '#tc-rep .s{font-size:.78rem;color:#4a5d64;margin:8px 0 0}'+
+  '#tc-rep .geo{display:block;width:100%;margin-top:10px;font:700 .92rem Archivo,system-ui,sans-serif;border:1.5px dashed #1f6f8b;border-radius:12px;padding:10px;background:transparent;color:inherit;cursor:pointer}'+
   '#tc-prog{height:10px;border-radius:999px;background:#d7e2e5;overflow:hidden;margin:10px 0 0}#tc-prog[hidden]{display:none}#tc-prog i{display:block;height:100%;width:0;background:#f0a020;transition:width .4s}'+
   '#tc-rep{border:3px solid #f0a020!important;box-shadow:0 8px 24px rgba(240,160,32,.25)}#tc-rep .rk{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#b86e00}#tc-rep h2{font-size:1.35rem!important}#tc-rep .ld{margin:4px 0 8px;font-size:.95rem;line-height:1.45}#tc-rep .vt{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:5px;font-size:.88rem}#tc-rep #tc-abrir{display:block;width:100%;font-size:1.08rem;padding:14px 18px;background:#f0a020;color:#2b1d00}'+
   '#tc-rep .cer{display:block;margin:10px 0 0 auto;font:700 .85rem Archivo,system-ui,sans-serif;border:1px solid #9fb2b8;border-radius:999px;padding:6px 14px;background:transparent;color:inherit;cursor:pointer}#tc-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9998;background:#2f9e5b;color:#fff;font:800 .95rem Archivo,system-ui,sans-serif;border-radius:14px;padding:12px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 24px);text-align:center;transition:opacity .4s}'+
@@ -161,6 +162,7 @@
       '<label for="tc-de">Descripción breve (calle, altura, desde cuándo)</label><textarea id="tc-de" maxlength="800"></textarea>'+
       (URL_R?'<label for="tc-fo">Fotos (hasta 4, opcional)</label><input id="tc-fo" type="file" accept="image/*" multiple><p class="s" id="tc-fon"></p>':'')+
       (URL_R?'<label for="tc-vi">Video corto (opcional, uno, hasta 20 MB)</label><input id="tc-vi" type="file" accept="video/*"><p class="s" id="tc-vin"></p>':'')+
+      '<p class="s" id="tc-geof" style="font-weight:700"></p><button type="button" class="geo" id="tc-geo">📍 Agregar mi ubicación actual (opcional)</button><p class="s" id="tc-geon">Sirve para ubicar el registro en el mapa. En el mapa público se muestra aproximada, nunca la dirección exacta.</p>'+
       '<label for="tc-al">Nombre o alias (opcional; si lo dejás vacío, el reporte es anónimo)</label><input id="tc-al" maxlength="60" placeholder="Anónimo">'+
       '<label for="tc-co">Contacto (opcional, solo si aceptás que te respondamos)</label><input id="tc-co" maxlength="80">'+
       '<input id="tc-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">'+
@@ -181,6 +183,21 @@
     if(vi)vi.onchange=function(){var f=vi.files[0],t=document.getElementById('tc-vin');if(!f){t.textContent='';return;}
       if(f.size>MAXV){t.innerHTML='⚠️ El video pesa '+mb(f.size)+' MB y el máximo es 20 MB. Recortalo (10 a 20 segundos suelen alcanzar) o mandá fotos.';vi.value='';return;}
       t.textContent='Video elegido: '+mb(f.size)+' MB. Con datos móviles puede tardar uno o dos minutos en subir.';};
+    /* ubicación: la de la foto (metadatos GPS) o la del celular, con permiso */
+    var UBI=null,UBIF=null;
+    function gpsDe(file){return (file.slice(0,262144).arrayBuffer?file.slice(0,262144).arrayBuffer():Promise.reject()).then(function(buf){var v=new DataView(buf);if(v.byteLength<12||v.getUint16(0)!==0xFFD8)return null;var o=2;
+      while(o<v.byteLength-10){var m=v.getUint16(o);if(m===0xFFE1&&v.getUint32(o+4)===0x45786966)return tiff(v,o+10);if((m&0xFF00)!==0xFF00)break;o+=2+v.getUint16(o+2);}return null;}).catch(function(){return null;});}
+    function tiff(v,t){try{var le=v.getUint16(t)===0x4949,g16=function(p){return v.getUint16(p,le);},g32=function(p){return v.getUint32(p,le);},i0=t+g32(t+4),n=g16(i0),gp=0;
+      for(var i=0;i<n;i++){var e=i0+2+i*12;if(g16(e)===0x8825)gp=t+g32(e+8);}if(!gp)return null;
+      var r={},rat=function(p){return g32(p)/(g32(p+4)||1);},dms=function(p){return rat(p)+rat(p+8)/60+rat(p+16)/3600;};n=g16(gp);
+      for(var j=0;j<n;j++){var f=gp+2+j*12,tg=g16(f);if(tg===1)r.la=String.fromCharCode(v.getUint8(f+8));if(tg===3)r.lo=String.fromCharCode(v.getUint8(f+8));if(tg===2)r.lat=dms(t+g32(f+8));if(tg===4)r.lon=dms(t+g32(f+8));}
+      if(!isFinite(r.lat)||!isFinite(r.lon)||(!r.lat&&!r.lon))return null;return {lat:(r.la==='S'?-1:1)*r.lat,lon:(r.lo==='W'?-1:1)*r.lon,origen:'foto'};}catch(e){return null;}}
+    var gb=document.getElementById('tc-geo'),gn=document.getElementById('tc-geon'),gf=document.getElementById('tc-geof');
+    if(gb){if(!navigator.geolocation)gb.hidden=true;gb.onclick=function(){
+      if(UBI){UBI=null;gb.textContent='📍 Agregar mi ubicación actual (opcional)';gn.textContent='Ubicación quitada.';return;}
+      gn.textContent='Buscando tu ubicación… (el celular te va a pedir permiso)';
+      navigator.geolocation.getCurrentPosition(function(p){UBI={lat:p.coords.latitude,lon:p.coords.longitude,precision:p.coords.accuracy,origen:'dispositivo'};gb.textContent='✕ Quitar mi ubicación';gn.textContent='✅ Ubicación agregada (precisión aproximada: '+Math.round(p.coords.accuracy)+' m).';},
+        function(){gn.textContent='No se pudo obtener la ubicación. Revisá que el celular tenga la ubicación activada y el permiso para este sitio. Podés enviar el registro igual.';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});};}
     function b64(blob){return new Promise(function(ok,mal){var r=new FileReader();r.onerror=mal;r.onload=function(){ok(String(r.result).split(',')[1]||'');};r.readAsDataURL(blob);});}
     function subirVideo(f,avance){
       var id=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).toLowerCase().replace(/[^a-z0-9]/g,''),tot=Math.ceil(f.size/PV),n=0;
@@ -191,6 +208,7 @@
       function sig(){if(n>=tot)return Promise.resolve({id:id,ext:(f.name.split('.').pop()||'mp4').toLowerCase()});avance(n,tot);return parte(n,1).then(function(){n++;return sig();});}
       return sig();
     }
+    var fo=document.getElementById('tc-fo');if(fo)fo.addEventListener('change',function(){UBIF=null;if(gf)gf.textContent='';var L=[].slice.call(fo.files,0,4);(function prox(i){if(i>=L.length)return;gpsDe(L[i]).then(function(g){if(g){UBIF=g;if(gf)gf.textContent='📍 La foto trae su ubicación: la vamos a usar para ubicar el registro en el mapa (aproximada en el mapa público).';}else prox(i+1);});})(0);});
     var fo=document.getElementById('tc-fo');if(fo)fo.onchange=function(){var n=fo.files.length;document.getElementById('tc-fon').textContent=n>4?'Se enviarán solo las primeras 4 fotos.':(n?n+' foto'+(n>1?'s':'')+' elegida'+(n>1?'s':'')+'.':'');};
     var b=document.getElementById('tc-env');
     b.onclick=function(){
@@ -205,6 +223,7 @@
         msg.textContent='Si no se abrió tu correo, escribí a '+(cfg.email||EMAIL)+'.';return;}
       b.disabled=true;msg.textContent='Enviando… (con fotos puede tardar unos segundos)';
       var fs=fo?[].slice.call(fo.files,0,4):[],fv=vi&&vi.files[0],sinVideo=false;
+      var ub=UBIF||UBI;if(ub)datos.ubicacion={lat:Math.round(ub.lat*1e5)/1e5,lon:Math.round(ub.lon*1e5)/1e5,precision:ub.precision?Math.round(ub.precision):null,origen:ub.origen};
       var pr=document.getElementById('tc-prog');if(!pr){pr=document.createElement('div');pr.id='tc-prog';pr.innerHTML='<i></i>';msg.parentNode.insertBefore(pr,msg);}pr.hidden=!fv;pr.firstChild.style.width='0%';
       (fv?subirVideo(fv,function(i,t){var p=Math.round(i/t*100);pr.firstChild.style.width=p+'%';msg.textContent='Subiendo el video: '+p+' %. No cierres esta pantalla.';}).catch(function(){sinVideo=true;return null;}):Promise.resolve(null)).then(function(v){
         if(v){datos.video=v;pr.firstChild.style.width='100%';msg.textContent='Video subido. Enviando el registro…';}else if(sinVideo){pr.hidden=true;msg.textContent='No se pudo subir el video; enviamos el registro sin él…';}
@@ -213,7 +232,7 @@
         return fetch(URL_R,{method:'POST',body:JSON.stringify(datos)});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j||!j.ok)throw new Error((j&&j.error)||'error');
-        ['tc-lu','tc-ti','tc-de','tc-al','tc-co'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});if(fo){fo.value='';document.getElementById('tc-fon').textContent='';}if(vi){vi.value='';document.getElementById('tc-vin').textContent='';}var pq=document.getElementById('tc-prog');if(pq)pq.hidden=true;document.getElementById('tc-ok').checked=false;b.disabled=false;msg.textContent='';var ex=document.getElementById('tc-exito');ex.innerHTML=(sinVideo?'<b>⚠️ El video no se pudo subir</b> (probá de nuevo con uno más corto o con mejor señal). ':'')+'<b>✅ Tu registro se envió con éxito.</b> Gracias por colaborar. Nuestro equipo lo va a analizar junto con los datos oficiales'+(datos.contacto?' y, si hace falta, te vamos a escribir':'')+'.';ex.hidden=false;ab.textContent='Registrar otra situación ›';cerrar();var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='✅ Registro enviado con éxito. ¡Gracias!';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},5000);}).catch(function(){b.disabled=false;msg.innerHTML='No se pudo enviar. Revisá la conexión e intentá de nuevo, o escribí a <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>.';});
+        ['tc-lu','tc-ti','tc-de','tc-al','tc-co'].forEach(function(i){var e=document.getElementById(i);if(e)e.value='';});if(fo){fo.value='';document.getElementById('tc-fon').textContent='';}if(vi){vi.value='';document.getElementById('tc-vin').textContent='';}UBI=null;UBIF=null;if(gf)gf.textContent='';if(gb){gb.textContent='📍 Agregar mi ubicación actual (opcional)';gn.textContent='';}var pq=document.getElementById('tc-prog');if(pq)pq.hidden=true;document.getElementById('tc-ok').checked=false;b.disabled=false;msg.textContent='';var ex=document.getElementById('tc-exito');ex.innerHTML=(sinVideo?'<b>⚠️ El video no se pudo subir</b> (probá de nuevo con uno más corto o con mejor señal). ':'')+'<b>✅ Tu registro se envió con éxito.</b> Gracias por colaborar. Nuestro equipo lo va a analizar junto con los datos oficiales'+(datos.contacto?' y, si hace falta, te vamos a escribir':'')+'.';ex.hidden=false;ab.textContent='Registrar otra situación ›';cerrar();var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='✅ Registro enviado con éxito. ¡Gracias!';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},5000);}).catch(function(){b.disabled=false;msg.innerHTML='No se pudo enviar. Revisá la conexión e intentá de nuevo, o escribí a <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>.';});
     };
   }
   /* 5. Alertas por notificación (Web Push) */

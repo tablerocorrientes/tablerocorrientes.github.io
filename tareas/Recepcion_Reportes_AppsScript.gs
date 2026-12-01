@@ -62,8 +62,11 @@ function doPost(e) {
         } catch (ev) {}
       }
     }
+    var u = d.ubicacion || {}, ulat = Number(u.lat), ulon = Number(u.lon), ubic = '';
+    if (isFinite(ulat) && isFinite(ulon) && Math.abs(ulat) <= 90 && Math.abs(ulon) <= 180 && (ulat || ulon))
+      ubic = ulat.toFixed(5) + ', ' + ulon.toFixed(5) + ' (' + (u.origen === 'foto' ? 'foto' : 'celular') + (Number(u.precision) > 0 ? ', ±' + Math.round(Number(u.precision)) + ' m' : '') + ')';
     hoja.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Anónimo', lugar, tipo, desc,
-                    txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión']);
+                    txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión', '', ubic]);
     lock.releaseLock();
 
     if (AVISAR_POR_CORREO) {
@@ -71,7 +74,7 @@ function doPost(e) {
         'Tablero Ciudadano: nuevo reporte, ' + tipo + ', ' + lugar,
         'Lugar: ' + lugar + '\nQué está pasando: ' + tipo + '\nDescripción: ' + desc +
         '\nNombre o alias: ' + (txt_(d.nombre, 60) || 'Anónimo') + '\nContacto: ' + (txt_(d.contacto, 80) || 'no informado') +
-        '\nFecha informada: ' + txt_(d.fecha, 40) + '\nFotos: ' + (enlaces.length - (video ? 1 : 0)) + (video ? '\nVideo: sí' : '') + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
+        '\nFecha informada: ' + txt_(d.fecha, 40) + '\nFotos: ' + (enlaces.length - (video ? 1 : 0)) + (video ? '\nVideo: sí' : '') + '\nUbicación: ' + (ubic ? ubic + '\nMapa: https://maps.google.com/?q=' + ulat.toFixed(5) + ',' + ulon.toFixed(5) : 'no informada') + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
         '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
     }
     return json_({ok: true, id: id});
@@ -224,7 +227,7 @@ function hoja_() {
   if (id) { try { return SpreadsheetApp.openById(id).getSheets()[0]; } catch (e) {} }
   var ss = SpreadsheetApp.create('Tablero Ciudadano, reportes recibidos'), h = ss.getSheets()[0];
   h.appendRow(['Recibido', 'Identificador', 'Fecha informada', 'Nombre o alias', 'Lugar', 'Qué está pasando', 'Descripción',
-               'Contacto', 'Página', 'Fotos', 'Enlaces de las fotos', 'Verificación']);
+               'Contacto', 'Página', 'Fotos', 'Enlaces de las fotos', 'Verificación', 'Publicado (enlace)', 'Ubicación (privada)']);
   h.setFrozenRows(1);
   PropertiesService.getScriptProperties().setProperty('HOJA', ss.getId());
   return h;
