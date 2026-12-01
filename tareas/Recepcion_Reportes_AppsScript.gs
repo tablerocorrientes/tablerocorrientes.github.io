@@ -32,6 +32,7 @@ function doPost(e) {
     if (d.accion === 'baja') return baja_(d);
     if (d.accion === 'instalacion') return instalacion_(d);
     if (d.accion === 'video_parte') return videoParte_(d);
+    if (d.accion === 'completar') return completar_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -155,6 +156,34 @@ function baja_(d) {
   for (var i = v.length - 1; i >= 1; i--) if (quitar[v[i][1]]) { h.deleteRow(i + 1); n++; }
   lock.releaseLock();
   return json_({ok: true, borradas: n});
+}
+
+/* Carga automática desde GitHub (con la clave) de las columnas M "Publicado (enlace)" y N "Ubicación (privada)".
+   Solo completa celdas vacías: nunca reemplaza lo que ya escribió el autor y nunca toca las columnas A a L.
+   En la columna N solo acepta ubicaciones estimadas por la descripción (las exactas de foto o celular las pone el formulario). */
+function completar_(d) {
+  if (!clave_ok_(d.clave)) return json_({ok: false, error: 'clave'});
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var h = hoja_(), v = h.getDataRange().getValues(), fila = {}, res = [];
+  for (var i = 1; i < v.length; i++) if (v[i][1]) fila[String(v[i][1])] = i;
+  (d.items || []).slice(0, 50).forEach(function (it) {
+    var id = txt_(it.id, 40), i = fila[id], r = {id: id};
+    if (i == null) { r.estado = 'identificador no encontrado'; res.push(r); return; }
+    var pub = txt_(it.publicado, 300), ub = txt_(it.ubicacion, 300);
+    if (pub) {
+      if (!/^https:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.com|fb\.watch|instagram\.com)\//i.test(pub)) r.publicado = 'enlace no aceptado';
+      else if (String(v[i][12] || '').trim()) r.publicado = 'ya tenía enlace';
+      else { h.getRange(i + 1, 13).setValue(pub); r.publicado = 'cargado'; }
+    }
+    if (ub) {
+      if (!/^-?\d{1,2}\.\d+, ?-?\d{1,3}\.\d+ \(estimada por la descripción: /.test(ub)) r.ubicacion = 'formato no aceptado';
+      else if (String(v[i][13] || '').trim()) r.ubicacion = 'ya tenía ubicación';
+      else { h.getRange(i + 1, 14).setValue(ub); r.ubicacion = 'cargada'; }
+    }
+    res.push(r);
+  });
+  lock.releaseLock();
+  return json_({ok: true, resultado: res});
 }
 
 /* Video del reporte, recibido en partes de 3 MB y subido a Drive con una carga reanudable (sin armarlo en memoria).

@@ -496,6 +496,39 @@ def informar_bajas(fuente, endpoints):
         print('No se pudieron informar las bajas:', e)
 
 
+def completar_planilla(fuente, estado):
+    """Carga en la planilla de reportes (columnas M y N, solo si están vacías) lo que la tarea A dejó en
+    data/planilla_pendiente.json. Lo ya enviado se recuerda en el estado para no repetirlo."""
+    try:
+        pend = leer('data/planilla_pendiente.json').get('pendientes') or []
+    except Exception:
+        return
+    hechos = estado.setdefault('planilla', {})
+    items = []
+    for it in pend:
+        k = '%s|%s|%s' % (it.get('id', ''), it.get('publicado', ''), it.get('ubicacion', ''))
+        if it.get('id') and (it.get('publicado') or it.get('ubicacion')) and k not in hechos:
+            items.append((k, it))
+    if not items:
+        return
+    base, _, qs = fuente.partition('?')
+    clave = urllib.parse.parse_qs(qs).get('clave', [''])[0]
+    cuerpo = json.dumps({'accion': 'completar', 'clave': clave,
+                         'items': [{'id': it['id'], 'publicado': it.get('publicado', ''), 'ubicacion': it.get('ubicacion', '')} for _, it in items]}).encode('utf-8')
+    try:
+        with urllib.request.urlopen(urllib.request.Request(base, data=cuerpo, headers={'Content-Type': 'text/plain'}), timeout=60) as r:
+            d = json.loads(r.read().decode('utf-8'))
+    except Exception as e:
+        print('Planilla: no se pudo completar:', e)
+        return
+    if not d.get('ok'):
+        print('Planilla:', d.get('error'))
+        return
+    for (k, it), r in zip(items, d.get('resultado') or []):
+        hechos[k] = AHORA.strftime('%Y-%m-%d %H:%M') + ' ' + json.dumps({x: r[x] for x in r if x != 'id'}, ensure_ascii=False)
+    print('Planilla de reportes:', '; '.join('%s %s' % (r.get('id'), {x: r[x] for x in r if x != 'id'}) for r in d.get('resultado') or []))
+
+
 def corresponde(sub, ev):
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
@@ -518,6 +551,7 @@ def main():
         estado['conocidas'] = sorted(set(estado.get('conocidas') or []) | set(r.get('conocidas') or []))
         if r.get('vig') is not None:
             estado['vig'] = r['vig']
+        estado.setdefault('planilla', {}).update(r.get('planilla') or {})
     except Exception:
         pass
     primera = not estado.get('enviados') and not estado.get('rio')
@@ -528,6 +562,7 @@ def main():
         q = k.split('|')
         if q[0] == 'smn' and len(q) == 6 and not re.match(r'\d{4}-', q[5]):
             enviados.setdefault('smn-viejo|' + '|'.join(q[1:5]), enviados[k])
+    completar_planilla(fuente, estado)
     alertas = ev_alertas()
     for e in alertas:
         if e.get('meta'):
