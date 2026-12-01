@@ -228,6 +228,7 @@ def main():
             r = json.load(f)
         estado.setdefault('enviados', {}).update(r.get('enviados') or {})
         estado.setdefault('rio', {}).update(r.get('rio') or {})
+        estado['conocidas'] = sorted(set(estado.get('conocidas') or []) | set(r.get('conocidas') or []))
     except Exception:
         pass
     primera = not estado.get('enviados') and not estado.get('rio')
@@ -242,7 +243,7 @@ def main():
         nuevos = [e for e in nuevos if e['tipo'] == 'alertas']
     nuevos = nuevos[:MAX_AVISOS]
     resumen = []
-    if nuevos:
+    if True:
         from pywebpush import webpush, WebPushException
         from py_vapid import Vapid
         vapid = Vapid.from_pem(privada.replace('\\n', '\n').encode('utf-8'))
@@ -268,6 +269,26 @@ def main():
                     otros = al + otros
                 return otros
 
+            import hashlib
+            conocidas = set(estado.get('conocidas') or [])
+            vigentes = [e for e in ev_alertas() if not e['clave'].startswith('inicio|')]
+            for s in subs:
+                hh = hashlib.sha1((s.get('endpoint') or '').encode()).hexdigest()[:16]
+                if hh in conocidas:
+                    continue
+                conocidas.add(hh)
+                mias = [e for e in vigentes if corresponde(s, e)]
+                if not mias:
+                    continue
+                cuerpo = ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in mias)[:400]
+                try:
+                    webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
+                            json.dumps({'titulo': '⚠️ Alertas vigentes para su zona (%d)' % len(mias), 'cuerpo': cuerpo, 'url': SITIO + '#capAle', 'tag': 'smn-bienvenida'}, ensure_ascii=False),
+                            vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=6 * 3600, headers={'Urgency': 'high'}, timeout=20)
+                    cuenta['bienvenida con alertas vigentes'] = cuenta.get('bienvenida con alertas vigentes', 0) + 1
+                except Exception as e:
+                    print('Bienvenida fallida:', str(e)[:120])
+            estado['conocidas'] = sorted(conocidas)
             for s in subs:
                 for ev in paquetes(s):
                     datos = json.dumps({'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag']}, ensure_ascii=False)
@@ -287,7 +308,7 @@ def main():
                         print('Envío fallido:', str(e)[:120])
             for ev in nuevos:
                 enviados[ev['clave']] = AHORA.isoformat(timespec='minutes')
-            resumen = ['%s: %d dispositivos' % (t, n) for t, n in cuenta.items()] or ['%d hechos nuevos, ningún dispositivo suscripto para esas zonas' % len(nuevos)]
+            resumen = ['%s: %d dispositivos' % (t, n) for t, n in cuenta.items()] or (['%d hechos nuevos, ningún dispositivo suscripto para esas zonas' % len(nuevos)] if nuevos else [])
             informar_bajas(fuente, sorted(muertas))
             if muertas:
                 resumen.append('suscripciones vencidas borradas: %d' % len(muertas))
