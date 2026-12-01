@@ -1,6 +1,10 @@
-name: Sondeo del SNIH
+name: Sondeo de fuentes (a pedido)
 on:
   workflow_dispatch:
+    inputs:
+      programa:
+        description: "Programa de tareas/ a correr (escribe data/registro/sondeo_*.json)"
+        default: "sondeo_snih.py"
 permissions:
   contents: write
 jobs:
@@ -9,10 +13,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tareas/sondeo_snih.py
+      - run: pip install xlrd openpyxl >/dev/null 2>&1 || true
+      - run: python3 "tareas/${{ github.event.inputs.programa }}"
       - run: |
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@users.noreply.github.com"
-          git add data/registro/sondeo_snih.json
-          git commit -m "Sondeo del SNIH: variables de las estaciones sin datos de lluvia" || exit 0
+          git add data/registro/sondeo_*.json
+          git commit -m "Sondeo de fuentes: ${{ github.event.inputs.programa }}" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 10; done
