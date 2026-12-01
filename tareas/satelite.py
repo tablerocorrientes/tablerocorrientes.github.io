@@ -3,9 +3,9 @@
 
 Toma la imagen más reciente del sector Sudamérica Sur, canal 13, la recorta
 sobre Corrientes y actualiza assets/sat.jpg y data/sat.json. Con alerta o lluvia
-(modo intensivo) guarda además los cuadros de las últimas 3 horas en assets/sat/
-(uno cada 10 minutos, como los publica el satélite), para la animación del avance
-de las tormentas; quedan en el historial del repositorio. Nunca falla con error:
+guarda además los cuadros de las últimas 3 horas en assets/sat/ (con alerta o lluvia,
+uno cada 10 minutos, como los publica el satélite; sin alerta, uno cada 30), para la
+animación del avance de las tormentas; quedan en el historial del repositorio. Nunca falla con error:
 ante cualquier problema informa y termina sin tocar los archivos.
 """
 import io, json, os, re, subprocess, sys, urllib.request
@@ -51,10 +51,10 @@ def cuadros(nombres, actual):
     limite = datetime.now(timezone.utc) - timedelta(minutes=VENTANA_MIN)
     activo = intensivo()
     nuevos = 0
-    if activo:
-        for clave in nombres:
+    # siempre hay animación de las últimas 3 horas: con alerta o lluvia, un cuadro cada 10 minutos; sin alerta, uno cada 30
+    for clave in nombres:
             t = datetime.strptime(clave, "%Y%j%H%M").replace(tzinfo=timezone.utc)
-            if t < limite:
+            if t < limite or (not activo and t.minute % 30 != 0):
                 continue
             dest = os.path.join(CARPETA, t.strftime("%Y%m%d%H%M") + ".jpg")
             if os.path.exists(dest):
@@ -68,7 +68,7 @@ def cuadros(nombres, actual):
     borrados = 0
     for f in os.listdir(CARPETA):
         m = re.match(r"(\d{12})\.jpg$", f)
-        if m and (not activo or datetime.strptime(m.group(1), "%Y%m%d%H%M").replace(tzinfo=timezone.utc) < limite):
+        if m and datetime.strptime(m.group(1), "%Y%m%d%H%M").replace(tzinfo=timezone.utc) < limite:
             os.remove(os.path.join(CARPETA, f)); borrados += 1
     lc = lista_cuadros()
     if nuevos or borrados or actual.get("cuadros") != lc:

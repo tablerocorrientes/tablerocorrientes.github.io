@@ -706,7 +706,12 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   function datos(){if(!carg)carg=fetch('/data/sat.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){SAT=j;return j;}).catch(function(){return null;});return carg;}
   function hora(s){return String(s||'').replace(/^.*?,\s*/,'');}
   function dur(n){var m=n*10,h=Math.floor(m/60),r=m%60;return h?(h+' h'+(r?' '+r+' min':'')):m+' min';}
-  function pintar(){var L=document.querySelectorAll('.ag-sat:empty');if(!L.length)return;datos().then(function(S){if(!S||!S.url)return;var n=(S.cuadros||[]).length;
+  /* sin alerta vigente: el satélite va arriba de todo, en su propio recuadro */
+  function sinAlerta(){var top=document.getElementById('inicioTop'),hay=document.querySelector('.ag'),na=document.getElementById('satNoAl');
+    if(hay&&na){na.remove();return;}if(!top||hay||na||!document.getElementById('capRes'))return;
+    na=document.createElement('div');na.id='satNoAl';na.style.cssText='margin:12px 0;padding:12px;border-radius:18px;background:linear-gradient(135deg,#0c3f52,#1f6f8b);color:#fff';
+    na.innerHTML='<div style="font-weight:900;font-size:1.05rem;margin-bottom:2px">🛰️ El cielo sobre Corrientes, ahora</div><div class="ag-sat"></div>';top.insertBefore(na,top.firstChild);}
+  function pintar(){sinAlerta();var L=document.querySelectorAll('.ag-sat:empty');if(!L.length)return;datos().then(function(S){if(!S||!S.url)return;var n=(S.cuadros||[]).length;
     [].forEach.call(document.querySelectorAll('.ag-sat:empty'),function(el){
       el.innerHTML='<a class="sx" role="button" tabindex="0"><span class="sth"><img src="'+S.url+'?v='+encodeURIComponent(S.captura_utc||'')+'" alt="Foto satelital de las nubes sobre Corrientes" loading="lazy"><i>● EN VIVO</i><u style="text-transform:none">'+(n>1?'▶ '+dur(n):'🔍')+'</u></span><span><b>🛰️ Así se ven las tormentas desde el satélite</b><small>Foto de las '+hora(S.captura)+'. '+(n>1?'Tocá para ver cómo avanzaron en '+(n>=6?'las últimas '+dur(n):'los últimos '+dur(n))+'.':'Tocá para ampliarla.')+'</small></span></a>'+
         '<div class="sv2"><a href="https://www.smn.gob.ar/radar" target="_blank" rel="noopener">📡 Radar en vivo</a><a href="https://www.smn.gob.ar/satelite" target="_blank" rel="noopener">🛰️ Satélite en vivo</a></div>';
@@ -715,7 +720,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     var v=document.createElement('div');v.id='tc-satv';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
     v.innerHTML='<div class="hd"><b>🛰️ Tormentas vistas desde el satélite</b><button class="x" type="button">Cerrar ✕</button></div><div class="im"><img alt="Foto satelital de las nubes sobre Corrientes y la región"></div>'+
       '<div class="ct"><div class="tm"><span>'+(C.length>1?'Animación de '+dur(C.length)+', un cuadro cada 10 min':'Última foto')+'</span><b class="h"></b></div>'+(C.length>1?'<input type="range" min="0" max="'+(C.length-1)+'" value="'+(C.length-1)+'" aria-label="Elegí la hora">':'')+
-      '<div class="bt">'+(C.length>1?'<button type="button" class="pl">⏸ Pausa</button>':'')+'<button type="button" class="zm">🔍 Ampliar</button><a href="https://www.smn.gob.ar/radar" target="_blank" rel="noopener">📡 Radar en vivo</a><a href="https://www.smn.gob.ar/satelite" target="_blank" rel="noopener">🛰️ Satélite en vivo</a></div>'+
+      '<div class="bt">'+(C.length>1?'<button type="button" class="pl">⏸ Pausa</button>':'')+'<button type="button" class="zm">🔍 Ampliar</button>'+(C.length>1?'<button type="button" class="dv" style="background:#f0a020;color:#2b1d00">📥 Video para redes</button>':'')+'<a href="https://www.smn.gob.ar/radar" target="_blank" rel="noopener">📡 Radar en vivo</a><a href="https://www.smn.gob.ar/satelite" target="_blank" rel="noopener">🛰️ Satélite en vivo</a></div>'+
       '<div class="ly">Verde, amarillo y rojo: nubes de tormenta; cuanto más rojo, más intensa. Corrientes está entre los ríos Paraná y Uruguay, al sur de Paraguay. Satélite GOES-19 (NOAA); cada foto llega con unos 20 a 30 minutos de demora. Hora de Argentina.</div></div>';
     document.body.appendChild(v);var im=v.querySelector('.im img'),hb=v.querySelector('.h'),rg=v.querySelector('input'),pl=v.querySelector('.pl');
     C.forEach(function(c){var p=new Image();p.src=c.url;});
@@ -727,8 +732,49 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     if(rg)rg.oninput=function(){parar();ver(+rg.value);};if(pl)pl.onclick=function(){tim?parar():seguir();};
     v.querySelector('.zm').onclick=function(){var b=v.querySelector('.im');b.classList.toggle('z');this.textContent=b.classList.contains('z')?'🔍 Achicar':'🔍 Ampliar';};
     im.ondblclick=function(){v.querySelector('.zm').click();};
+    var dv=v.querySelector('.dv');if(dv)dv.onclick=function(){parar();video(C,S,dv);};
     function cerrar(){clearTimeout(tim);v.remove();document.removeEventListener('keydown',esc2);}function esc2(e){if(e.key==='Escape')cerrar();}
     v.querySelector('.x').onclick=cerrar;document.addEventListener('keydown',esc2);});}
+  /* video MP4 para Facebook e Instagram (formato 4:5, 1080 x 1350), armado en el propio dispositivo con los cuadros del satélite */
+  function cargarImg(u){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=u;});}
+  function cargarMuxer(){if(window.Mp4Muxer)return Promise.resolve();return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='/assets/vendor/mp4-muxer.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
+  function video(C,S,btn){var txt0=btn.textContent;btn.disabled=true;btn.textContent='⏳ Armando el video…';
+    var W=1080,H=1350,FPS=10,PASO=5,FIN=25,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+    var hoy=new Date(),fecha=('0'+hoy.getDate()).slice(-2)+'/'+('0'+(hoy.getMonth()+1)).slice(-2)+'/'+hoy.getFullYear();
+    function cuadro(im,c,k){g.fillStyle='#061015';g.fillRect(0,0,W,H);
+      g.fillStyle='#0c3f52';g.fillRect(0,0,W,250);g.fillStyle='#9fd8ec';g.font='800 34px Archivo,Arial,sans-serif';g.fillText('TABLERO CIUDADANO DE CORRIENTES',60,80);
+      g.fillStyle='#fff';g.font='900 64px Archivo,Arial,sans-serif';g.fillText('Así avanzan las tormentas',60,160);g.font='700 38px Archivo,Arial,sans-serif';g.fillStyle='#d6e8ee';g.fillText('Vistas desde el satélite, '+fecha,60,218);
+      var ih=Math.round(W*im.naturalHeight/im.naturalWidth),iy=262;g.drawImage(im,0,iy,W,ih);
+      g.fillStyle='rgba(0,0,0,.65)';g.fillRect(W-330,iy+20,300,96);g.fillStyle='#fff';g.font='900 72px Archivo,Arial,sans-serif';g.textAlign='right';g.fillText(c.hora+' h',W-50,iy+94);g.textAlign='left';
+      var by=iy+ih+28,p=(k+1)/C.length;g.fillStyle='#223640';g.fillRect(60,by,W-120,16);g.fillStyle='#f0a020';g.fillRect(60,by,(W-120)*p,16);
+      g.fillStyle='#d6e8ee';g.font='700 30px Archivo,Arial,sans-serif';g.fillText(C[0].hora+' h',60,by+54);g.textAlign='right';g.fillText(C[C.length-1].hora+' h',W-60,by+54);g.textAlign='left';
+      g.fillStyle='#fff';g.font='700 32px Archivo,Arial,sans-serif';
+      ['Verde, amarillo y rojo: nubes de tormenta.','Cuanto más rojo, más intensa.'].forEach(function(t,i){g.fillText(t,60,by+104+i*42);});
+      g.fillStyle='#1f6f8b';g.fillRect(0,H-150,W,150);g.fillStyle='#fff';g.font='900 42px Archivo,Arial,sans-serif';g.fillText('Alertas y datos oficiales en tu celular:',60,H-88);
+      g.fillStyle='#ffd27a';g.font='900 44px Archivo,Arial,sans-serif';g.fillText('tablerocorrientes.github.io',60,H-36);
+      g.fillStyle='#9fb8c0';g.font='600 22px Archivo,Arial,sans-serif';g.fillText('Satélite GOES-19, NOAA. Hora de Argentina.',60,H-150-14);}
+    function terminar(blob,ext){var nom='tormentas_corrientes_'+hoy.getFullYear()+('0'+(hoy.getMonth()+1)).slice(-2)+('0'+hoy.getDate()).slice(-2)+'_'+C[C.length-1].hora.replace(':','')+'.'+ext;
+      var f=null;try{f=new File([blob],nom,{type:blob.type});}catch(e){}
+      var bajar=function(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);};
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Así avanzan las tormentas sobre Corrientes',text:'Tablero Ciudadano de Corrientes: tablerocorrientes.github.io'}).catch(bajar);else bajar();
+      btn.disabled=false;btn.textContent='✅ Video listo ('+(blob.size/1048576).toFixed(1)+' MB)';setTimeout(function(){btn.textContent=txt0;},6000);}
+    function error(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=txt0;},5000);}
+    Promise.all(C.map(function(c){return cargarImg(c.url);})).then(function(IM){
+      var total=C.length*PASO+FIN;
+      if(window.VideoEncoder&&window.VideoFrame){return cargarMuxer().then(function(){
+        var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
+        return (function prueba(i){if(i>=cods.length)throw new Error('sin códec');return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:prueba(i+1);});})(0).then(function(cod){
+          var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
+          var enc=new VideoEncoder({output:function(ch,meta){mux.addVideoChunk(ch,meta);},error:function(){}});
+          enc.configure({codec:cod,width:W,height:H,bitrate:4e6,framerate:FPS});
+          var n=0;for(var k=0;k<C.length;k++){cuadro(IM[k],C[k],k);var rep=k===C.length-1?PASO+FIN:PASO;for(var r=0;r<rep;r++){var fr=new VideoFrame(cv,{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:r===0});fr.close();n++;}}
+          return enc.flush().then(function(){mux.finalize();terminar(new Blob([mux.target.buffer],{type:'video/mp4'}),'mp4');});});});}
+      /* sin WebCodecs (algunos iPhone): grabación de la animación con el grabador del navegador */
+      if(!window.MediaRecorder||!cv.captureStream)throw new Error('sin grabador');
+      var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return MediaRecorder.isTypeSupported(t);})[0];var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:4e6}:{}),partes=[];
+      rec.ondataavailable=function(e){if(e.data.size)partes.push(e.data);};rec.onstop=function(){var t=rec.mimeType||'video/webm';terminar(new Blob(partes,{type:t}),/mp4/.test(t)?'mp4':'webm');};
+      rec.start();var k=0;(function sig(){if(k>=C.length){setTimeout(function(){rec.stop();},FIN*100);return;}cuadro(IM[k],C[k],k);k++;setTimeout(sig,PASO*100);})();
+    }).catch(error);}
   window.tcSatAbrir=abrir;
   new MutationObserver(function(){pintar();}).observe(document.documentElement,{childList:true,subtree:true});
   pintar();
