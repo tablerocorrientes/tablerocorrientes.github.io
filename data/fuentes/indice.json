@@ -1,6 +1,6 @@
 {
- "consultado": "30/11/2026, 21:28 h",
- "consultado_iso": "2026-11-30T21:28-03:00",
+ "consultado": "30/11/2026, 23:06 h",
+ "consultado_iso": "2026-11-30T23:06-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -65,18 +65,17 @@
   "smn_datos_alertas": {
    "url": "https://ws.smn.gob.ar/alerts/type/AL",
    "estado": "error",
-   "detalle": "HTTP Error 404: Not Found"
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_avisos_cp": {
    "url": "https://ws.smn.gob.ar/alerts/type/AC",
    "estado": "error",
-   "detalle": "HTTP Error 404: Not Found"
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_tiempo_presente": {
    "url": "https://ws.smn.gob.ar/map_items/weather",
-   "estado": 200,
-   "caracteres": 60000,
-   "archivo": "data/fuentes/smn_datos_tiempo_presente.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_horarios_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261129.txt",
