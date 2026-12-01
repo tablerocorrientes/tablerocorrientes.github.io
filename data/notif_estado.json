@@ -66,7 +66,10 @@
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-01T18|2026-12-01T20": "2026-12-01T18:31-03:00",
   "riesgo|Capital|2026120121|3110": "2026-12-01T19:05-03:00",
   "riesgo|Goya|2026120121": "2026-12-01T19:05-03:00",
-  "riesgo|Santo Tomé|2026120121": "2026-12-01T19:05-03:00"
+  "riesgo|Santo Tomé|2026120121": "2026-12-01T19:05-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-01T12|2026-12-01T20": "2026-12-01T19:17-03:00",
+  "fin|smn|alerta|naranja|tormentas|2026-12-01T15|2026-12-01T20": "2026-12-01T19:17-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-01T15|2026-12-02T02": "2026-12-01T19:17-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -87,7 +90,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "01/12/2026, 19:11 h",
+ "actualizado": "01/12/2026, 19:17 h",
  "conocidas": [
   "1e1a09d658ac3098",
   "22a683d425c90f1c",
@@ -103,77 +106,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-01T12|2026-12-01T20": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-01T12:27:56-03:00",
-   "hasta": "2026-12-01T20:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
-    "General Alvear",
-    "General Paz",
-    "Itatí",
-    "Mburucuyá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "faltas": 1,
-   "falta_en": "2026-12-01T19:03:52-03:00"
-  },
-  "smn|alerta|naranja|tormentas|2026-12-01T15|2026-12-01T20": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-01T15:00:00-03:00",
-   "hasta": "2026-12-01T20:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "General Alvear",
-    "Ituzaingó",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Miguel",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "faltas": 1,
-   "falta_en": "2026-12-01T19:03:52-03:00"
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-01T15|2026-12-02T02": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-01T15:00:00-03:00",
-   "hasta": "2026-12-02T02:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "faltas": 1,
-   "falta_en": "2026-12-01T19:03:52-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T08": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -222,13 +154,12 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "01/12/2026, 19:05 h",
+  "fecha": "01/12/2026, 19:17 h",
   "detalle": [
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 21 a 09 h: 9 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Goya, de 21 a 03 h: 3 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 03 h: 3 dispositivos",
-   "🏘️ Pirayui: atención a la tormenta, de 21 a 09 h: 1 dispositivos",
-   "🏘️ Sur: Agua en la calle, de 21 a 09 h: 1 dispositivos"
+   "✅ Se levantó: alerta naranja por tormentas: 3 dispositivos",
+   "✅ Se levantó: alerta amarilla por tormentas: 3 dispositivos",
+   "✅ Se levantó: aviso a muy corto plazo por tormentas: 10 dispositivos",
+   "suscripciones vencidas borradas: 1"
   ]
  },
  "pron": {
