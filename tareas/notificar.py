@@ -89,7 +89,9 @@ def ev_alertas():
         if rango and len(rango) == 2:
             cuerpo += ' Lluvia posible: %s a %s mm.' % tuple(rango)
         clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], (a.get('hasta_iso') or '')[:13])
-        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo,
+        if nivel == 'roja' and not corto:
+            titulo = '🚨 Alerta roja por ' + (a.get('fenomeno') or 'tormentas')
+        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja' and not corto,
                     'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
                     'meta': {'nivel': nivel, 'fen': a.get('fenomeno') or 'tormentas', 'corto': corto, 'desde': a.get('desde_iso'),
                              'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo}})
@@ -146,8 +148,9 @@ def ev_cambios(estado, actuales):
             else:
                 sube = NIVEL_N.get(m['nivel'], 0) > NIVEL_N.get(p.get('nivel'), 0)
                 silenciar.add(k)
-                eventos.append({'clave': 'cambio|' + k, 'tipo': 'alertas', 'deps': sorted(set(m['deps']) | set(p.get('deps') or [])),
-                                'titulo': '%s La alerta por %s %s de %s a %s' % ('⬆️' if sube else '⬇️', m['fen'], 'subió' if sube else 'bajó', p.get('nivel'), m['nivel']),
+                grave = sube and m['nivel'] in ('naranja', 'roja')
+                eventos.append({'clave': 'cambio|' + k, 'tipo': 'alertas', 'deps': sorted(set(m['deps']) | set(p.get('deps') or [])), 'grave': grave,
+                                'titulo': '%s La alerta por %s %s de %s a %s' % ('🚨' if grave else ('⬆️' if sube else '⬇️'), m['fen'], 'subió' if sube else 'bajó', p.get('nivel'), m['nivel']),
                                 'cuerpo': e['cuerpo'], 'url': SITIO + '#capAle', 'tag': 'smn-' + (m['desde'] or '')[:10], 'urgente': True, 'ttl': 6 * 3600})
             break
     nuevo_vig = {}
@@ -237,6 +240,14 @@ def ev_lluvia():
             continue
         loc = re.sub(r'\s*\(.*\)$', '', e.get('localidad') or '').strip()
         bloque = AHORA.hour // 6
+        h0 = num(v[ult - 1]) if ult >= 1 else None
+        if h1 >= 20 and h0 is not None and h0 >= 20:
+            # lluvia intensa sostenida: dos horas seguidas con 20 mm o más
+            out.append({'clave': 'll-sost|%s|%s|%d' % (loc, dia, bloque), 'tipo': 'lluvia', 'deps': [deps.get(loc, '')], 'grave': True,
+                        'titulo': '🚨 Lluvia intensa sostenida en %s: posible anegamiento' % loc,
+                        'cuerpo': 'Dos horas seguidas con más de 20 mm: %s mm y %s mm (estación %s, SNIH). Evite circular por calles anegadas. Emergencias: 103.'
+                                  % (fmt(h0).replace(',00', ''), fmt(h1).replace(',00', ''), e.get('estacion') or ''),
+                        'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
         out.append({'clave': 'll|%s|%s|%d' % (loc, dia, bloque), 'tipo': 'lluvia', 'deps': [deps.get(loc, '')],
                     'titulo': '🌧️ Lluvia intensa en %s' % loc,
                     'cuerpo': '%s mm en la hora de las %s h y %s mm en las últimas tres horas, según la estación %s (SNIH).'
@@ -368,9 +379,9 @@ def main():
                 otros = [ev for ev in mios if ev['tipo'] != 'alertas']
                 if len(al) > 1:
                     al.sort(key=lambda e: min([ORDEN[n] for n in ORDEN if n in e['titulo']] or [3]))
-                    otros.insert(0, {'titulo': '⚠️ %d alertas del SMN para su zona' % len(al),
+                    otros.insert(0, {'titulo': ('🚨' if any(e.get('grave') for e in al) else '⚠️') + ' %d alertas del SMN para su zona' % len(al),
                                      'cuerpo': ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in al)[:400],
-                                     'url': SITIO + '#capAle', 'tag': 'smn-grupo', 'urgente': True, 'ttl': 6 * 3600, 'grupo': al})
+                                     'url': SITIO + '#capAle', 'tag': 'smn-grupo', 'urgente': True, 'ttl': 6 * 3600, 'grupo': al, 'grave': any(e.get('grave') for e in al)})
                 else:
                     otros = al + otros
                 return otros
@@ -397,7 +408,7 @@ def main():
             estado['conocidas'] = sorted(conocidas)
             for s in subs:
                 for ev in paquetes(s):
-                    datos = json.dumps({'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag']}, ensure_ascii=False)
+                    datos = json.dumps({'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave'))}, ensure_ascii=False)
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,
                                 vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'},
