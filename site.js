@@ -297,7 +297,7 @@
             var barrio=dep==='Capital'?(selB.value||''):'';
             return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma()}).then(function(){
               lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,t:Date.now()});lsS('tc-push-preg',Date.now());
-              try{x[0].showNotification('🔔 Alertas activadas',{body:'Te avisaremos acá sobre '+(dep==='todos'?'toda la provincia de Corrientes':'el departamento '+dep)+'.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-alta'});}catch(e){}
+              alertasAlActivar(x[0],dep);
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
               suscripto=true;pintarEstado(true);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
             });
@@ -339,6 +339,24 @@
     var qs=new URLSearchParams(location.search);
     if(qs.has('avisos')){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}setTimeout(function(){abrirAvisos(true);},900);}
     /* franja fija arriba: estado de las alertas en este dispositivo */
+    /* al activar: muestra enseguida las alertas del SMN vigentes o previstas para la zona elegida (el ciclo de GitHub manda la misma bienvenida y la reemplaza sin repetir el sonido) */
+    function alertasAlActivar(reg,dep){
+      var zona=dep==='todos'?'toda la provincia de Corrientes':'el departamento '+dep;
+      var basico=function(){try{reg.showNotification('🔔 Alertas activadas',{body:'Te avisaremos acá sobre '+zona+'. Por ahora no hay alertas del SMN vigentes ni previstas para tu zona.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-alta'});}catch(e){}};
+      fetch('/data/fuentes/smn_alertas_local.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){
+        var ahora=Date.now(),N={roja:0,rojo:0,naranja:1,amarilla:2,amarillo:2};
+        var A=(j.alertas||[]).filter(function(a){var h=Date.parse(a.hasta_iso||'');return (!h||h>ahora)&&(dep==='todos'||(a.departamentos||[]).some(function(x){return nrm(x)===nrm(dep);}));});
+        if(!A.length)return basico();
+        A.sort(function(a,b){return (Date.parse(a.desde_iso)||0)-(Date.parse(b.desde_iso)||0);});
+        var hm=function(iso){var d=new Date(iso);return isNaN(d)?'':('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' h';};
+        var dia=function(iso){var d=new Date(iso),h=new Date();if(isNaN(d))return '';var k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);return k===0?'hoy':k===1?'mañana':d.getDate()+'/'+(d.getMonth()+1);};
+        var cuerpo=A.slice(0,4).map(function(a){var niv=String(a.nivel||'').replace(/o$/,'a'),tx=a.texto||'',m=/(\d{2,3})\s*km\/h/i.exec(tx),mm=a.rango_mm&&a.rango_mm.length?a.rango_mm.join(' a ')+' mm':'';
+          return (N[a.nivel]<=1?'🟠':'🟡').replace('🟠',niv==='roja'?'🔴':'🟠')+' Alerta '+niv+' por '+(a.fenomeno||'tormentas')+', '+dia(a.desde_iso)+' de '+hm(a.desde_iso)+' a '+hm(a.hasta_iso)+(dia(a.hasta_iso)!==dia(a.desde_iso)?' de '+dia(a.hasta_iso):'')+(m?', ráfagas de hasta '+m[1]+' km/h':'')+(mm?', '+mm:'')+(/granizo/i.test(tx)?', posible granizo':'')+'.';}).join('\n');
+        var grave=A.some(function(a){return N[a.nivel]<=1;});
+        var d={titulo:'⚠️ Alertas del SMN para tu zona ('+A.length+')',cuerpo:cuerpo,url:'/#capAle',tag:'smn-bienvenida',grave:grave};
+        if(reg.active)reg.active.postMessage({tipo:'aviso',d:d});else reg.showNotification(d.titulo,{body:cuerpo,icon:'/icons/icon-192.png',tag:d.tag});
+      }).catch(basico);
+    }
     function pintarEstado(activa){
       var e=document.getElementById('tc-aler-est');
       if(!e){e=document.createElement('div');e.id='tc-aler-est';var ref=document.getElementById('tc-inst')||document.getElementById('tc-nav');if(!ref)return;ref.parentNode.insertBefore(e,ref.nextSibling);

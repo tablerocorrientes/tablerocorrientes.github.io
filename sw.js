@@ -1,5 +1,5 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v142';
+var VERSION='tc-v143';
 var BASE=['/','/barrio/','/provincia/','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
@@ -21,16 +21,22 @@ self.addEventListener('fetch',function(e){
    Cada aviso recibido se guarda en este dispositivo (últimos 30) para mostrarlo en el panel "Sus avisos". */
 function guardarAviso(d){
   return caches.open('tc-avisos').then(function(c){return c.match('/avisos.json').then(function(r){return r?r.json():[];}).catch(function(){return [];}).then(function(l){
+    if(d.tag==='smn-bienvenida')l=l.filter(function(x){return !(x.tag==='smn-bienvenida'&&Date.now()-x.t<6*36e5);});
     l.unshift({t:Date.now(),titulo:d.titulo||'',cuerpo:d.cuerpo||'',url:d.url||'/',tag:d.tag||''});l=l.slice(0,30);
     return c.put('/avisos.json',new Response(JSON.stringify(l),{headers:{'Content-Type':'application/json'}}));});});
 }
+function mostrar(d){
+  var t=d.titulo||'Tablero Ciudadano de Corrientes';
+  return Promise.all([
+    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:d.grave?[600,200,600,200,600,200,1200]:[200,100,200],requireInteraction:!!d.grave,silent:false}),
+    guardarAviso(d).catch(function(){})]);
+}
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{};}catch(x){d={cuerpo:e.data?e.data.text():''};}
-  var t=d.titulo||'Tablero Ciudadano de Corrientes';
-  e.waitUntil(Promise.all([
-    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:!!d.tag||!!d.grave,data:{url:d.url||'/'},vibrate:d.grave?[600,200,600,200,600,200,1200]:[200,100,200],requireInteraction:!!d.grave,silent:false}),
-    guardarAviso(d).catch(function(){})]));
+  e.waitUntil(mostrar(d));
 });
+/* aviso generado por el propio tablero (por ejemplo, las alertas vigentes al activar las notificaciones) */
+self.addEventListener('message',function(e){var m=e.data||{};if(m.tipo==='aviso'&&m.d)e.waitUntil(mostrar(m.d));});
 /* al tocar un aviso: se abre (o se recarga, si ya estaba abierto) el tablero con el panel "Sus avisos" */
 self.addEventListener('notificationclick',function(e){
   e.notification.close();

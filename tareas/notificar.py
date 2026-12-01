@@ -630,7 +630,7 @@ def main():
                 cuerpo = ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in mias)[:400]
                 try:
                     webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
-                            json.dumps({'titulo': '⚠️ Alertas vigentes para su zona (%d)' % len(mias), 'cuerpo': cuerpo, 'url': SITIO + '#capAle', 'tag': 'smn-bienvenida'}, ensure_ascii=False),
+                            json.dumps({'titulo': '⚠️ Alertas del SMN para tu zona (%d)' % len(mias), 'cuerpo': cuerpo, 'url': SITIO + '#capAle', 'tag': 'smn-bienvenida', 'renotificar': False}, ensure_ascii=False),
                             vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=6 * 3600, headers={'Urgency': 'high'}, timeout=20)
                     cuenta['bienvenida con alertas vigentes'] = cuenta.get('bienvenida con alertas vigentes', 0) + 1
                 except Exception as e:
