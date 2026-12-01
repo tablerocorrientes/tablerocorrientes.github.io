@@ -225,7 +225,7 @@
         var pr=lsG('tc-push')||{deptos:'todos',tipos:'alertas,rio,lluvia,aneg'};
         cuerpo='<label for="tc-p-dep">Zona de los avisos</label><select id="tc-p-dep"><option value="todos">Toda la provincia</option>'+DEPTOS.map(function(d){return '<option value="'+d+'"'+(pr.deptos===d?' selected':'')+'>Departamento '+d+(d==='Capital'?' (Corrientes Capital)':'')+'</option>';}).join('')+'</select>'+
           '<fieldset><legend>Qué quiere recibir</legend>'+TIPOS_P.map(function(t){return '<label class="ck"><input type="checkbox" value="'+t[0]+'"'+(pr.tipos.indexOf(t[0])>=0?' checked':'')+'> '+t[1]+'</label>';}).join('')+'</fieldset>'+
-          '<button type="button" class="pri" id="tc-p-si">Activar alertas</button><button type="button" class="sec2" id="tc-p-baja" hidden>Desactivar alertas</button>';
+          '<button type="button" class="pri" id="tc-p-si">Activar alertas</button><button type="button" class="sec2" id="tc-p-prueba" hidden>📳 Probar una notificación en este celular</button><button type="button" class="sec2" id="tc-p-baja" hidden>Desactivar alertas</button>';
       }
       m.innerHTML='<div class="cx">'+cab+cuerpo+'<p class="msg" id="tc-p-msg" role="status"></p><p class="ley">Es una iniciativa ciudadana independiente, no un canal oficial. Ante una emergencia, siga los avisos de Defensa Civil (103) y del SMN.</p>'+pie+'</div>';
       document.body.appendChild(m);
@@ -234,7 +234,9 @@
       var ins=document.getElementById('tc-p-inst');if(ins)ins.onclick=function(){cerrarP();aviso(true);};
       var si=document.getElementById('tc-p-si');if(!si)return;
       var msg=document.getElementById('tc-p-msg'),baja=document.getElementById('tc-p-baja');
-      suscActual().then(function(x){if(x[1]){si.textContent='Guardar cambios';baja.hidden=false;msg.textContent='✅ Las alertas están activadas en este dispositivo.';}}).catch(function(){});
+      var pru=document.getElementById('tc-p-prueba');
+      suscActual().then(function(x){if(x[1]){si.textContent='Guardar cambios';baja.hidden=false;pru.hidden=false;msg.textContent='✅ Las alertas están activadas en este dispositivo.';}}).catch(function(){});
+      pru.onclick=function(){suscActual().then(function(x){return x[0].showNotification('📳 Prueba del Tablero Ciudadano',{body:'Si ve este aviso, las notificaciones se muestran bien en este dispositivo.',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'tc-prueba',vibrate:[200,100,200]});}).then(function(){msg.innerHTML='Se envió la prueba. Si no apareció arriba de la pantalla, revise los permisos de notificaciones del celular para <b>Chrome</b> y para <b>Tablero Ctes</b>.';}).catch(function(){msg.textContent='El celular no permitió mostrar la notificación: revise los permisos de notificaciones.';});};
       si.onclick=function(){
         var dep=document.getElementById('tc-p-dep').value,tipos=[].map.call(m.querySelectorAll('fieldset input:checked'),function(i){return i.value;}).join(',');
         if(!tipos){msg.textContent='Elija al menos un tipo de aviso.';return;}
