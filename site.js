@@ -485,6 +485,9 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     [].forEach.call(document.querySelectorAll('#kpiG svg'),function(sv){window.tcAmpliable(sv,'Evolución');});}
   /* 5. Arranque */
   function iniciar(){
+    /* al abrir o recargar el tablero se empieza siempre desde arriba (salvo enlaces a una sección) */
+    try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+    if(!location.hash){window.scrollTo(0,0);window.addEventListener('load',function(){window.scrollTo(0,0);});}
     estilo();menu();
     guiaInicial();resumir();setTimeout(ampliarTodo,1500);setTimeout(ampliarTodo,4000);resetVis();setTimeout(resumir,1500);setTimeout(resumir,4000);window.addEventListener('hashchange',function(){if(location.hash==='#instalar')aviso(true);});var ib=document.getElementById('tc-inst-btn');if(ib){ib.hidden=false;ib.onclick=function(){aviso(true);};}
     if(esIOS||inApp)aviso(false);
