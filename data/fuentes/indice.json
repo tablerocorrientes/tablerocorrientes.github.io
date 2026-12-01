@@ -1,6 +1,6 @@
 {
- "consultado": "01/12/2026, 11:59 h",
- "consultado_iso": "2026-12-01T11:59-03:00",
+ "consultado": "01/12/2026, 12:27 h",
+ "consultado_iso": "2026-12-01T12:27-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -23,15 +23,16 @@
     "https://coe.corrientes.gob.ar/a/2026-0169-CP",
     "https://coe.corrientes.gob.ar/a/2026-0168-CP",
     "https://coe.corrientes.gob.ar/a/2026-0167-CP",
+    "https://coe.corrientes.gob.ar/a/2026-0096-AT",
     "https://coe.corrientes.gob.ar/a/2026-0095-AT",
     "https://coe.corrientes.gob.ar/a/2026-0093-AT",
     "https://coe.corrientes.gob.ar/a/2026-0092-AT",
     "https://coe.corrientes.gob.ar/a/2026-0091-AT",
     "https://coe.corrientes.gob.ar/a/2026-0090-AT",
-    "https://coe.corrientes.gob.ar/a/2026-0031-NT"
+    "https://coe.corrientes.gob.ar/a/2026-0032-NT"
    ],
    "estado": 200,
-   "caracteres": 4123,
+   "caracteres": 4497,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -43,7 +44,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11281,
+   "caracteres": 11322,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -54,7 +55,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8224,
+   "caracteres": 8196,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -133,6 +134,26 @@
    "archivo": "data/fuentes/coe_a_2026_0169_CP.txt"
   }
  },
+ "pedidas": {
+  "https://www.star.nesdis.noaa.gov/smcd/emb/ff/digGlobalData.php": {
+   "url": "https://www.star.nesdis.noaa.gov/smcd/emb/ff/digGlobalData.php",
+   "estado": 200,
+   "caracteres": 3833,
+   "archivo": "data/fuentes/web/star_nesdis_noaa_gov_smcd_emb_ff_digGlobalData_php.txt"
+  },
+  "https://www.star.nesdis.noaa.gov/pub/smcd/emb/f_f/hydroest/world/world/": {
+   "url": "https://www.star.nesdis.noaa.gov/pub/smcd/emb/f_f/hydroest/world/world/",
+   "estado": 200,
+   "caracteres": 31544,
+   "archivo": "data/fuentes/web/star_nesdis_noaa_gov_pub_smcd_emb_f_f_hydroest_world_world.txt"
+  },
+  "https://www.star.nesdis.noaa.gov/smcd/emb/ff/CONUS.php": {
+   "url": "https://www.star.nesdis.noaa.gov/smcd/emb/ff/CONUS.php",
+   "estado": 200,
+   "caracteres": 3833,
+   "archivo": "data/fuentes/web/star_nesdis_noaa_gov_smcd_emb_ff_CONUS_php.txt"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -165,28 +186,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.corrienteshoy.com/info-general/las-costas-itatenias-en-corrientes-nuevamente-comprometidas-por-la-creciente-del-rio-parana.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/las-costas-itatenias-en-corrientes-nuevamente-comprometidas-por-la-creciente-del-rio-parana.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 429: Too Many Requests"
-  },
-  "https://www.corrienteshoy.com/info-general/yacyreta-anticipa-descenso-de-los-rios-pero-intensas-lluvias-para-los-proximos-dias.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/yacyreta-anticipa-descenso-de-los-rios-pero-intensas-lluvias-para-los-proximos-dias.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://laredcorrientes.com/noticia/02007_crece-nuevamente-el-ro-paran-y-defensa-civil-mantiene-el-monitoreo-en-toda-la-provincia-de-corrientes.htm": {
-   "url": "https://laredcorrientes.com/noticia/02007_crece-nuevamente-el-ro-paran-y-defensa-civil-mantiene-el-monitoreo-en-toda-la-provincia-de-corrientes.htm",
-   "estado": 200,
-   "caracteres": 7543,
-   "archivo": "data/fuentes/web/laredcorrientes_com_noticia_02007_crece_nuevamente_el_ro_paran_y_defensa_civil_mantiene_el.txt"
-  }
- },
- "pedidas_consultado": "01/12/2026, 08:58 h"
+ "pedidas_consultado": "01/12/2026, 12:27 h"
 }
