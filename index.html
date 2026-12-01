@@ -366,6 +366,7 @@ else{$('k2').textContent='Sin dato';$('sL').textContent='Sin registros cargados.
 var rank=est.filter(function(s){return !/^Corrientes Capital \(/.test(s.localidad);}).slice().sort(function(a,b){return tot(b)-tot(a);}).slice(0,8);
 if(rank.length){$('k3').textContent=nf(tot(rank[0]),1)+' mm';$('k3t').textContent='mayor lluvia medida en 24 h: '+rank[0].localidad;
   var mx=Math.max(5,tot(rank[0])),h='';rank.forEach(function(s){var v=tot(s);h+='<div class="row" style="grid-template-columns:110px 1fr 54px"><div class="nm">'+esc(s.localidad)+'</div><svg viewBox="0 0 200 14"><rect x="0" y="3" width="200" height="8" rx="4" fill="var(--track)"/><rect x="0" y="3" width="'+Math.max(v>0?3:0,v/mx*200).toFixed(1)+'" height="8" rx="4" fill="var(--med)"/></svg><div class="val">'+nf(v,1)+' <small style="display:inline;color:var(--soft)">mm</small></div></div>';});
+  var sd=est.filter(function(s){return s.total==null;});if(sd.length)h+='<p class="s" style="margin-top:8px">⚠️ <b>'+sd.length+' estaciones no informan</b> desde hace más de 24 horas, por eso no figuran en el ranking (no significa que no haya llovido): '+sd.map(function(s){return esc(s.localidad);}).filter(function(x,i,a){return a.indexOf(x)===i;}).join(', ')+'.</p>';
   $('lprov').innerHTML=h;}
 else{$('k3').textContent='Sin dato';$('lprov').innerHTML='<p class="s">Sin registros cargados.</p>';}
 
@@ -1082,15 +1083,25 @@ else{$('pron').innerHTML='<p class="s">Sin pronóstico cargado.</p>';}
 (function(){var sel=$('lSel');if(!sel||!est.length)return;var svg=$('lcap'),o0=svg.innerHTML,s0=$('sL').innerHTML,cols=(L&&L.columnas)||[];
   var otras=est.filter(function(s){return !/^Corrientes Capital/.test(s.localidad);}).slice().sort(function(a,b){return String(a.localidad).localeCompare(b.localidad,'es');});
   var nom=function(s){var n=String(s.localidad);return otras.filter(function(x){return x.localidad===s.localidad;}).length>1&&s.estacion?n+' ('+s.estacion+')':n;};
-  sel.innerHTML='<option value="-1">Corrientes Capital</option>'+otras.map(function(s,i){return '<option value="'+i+'">'+esc(nom(s))+' · '+nf(tot(s),1)+' mm</option>';}).join('');
+  /* lluvia observada (autor, vecinos o prensa) para las localidades cuya estación no informa */
+  var OBS=[],hoyK=(function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})();
+  var obsDe=function(l){return OBS.filter(function(o){return o.localidad===l&&String(o.hasta||o.desde||'').slice(0,10)===hoyK&&o.mm_total!=null;});};
+  var hm=function(x){var d=new Date(x);return isNaN(d)?'':('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);};
+  var etq=function(s){var ob=obsDe(s.localidad),mo=ob.reduce(function(a,o){return Math.max(a,+o.mm_total||0);},0);return s.total==null?(mo?nf(mo,0)+' mm (observada, estación sin datos)':'estación sin datos'):nf(tot(s),1)+' mm';};
+  var llenar=function(){var v=sel.value;sel.innerHTML='<option value="-1">Corrientes Capital</option>'+otras.map(function(s,i){return '<option value="'+i+'">'+esc(nom(s))+' · '+etq(s)+'</option>';}).join('');sel.value=v||'-1';};
+  llenar();fetch('/data/observacion_lluvia.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).then(function(j){OBS=j.observaciones||[];llenar();if(+sel.value>=0)sel.onchange();}).catch(function(){});
   sel.onchange=function(){var i=+sel.value;if(i<0){svg.innerHTML=o0;$('sL').innerHTML=s0;$('lTit').textContent='Lluvia en Corrientes Capital, hora por hora';return;}
     var s=otras[i],v=s.valores||[],top=Math.max(10,Math.max.apply(null,v.map(function(x){return x||0;}))),bw=304/(v.length||1),g='';
     g+='<defs><linearGradient id="gm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab4d3"/><stop offset="1" stop-color="#0c3f52"/></linearGradient></defs>';
     v.forEach(function(x,j){var bh=(x||0)/top*86;g+='<rect x="'+(8+j*bw+1).toFixed(1)+'" y="'+(96-bh).toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+Math.max(x?2:0,bh).toFixed(1)+'" rx="2.5" fill="'+(x==null?'var(--track)':'url(#gm2)')+'"/>'+(x>=0.5?'<text x="'+(8+j*bw+bw/2).toFixed(1)+'" y="'+(92-bh).toFixed(1)+'" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--ink)" font-family="Archivo,sans-serif">'+nf(x,1)+'</text>':'');
       if(j%4===0)g+='<text x="'+(8+j*bw+bw/2).toFixed(1)+'" y="112" text-anchor="middle" font-size="8.5" fill="var(--soft)" font-family="Archivo,sans-serif">'+esc(String(cols[j]||'').replace(/^\d+\/\d+ /,''))+'</text>';});
+    var ob=obsDe(s.localidad),sinD=s.total==null;
+    if(sinD)g+='<text x="160" y="'+(ob.length?40:55)+'" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink2)" font-family="Archivo,sans-serif">La estación no informa desde hace más de 24 horas</text>';
+    if(sinD&&ob.length)g+='<text x="160" y="62" text-anchor="middle" font-size="12" font-weight="900" fill="var(--med,#2a7da0)" font-family="Archivo,sans-serif">Lluvia observada hoy: '+nf(Math.max.apply(null,ob.map(function(o){return +o.mm_total||0;})),0)+' mm</text>';
     g+='<line x1="8" y1="96.5" x2="312" y2="96.5" stroke="var(--ink2)"/>';svg.innerHTML=g;
     $('lTit').textContent='Lluvia en '+nom(s)+', hora por hora';
-    $('sL').innerHTML='<b style="font-size:1.05rem;color:var(--ink)">'+nf(tot(s),1)+' mm</b> caídos en 24 horas. Milímetros por hora, estación '+esc(s.estacion||'')+' (SNIH).';};
+    var obT=ob.map(function(o){return '<span style="display:block;margin-top:6px;padding:7px 10px;border-radius:10px;background:rgba(42,125,160,.12);color:var(--ink)">🌧️ <b>Lluvia observada: '+nf(+o.mm_total,0)+' mm</b>'+(o.desde&&o.hasta?' entre las '+hm(o.desde)+' y las '+hm(o.hasta)+' h':'')+(o.intensidad?', '+esc(o.intensidad):'')+'. <small>Fuente: '+esc(o.fuente||'')+(o.enlace?' <a href="'+esc(o.enlace)+'" target="_blank" rel="noopener">ver nota</a>':'')+'</small></span>';}).join('');
+    $('sL').innerHTML=(sinD?'<b style="font-size:1.05rem;color:var(--ink)">Sin datos de la estación</b>: '+esc(s.estacion||'')+' (SNIH) no informa desde hace más de 24 horas, por eso no se muestran barras. Esto no significa que no haya llovido.':'<b style="font-size:1.05rem;color:var(--ink)">'+nf(tot(s),1)+' mm</b> caídos en 24 horas. Milímetros por hora, estación '+esc(s.estacion||'')+' (SNIH).')+obT+(sinD&&!ob.length?'<span style="display:block;margin-top:6px">📣 ¿Llovió o se anegó tu calle? <a class="tc-go-rep" href="#tc-rep">Registralo acá</a>.</span>':'');};
 })();
 /* tablero de situación para el ciudadano */
 (function(){var box=$('sitG');if(!box)return;var N=null,EX=null;try{N=JSON.parse(document.getElementById('nino-data').textContent);}catch(e){}
