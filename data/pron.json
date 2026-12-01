@@ -1,10 +1,10 @@
 {
- "actualizado": "30/11/2026, 18:56 h",
+ "actualizado": "30/11/2026, 21:10 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "30/11/2026, 18:12 h",
-  "fuente": "SMN (canal oficial de alertas, lectura de las 17:23 h) y COE de Corrientes (lectura de las 18:09 h)"
+  "fecha": "30/11/2026, 21:10 h",
+  "fuente": "SMN (canal oficial de alertas, lectura de las 20:54 h) y COE de Corrientes (lectura de las 20:55 h)"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -14,6 +14,27 @@
  },
  "met_revision": "aae6c54b1ab7086a927cf2e4bb8e34a53a584e781ba42ff90ab9d653046ddc38",
  "smn": [
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "Alerta amarillo por tormentas",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    20,
+    60
+   ],
+   "zonas": "Concepción - Curuzú Cuatiá - Mercedes - Monte Caseros - San Roque - Sauce",
+   "desde": "01/12/2026, 09:00 h",
+   "hasta": "01/12/2026, 14:59 h",
+   "desde_iso": "2026-12-01T09:00:00-03:00",
+   "hasta_iso": "2026-12-01T14:59:59-03:00",
+   "emision": "30/11/2026, 20:50 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 20:54 h"
+  },
   {
    "id_oficial": null,
    "tipo": "alerta",
@@ -29,11 +50,11 @@
    "hasta": "01/12/2026, 14:59 h",
    "desde_iso": "2026-12-01T09:00:00-03:00",
    "hasta_iso": "2026-12-01T14:59:59-03:00",
-   "emision": "30/11/2026, 09:28 h",
+   "emision": "30/11/2026, 20:50 h",
    "incluye_corrientes": true,
    "incluye_capital": false,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 11:39 h"
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 20:54 h"
   },
   {
    "id_oficial": null,
@@ -45,16 +66,58 @@
     20,
     60
    ],
-   "zonas": "Bella Vista - Berón de Astrada - Capital - Concepción - Curuzú Cuatiá - Empedrado - Esquina - General Alvear - General Paz - Goya - Itatí - Ituzaingó - Lavalle - Mburucuyá - Mercedes - Monte Caseros - Paso de los Libres - Saladas - San Cosme - San Luis del Palmar - San Martín - San Miguel - San Roque - Santo Tomé - Sauce",
+   "zonas": "Bella Vista - Esquina - Goya - Lavalle",
    "desde": "01/12/2026, 15:00 h",
    "hasta": "01/12/2026, 20:59 h",
    "desde_iso": "2026-12-01T15:00:00-03:00",
    "hasta_iso": "2026-12-01T20:59:59-03:00",
-   "emision": "30/11/2026, 09:28 h",
+   "emision": "30/11/2026, 20:50 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 20:54 h"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "Alerta naranja por tormentas",
+   "nivel": "naranja",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    70,
+    90
+   ],
+   "zonas": "Berón de Astrada - Capital - Concepción - Curuzú Cuatiá - Empedrado - General Alvear - General Paz - Itatí - Ituzaingó - Mburucuyá - Mercedes - Monte Caseros - Paso de los Libres - Saladas - San Cosme - San Luis del Palmar - San Martín - San Miguel - San Roque - Santo Tomé - Sauce",
+   "desde": "01/12/2026, 15:00 h",
+   "hasta": "01/12/2026, 20:59 h",
+   "desde_iso": "2026-12-01T15:00:00-03:00",
+   "hasta_iso": "2026-12-01T20:59:59-03:00",
+   "emision": "30/11/2026, 20:50 h",
    "incluye_corrientes": true,
    "incluye_capital": true,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 11:39 h"
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 20:54 h"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "Alerta amarillo por tormentas",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    20,
+    60
+   ],
+   "zonas": "Berón de Astrada - Capital - Empedrado - General Paz - Itatí - Ituzaingó - Mburucuyá - Saladas - San Cosme - San Luis del Palmar - San Miguel",
+   "desde": "01/12/2026, 21:00 h",
+   "hasta": "02/12/2026, 08:59 h",
+   "desde_iso": "2026-12-01T21:00:00-03:00",
+   "hasta_iso": "2026-12-02T08:59:59-03:00",
+   "emision": "30/11/2026, 20:50 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), lectura del 30/11/2026, 20:54 h"
   }
  ],
  "ciudades": {
@@ -64,10 +127,10 @@
     "horas": 0
    },
    "manana": {
-    "mm": 38.5,
+    "mm": 45.6,
     "horas": 20
    },
-   "smn": "Alertas vigentes para la Capital el 24/11 según el SMN (lectura de las 11:53 h): alerta naranja por tormentas hasta las 14:59 h (70 a 100 mm posibles) y alerta amarilla por tormentas de 15:00 a 20:59 h. Las alertas rojas del COE de la mañana ya vencieron. Parte del SMN difundido por La Nación (23/11, 21:09 h): tormentas fuertes por la mañana y la tarde (70 %).",
+   "smn": "Alerta naranja del SMN por tormentas para la Capital el 01/12 de 15:00 a 20:59 h, con 70 a 90 mm posibles (emitida el 30/11, 20:50 h), y amarilla desde las 21:00 h. Parte del SMN difundido por La Nación (30/11, 19:44 h): tormentas fuertes por la tarde y la noche (100 %).",
    "modelos": {
     "hoy": [
      [
@@ -98,8 +161,8 @@
      ]
     ]
    },
-   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 38,5 mm, promedio de modelos (Open-Meteo, 30/11/2026, 18:56 h)",
+   "criterio": "El SMN prevé tormentas fuertes con 70 % o más: se usa el modelo más alto (GFS (NOAA), 45,6 mm). El rango de la alerta (70 a 90 mm) se guarda aparte como escenario severo. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 45,6 mm, modelo más alto (GFS (NOAA), Open-Meteo y parte del SMN, 30/11/2026, 21:10 h)",
    "act": "30/11, 18:56 h"
   },
   "Goya": {
@@ -668,8 +731,8 @@
   ]
  },
  "horario_act": "30/11/2026, 18:56 h",
- "consultado": "30/11/2026, 18:12 h",
- "consulta_resultado": "sin cambios",
+ "consultado": "30/11/2026, 21:10 h",
+ "consulta_resultado": "datos nuevos",
  "extendido": {
   "actualizado": "30/11/2026, 18:56 h",
   "aviso": "Pronóstico extendido informativo. No se usa en los cálculos del simulador.",
@@ -1471,5 +1534,5 @@
    }
   }
  },
- "nota_alertas": "Alerta amarilla del SMN por tormentas para el martes 01/12/2026, de 15:00 a 20:59 h, que incluye a la Capital y a 24 departamentos más, con 20 a 60 mm posibles, que pueden ser superados en forma puntual (emitida el 29/11, 21:21 h; el rango subió de 20 a 40 mm a 20 a 60 mm). El COE de Corrientes no tenía alertas vigentes en su lectura de las 06:33 h."
+ "nota_alertas": "Alerta naranja del SMN por tormentas fuertes para el martes 01/12/2026, de 15:00 a 20:59 h, que incluye a la Capital y a 20 departamentos más, con 70 a 90 mm posibles, que pueden ser superados en forma puntual (emitida el 30/11, 20:50 h; subió de amarilla a naranja). Luego rige una alerta amarilla de 21:00 h a las 08:59 h del 02/12, con 20 a 60 mm posibles. El COE de Corrientes publica además una alerta naranja para toda la provincia de 15:00 a 21:00 h (lectura de las 20:55 h)."
 }
