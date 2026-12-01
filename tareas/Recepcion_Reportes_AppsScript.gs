@@ -201,11 +201,15 @@ function ubicarPorTexto_(lugar, desc) {
   var esCap = /capital|corrientes capital/i.test(lugar) || !/,|localidad/i.test(lugar);
   var zona = String(lugar || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
   var ciudad = /capital/i.test(lugar) ? 'Corrientes' : zona;
-  var t = String(desc || '').replace(/\s+/g, ' ');
+  var t = String(desc || '').replace(/\s+/g, ' ')
+    .replace(/\bavda?\.? /gi, 'Avenida ').replace(/\bav\.? /gi, 'Avenida ').replace(/\bgral\.? /gi, 'General ').replace(/\bconstanera\b/gi, 'Costanera');
   var q = [], m;
-  var P = '([A-ZÁÉÍÓÚÑ0-9][\\wÁÉÍÓÚÑáéíóúñ.]*(?: (?:de |del |la |las |los )?[A-ZÁÉÍÓÚÑ0-9][\\wÁÉÍÓÚÑáéíóúñ.]*){0,3})';
-  if ((m = new RegExp(P + ' (?:y|esquina|esq\\.?) ' + P).exec(t))) q.push(m[1] + ' y ' + m[2].split(/\.(\s|$)/)[0]);
-  if ((m = new RegExp(P + ' (?:al|N°|nro\\.?|número) ?(\\d{2,5})').exec(t))) q.push(m[1] + ' ' + m[2]);
+  var W = "[A-Za-zÁÉÍÓÚÑáéíóúñ0-9][\\wÁÉÍÓÚÑáéíóúñ]*";
+  var P = '(' + W + '(?: (?:de |del |la |las |los )?' + W + '){0,3})';
+  var Q = '(?:\\b(?:en|calle|calles|sobre|esquina|entre|frente a|cerca de)\\s)';
+  var limpia = function (x) { return String(x).replace(/^.*\b(?:en|esquina|calle|calles|sobre|entre)\b(?:\s(?:de|la|las|los|el))*\s/i, ''); };
+  if ((m = new RegExp(Q + P + ' (?:y|e|esquina|esq\\.?) ' + P, 'i').exec(t))) q.push(limpia(m[1]) + ' y ' + m[2].split(/\.(\s|$)/)[0]);
+  if ((m = new RegExp(Q + P + ' (?:al|n°|nro\\.?|número) ?(\\d{2,5})', 'i').exec(t))) q.push(limpia(m[1]) + ' ' + m[2]);
   q.push(zona);
   var g = Maps.newGeocoder().setRegion('ar').setLanguage('es');
   for (var i = 0; i < q.length; i++) {
