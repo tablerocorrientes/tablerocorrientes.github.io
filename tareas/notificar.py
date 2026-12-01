@@ -86,8 +86,17 @@ def ev_alertas():
         rango = a.get('rango_mm')
         cuerpo = 'Desde %s hasta %s. %s: %s.' % (dia_txt(a.get('desde_iso')), dia_txt(a.get('hasta_iso')).split(', ')[-1],
                                                 'Departamento' if len(deps) == 1 else 'Departamentos', ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else ''))
+        mr = re.search(r'r[áa]fagas?[^.]{0,20}?(?:de )?hasta (\d{2,3})\s*km', a.get('texto') or '', re.I)
+        extra = []
+        if mr:
+            extra.append('ráfagas de hasta %s km/h' % mr.group(1))
         if rango and len(rango) == 2:
-            cuerpo += ' Lluvia posible: %s a %s mm.' % tuple(rango)
+            extra.append('%s a %s mm de lluvia' % tuple(rango))
+        if re.search(r'granizo', a.get('texto') or '', re.I):
+            extra.append('posible granizo')
+        if extra:
+            cuerpo = cuerpo.replace('Desde ', '', 1)
+            cuerpo = extra[0][0].upper() + extra[0][1:] + (', ' + ', '.join(extra[1:]) if len(extra) > 1 else '') + '. Desde ' + cuerpo
         clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], (a.get('hasta_iso') or '')[:13])
         if nivel == 'roja' and not corto:
             titulo = '🚨 Alerta roja por ' + (a.get('fenomeno') or 'tormentas')
