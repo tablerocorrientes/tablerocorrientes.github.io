@@ -44,6 +44,36 @@ def lista_cuadros():
     return out
 
 
+ARCHIVO = "assets/sat/archivo"
+
+
+def archivar(origen, t):
+    """Con alerta o lluvia, cada cuadro se guarda además en el archivo permanente (un folder por día, hora de Argentina),
+    para poder ver después la evolución de las tormentas de cualquier día con alerta."""
+    import shutil
+    loc = t.astimezone(ART)
+    carp = os.path.join(ARCHIVO, loc.strftime("%Y-%m-%d"))
+    os.makedirs(carp, exist_ok=True)
+    dest = os.path.join(carp, loc.strftime("%H%M") + ".jpg")
+    if not os.path.exists(dest):
+        shutil.copyfile(origen, dest)
+    indice_archivo()
+
+
+def indice_archivo():
+    dias = {}
+    if os.path.isdir(ARCHIVO):
+        for d in sorted(os.listdir(ARCHIVO)):
+            p = os.path.join(ARCHIVO, d)
+            if not os.path.isdir(p) or not re.match(r"\d{4}-\d{2}-\d{2}$", d):
+                continue
+            fr = sorted(f for f in os.listdir(p) if re.match(r"\d{4}\.jpg$", f))
+            if fr:
+                dias[d] = [f[:2] + ":" + f[2:4] for f in fr]
+    json.dump({"aviso": "Archivo de fotos del satélite GOES-19 (NOAA) de los días con alerta o lluvia, una cada 10 minutos, hora de Argentina.",
+               "base": "/" + ARCHIVO, "dias": dias}, open(os.path.join(ARCHIVO, "indice.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
 def cuadros(nombres, actual):
     """Cuadros de las últimas 3 horas para la animación (solo con alerta o lluvia). Borra del sitio los más viejos."""
     from PIL import Image
@@ -63,6 +93,8 @@ def cuadros(nombres, actual):
                 img = Image.open(io.BytesIO(bajar(BASE + clave + "_GOES19-ABI-ssa-13-1800x1080.jpg", 60))).convert("RGB")
                 img.crop((560, 200, 1160, 580)).save(dest, "JPEG", quality=70, optimize=True)
                 nuevos += 1
+                if activo:
+                    archivar(dest, t)
             except Exception as e:
                 print("Satélite: cuadro %s sin respuesta (%s)" % (clave, e))
     borrados = 0
