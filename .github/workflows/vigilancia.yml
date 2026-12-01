@@ -55,6 +55,14 @@ jobs:
               if git diff --cached --quiet; then echo "Ciclo $N ($MODO): sin cambios"; break; fi
               git commit -qm "Ciclo continuo ($MODO): lluvia, satélite, pronóstico, fuentes y ríos, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h"
               git push -q origin HEAD:main && { echo "Ciclo $N ($MODO) publicado"; break; }
+              # si otro proceso publicó mientras tanto: incorporar lo nuevo y volver a publicar, sin rehacer todo el ciclo
+              OK=0
+              for j in 1 2 3 4 5; do
+                if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then OK=1; break; fi
+                git rebase --abort 2>/dev/null || true
+                sleep 8
+              done
+              if [ "$OK" = 1 ]; then echo "Ciclo $N ($MODO) publicado tras incorporar cambios de otros procesos"; break; fi
               sleep 20
             done
             [ $HACER_LL = 1 ] && U_LL=$AHORA; [ $HACER_FU = 1 ] && U_FU=$AHORA; [ $HACER_PR = 1 ] && U_PR=$AHORA; [ $HACER_RI = 1 ] && U_RI=$AHORA
