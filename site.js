@@ -241,7 +241,7 @@
   }
   /* 5. Alertas por notificación (Web Push) */
   var DEPTOS=['Capital','Bella Vista','Berón de Astrada','Concepción','Curuzú Cuatiá','Empedrado','Esquina','General Alvear','General Paz','Goya','Itatí','Ituzaingó','Lavalle','Mburucuyá','Mercedes','Monte Caseros','Paso de los Libres','Saladas','San Cosme','San Luis del Palmar','San Martín','San Miguel','San Roque','Santo Tomé','Sauce'];
-  var TIPOS_P=[['alertas','Alertas y avisos meteorológicos del SMN'],['rio','Río: cotas de alerta y de evacuación'],['lluvia','Lluvia intensa medida por las estaciones'],['aneg','Anegamientos registrados']];
+  var TIPOS_P=[['alertas','Alertas del SMN: tormentas, viento fuerte, ráfagas, granizo y lluvia, con el horario de lo peor'],['rio','Río: cotas de alerta y de evacuación'],['lluvia','Lluvia intensa medida por las estaciones'],['aneg','Anegamientos: riesgo en tu barrio o zona antes de la lluvia, y casos registrados']];
   function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
   function b64u(t){var p='='.repeat((4-t.length%4)%4),r=atob((t+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
   function lsG(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
