@@ -1,6 +1,6 @@
 {
- "consultado": "02/12/2026, 08:54 h",
- "consultado_iso": "2026-12-02T08:54-03:00",
+ "consultado": "02/12/2026, 08:57 h",
+ "consultado_iso": "2026-12-02T08:57-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -129,6 +129,35 @@
    "archivo": "data/fuentes/coe_a_2026_0172_CP.txt"
   }
  },
+ "pedidas": {
+  "https://www.confirmado.com.ar/vernota.asp?id_noticia=35649": {
+   "url": "https://www.confirmado.com.ar/vernota.asp?id_noticia=35649",
+   "estado": 200,
+   "caracteres": 5697,
+   "archivo": "data/fuentes/web/confirmado_com_ar_vernota_asp_id_noticia_35649.txt"
+  },
+  "https://www.elonce.com/sociedad/el-rio-uruguay-supero-los-7-60-metros-en-corrientes.htm": {
+   "url": "https://www.elonce.com/sociedad/el-rio-uruguay-supero-los-7-60-metros-en-corrientes.htm",
+   "estado": 200,
+   "caracteres": 6964,
+   "archivo": "data/fuentes/web/elonce_com_sociedad_el_rio_uruguay_supero_los_7_60_metros_en_corrientes_htm.txt"
+  },
+  "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.republicadecorrientes.com/77030-goya-soporto-una-intensa-lluvia-de-55-milimetros-en-solo-45-minutos": {
+   "url": "https://www.republicadecorrientes.com/77030-goya-soporto-una-intensa-lluvia-de-55-milimetros-en-solo-45-minutos",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.lt7noticias.com/81781-crecida-de-los-rios-en-corrientes-el-uruguay-supero-el-nivel-de-alerta-en-paso-de-los-libres": {
+   "url": "https://www.lt7noticias.com/81781-crecida-de-los-rios-en-corrientes-el-uruguay-supero-el-nivel-de-alerta-en-paso-de-los-libres",
+   "estado": "error",
+   "detalle": "HTTP Error 429: Too Many Requests"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -161,25 +190,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.star.nesdis.noaa.gov/smcd/emb/ff/digGlobalData.php": {
-   "url": "https://www.star.nesdis.noaa.gov/smcd/emb/ff/digGlobalData.php",
-   "estado": 200,
-   "caracteres": 3833,
-   "archivo": "data/fuentes/web/star_nesdis_noaa_gov_smcd_emb_ff_digGlobalData_php.txt"
-  },
-  "https://www.star.nesdis.noaa.gov/pub/smcd/emb/f_f/hydroest/world/world/": {
-   "url": "https://www.star.nesdis.noaa.gov/pub/smcd/emb/f_f/hydroest/world/world/",
-   "estado": 200,
-   "caracteres": 31544,
-   "archivo": "data/fuentes/web/star_nesdis_noaa_gov_pub_smcd_emb_f_f_hydroest_world_world.txt"
-  },
-  "https://www.star.nesdis.noaa.gov/smcd/emb/ff/CONUS.php": {
-   "url": "https://www.star.nesdis.noaa.gov/smcd/emb/ff/CONUS.php",
-   "estado": 200,
-   "caracteres": 3833,
-   "archivo": "data/fuentes/web/star_nesdis_noaa_gov_smcd_emb_ff_CONUS_php.txt"
-  }
- },
- "pedidas_consultado": "01/12/2026, 12:27 h"
+ "pedidas_consultado": "02/12/2026, 08:57 h"
 }
