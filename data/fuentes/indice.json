@@ -1,6 +1,6 @@
 {
- "consultado": "02/12/2026, 08:57 h",
- "consultado_iso": "2026-12-02T08:57-03:00",
+ "consultado": "02/12/2026, 10:21 h",
+ "consultado_iso": "2026-12-02T10:21-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -39,7 +39,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11275,
+   "caracteres": 11278,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -50,7 +50,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8199,
+   "caracteres": 8187,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -129,35 +129,6 @@
    "archivo": "data/fuentes/coe_a_2026_0172_CP.txt"
   }
  },
- "pedidas": {
-  "https://www.confirmado.com.ar/vernota.asp?id_noticia=35649": {
-   "url": "https://www.confirmado.com.ar/vernota.asp?id_noticia=35649",
-   "estado": 200,
-   "caracteres": 5697,
-   "archivo": "data/fuentes/web/confirmado_com_ar_vernota_asp_id_noticia_35649.txt"
-  },
-  "https://www.elonce.com/sociedad/el-rio-uruguay-supero-los-7-60-metros-en-corrientes.htm": {
-   "url": "https://www.elonce.com/sociedad/el-rio-uruguay-supero-los-7-60-metros-en-corrientes.htm",
-   "estado": 200,
-   "caracteres": 6964,
-   "archivo": "data/fuentes/web/elonce_com_sociedad_el_rio_uruguay_supero_los_7_60_metros_en_corrientes_htm.txt"
-  },
-  "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.republicadecorrientes.com/77030-goya-soporto-una-intensa-lluvia-de-55-milimetros-en-solo-45-minutos": {
-   "url": "https://www.republicadecorrientes.com/77030-goya-soporto-una-intensa-lluvia-de-55-milimetros-en-solo-45-minutos",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.lt7noticias.com/81781-crecida-de-los-rios-en-corrientes-el-uruguay-supero-el-nivel-de-alerta-en-paso-de-los-libres": {
-   "url": "https://www.lt7noticias.com/81781-crecida-de-los-rios-en-corrientes-el-uruguay-supero-el-nivel-de-alerta-en-paso-de-los-libres",
-   "estado": "error",
-   "detalle": "HTTP Error 429: Too Many Requests"
-  }
- },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -188,6 +159,35 @@
    "estado": 200,
    "notas": 6,
    "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
+ "pedidas": {
+  "https://www.confirmado.com.ar/vernota.asp?id_noticia=35649": {
+   "url": "https://www.confirmado.com.ar/vernota.asp?id_noticia=35649",
+   "estado": 200,
+   "caracteres": 5697,
+   "archivo": "data/fuentes/web/confirmado_com_ar_vernota_asp_id_noticia_35649.txt"
+  },
+  "https://www.elonce.com/sociedad/el-rio-uruguay-supero-los-7-60-metros-en-corrientes.htm": {
+   "url": "https://www.elonce.com/sociedad/el-rio-uruguay-supero-los-7-60-metros-en-corrientes.htm",
+   "estado": 200,
+   "caracteres": 6964,
+   "archivo": "data/fuentes/web/elonce_com_sociedad_el_rio_uruguay_supero_los_7_60_metros_en_corrientes_htm.txt"
+  },
+  "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/crece-el-rio-uruguay-en-corrientes-y-paso-de-los-libres-entro-en-alerta-de-evacuacion.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.republicadecorrientes.com/77030-goya-soporto-una-intensa-lluvia-de-55-milimetros-en-solo-45-minutos": {
+   "url": "https://www.republicadecorrientes.com/77030-goya-soporto-una-intensa-lluvia-de-55-milimetros-en-solo-45-minutos",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.lt7noticias.com/81781-crecida-de-los-rios-en-corrientes-el-uruguay-supero-el-nivel-de-alerta-en-paso-de-los-libres": {
+   "url": "https://www.lt7noticias.com/81781-crecida-de-los-rios-en-corrientes-el-uruguay-supero-el-nivel-de-alerta-en-paso-de-los-libres",
+   "estado": "error",
+   "detalle": "HTTP Error 429: Too Many Requests"
   }
  },
  "pedidas_consultado": "02/12/2026, 08:57 h"
