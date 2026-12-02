@@ -148,7 +148,7 @@
   window.addEventListener('appinstalled',function(){instalada=true;var d=document.getElementById('tc-inst');if(d)d.remove();});
   document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#tc-fb-sum');if(!sm)return;var m=document.getElementById('tc-inst-ya');if(m)setTimeout(function(){accion('fb',m);},50);});
   /* 4. Reportes ciudadanos */
-  var WA24='';/* número de WhatsApp de Vecino 24, en formato internacional sin signos (ej.: 5493794000000) */
+  var WA24='5493794758076';/* número de WhatsApp de Vecino 24, en formato internacional sin signos (ej.: 5493794000000) */
   var TIPOS=['Calle anegada','Agua dentro de viviendas','Desagüe tapado o colapsado','Calle que se inunda siempre o corre como un tobogán','Evacuados o autoevacuados','Corte de calle o ruta','Crecida del río','Otro, vinculado a lluvias o crecida','Bache o calle rota','Luminaria apagada','Basura o microbasural','Cloaca desbordada','Obra abandonada o sin cartel','Obra pública que afecta mi casa o mi construcción','Problema con un servicio (luz, agua, transporte)','Otro problema del barrio'];
   function reducir(file){return new Promise(function(ok,mal){var fr=new FileReader();fr.onerror=mal;fr.onload=function(){var im=new Image();im.onerror=mal;im.onload=function(){var M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',0.8).split(',')[1]);};im.src=fr.result;};fr.readAsDataURL(file);});}
   function reportes(cfg,barrios,locs){

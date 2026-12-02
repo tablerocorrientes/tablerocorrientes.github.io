@@ -55,5 +55,6 @@ main{max-width:720px;margin:0 auto;padding:14px}
   document.getElementById('nr').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('bu').click();});
   fetch('/data/registro/reclamos.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.json();}).catch(function(){return {reclamos:{},publicos:[]};}).then(function(j){D=j;ver(q);mis();pub();});
   mis();
+  document.getElementById('wa').innerHTML='<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/5493794758076?text='+encodeURIComponent('Hola Vecino 24, les escribo desde el Tablero Ciudadano.'+(q?' Mi número de reclamo es '+q+'.':''))+'">💬 Escribinos por WhatsApp</a>';
 })();
 </script></body></html>
