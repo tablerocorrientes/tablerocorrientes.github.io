@@ -436,7 +436,7 @@ function hoja_() {
 
 function cabeceraReclamos_(h) {
   if (String(h.getRange(1, 16).getValue()) === 'Estado del reclamo') return;
-  h.getRange(1, 15, 1, 6).setValues([['Cómo responder', 'Estado del reclamo', 'Organismo al que se canalizó', 'Canalizado el', 'Nota pública (sin datos personales)', 'Aviso al celular (privado)']]);
+  h.getRange(1, 15, 1, 6).setValues([['Cómo responder', 'Estado del reclamo', 'Organismo ante el que reclamó el vecino', 'Fecha del reclamo formal', 'Nota pública (sin datos personales)', 'Aviso al celular (privado)']]);
 }
 
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }

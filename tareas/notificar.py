@@ -679,7 +679,7 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
 
 
 # ---------- Vecino 24: estado público de los reclamos (sin datos personales) ----------
-ESTADOS_PUBLICOS = ('canalizado', 'sin respuesta', 'respondido', 'resuelto')
+ESTADOS_PUBLICOS = ('reclamo presentado', 'canalizado', 'sin respuesta', 'respondido', 'resuelto')
 
 
 def sincronizar_reclamos(fuente, privada=None):

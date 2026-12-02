@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vecino 24, seguí tu reclamo · Tablero Ciudadano de Corrientes</title>
-<meta name="description" content="Seguí el estado de tu reclamo de Vecino 24 y mirá los reclamos canalizados a los organismos, con los días sin respuesta.">
+<meta name="description" content="Seguí el estado de tu reclamo de Vecino 24: te asesoramos sin costo para reclamar ante el organismo que corresponde, con seguimiento público.">
 <meta name="theme-color" content="#0c3f52"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-<meta property="og:title" content="Vecino 24: seguí tu reclamo"><meta property="og:description" content="Reclamos de los vecinos de Corrientes, canalizados y con seguimiento público."><meta property="og:image" content="https://tablerocorrientes.github.io/assets/og.png">
+<meta property="og:title" content="Vecino 24: seguí tu reclamo"><meta property="og:description" content="Asesoramiento gratuito para reclamar ante el organismo que corresponde, con seguimiento público."><meta property="og:image" content="https://tablerocorrientes.github.io/assets/og.png">
 <style>
 :root{--bg:#0f1c22;--card:#16262d;--ink:#e8f0f2;--soft:#9db1b8;--line:#2a3f47;--water:#39a7d0;--ok:#3fbf7f;--warn:#f0a020}
 @media (prefers-color-scheme:light){:root{--bg:#eef3f4;--card:#fff;--ink:#13262d;--soft:#557079;--line:#cfdcdf;--water:#1f6f8b}}
@@ -22,34 +22,34 @@ main{max-width:720px;margin:0 auto;padding:14px}
 .pill.w{color:var(--warn);border-color:var(--warn)}.pill.g{color:var(--ok);border-color:var(--ok)}
 .mis a{color:var(--water);font-weight:700;text-decoration:none}
 </style><script src="/site.js" defer></script></head><body><main>
-<section class="hero"><div class="k">VECINO 24 · TABLERO CIUDADANO DE CORRIENTES</div><h1>Seguí tu reclamo</h1><p>Lo que nos contás lo analizamos con los datos oficiales y lo canalizamos al organismo que corresponde. Acá ves en qué estado está.</p></section>
+<section class="hero"><div class="k">VECINO 24 · TABLERO CIUDADANO DE CORRIENTES</div><h1>Seguí tu reclamo</h1><p>Lo que nos contás lo analizamos con los datos oficiales y te asesoramos, sin costo, sobre cómo y dónde presentar el reclamo ante el organismo que corresponde. Acá ves en qué estado está.</p></section>
 
 <section class="card"><h2>🔎 Buscá tu reclamo</h2>
 <div class="busca"><input id="nr" placeholder="Número de reclamo, ej.: 20261202-153012-482" autocomplete="off"><button class="btn" id="bu" type="button">Buscar</button></div>
 <div id="res"></div><div id="mis" class="mis"></div></section>
 
-<section class="card"><h2>📋 Reclamos canalizados a los organismos</h2>
-<p class="s">Reclamos verificados que Vecino 24 ya informó al organismo responsable, con los días transcurridos. Sin datos personales.</p><div id="pub"><p class="s">Cargando…</p></div></section>
+<section class="card"><h2>📋 Reclamos presentados ante los organismos</h2>
+<p class="s">Reclamos verificados que los vecinos ya presentaron ante el organismo responsable, con nuestro asesoramiento, y los días transcurridos. Sin datos personales.</p><div id="pub"><p class="s">Cargando…</p></div></section>
 
 <section class="card"><h2>¿Cómo funciona?</h2>
-<ol class="s" style="padding-left:18px;margin:0"><li><b>Recibido:</b> llegó tu registro y tiene número.</li><li><b>En análisis:</b> lo revisamos con fotos, datos oficiales y otros reportes.</li><li><b>Canalizado:</b> lo informamos al organismo que corresponde (Municipalidad, DPEC, Aguas de Corrientes, ICAA, Provincia) y te contamos cómo hacer el reclamo formal.</li><li><b>Respondido o Resuelto:</b> el organismo contestó o el problema se solucionó. Si pasan los días sin respuesta, queda registrado.</li></ol>
+<ol class="s" style="padding-left:18px;margin:0"><li><b>Recibido:</b> llegó tu registro y tiene número.</li><li><b>En análisis:</b> lo revisamos con fotos, datos oficiales y otros reportes.</li><li><b>Asesorado:</b> te explicamos, sin costo, ante qué organismo reclamar (Municipalidad, DPEC, Aguas de Corrientes, ICAA, Provincia, Defensa del Consumidor), por qué canal, qué datos incluir y cómo pedir tu número de expediente.</li><li><b>Reclamo presentado:</b> ya hiciste el reclamo formal; avisanos el organismo, la fecha y el número de expediente para seguirlo.</li><li><b>Respondido o Resuelto:</b> el organismo contestó o el problema se solucionó. Si pasan los días sin respuesta, queda registrado.</li></ol><p class="s" style="margin:8px 0 0">Vecino 24 no reclama en tu nombre: te acompaña con asesoramiento para que tu reclamo llegue bien y no quede en el olvido.</p>
 <p style="margin:12px 0 0"><a class="btn" href="/#tc-rep">📣 Registrar un reclamo nuevo</a> <span id="wa"></span></p></section>
 </main>
 <script>
 (function(){
-  var ORD=['Recibido','En análisis','Canalizado','Respondido','Resuelto'];
+  var ORD=['Recibido','En análisis','Asesorado','Reclamo presentado','Respondido','Resuelto'];
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function fd(f){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||'');return m?m[3]+'/'+m[2]+'/'+m[1]:esc(f);}
   var D=null;
   function ver(n){var r=document.getElementById('res');n=String(n||'').trim();if(!n){r.innerHTML='';return;}
     var x=D&&D.reclamos&&D.reclamos[n];if(!x){r.innerHTML='<p class="s" style="margin-top:10px">'+(D?'No encontramos ese número. Si lo enviaste hace muy poco, esperá unos minutos y volvé a buscar.':'Cargando…')+'</p>';return;}
-    var e=x.estado||'Recibido',sin=/sin respuesta/i.test(e),i=ORD.map(function(o){return o.toLowerCase();}).indexOf(e.toLowerCase());if(sin)i=2;
-    r.innerHTML='<div style="margin-top:12px"><b>'+esc(x.tipo)+'</b><div class="s">'+esc(x.lugar)+', recibido el '+fd(x.recibido)+'</div><ul class="est">'+ORD.map(function(o,k){return '<li class="'+(k<=i?'on':'')+(k===i?' ac':'')+'"><i></i><span>'+o+(k===2&&x.organismo?': '+esc(x.organismo)+(x.canalizado?' ('+fd(x.canalizado)+')':''):'')+'</span></li>';}).join('')+(sin?'<li class="on ac"><i></i><span>Sin respuesta del organismo hasta hoy</span></li>':'')+'</ul>'+(x.nota?'<p class="s"><b>Nota:</b> '+esc(x.nota)+'</p>':'')+'</div>';}
+    var e=x.estado||'Recibido',sin=/sin respuesta/i.test(e);if(/canalizado/i.test(e))e='Reclamo presentado';var i=ORD.map(function(o){return o.toLowerCase();}).indexOf(e.toLowerCase());if(sin)i=3;
+    r.innerHTML='<div style="margin-top:12px"><b>'+esc(x.tipo)+'</b><div class="s">'+esc(x.lugar)+', recibido el '+fd(x.recibido)+'</div><ul class="est">'+ORD.map(function(o,k){return '<li class="'+(k<=i?'on':'')+(k===i?' ac':'')+'"><i></i><span>'+o+(k===3&&x.organismo?': ante '+esc(x.organismo)+(x.canalizado?' ('+fd(x.canalizado)+')':''):'')+'</span></li>';}).join('')+(sin?'<li class="on ac"><i></i><span>Sin respuesta del organismo hasta hoy</span></li>':'')+'</ul>'+(x.nota?'<p class="s"><b>Nota:</b> '+esc(x.nota)+'</p>':'')+'</div>';}
   function mis(){var L=[];try{L=JSON.parse(localStorage.getItem('tc_reclamos')||'[]');}catch(e){}var m=document.getElementById('mis');if(!L.length){m.innerHTML='';return;}
     m.innerHTML='<p class="s" style="margin:12px 0 4px"><b>Tus reclamos en este dispositivo:</b></p>'+L.map(function(x){var e=D&&D.reclamos&&D.reclamos[x.id];return '<div><a href="?n='+encodeURIComponent(x.id)+'">N° '+esc(x.id)+'</a> <span class="s">'+esc(x.tipo)+', '+esc(String(x.lugar||'').split(';')[0])+(e?' · '+esc(e.estado):'')+'</span></div>';}).join('');
     [].forEach.call(m.querySelectorAll('a'),function(a){a.onclick=function(ev){ev.preventDefault();var n=decodeURIComponent(a.getAttribute('href').slice(3));document.getElementById('nr').value=n;ver(n);history.replaceState(null,'','?n='+encodeURIComponent(n));};});}
-  function pub(){var p=document.getElementById('pub'),L=(D&&D.publicos)||[];if(!L.length){p.innerHTML='<p class="s">Todavía no hay reclamos canalizados. Cuando los informemos a los organismos, van a aparecer acá con su seguimiento.</p>';return;}
-    p.innerHTML=L.map(function(x){var e=x.estado||'',cl=/resuelto|respondido/i.test(e)?'g':'w';return '<div class="rc"><b>'+esc(x.tipo)+', '+esc(x.lugar)+'</b><span class="pill '+cl+'">'+esc(e)+'</span><span class="s">Informado a '+esc(x.organismo||'el organismo')+(x.canalizado?' el '+fd(x.canalizado):'')+(x.dias!=null&&!/resuelto|respondido/i.test(e)?', <b>'+x.dias+' días</b> sin respuesta registrada':'')+'</span>'+(x.nota?'<div class="s">'+esc(x.nota)+'</div>':'')+'</div>';}).join('');}
+  function pub(){var p=document.getElementById('pub'),L=(D&&D.publicos)||[];if(!L.length){p.innerHTML='<p class="s">Todavía no hay reclamos presentados. Cuando un vecino presente su reclamo con nuestro asesoramiento, va a aparecer acá con su seguimiento.</p>';return;}
+    p.innerHTML=L.map(function(x){var e=x.estado||'',cl=/resuelto|respondido/i.test(e)?'g':'w';return '<div class="rc"><b>'+esc(x.tipo)+', '+esc(x.lugar)+'</b><span class="pill '+cl+'">'+esc(e)+'</span><span class="s">Presentado ante '+esc(x.organismo||'el organismo')+(x.canalizado?' el '+fd(x.canalizado):'')+(x.dias!=null&&!/resuelto|respondido/i.test(e)?', <b>'+x.dias+' días</b> sin respuesta registrada':'')+'</span>'+(x.nota?'<div class="s">'+esc(x.nota)+'</div>':'')+'</div>';}).join('');}
   var q=new URLSearchParams(location.search).get('n')||'';document.getElementById('nr').value=q;
   document.getElementById('bu').onclick=function(){var n=document.getElementById('nr').value.trim();ver(n);if(n)history.replaceState(null,'','?n='+encodeURIComponent(n));};
   document.getElementById('nr').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('bu').click();});
