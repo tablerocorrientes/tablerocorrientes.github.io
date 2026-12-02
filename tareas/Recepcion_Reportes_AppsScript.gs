@@ -74,7 +74,7 @@ function doPost(e) {
     cabeceraReclamos_(hoja);
     hoja.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Anónimo', lugar, tipo, desc,
                     txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión', '', ubic,
-                    resp || 'no hace falta', 'Recibido', '', '', '']);
+                    resp || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600)]);
     lock.releaseLock();
 
     if (AVISAR_POR_CORREO) {
@@ -105,7 +105,7 @@ function doGet(e) {
       rec.push({id: String(f[1]), recibido: f[0] instanceof Date ? Utilities.formatDate(f[0], 'GMT-3', 'yyyy-MM-dd HH:mm') : String(f[0]), tipo: String(f[5] || ''),
                 lugar: String(f[4] || ''), verificacion: String(f[11] || ''), estado: String(f[15] || 'Recibido'), organismo: String(f[16] || ''),
                 canalizado: f[17] instanceof Date ? Utilities.formatDate(f[17], 'GMT-3', 'yyyy-MM-dd') : String(f[17] || ''), nota: String(f[18] || '').slice(0, 300),
-                respuesta: String(f[14] || '')});
+                respuesta: String(f[14] || ''), push: String(f[19] || '')});
     }
     return json_({ok: true, reclamos: rec});
   }
@@ -436,7 +436,7 @@ function hoja_() {
 
 function cabeceraReclamos_(h) {
   if (String(h.getRange(1, 16).getValue()) === 'Estado del reclamo') return;
-  h.getRange(1, 15, 1, 5).setValues([['Cómo responder', 'Estado del reclamo', 'Organismo al que se canalizó', 'Canalizado el', 'Nota pública (sin datos personales)']]);
+  h.getRange(1, 15, 1, 6).setValues([['Cómo responder', 'Estado del reclamo', 'Organismo al que se canalizó', 'Canalizado el', 'Nota pública (sin datos personales)', 'Aviso al celular (privado)']]);
 }
 
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }

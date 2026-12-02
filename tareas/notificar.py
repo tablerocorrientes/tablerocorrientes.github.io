@@ -682,7 +682,7 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
 ESTADOS_PUBLICOS = ('canalizado', 'sin respuesta', 'respondido', 'resuelto')
 
 
-def sincronizar_reclamos(fuente):
+def sincronizar_reclamos(fuente, privada=None):
     base, _, qs = fuente.partition('?')
     u = base + '?' + (qs + '&' if qs else '') + 'accion=reclamos'
     try:
@@ -711,6 +711,29 @@ def sincronizar_reclamos(fuente):
     out = {'actualizado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'aviso': 'Estado de los reclamos de Vecino 24, sin datos personales.',
            'reclamos': todos, 'publicos': sorted(publicos, key=lambda z: z.get('canalizado') or '', reverse=True)}
     previo = leer('data/registro/reclamos.json')
+    cambios = []
+    for r in d.get('reclamos') or []:
+        a = ((previo.get('reclamos') or {}).get(r['id']) or {}).get('estado')
+        n = (todos.get(r['id']) or {}).get('estado')
+        if a and n and a != n and r.get('push'):
+            cambios.append((r, todos[r['id']]))
+    if cambios and privada:
+        try:
+            from pywebpush import webpush
+            subs = {x['endpoint']: x for x in leer_subs(fuente)}
+            for r, x in cambios:
+                sb = subs.get(r['push'])
+                if not sb:
+                    continue
+                cuerpo = 'Su reclamo (%s, %s) ahora está: %s%s.' % (x['tipo'], x['lugar'], x['estado'], (', ' + x['organismo']) if x['organismo'] and x['estado'].lower() != 'recibido' else '')
+                if x.get('nota'):
+                    cuerpo += ' ' + x['nota'][:160]
+                webpush({'endpoint': sb['endpoint'], 'keys': {'p256dh': sb.get('p256dh'), 'auth': sb.get('auth')}},
+                        json.dumps({'titulo': '🔔 Vecino 24: novedad en su reclamo N° ' + r['id'], 'cuerpo': cuerpo, 'url': SITIO + 'reclamo/?n=' + r['id'], 'tag': 'reclamo-' + r['id']}, ensure_ascii=False),
+                        vapid_private_key=privada, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=24 * 3600, headers={'Urgency': 'normal'}, timeout=20)
+                print('Reclamos: aviso al celular del autor del reclamo %s (%s)' % (r['id'], x['estado']))
+        except Exception as e:
+            print('Reclamos: aviso al autor fallido', str(e)[:120])
     if {k: v for k, v in previo.items() if k != 'actualizado'} != {k: v for k, v in out.items() if k != 'actualizado'}:
         os.makedirs('data/registro', exist_ok=True)
         with open('data/registro/reclamos.json', 'w', encoding='utf-8') as f:
@@ -732,7 +755,7 @@ def main():
         print('Notificaciones: faltan los secretos PUSH_FUENTE o VAPID_PRIVADA; no se hace nada.')
         return
     try:
-        sincronizar_reclamos(fuente)
+        sincronizar_reclamos(fuente, privada)
     except Exception as e:
         print('Reclamos: error', str(e)[:150])
     estado = leer('data/notif_estado.json')

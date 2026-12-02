@@ -243,7 +243,8 @@
         if(v){datos.video=v;pr.firstChild.style.width='100%';msg.textContent='Video subido. Enviando el registro…';}else if(sinVideo){pr.hidden=true;msg.textContent='No se pudo subir el video; enviamos el registro sin él…';}
         return Promise.all(fs.map(reducir));
       }).then(function(fotos){datos.fotos=fotos.map(function(d){return {datos:d};});
-        return fetch(URL_R,{method:'POST',body:JSON.stringify(datos)});
+        var ep=('serviceWorker' in navigator&&'PushManager' in window)?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager?r.pushManager.getSubscription():null;}).then(function(su){if(su&&su.endpoint)datos.push=su.endpoint;}).catch(function(){}):Promise.resolve();
+        return ep.then(function(){return fetch(URL_R,{method:'POST',body:JSON.stringify(datos)});});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j||!j.ok)throw new Error((j&&j.error)||'error');
         var NR=j.id||'';try{var ML=JSON.parse(localStorage.getItem('tc_reclamos')||'[]');ML.unshift({id:NR,tipo:datos.tipo,lugar:datos.lugar,fecha:new Date().toISOString().slice(0,10)});localStorage.setItem('tc_reclamos',JSON.stringify(ML.slice(0,30)));}catch(e){}
@@ -989,4 +990,18 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function irHash(){var h=location.hash.slice(1);if(!/^(satTop|tc-hoy|zonasAneg|repMapW|tc-wa-kpi)$/.test(h))return;var el=document.getElementById(h);if(!el)return;var p=el.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}var nv=document.getElementById('tc-nav');window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-(nv?nv.offsetHeight:0)-8,behavior:'smooth'});}
   function ini(){if(!document.getElementById('inicioTop'))return setTimeout(ini,500);cargar();setInterval(cargar,10*60*1000);setInterval(pintar,3000);setTimeout(irHash,1800);setTimeout(irHash,3500);window.addEventListener('hashchange',irHash);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
+})();
+
+/* Vecino 24: aviso en el tablero cuando cambia el estado de un reclamo hecho desde este dispositivo */
+(function(){
+  var L=[];try{L=JSON.parse(localStorage.getItem('tc_reclamos')||'[]');}catch(e){}if(!L.length)return;
+  fetch('/data/registro/reclamos.json?v='+Math.floor(Date.now()/3e5)).then(function(r){return r.json();}).then(function(D){
+    var vis={};try{vis=JSON.parse(localStorage.getItem('tc_reclamos_vistos')||'{}');}catch(e){}
+    var cam=L.map(function(x){var e=D.reclamos&&D.reclamos[x.id];return e?{id:x.id,e:e}:null;}).filter(function(z){return z&&z.e.estado&&z.e.estado!=='Recibido'&&vis[z.id]!==z.e.estado;});
+    if(!cam.length)return;var c=cam[0],b=document.createElement('a');b.id='tc-rec-av';b.href='/reclamo/?n='+encodeURIComponent(c.id);
+    b.innerHTML='🔔 <b>Novedad en tu reclamo N° '+c.id+'</b>: ahora está <b>'+String(c.e.estado).replace(/[<>&]/g,'')+'</b>'+(c.e.organismo?' ('+String(c.e.organismo).replace(/[<>&]/g,'')+')':'')+'. Tocá para ver.';
+    b.onclick=function(){cam.forEach(function(z){vis[z.id]=z.e.estado;});try{localStorage.setItem('tc_reclamos_vistos',JSON.stringify(vis));}catch(e){}};
+    var st=document.createElement('style');st.textContent='#tc-rec-av{display:block;margin:10px 12px;padding:12px 14px;border-radius:14px;background:#0c3f52;color:#fff;text-decoration:none;font-size:.95rem;border:2px solid #25d366}';document.head.appendChild(st);
+    var top=document.getElementById('inicioTop')||document.querySelector('main')||document.body;top.insertBefore(b,top.firstChild);
+  }).catch(function(){});
 })();
