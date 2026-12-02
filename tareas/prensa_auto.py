@@ -18,6 +18,7 @@ CONSULTAS = ['crecida río Paraná Corrientes', 'evacuados Corrientes', 'anegami
              'Defensa Civil Corrientes', 'Yacyretá caudal', 'Yacyretá alerta hidrológico', 'Entidad Binacional Yacyretá río Paraná', 'río Uruguay crecida Corrientes', 'El Niño Corrientes lluvias']
 TEMA = re.compile(r'evacu|crecid|rio parana|rio uruguay|anega|inund|lluvia|tormenta|temporal|defensa civil|caudal|hidrolog|repunte|el nino|alerta|desborde|sudestada|altura del rio|repunte|bajante|autoevacu', re.I)
 LUGAR = re.compile(r'corrientes|yacyret|ayolas|itati|goya|esquina|bella vista|paso de la patria|empedrado|san cosme|ituzaingo|santo tome|paso de los libres|monte caseros|apipe|lavalle|saladas|alvear|la cruz|yapeyu|riachuelo|santa ana', re.I)
+FORANEO = re.compile(r'tijuana|baja california|rosarito|ensenada|malibu|california|mexico|miami|florida|resaca|oceano|playas? de|madrid|valencia|chile|peru|colombia|venezuela', re.I)
 FUERA = re.compile(r'momarandu com|futbol|torneo|clasific|velez|boca|river|basquet|horoscopo|receta|novela|farandula', re.I)
 
 MEDIOS = {'noticiero9.com.ar': 'Noticiero 9', 'actualidadparana.com.ar': 'Actualidad Paraná', 'infogoya.com': 'Info Goya',
@@ -65,6 +66,10 @@ def main():
     for x in prensa:
         if x.get('auto') and nombre_medio(x.get('medio')) != x.get('medio'):
             x['medio'] = nombre_medio(x.get('medio')); corregidas += 1
+    antes = len(prensa)
+    prensa[:] = [x for x in prensa if not FORANEO.search(norm(x.get('titulo', '')))]
+    D['prensa'] = prensa
+    corregidas += antes - len(prensa)
     vistos = {norm(x.get('titulo', ''))[:70] for x in prensa} | {x.get('enlace') for x in prensa}
     ahora = datetime.now(ART)
     nuevas = []
@@ -90,7 +95,8 @@ def main():
                 continue
             t = norm(titulo + ' ' + medio)
             tt = norm(titulo)
-            if not TEMA.search(tt) or not LUGAR.search(tt) or FUERA.search(tt) or (re.search(r'brasil|rio grande do sul|santa fe|entre rios|chaco', tt) and 'corrientes' not in tt):
+            lug = LUGAR.search(re.sub(r'corrientes', '', tt)) or re.search(r'\bCorrientes\b', titulo)
+            if not TEMA.search(tt) or not lug or FORANEO.search(tt) or FUERA.search(tt) or (re.search(r'brasil|rio grande do sul|santa fe|entre rios|chaco', tt) and 'corrientes' not in tt):
                 continue
             k = norm(titulo)[:70]
             if k in vistos or enlace in vistos:
