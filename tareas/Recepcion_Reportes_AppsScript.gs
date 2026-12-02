@@ -70,14 +70,19 @@ function doPost(e) {
     if (!ubic) {
       try { var est = ubicarPorTexto_(lugar, desc); if (est) { ulat = est.lat; ulon = est.lon; ubic = ulat.toFixed(5) + ', ' + ulon.toFixed(5) + ' (estimada por la descripción: ' + est.ref + ')'; } } catch (eg) {}
     }
+    var resp = txt_(d.respuesta, 20);
+    cabeceraReclamos_(hoja);
     hoja.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Anónimo', lugar, tipo, desc,
-                    txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión', '', ubic]);
+                    txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión', '', ubic,
+                    resp || 'no hace falta', 'Recibido', '', '', '']);
     lock.releaseLock();
 
     if (AVISAR_POR_CORREO) {
+      var cto = txt_(d.contacto, 80), dig = cto.replace(/\D/g, ''), wa = '';
+      if (dig.length >= 10 && cto.indexOf('@') < 0) { if (dig.indexOf('549') !== 0) { dig = dig.replace(/^0/, '').replace(/^54/, ''); if (dig.length === 10) dig = '549' + dig; } wa = 'https://wa.me/' + dig + '?text=' + encodeURIComponent('Hola, le escribimos de Vecino 24, Tablero Ciudadano de Corrientes, por su reclamo N° ' + id + ' (' + tipo + ', ' + lugar + ').'); }
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-        'Tablero Ciudadano: nuevo reporte, ' + tipo + ', ' + lugar,
-        'Lugar: ' + lugar + '\nQué está pasando: ' + tipo + '\nDescripción: ' + desc +
+        'Vecino 24: nuevo reclamo N° ' + id + ', ' + tipo + ', ' + lugar,
+        'Reclamo N° ' + id + '\nPrefiere que le respondan por: ' + (resp || 'no hace falta respuesta') + (wa ? '\nResponder por WhatsApp: ' + wa : '') + '\n\nLugar: ' + lugar + '\nQué está pasando: ' + tipo + '\nDescripción: ' + desc +
         '\nNombre o alias: ' + (txt_(d.nombre, 60) || 'Anónimo') + '\nContacto: ' + (txt_(d.contacto, 80) || 'no informado') +
         '\nFecha informada: ' + txt_(d.fecha, 40) + '\nFotos: ' + (enlaces.length - (video ? 1 : 0)) + (video ? '\nVideo: sí' : '') + '\nUbicación: ' + (ubic ? ubic + '\nMapa: https://maps.google.com/?q=' + ulat.toFixed(5) + ',' + ulon.toFixed(5) : 'no informada') + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
         '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
@@ -90,6 +95,20 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.accion === 'reclamos') {
+    if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
+    var hr = hoja_(), vr = hr.getDataRange().getValues(), rec = [];
+    for (var r = 1; r < vr.length; r++) {
+      var f = vr[r];
+      if (!f[1] || /PRUEBA/i.test(String(f[4])) || /Prueba técnica/i.test(String(f[5]))) continue;
+      // solo datos no personales: nunca nombre, contacto, descripción completa ni ubicación exacta
+      rec.push({id: String(f[1]), recibido: f[0] instanceof Date ? Utilities.formatDate(f[0], 'GMT-3', 'yyyy-MM-dd HH:mm') : String(f[0]), tipo: String(f[5] || ''),
+                lugar: String(f[4] || ''), verificacion: String(f[11] || ''), estado: String(f[15] || 'Recibido'), organismo: String(f[16] || ''),
+                canalizado: f[17] instanceof Date ? Utilities.formatDate(f[17], 'GMT-3', 'yyyy-MM-dd') : String(f[17] || ''), nota: String(f[18] || '').slice(0, 300),
+                respuesta: String(f[14] || '')});
+    }
+    return json_({ok: true, reclamos: rec});
+  }
   if (p.accion === 'suscripciones') {
     if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
     var h = susc_(), v = h.getDataRange().getValues(), subs = [];
@@ -413,6 +432,11 @@ function hoja_() {
   h.setFrozenRows(1);
   PropertiesService.getScriptProperties().setProperty('HOJA', ss.getId());
   return h;
+}
+
+function cabeceraReclamos_(h) {
+  if (String(h.getRange(1, 16).getValue()) === 'Estado del reclamo') return;
+  h.getRange(1, 15, 1, 5).setValues([['Cómo responder', 'Estado del reclamo', 'Organismo al que se canalizó', 'Canalizado el', 'Nota pública (sin datos personales)']]);
 }
 
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }

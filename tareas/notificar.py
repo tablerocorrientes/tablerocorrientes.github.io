@@ -677,6 +677,47 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
     cuenta['Resumen diario del tiempo'] = enviados_d
 
 
+
+# ---------- Vecino 24: estado público de los reclamos (sin datos personales) ----------
+ESTADOS_PUBLICOS = ('canalizado', 'sin respuesta', 'respondido', 'resuelto')
+
+
+def sincronizar_reclamos(fuente):
+    base, _, qs = fuente.partition('?')
+    u = base + '?' + (qs + '&' if qs else '') + 'accion=reclamos'
+    try:
+        d = json.load(urllib.request.urlopen(u, timeout=60))
+    except Exception as e:
+        print('Reclamos: sin respuesta de la planilla (%s)' % str(e)[:100])
+        return
+    if not d.get('ok'):
+        print('Reclamos: la planilla no devolvió datos (%s); falta actualizar el programa de recepción' % d.get('error'))
+        return
+    hoy = AHORA.date()
+    todos, publicos = {}, []
+    for r in d.get('reclamos') or []:
+        lugar = re.split(r';', r.get('lugar') or '')[0].strip()
+        est = (r.get('estado') or 'Recibido').strip() or 'Recibido'
+        x = {'tipo': r.get('tipo'), 'lugar': lugar, 'recibido': (r.get('recibido') or '')[:10], 'estado': est,
+             'organismo': r.get('organismo') or '', 'canalizado': r.get('canalizado') or '', 'nota': r.get('nota') or ''}
+        todos[r['id']] = x
+        if est.lower() in ESTADOS_PUBLICOS and str(r.get('verificacion') or '').lower().startswith('coincide'):
+            dias = None
+            try:
+                dias = (hoy - datetime.strptime(x['canalizado'][:10], '%Y-%m-%d').date()).days
+            except Exception:
+                pass
+            publicos.append(dict(x, id=r['id'], dias=dias))
+    out = {'actualizado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'aviso': 'Estado de los reclamos de Vecino 24, sin datos personales.',
+           'reclamos': todos, 'publicos': sorted(publicos, key=lambda z: z.get('canalizado') or '', reverse=True)}
+    previo = leer('data/registro/reclamos.json')
+    if {k: v for k, v in previo.items() if k != 'actualizado'} != {k: v for k, v in out.items() if k != 'actualizado'}:
+        os.makedirs('data/registro', exist_ok=True)
+        with open('data/registro/reclamos.json', 'w', encoding='utf-8') as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        print('Reclamos: %d en total, %d públicos' % (len(todos), len(publicos)))
+
+
 def corresponde(sub, ev):
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
@@ -690,6 +731,10 @@ def main():
     if not fuente or not privada:
         print('Notificaciones: faltan los secretos PUSH_FUENTE o VAPID_PRIVADA; no se hace nada.')
         return
+    try:
+        sincronizar_reclamos(fuente)
+    except Exception as e:
+        print('Reclamos: error', str(e)[:150])
     estado = leer('data/notif_estado.json')
     try:
         with open(RESPALDO, encoding='utf-8') as f:
