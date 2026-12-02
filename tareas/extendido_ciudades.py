@@ -19,7 +19,7 @@ WMO = {0: 'Despejado', 1: 'Mayormente despejado', 2: 'Parcialmente nublado', 3: 
 
 def bajar(lat, lon):
     u = ('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=America%%2FArgentina%%2FBuenos_Aires'
-         '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum') % (lat, lon)
+         '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max') % (lat, lon)
     for i in range(3):
         try:
             return json.load(urllib.request.urlopen(u, timeout=30))['daily']
@@ -29,6 +29,17 @@ def bajar(lat, lon):
 
 def r(x):
     return None if x is None else int(round(x))
+
+def dia_hoy(d):
+    # pronóstico de HOY (para el resumen diario del tablero y el aviso diario al celular)
+    try:
+        i = d['time'].index(hoy)
+    except (ValueError, KeyError):
+        return None
+    g = (d.get('wind_gusts_10m_max') or [None] * len(d['time']))[i]
+    return {'fecha': hoy, 'resumen': WMO.get(d['weather_code'][i], 'Variable'), 'prob': r(d['precipitation_probability_max'][i]),
+            'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
+            'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i]), 'rafaga': r(g), 'emision': sello}
 
 ahora = datetime.datetime.now(AR)
 hoy = ahora.strftime('%Y-%m-%d')
@@ -46,6 +57,9 @@ for c, (lat, lon) in CIUDADES.items():
         # se conserva el pronóstico oficial; solo se completan temperaturas faltantes con el modelo
         d = bajar(lat, lon)
         if d:
+            h = dia_hoy(d)
+            if h:
+                prev['hoy'] = h
             idx = {f: i for i, f in enumerate(d['time'])}
             for x in prev['dias']:
                 i = idx.get(x.get('fecha'))
@@ -64,7 +78,7 @@ for c, (lat, lon) in CIUDADES.items():
                      'prob': r(d['precipitation_probability_max'][i]), 'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
                      'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i])})
     cs[c] = {'fuente': 'Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)',
-             'url': 'https://open-meteo.com', 'emision': sello, 'dias': dias[:7]}
+             'url': 'https://open-meteo.com', 'emision': sello, 'dias': dias[:7], 'hoy': dia_hoy(d)}
     hechas += 1
 ext['actualizado'] = sello
 json.dump(p, open(PRON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
