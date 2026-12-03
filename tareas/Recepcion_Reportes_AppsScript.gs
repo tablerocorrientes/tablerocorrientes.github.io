@@ -77,6 +77,22 @@ function doPost(e) {
                     resp || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600)]);
     lock.releaseLock();
 
+    // confirmación automática al vecino, solo si dejó un correo como contacto
+    var cv = txt_(d.contacto, 80);
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv) && !/PRUEBA/i.test(lugar)) {
+      try {
+        MailApp.sendEmail(cv, 'Vecino 24: recibimos su reclamo N° ' + id,
+          'Gracias por su aporte al Tablero Ciudadano de Corrientes.\n\n' +
+          'Su número de reclamo es: ' + id + '\n' +
+          'Tipo: ' + tipo + '\nLugar: ' + lugar + '\n\n' +
+          'Lo vamos a analizar con los datos oficiales y le vamos a brindar asesoramiento, sin costo, sobre cómo y dónde presentar el reclamo ante el organismo que corresponde.\n\n' +
+          'Puede seguir el estado de su reclamo, desde cualquier dispositivo, en:\nhttps://tablerocorrientes.github.io/reclamo/?n=' + encodeURIComponent(id) + '\n\n' +
+          'Si prefiere, escríbanos por WhatsApp indicando su número de reclamo:\nhttps://wa.me/5493794758076?text=' + encodeURIComponent('Hola Vecino 24, les escribo por mi reclamo N° ' + id + '.') + '\n\n' +
+          'Vecino 24, Tablero Ciudadano de Corrientes\nhttps://tablerocorrientes.github.io',
+          {name: 'Vecino 24, Tablero Ciudadano de Corrientes'});
+      } catch (e) {}
+    }
+
     if (AVISAR_POR_CORREO) {
       var cto = txt_(d.contacto, 80), dig = cto.replace(/\D/g, ''), wa = '';
       if (dig.length >= 10 && cto.indexOf('@') < 0) { if (dig.indexOf('549') !== 0) { dig = dig.replace(/^0/, '').replace(/^54/, ''); if (dig.length === 10) dig = '549' + dig; } wa = 'https://wa.me/' + dig + '?text=' + encodeURIComponent('Hola, le escribimos de Vecino 24, Tablero Ciudadano de Corrientes, por su reclamo N° ' + id + ' (' + tipo + ', ' + lugar + ').'); }
