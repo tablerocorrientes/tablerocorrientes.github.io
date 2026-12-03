@@ -996,13 +996,16 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* Vecino 24: aviso en el tablero cuando cambia el estado de un reclamo hecho desde este dispositivo */
 (function(){
   var L=[];try{L=JSON.parse(localStorage.getItem('tc_reclamos')||'[]');}catch(e){}if(!L.length)return;
+  (function chip(){var t=document.getElementById('tc-regTop');if(!t)return setTimeout(chip,800);if(document.getElementById('tc-misrec'))return;var a=document.createElement('a');a.id='tc-misrec';a.href='/reclamo/';a.textContent='🔎 Seguí tus reclamos ('+L.length+')';a.style.cssText='display:block;text-align:center;margin:6px 12px 0;font-weight:800;font-size:.9rem;color:var(--water,#39a7d0);text-decoration:none';t.parentNode.insertBefore(a,t.nextSibling);})();
   fetch('/data/registro/reclamos.json?v='+Math.floor(Date.now()/3e5)).then(function(r){return r.json();}).then(function(D){
     var vis={};try{vis=JSON.parse(localStorage.getItem('tc_reclamos_vistos')||'{}');}catch(e){}
-    var cam=L.map(function(x){var e=D.reclamos&&D.reclamos[x.id];return e?{id:x.id,e:e}:null;}).filter(function(z){return z&&z.e.estado&&z.e.estado!=='Recibido'&&vis[z.id]!==z.e.estado;});
+    if(!(window.crypto&&crypto.subtle))return;Promise.all(L.map(function(x){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(x.id)).then(function(b){return [].map.call(new Uint8Array(b),function(v){return ('0'+v.toString(16)).slice(-2);}).join('').slice(0,24);});})).then(function(H){
+    var cam=L.map(function(x,k){var e=D.reclamos&&(D.reclamos[H[k]]||D.reclamos[x.id]);return e?{id:x.id,e:e}:null;}).filter(function(z){return z&&z.e.estado&&z.e.estado!=='Recibido'&&vis[z.id]!==z.e.estado;});
     if(!cam.length)return;var c=cam[0],b=document.createElement('a');b.id='tc-rec-av';b.href='/reclamo/?n='+encodeURIComponent(c.id);
     b.innerHTML='🔔 <b>Novedad en tu reclamo N° '+c.id+'</b>: ahora está <b>'+String(c.e.estado).replace(/[<>&]/g,'')+'</b>'+(c.e.organismo?' ('+String(c.e.organismo).replace(/[<>&]/g,'')+')':'')+'. Tocá para ver.';
     b.onclick=function(){cam.forEach(function(z){vis[z.id]=z.e.estado;});try{localStorage.setItem('tc_reclamos_vistos',JSON.stringify(vis));}catch(e){}};
     var st=document.createElement('style');st.textContent='#tc-rec-av{display:block;margin:10px 12px;padding:12px 14px;border-radius:14px;background:#0c3f52;color:#fff;text-decoration:none;font-size:.95rem;border:2px solid #25d366}';document.head.appendChild(st);
     var top=document.getElementById('inicioTop')||document.querySelector('main')||document.body;top.insertBefore(b,top.firstChild);
+    });
   }).catch(function(){});
 })();

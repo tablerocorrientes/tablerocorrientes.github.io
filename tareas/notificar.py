@@ -13,7 +13,7 @@ y se leen con la clave del secreto PUSH_FUENTE. Las notificaciones se firman con
 (secreto VAPID_PRIVADA). Sin esos secretos, la tarea no hace nada.
 El registro de lo ya avisado queda en data/notif_estado.json, para no repetir avisos.
 """
-import json, os, re, sys, urllib.request, urllib.parse
+import hashlib, json, os, re, sys, urllib.request, urllib.parse
 from datetime import datetime, timedelta, timezone
 
 ART = timezone(timedelta(hours=-3))
@@ -707,23 +707,25 @@ def sincronizar_reclamos(fuente, privada=None):
         est = (r.get('estado') or 'Recibido').strip() or 'Recibido'
         x = {'tipo': r.get('tipo'), 'lugar': lugar, 'recibido': (r.get('recibido') or '')[:10], 'estado': est,
              'organismo': r.get('organismo') or '', 'canalizado': r.get('canalizado') or '', 'nota': r.get('nota') or ''}
-        todos[r['id']] = x
+        # privado: la clave pública es un resumen del número (no se puede listar ni recorrer); sin tipo ni lugar
+        todos[hashlib.sha256(r['id'].encode()).hexdigest()[:24]] = {k: x[k] for k in ('recibido', 'estado', 'organismo', 'canalizado', 'nota')}
         if est.lower() in ESTADOS_PUBLICOS and str(r.get('verificacion') or '').lower().startswith('coincide'):
             dias = None
             try:
                 dias = (hoy - datetime.strptime(x['canalizado'][:10], '%Y-%m-%d').date()).days
             except Exception:
                 pass
-            publicos.append(dict(x, id=r['id'], dias=dias))
-    out = {'actualizado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'aviso': 'Estado de los reclamos de Vecino 24, sin datos personales.',
+            publicos.append(dict(x, dias=dias))
+    out = {'actualizado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'aviso': 'Estado de los reclamos de Vecino 24: cada uno se consulta solo con su número; sin datos personales.',
            'reclamos': todos, 'publicos': sorted(publicos, key=lambda z: z.get('canalizado') or '', reverse=True)}
     previo = leer('data/registro/reclamos.json')
     cambios = []
     for r in d.get('reclamos') or []:
-        a = ((previo.get('reclamos') or {}).get(r['id']) or {}).get('estado')
-        n = (todos.get(r['id']) or {}).get('estado')
+        hk = hashlib.sha256(r['id'].encode()).hexdigest()[:24]
+        a = ((previo.get('reclamos') or {}).get(hk) or (previo.get('reclamos') or {}).get(r['id']) or {}).get('estado')
+        n = (todos.get(hk) or {}).get('estado')
         if a and n and a != n and r.get('push'):
-            cambios.append((r, todos[r['id']]))
+            cambios.append((r, dict(todos[hk], tipo=r.get('tipo'), lugar=re.split(r';', r.get('lugar') or '')[0].strip())))
     if cambios and privada:
         try:
             from pywebpush import webpush
