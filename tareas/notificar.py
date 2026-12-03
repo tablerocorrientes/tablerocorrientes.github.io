@@ -708,7 +708,18 @@ def sincronizar_reclamos(fuente, privada=None):
         x = {'tipo': r.get('tipo'), 'lugar': lugar, 'recibido': (r.get('recibido') or '')[:10], 'estado': est,
              'organismo': r.get('organismo') or '', 'canalizado': r.get('canalizado') or '', 'nota': r.get('nota') or ''}
         # privado: la clave pública es un resumen del número (no se puede listar ni recorrer); sin tipo ni lugar
-        todos[hashlib.sha256(r['id'].encode()).hexdigest()[:24]] = {k: x[k] for k in ('recibido', 'estado', 'organismo', 'canalizado', 'nota')}
+        reg = {k: x[k] for k in ('recibido', 'estado', 'organismo', 'canalizado', 'nota')}
+        try:
+            # tipo y lugar cifrados con una clave que sale del número de reclamo: solo quien tiene el número los puede leer
+            import base64
+            from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+            det = json.dumps({'tipo': x['tipo'], 'lugar': x['lugar']}, ensure_ascii=False).encode()
+            clave = hashlib.sha256(('v24|' + r['id']).encode()).digest()
+            iv = hashlib.sha256(b'iv|' + r['id'].encode() + det).digest()[:12]
+            reg['d'] = base64.b64encode(iv + AESGCM(clave).encrypt(iv, det, None)).decode()
+        except Exception:
+            pass
+        todos[hashlib.sha256(r['id'].encode()).hexdigest()[:24]] = reg
         if est.lower() in ESTADOS_PUBLICOS and str(r.get('verificacion') or '').lower().startswith('coincide'):
             dias = None
             try:

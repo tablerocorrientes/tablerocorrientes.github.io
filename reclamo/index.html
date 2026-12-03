@@ -42,9 +42,10 @@ main{max-width:720px;margin:0 auto;padding:14px}
   function fd(f){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||'');return m?m[3]+'/'+m[2]+'/'+m[1]:esc(f);}
   var D=null;
   function hsh(n){if(!(window.crypto&&crypto.subtle))return Promise.resolve('');return crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)).then(function(b){return [].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('').slice(0,24);});}
+  function desc(n,d){if(!d||!(window.crypto&&crypto.subtle))return Promise.resolve(null);try{var raw=Uint8Array.from(atob(d),function(c){return c.charCodeAt(0);});return crypto.subtle.digest('SHA-256',new TextEncoder().encode('v24|'+n)).then(function(k){return crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);}).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));}).then(function(b){return JSON.parse(new TextDecoder().decode(b));}).catch(function(){return null;});}catch(e){return Promise.resolve(null);}}
   function local(n){try{return JSON.parse(localStorage.getItem('tc_reclamos')||'[]').filter(function(x){return x.id===n;})[0]||null;}catch(e){return null;}}
   function ver(n){var r=document.getElementById('res');n=String(n||'').trim().replace(/^N°\s*/i,'');if(!n){r.innerHTML='';return;}
-    hsh(n).then(function(h){var x=D&&D.reclamos&&(D.reclamos[h]||D.reclamos[n]),L=local(n);
+    hsh(n).then(function(h){var x=D&&D.reclamos&&(D.reclamos[h]||D.reclamos[n]);return desc(n,x&&x.d).then(function(dd){return [h,x,dd];});}).then(function(z){var x=z[1],L=local(n)||(z[2]?{tipo:z[2].tipo,lugar:z[2].lugar}:null);
     if(!x&&!L){r.innerHTML='<p class="s" style="margin-top:10px">'+(D?'No encontramos ese número. Revisá que esté completo (por ejemplo 20261203-014928-917). Si lo enviaste hace muy poco, el estado aparece en unos 15 minutos.':'Cargando…')+'</p>';return;}
     x=x||{estado:'Recibido',recibido:L&&L.fecha,nuevo:1};
     var e=x.estado||'Recibido',sin=/sin respuesta/i.test(e);if(/canalizado/i.test(e))e='Reclamo presentado';var i=ORD.map(function(o){return o.toLowerCase();}).indexOf(e.toLowerCase());if(i<0)i=0;if(sin)i=3;
