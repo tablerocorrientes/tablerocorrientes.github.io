@@ -1,6 +1,6 @@
 {
- "consultado": "03/12/2026, 17:08 h",
- "consultado_iso": "2026-12-03T17:08-03:00",
+ "consultado": "03/12/2026, 18:01 h",
+ "consultado_iso": "2026-12-03T18:01-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -32,9 +32,8 @@
   },
   "ina_reporte_diario": {
    "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
-   "estado": 200,
-   "caracteres": 18080,
-   "archivo": "data/fuentes/ina_reporte_diario.txt"
+   "estado": "error",
+   "detalle": "<urlopen error [Errno -3] Temporary failure in name resolution>"
   },
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
@@ -50,7 +49,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8198,
+   "caracteres": 8203,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
