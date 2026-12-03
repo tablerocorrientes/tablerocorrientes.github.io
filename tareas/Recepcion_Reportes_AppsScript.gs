@@ -105,7 +105,9 @@ function doGet(e) {
       rec.push({id: String(f[1]), recibido: f[0] instanceof Date ? Utilities.formatDate(f[0], 'GMT-3', 'yyyy-MM-dd HH:mm') : String(f[0]), tipo: String(f[5] || ''),
                 lugar: String(f[4] || ''), verificacion: String(f[11] || ''), estado: String(f[15] || 'Recibido'), organismo: String(f[16] || ''),
                 canalizado: f[17] instanceof Date ? Utilities.formatDate(f[17], 'GMT-3', 'yyyy-MM-dd') : String(f[17] || ''), nota: String(f[18] || '').slice(0, 300),
-                respuesta: String(f[14] || ''), push: String(f[19] || '')});
+                respuesta: String(f[14] || ''), push: String(f[19] || ''),
+                // privados: solo viajan al ciclo protegido con clave, que los publica CIFRADOS con el número de reclamo
+                desc: String(f[6] || '').slice(0, 800), hecho: String(f[2] || ''), fotos: Number(f[9]) || 0});
     }
     return json_({ok: true, reclamos: rec});
   }

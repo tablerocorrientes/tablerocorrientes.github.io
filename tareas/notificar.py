@@ -713,7 +713,7 @@ def sincronizar_reclamos(fuente, privada=None):
             # tipo y lugar cifrados con una clave que sale del número de reclamo: solo quien tiene el número los puede leer
             import base64
             from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-            det = json.dumps({'tipo': x['tipo'], 'lugar': x['lugar']}, ensure_ascii=False).encode()
+            det = json.dumps({'tipo': x['tipo'], 'lugar': x['lugar'], 'desc': r.get('desc') or '', 'hecho': r.get('hecho') or '', 'fotos': r.get('fotos') or 0}, ensure_ascii=False).encode()
             clave = hashlib.sha256(('v24|' + r['id']).encode()).digest()
             iv = hashlib.sha256(b'iv|' + r['id'].encode() + det).digest()[:12]
             reg['d'] = base64.b64encode(iv + AESGCM(clave).encrypt(iv, det, None)).decode()
