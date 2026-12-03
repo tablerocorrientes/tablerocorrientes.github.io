@@ -415,7 +415,7 @@
     }
     /* registro anónimo de la instalación (una vez por dispositivo) */
     /* registro anónimo de cada dispositivo que usa el tablero (instalado o desde el navegador), renovado una vez por día con la cantidad de aperturas: si tiene alertas, qué zona eligió y la localidad de su ubicación si la compartió */
-    function regInst(forzar){try{var ult=+localStorage.getItem('tc-inst-ult')||0;if(!forzar&&Date.now()-ult<864e5)return;var id=localStorage.getItem('tc-id');if(!id){id=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).toLowerCase();localStorage.setItem('tc-id',id);}
+    function regInst(forzar){if(navigator.webdriver||/HeadlessChrome|bot|crawler|spider|facebookexternalhit|Lighthouse/i.test(navigator.userAgent))return;try{var ult=+localStorage.getItem('tc-inst-ult')||0;if(!forzar&&Date.now()-ult<864e5)return;var id=localStorage.getItem('tc-id');if(!id){id=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).toLowerCase();localStorage.setItem('tc-id',id);}
       var pr=lsG('tc-push')||{},act=!!suscripto;
       enviar({accion:'instalacion',id:id,plataforma:plataforma()+(inApp?', dentro de '+(/Instagram/i.test(ua)?'Instagram':'Facebook'):''),aperturas:+localStorage.getItem('tc-aper')||1,alertas:act,zona:act?(pr.deptos==='todos'||!pr.deptos?'Toda la provincia':pr.deptos==='Capital'?'Capital'+(pr.barrio?', '+pr.barrio:''):pr.deptos):'',ubicacion:act&&pr.zonaUbi?pr.zonaUbi:''}).then(function(){localStorage.setItem('tc-inst-ult',String(Date.now()));}).catch(function(){});}catch(e){}}
     try{localStorage.setItem('tc-aper',String((+localStorage.getItem('tc-aper')||0)+1));}catch(e){}
