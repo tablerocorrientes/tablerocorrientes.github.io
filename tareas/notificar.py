@@ -482,6 +482,9 @@ def leer_subs(fuente):
     u = fuente + ('&' if '?' in fuente else '?') + 'accion=suscripciones'
     with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'TableroCiudadano'}), timeout=60) as r:
         d = json.loads(r.read().decode('utf-8'))
+    if d.get('ok') and 'reclamos' not in d:
+        print('Reclamos: la planilla respondió sin la lista de reclamos')
+        return
     if not d.get('ok'):
         raise RuntimeError('fuente de suscripciones: ' + str(d.get('error')))
     return d.get('subs') or []
@@ -687,6 +690,7 @@ ESTADOS_PUBLICOS = ('reclamo presentado', 'canalizado', 'sin respuesta', 'respon
 
 def sincronizar_reclamos(fuente, privada=None):
     base, _, qs = fuente.partition('?')
+    qs = '&'.join(x for x in qs.split('&') if x and not x.startswith('accion='))
     u = base + '?' + (qs + '&' if qs else '') + 'accion=reclamos'
     try:
         d = json.load(urllib.request.urlopen(u, timeout=60))
