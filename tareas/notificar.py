@@ -607,6 +607,9 @@ def texto_hoy(ciudad, con_rio=True):
     if (h.get('rafaga') or 0) >= 50:
         partes.append('ráfagas de hasta %s km/h' % h['rafaga'])
     txt = ', '.join(partes) + '.'
+    act = (((P.get('extendido') or {}).get('ciudades') or {}).get(ciudad) or {}).get('actual') or {}
+    if act.get('temp') is not None:
+        txt = 'Ahora %s °C. ' % act['temp'] + txt
     if con_rio and ciudad in CIUDAD_PUERTO:
         rio, pu = CIUDAD_PUERTO[ciudad]
         d = leer('data/puertos.json')

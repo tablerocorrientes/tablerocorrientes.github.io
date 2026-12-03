@@ -19,10 +19,15 @@ WMO = {0: 'Despejado', 1: 'Mayormente despejado', 2: 'Parcialmente nublado', 3: 
 
 def bajar(lat, lon):
     u = ('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=America%%2FArgentina%%2FBuenos_Aires'
-         '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max') % (lat, lon)
+         '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max&current=temperature_2m,weather_code') % (lat, lon)
     for i in range(3):
         try:
-            return json.load(urllib.request.urlopen(u, timeout=30))['daily']
+            j = json.load(urllib.request.urlopen(u, timeout=30))
+            d = j['daily']
+            c = j.get('current') or {}
+            if c.get('temperature_2m') is not None:
+                d['_actual'] = {'temp': round(c['temperature_2m']), 'hora': str(c.get('time', ''))[-5:], 'resumen': WMO.get(c.get('weather_code'), '')}
+            return d
         except Exception:
             time.sleep(5 * (i + 1))
     return None
@@ -60,6 +65,8 @@ for c, (lat, lon) in CIUDADES.items():
             h = dia_hoy(d)
             if h:
                 prev['hoy'] = h
+            if d.get('_actual'):
+                prev['actual'] = d['_actual']
             idx = {f: i for i, f in enumerate(d['time'])}
             for x in prev['dias']:
                 i = idx.get(x.get('fecha'))
@@ -78,7 +85,7 @@ for c, (lat, lon) in CIUDADES.items():
                      'prob': r(d['precipitation_probability_max'][i]), 'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
                      'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i])})
     cs[c] = {'fuente': 'Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)',
-             'url': 'https://open-meteo.com', 'emision': sello, 'dias': dias[:7], 'hoy': dia_hoy(d)}
+             'url': 'https://open-meteo.com', 'emision': sello, 'dias': dias[:7], 'hoy': dia_hoy(d), 'actual': d.get('_actual')}
     hechas += 1
 ext['actualizado'] = sello
 json.dump(p, open(PRON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
