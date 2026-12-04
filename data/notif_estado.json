@@ -75,7 +75,8 @@
   "an|2026-12-01|17:00|Gobernador Virasoro|Barrio Vuelta del Ombú, calle José Artig": "2026-12-01T20:30-03:00",
   "an|2026-12-01|10:00|Goya|Parque Industrial": "2026-12-01T20:30-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T02": "2026-12-02T03:06-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T08": "2026-12-02T06:13-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T08": "2026-12-02T06:13-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-05T21|2026-12-06T20": "2026-12-04T18:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -96,7 +97,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "04/12/2026, 18:24 h",
+ "actualizado": "04/12/2026, 18:34 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -115,38 +116,82 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-06T15|2026-12-06T20": {
+  "smn|alerta|amarilla|tormentas|2026-12-05T15|2026-12-06T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-06T15:00:00-03:00",
-   "hasta": "2026-12-06T20:59:59-03:00",
+   "desde": "2026-12-05T15:00:00-03:00",
+   "hasta": "2026-12-06T14:59:59-03:00",
    "deps": [
-    "Bella Vista",
     "Berón de Astrada",
     "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
     "Empedrado",
-    "Esquina",
-    "General Alvear",
     "General Paz",
-    "Goya",
     "Itatí",
     "Ituzaingó",
-    "Lavalle",
     "Mburucuyá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
     "Saladas",
     "San Cosme",
     "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-05T15|2026-12-06T08": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-05T15:00:00-03:00",
+   "hasta": "2026-12-06T08:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-05T21|2026-12-06T20": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-05T21:00:00-03:00",
+   "hasta": "2026-12-06T20:59:59-03:00",
+   "deps": [
+    "General Alvear",
+    "Paso de los Libres",
     "San Martín",
-    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-05T21|2026-12-06T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-05T21:00:00-03:00",
+   "hasta": "2026-12-06T14:59:59-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
     "San Roque",
-    "Santo Tomé",
     "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-06T03|2026-12-06T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-06T03:00:00-03:00",
+   "hasta": "2026-12-06T14:59:59-03:00",
+   "deps": [
+    "Monte Caseros"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "faltas": 0
