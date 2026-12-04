@@ -1,6 +1,6 @@
 {
- "consultado": "04/12/2026, 18:58 h",
- "consultado_iso": "2026-12-04T18:58-03:00",
+ "consultado": "04/12/2026, 19:32 h",
+ "consultado_iso": "2026-12-04T19:32-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -22,12 +22,14 @@
     "https://coe.corrientes.gob.ar/a/2026-0174-CP",
     "https://coe.corrientes.gob.ar/a/2026-0172-CP",
     "https://coe.corrientes.gob.ar/a/2026-0171-CP",
+    "https://coe.corrientes.gob.ar/a/2026-0099-AT",
+    "https://coe.corrientes.gob.ar/a/2026-0098-AT",
     "https://coe.corrientes.gob.ar/a/2026-0097-AT",
     "https://coe.corrientes.gob.ar/a/2026-0096-AT",
     "https://coe.corrientes.gob.ar/a/2026-0032-NT"
    ],
    "estado": 200,
-   "caracteres": 3331,
+   "caracteres": 3781,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -39,7 +41,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11331,
+   "caracteres": 11333,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -50,7 +52,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8319,
+   "caracteres": 8378,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -76,21 +78,18 @@
   },
   "smn_datos_horarios_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261203.txt",
-   "estado": 200,
-   "caracteres": 10199,
-   "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261204.txt",
-   "estado": 200,
-   "caracteres": 17711,
-   "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_pronostico_5_dias_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261203.txt",
-   "estado": 200,
-   "caracteres": 17711,
-   "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "coe_a_2026_0178_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0178-CP",
