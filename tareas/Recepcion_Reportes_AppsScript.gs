@@ -23,6 +23,7 @@ var MAX_SUSC_HORA = 300;        // límite de altas de suscripción por hora
 var MAX_VIDEO = 20 * 1024 * 1024;   // un video por reporte, hasta 20 MB
 var PARTE_VIDEO = 3 * 1024 * 1024;  // el tablero envía el video en partes de 3 MB (múltiplo de 256 KB, exigido por Drive)
 var MAX_PARTES_HORA = 400;
+var CLAVE_PROPUESTAS = 'PEGAR_AQUI_LA_CLAVE_DE_PROPUESTAS';   // clave propia de la tarea que redacta las respuestas; solo permite escribir las columnas U e Y vacías
 var MAX_CONSULTAS = 3;          // Vecino 24: consultas por caso (la primera y hasta dos más, cada una después del asesoramiento anterior)
 
 function doPost(e) {
@@ -36,6 +37,7 @@ function doPost(e) {
     if (d.accion === 'completar') return completar_(d);
     if (d.accion === 'informe') return informe_(d);
     if (d.accion === 'consulta') return consulta_(d);
+    if (d.accion === 'propuesta') return propuesta_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -215,6 +217,19 @@ function consulta_(d) {
     try { lock.releaseLock(); } catch (e2) {}
     return json_({ok: false, error: String(err).slice(0, 120)});
   }
+}
+
+// la tarea de respuestas deja la propuesta en la columna U (solo si está vacía) y el ámbito en la Y (solo si está vacío)
+function propuesta_(d) {
+  if (!CLAVE_PROPUESTAS || /^PEGAR_AQUI/.test(CLAVE_PROPUESTAS) || String(d.clave || '') !== CLAVE_PROPUESTAS) return json_({ok: false, error: 'clave'});
+  var h = hoja_(); cabeceraReclamos_(h);
+  var ids = h.getRange(1, 2, h.getLastRow(), 1).getValues(), id = String(d.id || ''), fila = 0;
+  for (var i = 1; i < ids.length; i++) if (String(ids[i][0]) === id) { fila = i + 1; break; }
+  if (!fila) return json_({ok: false, error: 'no existe'});
+  var r = {ok: true, fila: fila, propuesta: false, ambito: false}, texto = String(d.texto || '').slice(0, 5000), amb = String(d.ambito || '');
+  if (texto && !String(h.getRange(fila, 21).getValue())) { h.getRange(fila, 21).setValue(texto); r.propuesta = true; }
+  if (/^(Municipal|Provincial|Nacional)$/.test(amb) && !String(h.getRange(fila, 25).getValue())) { h.getRange(fila, 25).setValue(amb); r.ambito = true; }
+  return json_(r);
 }
 
 function instalacion_(d) {
