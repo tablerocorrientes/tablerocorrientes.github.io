@@ -49,6 +49,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
     hsh(n).then(function(h){var x=D&&D.reclamos&&(D.reclamos[h]||D.reclamos[n]);return desc(n,x&&x.d).then(function(dd){return [h,x,dd];});}).then(function(z){var x=z[1],L=local(n)||(z[2]?{tipo:z[2].tipo,lugar:z[2].lugar}:null),DD=z[2]||{};
     if(!x&&!L){r.innerHTML='<p class="s" style="margin-top:10px">'+(D?'No encontramos ese número. Revisá que esté completo (por ejemplo 20261203-014928-917). Si lo enviaste hace muy poco, el estado aparece en unos 15 minutos.':'Cargando…')+'</p>';return;}
     x=x||{estado:'Recibido',recibido:L&&L.fecha,nuevo:1};
+    if(!x.nuevo)guardar(n,L,x);
     var e=nrm(x.estado),i=ORD.map(function(o){return o.toLowerCase();}).indexOf(e.toLowerCase());if(i<0)i=0;
     var C=x.cons||[],tot=x.consultas||1+C.length,ultE=C.length?nrm(C[C.length-1].estado):e,max=(D&&D.maximo)||MAX;
     Promise.all(C.map(function(c){return desc(n,c.d);})).then(function(CD){
@@ -56,6 +57,7 @@ main{max-width:720px;margin:0 auto;padding:14px}
       (C.length?'<p class="s" style="margin:10px 0 0"><b>Consultas adicionales</b></p><ul class="hist">'+C.map(function(c,k){var ce=nrm(c.estado),dd=CD[k]||{};return '<li class="'+(/asesorad/i.test(ce)?'ok':'')+'"><b>Consulta '+c.n+' de '+max+'</b> <span class="s">('+fd(c.recibido)+'), '+esc(ce)+'</span>'+(dd.desc?'<div class="s">'+esc(dd.desc)+'</div>':'')+(dd.fotos?'<div class="s">'+dd.fotos+' foto'+(dd.fotos>1?'s':'')+'</div>':'')+'</li>';}).join('')+'</ul>':'')+
       bloqueConsulta(n,x,tot,ultE,max)+'</div>';
     var fm=document.getElementById('cqf');if(fm)fm.onsubmit=function(ev){ev.preventDefault();enviarConsulta(n,tot,max);};});});}
+  function guardar(n,L,x){if(!L||!L.tipo)return;try{var M=JSON.parse(localStorage.getItem('tc_reclamos')||'[]');if(M.some(function(z){return z.id===n;}))return;M.unshift({id:n,tipo:L.tipo,lugar:L.lugar,fecha:x.recibido||''});localStorage.setItem('tc_reclamos',JSON.stringify(M.slice(0,30)));var V=JSON.parse(localStorage.getItem('tc_reclamos_vistos')||'{}');V[n]=x.estado;localStorage.setItem('tc_reclamos_vistos',JSON.stringify(V));mis();}catch(e){}}
   function nrm(e){e=String(e||'Recibido');return /presentad|canalizad|respondid|resuelt|sin respuesta/i.test(e)?'Asesorado':e;}
   function bloqueConsulta(n,x,tot,ultE,max){if(x.nuevo)return '';
     if(tot>=max)return '<p class="s cq">Este caso ya tuvo sus '+max+' consultas, el máximo por caso. Si aparece un problema distinto, podés <a href="/#tc-rep">registrar un caso nuevo</a>.</p>';
