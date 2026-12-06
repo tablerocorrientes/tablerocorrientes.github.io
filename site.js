@@ -181,7 +181,7 @@
       '<p class="s">'+(URL_R?'':'Se abrirá tu aplicación de correo con el registro listo. ')+'Al enviar recibís un número de caso.</p><p class="s" id="tc-msg" role="status" style="font-weight:700"></p></div>';
     var slot=document.getElementById('tc-rep-slot');if(slot)slot.appendChild(s);else document.body.appendChild(s);
     var fl=document.createElement('button');fl.id='tc-flot';fl.type='button';fl.className='tc-go-rep';fl.textContent='📣 Aporte o consulta';document.body.appendChild(fl);var enV=false,yA=window.scrollY;window.addEventListener('scroll',function(){var y=window.scrollY;fl.classList.toggle('oc',y>yA+4&&y>200);if(y<yA-4)fl.classList.remove('oc');yA=y;},{passive:true});if('IntersectionObserver' in window)new IntersectionObserver(function(es){fl.hidden=es[0].isIntersecting;}).observe(s);void enV;
-    var f=document.createElement('p');f.id='tc-foot';f.innerHTML='Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
+    var f=document.createElement('p');f.id='tc-foot';f.innerHTML='<a href="/publicar/" style="display:inline-block;margin:0 0 8px;padding:8px 14px;border-radius:999px;background:#1877f2;color:#fff;font-weight:800;text-decoration:none">📣 Publicar el resumen del día en Facebook</a><br>Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
     var ab=document.getElementById('tc-abrir'),fm=document.getElementById('tc-form');
     var MODO='aporte';
     function modo(m){MODO=m==='consulta'?'consulta':'aporte';var c=MODO==='consulta';document.getElementById('tc-resp').hidden=!c;

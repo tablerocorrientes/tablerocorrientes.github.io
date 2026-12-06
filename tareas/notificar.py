@@ -83,7 +83,8 @@ def leer_coe():
         txt = open(os.path.join(RAIZ, 'data', 'fuentes', 'coe_inicio.txt'), encoding='utf-8').read()
     except Exception:
         return []
-    m = re.search(r'Vigentes y por empezar\s*\d*\n(.*?)(?:\nCanal oficial|\nRecibí las alertas|$)', txt, re.S)
+    # el COE cambia los títulos ("Vigentes y por empezar", "Vigentes ahora", "Por empezar"): se toma todo hasta las anteriores
+    m = re.search(r'(?:^|\n)(?:Vigentes|Por empezar)[^\n]*\n(.*?)(?:\nCanal oficial|\nRecibí las alertas|\nAnteriores|$)', txt, re.S)
     if not m:
         return []
     lineas = [x.strip() for x in m.group(1).split('\n') if x.strip()]

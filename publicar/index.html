@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Publicar el resumen del día · Tablero Ciudadano de Corrientes</title>
+<meta name="theme-color" content="#0c3f52"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<style>
+:root{--bg:#eef3f4;--card:#fff;--ink:#13262d;--soft:#557079;--line:#cfdcdf;--w:#1f6f8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#0c3f52,#1f6f8b);color:#fff;border-radius:18px;padding:16px;margin:6px 0 14px}.hero h1{margin:0 0 4px;font-size:1.35rem}.hero p{margin:0;opacity:.92;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}.card h2{margin:0 0 8px;font-size:1.05rem}
+.tabs{display:flex;gap:6px;margin:0 0 8px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}.tabs button.on{background:var(--w);color:#fff;border-color:var(--w)}
+textarea{width:100%;min-height:330px;font:15px/1.45 system-ui,sans-serif;padding:10px;border-radius:12px;border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;background:var(--w);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.o{background:#fff;color:var(--w);border:1px solid var(--w)}.btn.fb{background:#1877f2}
+canvas{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.s{color:var(--soft);font-size:.85rem}#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#13262d;color:#fff;padding:8px 14px;border-radius:999px;display:none}
+ol.s{padding-left:18px;margin:6px 0 0}
+</style></head><body><main>
+<section class="hero"><h1>📣 Publicar el resumen del día</h1><p>Texto e imagen listos para Facebook e Instagram, armados con los datos del tablero de este momento.</p></section>
+
+<section class="card"><h2>1. La imagen</h2><canvas id="cv" width="1080" height="1350"></canvas>
+<div class="row"><button class="btn" id="bimg">⬇️ Descargar imagen</button><a class="btn o" href="/#satTop">🎬 Video del satélite (en el tablero)</a></div>
+<p class="s">Para el video: en el tablero, abrí la foto grande del satélite y usá el botón de video para Facebook e Instagram.</p></section>
+
+<section class="card"><h2>2. El texto</h2>
+<div class="tabs"><button class="on" data-r="fb">Facebook</button><button data-r="ig">Instagram</button></div>
+<textarea id="tx"></textarea>
+<div class="row"><button class="btn" id="bcop">📋 Copiar texto</button><button class="btn o" id="bsha">📤 Compartir imagen y texto</button><a class="btn fb" id="bfb" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a></div>
+<ol class="s"><li>Descargá la imagen y copiá el texto.</li><li>En Facebook o Instagram, creá la publicación, pegá el texto y adjuntá la imagen (o el video).</li></ol>
+<p class="s">El texto se puede editar antes de copiarlo. Datos de: <span id="fu">cargando…</span></p></section>
+</main><div id="msg"></div>
+<script>
+(function(){
+  var SITIO='https://tablerocorrientes.github.io',DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],RED='fb',D={};
+  function $(i){return document.getElementById(i);}
+  function aviso(t){var m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(function(){m.style.display='none';},2500);}
+  function j(u){return fetch(u+'?v='+Math.floor(Date.now()/6e4),{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});}
+  function num(x){return String(x).replace('.',',');}
+  function fechaAr(s){var m=/(\d{2})\/(\d{2})\/(\d{4}),\s*(\d{2}):(\d{2})/.exec(s||'');return m?new Date(m[3]+'-'+m[2]+'-'+m[1]+'T'+m[4]+':'+m[5]+':00-03:00'):null;}
+  function alertas(P){var ahora=new Date();return (P.smn||[]).filter(function(a){var h=fechaAr(a.hasta);return a.incluye_corrientes!==false&&(!h||h>ahora);});}
+  function datos(){
+    var P=D.P||{},ex=((P.extendido||{}).ciudades||{})['Corrientes Capital']||{},hoy=ex.hoy||{},act=ex.actual||{},dias=ex.dias||[];
+    var man=dias.filter(function(d){return d.fecha>(hoy.fecha||'');})[0]||null;
+    var pu=((D.R||{}).puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0]||null;
+    var al=alertas(P),d=new Date(),fecha=DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+    return {hoy:hoy,act:act,man:man,pu:pu,al:al,fecha:fecha};}
+  function textoAlerta(a){var niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja');return 'Alerta '+niv+' por '+(a.fenomeno||'tormentas')+' ('+(/toda la provincia/i.test(a.zonas||'')?'toda la provincia':(a.zonas||'').split(',').length<=6?a.zonas:'incluye '+((a.zonas||'').indexOf('Capital')>=0?'la Capital':'parte de la provincia'))+'), hasta el '+String(a.hasta||'').replace(/\/\d{4},/,',');}
+  function corta(a){var niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja'),z=a.zonas||'',n=z.split(',').length;
+    return 'Alerta '+niv+' por '+(a.fenomeno||'tormentas')+', '+(/toda la provincia/i.test(z)?'toda la provincia':z.indexOf('Capital')>=0?'incluye la Capital':n+' departamento'+(n>1?'s':''));}
+  function texto(){var x=datos(),L=[];
+    L.push('👉 '+SITIO);L.push('');
+    L.push('🌤️ El tiempo hoy en Corrientes, '+x.fecha);
+    var t=[];if(x.act.temp!=null)t.push('Ahora '+x.act.temp+' °C');if(x.hoy.tmax!=null)t.push('máxima '+x.hoy.tmax+' °C, mínima '+x.hoy.tmin+' °C');
+    L.push((x.hoy.resumen||'Pronóstico en el tablero')+'. '+t.join(', ')+'.'+(x.hoy.prob!=null?' Probabilidad de lluvia: '+x.hoy.prob+' %'+(x.hoy.mm>=1?' (unos '+Math.round(x.hoy.mm)+' mm)':'')+'.':''));
+    if(x.al.length)L.push('⚠️ '+x.al.map(textoAlerta).join('. ')+'.');
+    if(x.man)L.push('📅 Mañana: '+(x.man.resumen||'')+(x.man.tmax!=null?', máxima '+x.man.tmax+' °C':'')+'.');
+    if(x.pu)L.push('🌊 Río Paraná en Corrientes: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?', sube ':', baja ')+Math.abs(Math.round(x.pu.variacion*100))+' cm':'')+' (alerta: '+num(x.pu.alerta)+' m).');
+    L.push('🛰️ Así se ven las nubes desde el satélite.');L.push('');
+    L.push('📲 Instalá gratis el Tablero Ciudadano en tu celular y activá las alertas: te avisamos al instante cuando hay alerta del SMN, lluvia fuerte o crecida en tu zona.');
+    L.push('📣 ¿Qué pasa en tu barrio? Registrá un aporte o hacé una consulta: te asesoramos sin costo sobre cómo y dónde reclamar. Puede ser anónimo.');
+    L.push('');
+    if(RED==='ig')L.push('🔗 Link en mi bio: '+SITIO.replace('https://',''));else L.push('🔗 '+SITIO);
+    L.push('');L.push('#Corrientes #Clima #Tormentas #RíoParaná #TableroCiudadano');
+    return L.join('\n');}
+  function wrap(g,t,x,y,w,lh){var p=t.split(' '),l='';for(var i=0;i<p.length;i++){var z=l?l+' '+p[i]:p[i];if(g.measureText(z).width>w&&l){g.fillText(l,x,y);y+=lh;l=p[i];}else l=z;}if(l){g.fillText(l,x,y);y+=lh;}return y;}
+  function imagen(){var cv=$('cv'),g=cv.getContext('2d'),W=1080,H=1350,x=datos(),F='Archivo,Arial,sans-serif';
+    g.fillStyle='#061015';g.fillRect(0,0,W,H);
+    g.fillStyle='#0c3f52';g.fillRect(0,0,W,230);g.fillStyle='#9fd8ec';g.font='800 32px '+F;g.fillText('TABLERO CIUDADANO DE CORRIENTES',56,72);
+    g.fillStyle='#fff';g.font='900 62px '+F;g.fillText('El tiempo hoy en Corrientes',56,150);g.fillStyle='#d6e8ee';g.font='700 36px '+F;g.fillText(x.fecha.charAt(0).toUpperCase()+x.fecha.slice(1),56,204);
+    var y=230;
+    function resto(){var yy=y+24;
+      if(x.al.length){g.fillStyle='#f0a020';g.fillRect(0,yy-6,W,86);g.fillStyle='#2b1d00';g.font='900 36px '+F;g.fillText('⚠ '+corta(x.al[0]),40,yy+48);yy+=100;}
+      g.fillStyle='#fff';g.font='900 120px '+F;var tt=(x.act.temp!=null?x.act.temp:x.hoy.tmax)+'°';g.fillText(tt,56,yy+108);var tw=g.measureText(tt).width;
+      g.font='800 40px '+F;g.fillText(x.hoy.resumen||'',96+tw,yy+52);g.fillStyle='#d6e8ee';g.font='700 34px '+F;g.fillText('Máx '+x.hoy.tmax+'°  ·  mín '+x.hoy.tmin+'°'+(x.hoy.prob!=null?'  ·  lluvia '+x.hoy.prob+' %':''),96+tw,yy+102);
+      yy+=160;
+      if(x.pu){g.fillStyle='#9fd8ec';g.font='700 32px '+F;g.fillText('Río Paraná en Corrientes: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?' ▲':' ▼'):''),56,yy);yy+=20;}
+      g.fillStyle='#1f6f8b';g.fillRect(0,H-210,W,210);g.fillStyle='#fff';g.font='900 38px '+F;g.fillText('Instalalo gratis y activá las alertas.',56,H-148);
+      g.font='700 30px '+F;g.fillStyle='#d6e8ee';g.fillText('Registrá un aporte o consultá cómo reclamar.',56,H-100);
+      g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);
+      g.fillStyle='#9fb8c0';g.font='600 20px '+F;g.textAlign='right';g.fillText('Satélite GOES-19 (NOAA). Pronóstico por modelos y SMN.',W-30,H-226);g.textAlign='left';}
+    var im=new Image();im.onload=function(){var ih=500,nw=im.naturalWidth,nh=im.naturalHeight,sw=nw*0.62,sh=sw*ih/W,sx=Math.min(nw-sw,Math.max(0,nw*0.62-sw/2)),sy=Math.min(nh-sh,Math.max(0,nh*0.47-sh/2));g.drawImage(im,sx,sy,sw,sh,0,y,W,ih);
+      g.fillStyle='rgba(0,0,0,.6)';g.fillRect(W-290,y+18,262,70);g.fillStyle='#fff';g.font='900 46px '+F;g.textAlign='right';g.fillText(((D.S||{}).captura||'').split(', ')[1]||'',W-44,y+70);g.textAlign='left';y+=ih;resto();};
+    im.onerror=function(){y+=20;resto();};im.src=((D.S||{}).url||'/assets/sat.jpg')+'?v='+encodeURIComponent((D.S||{}).captura_utc||'');}
+  function nombre(){var d=new Date();return 'tablero_corrientes_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.png';}
+  function blob(){return new Promise(function(ok){$('cv').toBlob(ok,'image/png');});}
+  $('bimg').onclick=function(){blob().then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);aviso('Imagen descargada');});};
+  function copiar(){var t=$('tx').value;return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){$('tx').select();document.execCommand('copy');});}
+  $('bcop').onclick=function(){copiar().then(function(){aviso('Texto copiado');});};
+  $('bsha').onclick=function(){copiar().then(function(){return blob();}).then(function(b){var f=new File([b],nombre(),{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else aviso('Tu navegador no comparte archivos: descargá la imagen y pegá el texto.');});};
+  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
+  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2]};$('tx').value=texto();imagen();
+    var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
+})();
+</script></body></html>

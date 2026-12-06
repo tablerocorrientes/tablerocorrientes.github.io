@@ -59,6 +59,13 @@ def prueba_codigo():
             nt.open = orig_open
         else:
             del nt.open
+    nt.open = lambda *a, **k: io.StringIO(muestra.replace('Vigentes y por empezar 2', 'Vigentes ahora 1').replace('Alerta Naranja', 'Por empezar 1\nAlerta Naranja'))
+    try:
+        r2 = nt.leer_coe()
+    finally:
+        del nt.open
+    if len(r2) != 2:
+        problemas.append('La lectura de alertas del COE no reconoce otros títulos de la página ("Vigentes ahora", "Por empezar").')
     if len(r) != 2 or not all(x.get('desde_iso') and x.get('hasta_iso') for x in r) or len(r[1]['departamentos']) < 20 or r[1]['nivel'] != 'naranja':
         problemas.append('La lectura de alertas del COE (leer_coe) no interpreta bien la página: %r' % [(x.get('nivel'), x.get('desde_iso'), x.get('hasta_iso')) for x in r])
     for f in ('resumen_diario', 'texto_hoy', 'sincronizar_reclamos', 'leer_subs'):
