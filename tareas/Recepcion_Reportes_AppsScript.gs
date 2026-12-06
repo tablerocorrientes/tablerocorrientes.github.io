@@ -76,7 +76,8 @@ function doPost(e) {
     cabeceraReclamos_(hoja);
     hoja.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Anónimo', lugar, tipo, desc,
                     txt_(d.contacto, 80), txt_(d.pagina, 60), enlaces.length - (video ? 1 : 0), enlaces.join('\n'), 'en revisión', '', ubic,
-                    resp || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600)]);
+                    resp || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600),
+                    '', '', resp && resp !== 'no hace falta' ? 'Registro con consulta' : 'Registro', 'Formulario del tablero', ambito_(tipo), 'Vecino']);
     lock.releaseLock();
 
     // confirmación automática al vecino, solo si dejó un correo como contacto
@@ -113,12 +114,14 @@ function doPost(e) {
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.panel !== undefined) return panel_();
   if (p.accion === 'reclamos') {
     if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
     var hr = hoja_(), vr = hr.getDataRange().getValues(), rec = [];
     for (var r = 1; r < vr.length; r++) {
       var f = vr[r];
       if (!f[1] || /PRUEBA/i.test(String(f[4])) || /Prueba técnica/i.test(String(f[5]))) continue;
+      if (String(f[25] || '') === 'Administrador') continue;   // registros cargados por el administrador: nunca salen del panel y la planilla
       // solo datos no personales: nunca nombre, contacto, descripción completa ni ubicación exacta
       rec.push({id: String(f[1]), recibido: f[0] instanceof Date ? Utilities.formatDate(f[0], 'GMT-3', 'yyyy-MM-dd HH:mm') : String(f[0]), tipo: String(f[5] || ''),
                 lugar: String(f[4] || ''), verificacion: String(f[11] || ''), estado: String(f[15] || 'Recibido'), organismo: String(f[16] || ''),
@@ -174,7 +177,7 @@ function consulta_(d) {
     }
     if (!orig) return json_({ok: false, error: 'no encontramos ese caso'});
     if (n >= MAX_CONSULTAS) return json_({ok: false, error: 'limite', consultas: n});
-    if (!/asesorad|respondid|resuelt|presentad|canalizad/i.test(String(ult[15] || ''))) return json_({ok: false, error: 'pendiente', consultas: n});
+    if (!/asesorad|registrad|respondid|resuelt|presentad|canalizad/i.test(String(ult[15] || ''))) return json_({ok: false, error: 'pendiente', consultas: n});
     var id = caso + '-c' + (n + 1), carpeta = carpeta_(), enlaces = [];
     (d.fotos || []).slice(0, MAX_FOTOS).forEach(function (f, i) {
       if (!f || !f.datos) return;
@@ -185,7 +188,8 @@ function consulta_(d) {
     var pre = 'Consulta ' + (n + 1) + ' de ' + MAX_CONSULTAS + ' sobre el caso N° ' + caso + ': ';
     hoja.appendRow([new Date(), id, Utilities.formatDate(new Date(), 'GMT-3', 'yyyy-MM-dd'), orig[3] || 'Anónimo', orig[4], orig[5], (pre + desc).slice(0, 900),
                     orig[7], 'Vecino 24, consulta adicional', enlaces.length, enlaces.join('\n'), 'en revisión', '', orig[13],
-                    orig[14] || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600) || orig[19] || '']);
+                    orig[14] || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600) || orig[19] || '',
+                    '', '', 'Registro con consulta', 'Consulta adicional desde el tablero', orig[24] || ambito_(orig[5]), orig[25] || 'Vecino']);
     lock.releaseLock();
     var cv = String(orig[7] || '');
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv)) {
@@ -513,6 +517,8 @@ function hoja_() {
 }
 
 function cabeceraReclamos_(h) {
+  if (String(h.getRange(1, 21).getValue()) !== 'Respuesta propuesta')
+    h.getRange(1, 21, 1, 6).setValues([['Respuesta propuesta', 'Respuesta enviada (medio y fecha)', 'Tipo de entrada', 'Fuente', 'Ámbito', 'Cargado por']]);
   if (String(h.getRange(1, 16).getValue()) === 'Estado del reclamo') return;
   h.getRange(1, 15, 1, 6).setValues([['Cómo responder', 'Estado del reclamo', 'Organismo ante el que reclamó el vecino', 'Fecha del reclamo formal', 'Nota pública (sin datos personales)', 'Aviso al celular (privado)']]);
 }
@@ -520,3 +526,203 @@ function cabeceraReclamos_(h) {
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }
 function txt_(v, max) { return String(v == null ? '' : v).replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, max); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+// =====================================================================================================
+// PANEL DE ADMINISTRADOR DE VECINO 24
+// Se abre con la implementación "Panel Vecino 24" (acceso: Solo yo), con la cuenta de Google del autor.
+// Cada función del panel vuelve a comprobar que quien la usa es el dueño del programa.
+// =====================================================================================================
+var COL = {recibido: 1, id: 2, fecha: 3, nombre: 4, lugar: 5, tipo: 6, desc: 7, contacto: 8, pagina: 9, nfotos: 10, fotos: 11, verif: 12,
+           publicado: 13, ubic: 14, responder: 15, estado: 16, organismo: 17, formal: 18, nota: 19, push: 20,
+           propuesta: 21, enviada: 22, entrada: 23, fuente: 24, ambito: 25, carga: 26};
+var ESTADOS_PANEL = ['Recibido', 'En análisis', 'Asesorado', 'Registrado'];
+
+function admin_() {
+  var a = '', b = '';
+  try { a = Session.getActiveUser().getEmail(); b = Session.getEffectiveUser().getEmail(); } catch (e) {}
+  return !!a && a === b;
+}
+function ambito_(tipo) {
+  tipo = String(tipo || '');
+  if (/Municipio/i.test(tipo)) return 'Municipal';
+  if (/Provincia/i.test(tipo)) return 'Provincial';
+  return '';
+}
+function fecha_(v, f) { return v instanceof Date ? Utilities.formatDate(v, 'GMT-3', f || 'yyyy-MM-dd HH:mm') : String(v == null ? '' : v); }
+function filaOk_(h, fila, id) { return fila >= 2 && fila <= h.getLastRow() && String(h.getRange(fila, COL.id).getValue()) === String(id); }
+
+function panel_() {
+  if (!admin_()) return HtmlService.createHtmlOutput('<p style="font-family:sans-serif;padding:20px">Acceso restringido. Este panel solo se abre con la cuenta de Google del Tablero Ciudadano, desde la implementación privada del panel.</p>').setTitle('Vecino 24');
+  return HtmlService.createHtmlOutput(PANEL_HTML_()).setTitle('Vecino 24, panel de administración')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function panelDatos() {
+  if (!admin_()) throw new Error('acceso restringido');
+  var h = hoja_(); cabeceraReclamos_(h);
+  var v = h.getDataRange().getValues(), out = [];
+  for (var r = 1; r < v.length; r++) {
+    var f = v[r]; if (!f[1]) continue;
+    var fotos = String(f[10] || '').split('\n').filter(String).map(function (u) {
+      var m = /\/d\/([\w-]{20,})/.exec(u) || /[?&]id=([\w-]{20,})/.exec(u);
+      return {url: u.replace(/^Video:\s*/, ''), id: m ? m[1] : '', video: /^Video:/.test(u)};
+    });
+    out.push({fila: r + 1, recibido: fecha_(f[0]), id: String(f[1]), fecha: fecha_(f[2], 'yyyy-MM-dd'), nombre: String(f[3] || ''), lugar: String(f[4] || ''),
+              tipo: String(f[5] || ''), desc: String(f[6] || ''), contacto: String(f[7] || ''), pagina: String(f[8] || ''), fotos: fotos,
+              verif: String(f[11] || ''), ubic: String(f[13] || ''), responder: String(f[14] || ''), estado: String(f[15] || 'Recibido'),
+              nota: String(f[18] || ''), propuesta: String(f[20] || ''), enviada: String(f[21] || ''),
+              entrada: String(f[22] || (/no hace falta/i.test(String(f[14] || '')) || !f[14] ? 'Registro' : 'Registro con consulta')),
+              fuente: String(f[23] || (f[8] ? 'Formulario del tablero' : '')), ambito: String(f[24] || ambito_(f[5])), carga: String(f[25] || 'Vecino'),
+              prueba: /PRUEBA/i.test(String(f[4])) || /Prueba técnica/i.test(String(f[5]))});
+  }
+  return {yo: Session.getActiveUser().getEmail(), max: MAX_CONSULTAS, filas: out.reverse()};
+}
+
+function panelGuardar(fila, id, campos) {
+  if (!admin_()) throw new Error('acceso restringido');
+  var h = hoja_(); if (!filaOk_(h, fila, id)) throw new Error('la fila cambió, recargá el panel');
+  var permitidos = {estado: 1, propuesta: 1, entrada: 1, ambito: 1, nota: 1, enviada: 1, fuente: 1};
+  Object.keys(campos || {}).forEach(function (k) { if (permitidos[k]) h.getRange(fila, COL[k]).setValue(String(campos[k]).slice(0, 5000)); });
+  return {ok: true};
+}
+
+function pie_(id, max, usadas) {
+  var caso = String(id).replace(/-c\d+$/, ''), quedan = Math.max(0, max - usadas);
+  return '\n\nPuede ver su caso en: https://tablerocorrientes.github.io/reclamo/?n=' + caso +
+    (quedan > 0 ? '\nSi tiene novedades o una nueva duda sobre este mismo caso, puede hacer una nueva consulta desde esa página (le ' + (quedan === 1 ? 'queda 1 consulta' : 'quedan ' + quedan + ' consultas') + ' de ' + max + ').'
+                : '\nCon esta respuesta el caso queda cerrado. Si se presenta otro problema, puede registrar un caso nuevo en el tablero.') +
+    '\n\nVecino 24 es un servicio de consulta y asesoramiento: el reclamo formal lo presenta usted ante el organismo, que es quien debe responderlo.\n\nVecino 24, Tablero Ciudadano de Corrientes\nhttps://tablerocorrientes.github.io';
+}
+
+function panelEnviar(fila, id, texto, medio) {
+  if (!admin_()) throw new Error('acceso restringido');
+  var h = hoja_(); if (!filaOk_(h, fila, id)) throw new Error('la fila cambió, recargá el panel');
+  texto = String(texto || '').trim(); if (!texto) throw new Error('la respuesta está vacía');
+  var f = h.getRange(fila, 1, 1, COL.carga).getValues()[0], caso = String(id).replace(/-c\d+$/, '');
+  var usadas = h.getRange(2, COL.id, Math.max(1, h.getLastRow() - 1), 1).getValues().filter(function (x) { var b = String(x[0]); return b === caso || b.indexOf(caso + '-c') === 0; }).length;
+  var ahora = Utilities.formatDate(new Date(), 'GMT-3', 'dd/MM/yyyy HH:mm');
+  if (medio === 'Correo') {
+    var cv = String(f[COL.contacto - 1] || '').trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv)) throw new Error('el contacto no es un correo');
+    MailApp.sendEmail(cv, 'Vecino 24: respuesta a su consulta N° ' + id, texto + pie_(id, MAX_CONSULTAS, usadas), {name: 'Vecino 24, Tablero Ciudadano de Corrientes'});
+  }
+  h.getRange(fila, COL.propuesta).setValue(texto);
+  h.getRange(fila, COL.enviada).setValue((medio || 'Otro medio') + ', ' + ahora);
+  h.getRange(fila, COL.estado).setValue('Asesorado');
+  return {ok: true, enviada: (medio || 'Otro medio') + ', ' + ahora};
+}
+
+function panelPie(id) {
+  if (!admin_()) throw new Error('acceso restringido');
+  var h = hoja_(), caso = String(id).replace(/-c\d+$/, '');
+  var usadas = h.getRange(2, COL.id, Math.max(1, h.getLastRow() - 1), 1).getValues().filter(function (x) { var b = String(x[0]); return b === caso || b.indexOf(caso + '-c') === 0; }).length;
+  return pie_(id, MAX_CONSULTAS, usadas);
+}
+
+function panelNuevo(d) {
+  if (!admin_()) throw new Error('acceso restringido');
+  var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 3000);
+  if (!lugar || !tipo || !desc) throw new Error('faltan el lugar, el tema o la descripción');
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  var h = hoja_(); cabeceraReclamos_(h);
+  var id = Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMdd-HHmmss') + '-' + Math.floor(Math.random() * 1000), enlaces = [], carpeta = carpeta_();
+  (d.fotos || []).slice(0, 10).forEach(function (x, i) {
+    if (!x || !x.datos) return;
+    var bytes = Utilities.base64Decode(String(x.datos)); if (bytes.length > MAX_BYTES_FOTO) return;
+    enlaces.push(carpeta.createFile(Utilities.newBlob(bytes, 'image/jpeg', id + '-foto' + (i + 1) + '.jpg')).getUrl());
+  });
+  var entrada = d.entrada === 'Registro con consulta' ? 'Registro con consulta' : 'Registro';
+  h.appendRow([new Date(), id, txt_(d.fecha, 40), txt_(d.nombre, 60) || 'Carga del administrador', lugar, tipo, desc,
+               txt_(d.contacto, 80), 'Panel de administración', enlaces.length, enlaces.join('\n'), 'registro propio', '', txt_(d.ubicacion, 80),
+               entrada === 'Registro' ? 'no hace falta' : (txt_(d.responder, 20) || 'no hace falta'), entrada === 'Registro' ? 'Registrado' : 'Recibido', '', '', '', '',
+               '', '', entrada, txt_(d.fuente, 120) || 'Sin indicar', txt_(d.ambito, 30) || ambito_(tipo), 'Administrador']);
+  lock.releaseLock();
+  return {ok: true, id: id};
+}
+
+function PANEL_HTML_() {
+  var tipos = ['Calle anegada', 'Agua dentro de viviendas', 'Desagüe tapado o colapsado', 'Calle que se inunda siempre o corre como un tobogán', 'Evacuados o autoevacuados',
+    'Corte de calle o ruta', 'Crecida del río', 'Otro, vinculado a lluvias o crecida', 'Bache o calle rota', 'Luminaria apagada', 'Basura o microbasural', 'Cloaca desbordada',
+    'Obra abandonada o sin cartel', 'Obra pública que afecta mi casa o mi construcción', 'Problema con un servicio (luz, agua, transporte)',
+    'Irregularidad del Municipio (obras, servicios o faltas de control)', 'Irregularidad de la Provincia (obras, organismos o servicios provinciales)',
+    'Presupuesto, contrataciones o gasto público', 'Otro problema del barrio'];
+  return '<!DOCTYPE html><html><head><base target="_top"><meta charset="utf-8"><style>' +
+  ':root{--bg:#eef3f4;--card:#fff;--ink:#13262d;--soft:#5b7179;--line:#d3dfe2;--w:#1f6f8b;--ok:#2f9e5b;--warn:#d98a00;--red:#c0392b}' +
+  '*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}' +
+  'header{background:linear-gradient(135deg,#0c3f52,#1f6f8b);color:#fff;padding:14px 16px}header b{font-size:1.2rem}header small{display:block;opacity:.85}' +
+  'main{max-width:1000px;margin:0 auto;padding:12px}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}' +
+  'select,input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{width:100%;min-height:150px}' +
+  '.btn{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;background:var(--w);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}' +
+  '.btn.g{background:#25d366;color:#06301a}.btn.o{background:#fff;color:var(--w);border:1px solid var(--w)}.btn:disabled{opacity:.5}' +
+  '.k{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.k div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:120px;cursor:pointer}.k b{display:block;font-size:1.4rem}' +
+  '.c{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}' +
+  '.c.Recibido,.c.En{border-left-color:var(--warn)}.c.Asesorado{border-left-color:var(--ok)}.c.Registrado{border-left-color:#7a8c93}' +
+  '.c h3{margin:0 0 2px;font-size:1.02rem}.m{color:var(--soft);font-size:.85rem}.p{display:inline-block;font-size:.72rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:0 4px 4px 0}' +
+  '.d{white-space:pre-wrap;background:#f6f9fa;border-radius:10px;padding:8px 10px;margin:8px 0}.ph{display:flex;gap:6px;flex-wrap:wrap}.ph img{width:110px;height:82px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}' +
+  '.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}details{margin-top:6px}summary{cursor:pointer;font-weight:700;color:var(--w)}' +
+  '.pie{font-size:.8rem;color:var(--soft);white-space:pre-wrap;border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}#nuevo{display:none}#nuevo.on{display:block}' +
+  '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.grid label{display:block;font-size:.8rem;font-weight:700;color:var(--soft)}.grid label *{width:100%;margin-top:2px}' +
+  '#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#13262d;color:#fff;padding:8px 14px;border-radius:999px;display:none}' +
+  '</style></head><body><header><b>Vecino 24, panel de administración</b><small id="yo">Cargando…</small></header><main>' +
+  '<div class="k" id="kp"></div>' +
+  '<div class="bar"><select id="fe"><option value="pend">Esperan respuesta</option><option value="">Todos los estados</option>' + ESTADOS_PANEL.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select>' +
+  '<select id="fn"><option value="">Todas las entradas</option><option>Registro con consulta</option><option>Registro</option></select>' +
+  '<select id="fa"><option value="">Todos los ámbitos</option><option>Municipal</option><option>Provincial</option><option>Nacional</option><option value="-">Sin ámbito</option></select>' +
+  '<select id="fc"><option value="">Vecinos y propios</option><option>Vecino</option><option>Administrador</option></select>' +
+  '<input id="fq" placeholder="Buscar texto, barrio o número" style="flex:1 1 200px"><label class="m"><input type="checkbox" id="fp"> Ver pruebas</label>' +
+  '<button class="btn" id="bn">➕ Cargar un registro propio</button> <button class="btn o" id="br">↻ Recargar</button></div>' +
+  '<section class="c" id="nuevo"><h3>Cargar un registro propio</h3><p class="m">Para lo que te llega por Facebook, Messenger, comentarios o en persona. Queda en la bitácora privada, nunca se publica en el tablero.</p><div class="grid">' +
+  '<label>Tipo de entrada<select id="ne"><option>Registro</option><option>Registro con consulta</option></select></label>' +
+  '<label>Fuente<select id="nf"><option>Facebook, mensaje directo</option><option>Facebook, comentario</option><option>Instagram, mensaje directo</option><option>WhatsApp</option><option>En persona</option><option>Observación propia</option><option>Otra</option></select></label>' +
+  '<label>Ámbito<select id="na"><option>Municipal</option><option>Provincial</option><option>Nacional</option><option value="">Sin definir</option></select></label>' +
+  '<label>Tema<select id="nt">' + tipos.map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select></label>' +
+  '<label>Lugar (barrio o localidad)<input id="nl" placeholder="Ej.: Barrio Jardín, Corrientes Capital"></label>' +
+  '<label>Fecha del hecho<input id="nd" type="date"></label>' +
+  '<label>Nombre o alias de quien lo informa<input id="nm" placeholder="Ej.: Marcelo Cerdán, o el alias del vecino"></label>' +
+  '<label>Contacto (opcional, privado)<input id="nc"></label>' +
+  '<label>Cómo responder (solo con consulta)<select id="nr"><option>no hace falta</option><option>WhatsApp</option><option>Correo</option><option>Llamada</option></select></label>' +
+  '</div><label class="m" style="display:block;margin-top:8px">Descripción y evidencia (copiá el mensaje, enlaces, datos)<textarea id="nx"></textarea></label>' +
+  '<input type="file" id="ni" accept="image/*" multiple> <span class="m">Hasta 10 fotos o capturas.</span><div class="row"><button class="btn" id="ng">Guardar registro</button><button class="btn o" id="nk">Cancelar</button></div></section>' +
+  '<div id="lst"><p class="m">Cargando…</p></div></main><div id="msg"></div><script>' +
+  'var D=null,MAX=3;function $(i){return document.getElementById(i);}' +
+  'function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}' +
+  'function aviso(t){var m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(aviso.t);aviso.t=setTimeout(function(){m.style.display="none";},3500);}' +
+  'function err(e){aviso("Error: "+(e&&e.message||e));}' +
+  'function cargar(){google.script.run.withSuccessHandler(function(d){D=d;MAX=d.max||3;$("yo").textContent="Sesión: "+d.yo+". "+d.filas.length+" entradas en la bitácora.";pintar();}).withFailureHandler(err).panelDatos();}' +
+  'function pend(x){return x.entrada==="Registro con consulta"&&!/asesorad|registrad/i.test(x.estado)&&!/no hace falta/i.test(x.responder);}' +
+  'function wa(c,t){var d=String(c||"").replace(/\\D/g,"");if(d.length<10||String(c).indexOf("@")>=0)return "";if(d.indexOf("549")!==0){d=d.replace(/^0/,"").replace(/^54/,"");if(d.length===10)d="549"+d;}return "https://wa.me/"+d+"?text="+encodeURIComponent(t);}' +
+  'function kpis(){var F=D.filas.filter(function(x){return !x.prueba;}),c=function(f){return F.filter(f).length;};' +
+  '$("kp").innerHTML=[["pend","Esperan respuesta",c(pend)],["Asesorado","Asesorados",c(function(x){return /asesorad/i.test(x.estado);})],["Registrado","Solo registro",c(function(x){return x.entrada==="Registro";})],["","Total",F.length]].map(function(k){return "<div data-f=\\""+k[0]+"\\"><b>"+k[2]+"</b>"+k[1]+"</div>";}).join("");' +
+  '[].forEach.call($("kp").children,function(d){d.onclick=function(){$("fe").value=d.dataset.f;pintar();};});}' +
+  'function pintar(){kpis();var fe=$("fe").value,fn=$("fn").value,fa=$("fa").value,fc=$("fc").value,q=$("fq").value.toLowerCase(),fp=$("fp").checked;' +
+  'var L=D.filas.filter(function(x){if(x.prueba&&!fp)return false;if(fe==="pend"&&!pend(x))return false;if(fe&&fe!=="pend"&&x.estado.toLowerCase()!==fe.toLowerCase())return false;if(fn&&x.entrada!==fn)return false;if(fa&&(fa==="-"?x.ambito:x.ambito!==fa))return false;if(fc&&x.carga!==fc)return false;' +
+  'if(q&&(x.id+" "+x.lugar+" "+x.tipo+" "+x.desc+" "+x.nombre+" "+x.fuente).toLowerCase().indexOf(q)<0)return false;return true;});' +
+  '$("lst").innerHTML=L.length?L.map(tarjeta).join(""):"<p class=m>No hay entradas con ese filtro.</p>";' +
+  'L.forEach(function(x){var g=function(s){return document.querySelector("[data-r=\\""+x.fila+"\\"] ."+s);};var t=g("tx");' +
+  'g("es").onchange=function(){guardar(x,{estado:this.value});};g("en").onchange=function(){guardar(x,{entrada:this.value});};g("am").onchange=function(){guardar(x,{ambito:this.value});};' +
+  'if(t){g("gu").onclick=function(){guardar(x,{propuesta:t.value});};' +
+  'var bc=g("bc");if(bc)bc.onclick=function(){if(!confirm("¿Enviar la respuesta por correo a "+x.contacto+"?"))return;bc.disabled=true;google.script.run.withSuccessHandler(function(r){aviso("Respuesta enviada por correo");x.estado="Asesorado";x.enviada=r.enviada;x.propuesta=t.value;pintar();}).withFailureHandler(function(e){bc.disabled=false;err(e);}).panelEnviar(x.fila,x.id,t.value,"Correo");};' +
+  'var bw=g("bw");if(bw)bw.onclick=function(){var v=window.open("about:blank","_blank");google.script.run.withSuccessHandler(function(pie){var u=wa(x.contacto,t.value+pie);if(v)v.location.href=u;else window.open(u,"_blank");}).withFailureHandler(function(e){if(v)v.close();err(e);}).panelPie(x.id);};' +
+  '[].forEach.call(document.querySelectorAll("[data-r=\\""+x.fila+"\\"] .mk"),function(b){b.onclick=function(){google.script.run.withSuccessHandler(function(r){aviso("Marcado como asesorado");x.estado="Asesorado";x.enviada=r.enviada;x.propuesta=t.value;pintar();}).withFailureHandler(err).panelEnviar(x.fila,x.id,t.value,b.dataset.m);};});' +
+  'var vp=g("vp");if(vp)vp.ontoggle=function(){if(vp.open&&!vp.dataset.ok)google.script.run.withSuccessHandler(function(p){vp.querySelector(".pie").textContent=p;vp.dataset.ok=1;}).panelPie(x.id);};}});}' +
+  'function tarjeta(x){var con=x.entrada==="Registro con consulta",mail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(x.contacto.trim()),w=wa(x.contacto,"x");' +
+  'return "<article class=\\"c "+esc(x.estado.split(" ")[0])+"\\" data-r=\\""+x.fila+"\\"><h3>"+esc(x.tipo)+", "+esc(x.lugar.split(";")[0])+"</h3>"+' +
+  '"<div class=m>N° "+esc(x.id)+" · recibido "+esc(x.recibido)+(x.fecha?" · hecho "+esc(x.fecha):"")+" · "+esc(x.nombre||"Anónimo")+(x.contacto?" · "+esc(x.contacto):"")+"</div>"+' +
+  '"<div style=\\"margin-top:4px\\"><span class=p>"+esc(x.carga)+"</span><span class=p>"+esc(x.fuente||"Formulario")+"</span>"+(x.verif?"<span class=p>Verificación: "+esc(x.verif)+"</span>":"")+(con?"<span class=p>Responder por: "+esc(x.responder)+"</span>":"")+(x.enviada?"<span class=p>Enviada: "+esc(x.enviada)+"</span>":"")+"</div>"+' +
+  '"<div class=d>"+esc(x.desc)+"</div>"+(x.fotos.length?"<div class=ph>"+x.fotos.map(function(f){return "<a href=\\""+esc(f.url)+"\\" target=_blank>"+(f.id&&!f.video?"<img src=\\"https://drive.google.com/thumbnail?id="+f.id+"&sz=w400\\" alt=foto>":"🎬 Video")+"</a>";}).join("")+"</div>":"")+(x.ubic?"<div class=m>📍 "+esc(x.ubic)+"</div>":"")+' +
+  '"<div class=row><label class=m>Estado <select class=es>"+["Recibido","En análisis","Asesorado","Registrado"].map(function(e){return "<option"+(e.toLowerCase()===x.estado.toLowerCase()?" selected":"")+">"+e+"</option>";}).join("")+"</select></label>"+' +
+  '"<label class=m>Entrada <select class=en>"+["Registro con consulta","Registro"].map(function(e){return "<option"+(e===x.entrada?" selected":"")+">"+e+"</option>";}).join("")+"</select></label>"+' +
+  '"<label class=m>Ámbito <select class=am>"+["","Municipal","Provincial","Nacional"].map(function(e){return "<option value=\\""+e+"\\""+(e===x.ambito?" selected":"")+">"+(e||"Sin definir")+"</option>";}).join("")+"</select></label></div>"+' +
+  '(con?"<details "+(pend(x)?"open":"")+"><summary>✉️ Respuesta"+(x.propuesta?"":" (todavía sin propuesta)")+"</summary><textarea class=tx placeholder=\\"Escribí o corregí la respuesta. La propuesta de la tarea aparece aquí cuando está lista.\\">"+esc(x.propuesta)+"</textarea>"+' +
+  '"<details class=vp><summary class=m>Ver el pie que se agrega al enviar</summary><div class=pie>Cargando…</div></details>"+' +
+  '"<div class=row><button class=\\"btn o gu\\">Guardar sin enviar</button>"+(mail?"<button class=\\"btn bc\\">📧 Enviar por correo</button>":"")+(w?"<button class=\\"btn g bw\\">💬 Abrir en WhatsApp</button><button class=\\"btn o mk\\" data-m=WhatsApp>Ya lo envié por WhatsApp</button>":"")+' +
+  '"<button class=\\"btn o mk\\" data-m=Llamada>Lo asesoré por llamada</button><button class=\\"btn o mk\\" data-m=\\"Otro medio\\">Lo asesoré por otro medio</button></div></details>":"")+"</article>";}' +
+  'function guardar(x,c){google.script.run.withSuccessHandler(function(){Object.keys(c).forEach(function(k){x[k]=c[k];});aviso("Guardado");pintar();}).withFailureHandler(err).panelGuardar(x.fila,x.id,c);}' +
+  'function reducir(f){return new Promise(function(ok){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.8).split(",")[1]);};im.onerror=function(){ok(null);};im.src=r.result;};r.onerror=function(){ok(null);};r.readAsDataURL(f);});}' +
+  '$("bn").onclick=function(){$("nuevo").classList.add("on");$("nd").value=new Date().toISOString().slice(0,10);$("nuevo").scrollIntoView();};$("nk").onclick=function(){$("nuevo").classList.remove("on");};$("br").onclick=cargar;' +
+  '$("ng").onclick=function(){var b=this;b.disabled=true;aviso("Guardando…");Promise.all([].slice.call($("ni").files||[],0,10).map(reducir)).then(function(F){' +
+  'google.script.run.withSuccessHandler(function(r){b.disabled=false;aviso("Registro guardado: N° "+r.id);["nl","nx","nc","nm"].forEach(function(i){$(i).value="";});$("ni").value="";$("nuevo").classList.remove("on");cargar();}).withFailureHandler(function(e){b.disabled=false;err(e);})' +
+  '.panelNuevo({entrada:$("ne").value,fuente:$("nf").value,ambito:$("na").value,tipo:$("nt").value,lugar:$("nl").value,fecha:$("nd").value,nombre:$("nm").value,contacto:$("nc").value,responder:$("nr").value,descripcion:$("nx").value,fotos:F.filter(Boolean).map(function(d){return {datos:d};})});});};' +
+  '["fe","fn","fa","fc","fp"].forEach(function(i){$(i).onchange=pintar;});$("fq").oninput=pintar;cargar();' +
+  '</script></body></html>';
+}
