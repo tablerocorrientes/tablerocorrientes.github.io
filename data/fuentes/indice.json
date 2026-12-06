@@ -1,6 +1,6 @@
 {
- "consultado": "06/12/2026, 18:54 h",
- "consultado_iso": "2026-12-06T18:54-03:00",
+ "consultado": "06/12/2026, 19:21 h",
+ "consultado_iso": "2026-12-06T19:21-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -20,7 +20,6 @@
     "https://coe.corrientes.gob.ar/a/2026-0181-CP",
     "https://coe.corrientes.gob.ar/a/2026-0180-CP",
     "https://coe.corrientes.gob.ar/a/2026-0179-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0178-CP",
     "https://coe.corrientes.gob.ar/a/2026-0103-AT",
     "https://coe.corrientes.gob.ar/a/2026-0101-AT",
     "https://coe.corrientes.gob.ar/a/2026-0100-AT",
@@ -29,7 +28,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0097-AT"
    ],
    "estado": 200,
-   "caracteres": 3532,
+   "caracteres": 3416,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -52,7 +51,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8383,
+   "caracteres": 8298,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -130,11 +129,43 @@
    "caracteres": 2159,
    "archivo": "data/fuentes/coe_a_2026_0179_CP.txt"
   },
-  "coe_a_2026_0178_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0178-CP",
+  "coe_a_2026_0103_AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0103-AT",
    "estado": 200,
-   "caracteres": 2180,
-   "archivo": "data/fuentes/coe_a_2026_0178_CP.txt"
+   "caracteres": 1831,
+   "archivo": "data/fuentes/coe_a_2026_0103_AT.txt"
+  }
+ },
+ "portales": {
+  "munired_municipio_corrientes": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
+  },
+  "munired_municipio_corrientes_p2": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
+  },
+  "diputados_corrientes": {
+   "url": "https://hcdcorrientes.gov.ar/",
+   "estado": 200,
+   "notas": 9,
+   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
+  },
+  "senado_corrientes": {
+   "url": "https://www.senadoctes.gov.ar/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/senado_corrientes.txt"
+  },
+  "eby_noticias": {
+   "url": "https://www.eby.gov.py/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
  "pedidas": {
@@ -247,38 +278,6 @@
    "url": "https://www.ciudaddecorrientes.gov.ar/noticias",
    "estado": "error",
    "detalle": "<urlopen error timed out>"
-  }
- },
- "portales": {
-  "munired_municipio_corrientes": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
-  },
-  "munired_municipio_corrientes_p2": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
-  },
-  "diputados_corrientes": {
-   "url": "https://hcdcorrientes.gov.ar/",
-   "estado": 200,
-   "notas": 9,
-   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
-  },
-  "senado_corrientes": {
-   "url": "https://www.senadoctes.gov.ar/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/senado_corrientes.txt"
-  },
-  "eby_noticias": {
-   "url": "https://www.eby.gov.py/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
  "pedidas_consultado": "06/12/2026, 18:54 h"
