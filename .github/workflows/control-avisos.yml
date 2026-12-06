@@ -3,6 +3,10 @@ name: Control de avisos (alarma por correo si fallan las notificaciones)
 # y GitHub envía un correo de alarma a la cuenta del tablero.
 on:
   workflow_dispatch:
+    inputs:
+      prueba_alarma:
+        description: 'Simular una falla para comprobar que llega el correo de alarma'
+        default: 'no'
   schedule:
     - cron: '41 * * * *'
   push:
@@ -21,5 +25,6 @@ jobs:
           fetch-depth: 1
       - name: Prueba del código y control del estado de los avisos
         run: |
+          if [ "${{ github.event.inputs.prueba_alarma }}" = "si" ]; then echo "PRUEBA DE ALARMA: falla simulada a pedido, las notificaciones funcionan con normalidad."; exit 1; fi
           pip install -q pywebpush || true
           if [ "${{ github.event_name }}" = "push" ]; then python3 tareas/control_avisos.py --solo-prueba; else python3 tareas/control_avisos.py; fi
