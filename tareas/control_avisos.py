@@ -1,0 +1,99 @@
+"""Control horario de las notificaciones del Tablero Ciudadano.
+
+Lo ejecuta la automatización "Control de avisos" (.github/workflows/control-avisos.yml) cada hora y en cada cambio
+del código de avisos. Si encuentra un problema termina con error: GitHub manda entonces un correo de alarma a la
+cuenta del tablero. Comprueba:
+  1. que el código de avisos lea bien la lista de suscripciones (prueba con respuestas simuladas, sin red);
+  2. que el ciclo continuo esté vivo (estado de avisos actualizado hace menos de 60 minutos);
+  3. que la última lectura real de suscripciones haya sido correcta y reciente (menos de 60 minutos);
+  4. que, después de las 9 h, haya salido el resumen diario del tiempo.
+Uso: python3 tareas/control_avisos.py [--solo-prueba]
+"""
+import importlib.util
+import io
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ART = timezone(timedelta(hours=-3))
+problemas = []
+
+
+def prueba_codigo():
+    """Carga notificar.py y prueba leer_subs con las respuestas que da la planilla."""
+    spec = importlib.util.spec_from_file_location('notificar', os.path.join(RAIZ, 'tareas', 'notificar.py'))
+    nt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(nt)
+    casos = [
+        ({'ok': True, 'subs': [{'endpoint': 'https://x/1', 'deptos': 'todos', 'tipos': 'alertas'}]}, 1),
+        ({'ok': True, 'subs': [{'endpoint': 'https://x/%d' % i} for i in range(5)]}, 5),
+    ]
+    original = nt.urllib.request.urlopen
+    try:
+        for respuesta, esperado in casos:
+            nt.urllib.request.urlopen = lambda *a, **k: _Resp(respuesta)
+            r = nt.leer_subs('https://ejemplo/exec?clave=x')
+            if not isinstance(r, list) or len(r) != esperado:
+                problemas.append('El código de avisos (tareas/notificar.py, leer_subs) no devuelve la lista de suscripciones: devolvió %r con una respuesta válida de la planilla. Ningún celular recibiría avisos.' % (r if not isinstance(r, list) else len(r)))
+                return
+        nt.urllib.request.urlopen = lambda *a, **k: _Resp({'ok': False, 'error': 'clave'})
+        try:
+            nt.leer_subs('https://ejemplo/exec?clave=x')
+            problemas.append('leer_subs no informa el error cuando la planilla rechaza la clave.')
+        except Exception:
+            pass
+    finally:
+        nt.urllib.request.urlopen = original
+    for f in ('resumen_diario', 'texto_hoy', 'sincronizar_reclamos', 'leer_subs'):
+        if not callable(getattr(nt, f, None)):
+            problemas.append('Falta la función %s en tareas/notificar.py.' % f)
+
+
+class _Resp(io.BytesIO):
+    def __init__(self, obj):
+        super().__init__(json.dumps(obj).encode())
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def control_estado():
+    ahora = datetime.now(ART)
+    try:
+        e = json.load(open(os.path.join(RAIZ, 'data', 'notif_estado.json'), encoding='utf-8'))
+    except Exception as x:
+        problemas.append('No se pudo leer data/notif_estado.json: %s' % x)
+        return
+    try:
+        act = datetime.strptime(e.get('actualizado', ''), '%d/%m/%Y, %H:%M h').replace(tzinfo=ART)
+        if ahora - act > timedelta(minutes=60):
+            problemas.append('El ciclo de avisos no corre desde el %s (más de 60 minutos). Revisar la automatización "Ciclo continuo".' % e.get('actualizado'))
+    except Exception:
+        problemas.append('El estado de avisos no tiene una fecha de actualización válida.')
+    ok = e.get('subs_ok')
+    if e.get('subs_error'):
+        problemas.append('La última lectura de suscripciones falló (%s). Los avisos no se están enviando.' % json.dumps(e['subs_error'], ensure_ascii=False))
+    elif ok:
+        if ahora - datetime.fromisoformat(ok) > timedelta(minutes=60):
+            problemas.append('No hay una lectura correcta de suscripciones desde %s.' % ok)
+    else:
+        problemas.append('El estado de avisos no registra lecturas de suscripciones (campo subs_ok).')
+    if ahora.hour >= 9 and e.get('diario') != ahora.strftime('%Y-%m-%d'):
+        problemas.append('Hoy no salió el resumen diario del tiempo (último: %s).' % e.get('diario'))
+
+
+if __name__ == '__main__':
+    prueba_codigo()
+    if '--solo-prueba' not in sys.argv:
+        control_estado()
+    if problemas:
+        print('ALARMA EN LAS NOTIFICACIONES DEL TABLERO CIUDADANO:')
+        for p in problemas:
+            print(' - ' + p)
+        sys.exit(1)
+    print('Notificaciones en orden.')

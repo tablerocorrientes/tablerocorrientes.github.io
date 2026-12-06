@@ -875,8 +875,16 @@ def main():
         try:
             subs = leer_subs(fuente)
         except Exception as e:
-            print('No se pudieron leer las suscripciones:', e)
+            print('ALARMA: no se pudieron leer las suscripciones:', e)
             subs = None
+        # registro para el control horario (tareas/control_avisos.py): si la lectura falla, avisa por correo
+        if isinstance(subs, list) and subs:
+            estado['subs_ok'] = AHORA.isoformat(timespec='minutes')
+            estado['subs_n'] = len(subs)
+            estado.pop('subs_error', None)
+        else:
+            estado['subs_error'] = {'fecha': AHORA.isoformat(timespec='minutes'), 'detalle': 'lectura vacía o fallida (%s)' % type(subs).__name__}
+            print('ALARMA: la lista de suscripciones llegó vacía o no se pudo leer')
         if subs is not None:
             muertas, cuenta = set(), {}
             BAR = leer('data/barrios.json').get('barrios') or []

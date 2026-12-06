@@ -1,0 +1,25 @@
+name: Control de avisos (alarma por correo si fallan las notificaciones)
+# Cada hora y con cada cambio del código de avisos. Si algo falla, la ejecución termina con error
+# y GitHub envía un correo de alarma a la cuenta del tablero.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 * * * *'
+  push:
+    paths:
+      - 'tareas/notificar.py'
+      - 'tareas/control_avisos.py'
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Prueba del código y control del estado de los avisos
+        run: |
+          pip install -q pywebpush || true
+          if [ "${{ github.event_name }}" = "push" ]; then python3 tareas/control_avisos.py --solo-prueba; else python3 tareas/control_avisos.py; fi
