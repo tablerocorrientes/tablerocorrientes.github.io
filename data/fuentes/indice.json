@@ -1,6 +1,6 @@
 {
- "consultado": "05/12/2026, 23:48 h",
- "consultado_iso": "2026-12-05T23:48-03:00",
+ "consultado": "06/12/2026, 01:55 h",
+ "consultado_iso": "2026-12-06T01:55-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,14 +15,12 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0181-CP",
     "https://coe.corrientes.gob.ar/a/2026-0180-CP",
     "https://coe.corrientes.gob.ar/a/2026-0179-CP",
     "https://coe.corrientes.gob.ar/a/2026-0178-CP",
     "https://coe.corrientes.gob.ar/a/2026-0177-CP",
     "https://coe.corrientes.gob.ar/a/2026-0176-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0175-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0174-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0172-CP",
     "https://coe.corrientes.gob.ar/a/2026-0101-AT",
     "https://coe.corrientes.gob.ar/a/2026-0100-AT",
     "https://coe.corrientes.gob.ar/a/2026-0099-AT",
@@ -32,7 +30,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0032-NT"
    ],
    "estado": 200,
-   "caracteres": 4456,
+   "caracteres": 3844,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -44,7 +42,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11295,
+   "caracteres": 11316,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -55,7 +53,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8316,
+   "caracteres": 8218,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -80,22 +78,25 @@
    "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_horarios_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261204.txt",
-   "estado": 200,
-   "caracteres": 10199,
-   "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261205.txt",
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_pronostico_5_dias": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261205.txt",
-   "estado": 200,
-   "caracteres": 17711,
-   "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261206.txt",
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_pronostico_5_dias_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261204.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261205.txt",
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
+  },
+  "coe_a_2026_0181_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0181-CP",
    "estado": 200,
-   "caracteres": 17711,
-   "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
+   "caracteres": 2106,
+   "archivo": "data/fuentes/coe_a_2026_0181_CP.txt"
   },
   "coe_a_2026_0180_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0180-CP",
@@ -106,7 +107,7 @@
   "coe_a_2026_0179_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0179-CP",
    "estado": 200,
-   "caracteres": 2163,
+   "caracteres": 2159,
    "archivo": "data/fuentes/coe_a_2026_0179_CP.txt"
   },
   "coe_a_2026_0178_CP": {
@@ -126,12 +127,6 @@
    "estado": 200,
    "caracteres": 2326,
    "archivo": "data/fuentes/coe_a_2026_0176_CP.txt"
-  },
-  "coe_a_2026_0175_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0175-CP",
-   "estado": 200,
-   "caracteres": 2232,
-   "archivo": "data/fuentes/coe_a_2026_0175_CP.txt"
   }
  },
  "portales": {
