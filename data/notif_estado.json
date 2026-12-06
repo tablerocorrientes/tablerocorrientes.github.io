@@ -76,7 +76,10 @@
   "an|2026-12-01|10:00|Goya|Parque Industrial": "2026-12-01T20:30-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T02": "2026-12-02T03:06-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-01T21|2026-12-02T08": "2026-12-02T06:13-03:00",
-  "smn|alerta|amarilla|tormentas|2026-12-05T21|2026-12-06T20": "2026-12-04T18:34-03:00"
+  "smn|alerta|amarilla|tormentas|2026-12-05T21|2026-12-06T20": "2026-12-04T18:34-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-06T14|2026-12-07T20": "2026-12-06T14:08-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-06T14|2026-12-07T20": "2026-12-06T14:08-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-06T00|2026-12-06T19": "2026-12-06T14:08-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -97,7 +100,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "06/12/2026, 14:00 h",
+ "actualizado": "06/12/2026, 14:08 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -121,12 +124,64 @@
   "fc7c60c6428ce083",
   "ffe70c5da7ecca28"
  ],
- "vig": {},
+ "vig": {
+  "smn|alerta|amarilla|tormentas|2026-12-06T14|2026-12-07T20": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-06T14:00:00-03:00",
+   "hasta": "2026-12-07T20:00:00-03:00",
+   "deps": [
+    "General Alvear",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-06T00|2026-12-06T19": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-06T00:00:00-03:00",
+   "hasta": "2026-12-06T19:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  }
+ },
  "ultimo_envio": {
-  "fecha": "06/12/2026, 13:54 h",
+  "fecha": "06/12/2026, 14:08 h",
   "detalle": [
-   "bienvenida: 6 dispositivos",
-   "Resumen diario del tiempo: 19 dispositivos"
+   "⚠️ Alerta amarilla por tormentas: 25 dispositivos",
+   "⏰ Comienza la alerta amarilla por tormentas: 6 dispositivos"
   ]
  },
  "pron": {
@@ -146,6 +201,6 @@
  "planilla": {},
  "informe_usuarios": "2026-12-06",
  "diario": "2026-12-06",
- "subs_ok": "2026-12-06T14:00-03:00",
+ "subs_ok": "2026-12-06T14:08-03:00",
  "subs_n": 19
 }
