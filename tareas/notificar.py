@@ -809,6 +809,8 @@ def sincronizar_reclamos(fuente, privada=None):
             continue
         lugar = re.split(r';', r.get('lugar') or '')[0].strip()
         reg = {'recibido': (r.get('recibido') or '')[:10], 'estado': norm(r.get('estado')), 'nota': r.get('nota') or '', 'consultas': 1, 'cons': []}
+        if r.get('op'):
+            reg['op'] = 1
         c = cifrar(r['id'], {'tipo': r.get('tipo'), 'lugar': lugar, 'desc': r.get('desc') or '', 'hecho': r.get('hecho') or '', 'fotos': r.get('fotos') or 0})
         if c:
             reg['d'] = c
@@ -819,6 +821,8 @@ def sincronizar_reclamos(fuente, privada=None):
             continue
         p = todos[hk_(m.group(1))]
         x = {'n': int(m.group(2)), 'recibido': (r.get('recibido') or '')[:10], 'estado': norm(r.get('estado')), 'nota': r.get('nota') or ''}
+        if r.get('op'):
+            x['op'] = 1
         c = cifrar(m.group(1), {'desc': re.sub(r'^Consulta \d+ de \d+ sobre el caso N° [\d-]+: ', '', r.get('desc') or ''), 'fotos': r.get('fotos') or 0})
         if c:
             x['d'] = c

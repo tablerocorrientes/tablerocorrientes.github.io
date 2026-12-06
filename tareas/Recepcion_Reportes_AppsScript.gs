@@ -38,6 +38,7 @@ function doPost(e) {
     if (d.accion === 'informe') return informe_(d);
     if (d.accion === 'consulta') return consulta_(d);
     if (d.accion === 'propuesta') return propuesta_(d);
+    if (d.accion === 'opinion') return opinion_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -128,7 +129,7 @@ function doGet(e) {
       rec.push({id: String(f[1]), recibido: f[0] instanceof Date ? Utilities.formatDate(f[0], 'GMT-3', 'yyyy-MM-dd HH:mm') : String(f[0]), tipo: String(f[5] || ''),
                 lugar: String(f[4] || ''), verificacion: String(f[11] || ''), estado: String(f[15] || 'Recibido'), organismo: String(f[16] || ''),
                 canalizado: f[17] instanceof Date ? Utilities.formatDate(f[17], 'GMT-3', 'yyyy-MM-dd') : String(f[17] || ''), nota: String(f[18] || '').slice(0, 300),
-                respuesta: String(f[14] || ''), push: String(f[19] || ''),
+                respuesta: String(f[14] || ''), push: String(f[19] || ''), op: !!f[26],
                 // privados: solo viajan al ciclo protegido con clave, que los publica CIFRADOS con el número de reclamo
                 desc: String(f[6] || '').slice(0, 800), hecho: String(f[2] || ''), fotos: Number(f[9]) || 0});
     }
@@ -230,6 +231,30 @@ function propuesta_(d) {
   if (texto && !String(h.getRange(fila, 21).getValue())) { h.getRange(fila, 21).setValue(texto); r.propuesta = true; }
   if (/^(Municipal|Provincial|Nacional)$/.test(amb) && !String(h.getRange(fila, 25).getValue())) { h.getRange(fila, 25).setValue(amb); r.ambito = true; }
   return json_(r);
+}
+
+// Vecino 24: opinión opcional del vecino sobre el asesoramiento recibido (una por consulta, solo si ya fue asesorada)
+function opinion_(d) {
+  var id = txt_(d.id, 40).replace(/^N°\s*/i, ''), valor = txt_(d.valor, 20), com = txt_(d.comentario, 500);
+  if (!/^\d{8}-\d{6}-\d{1,3}(-c\d+)?$/.test(id) || !/^(Sí|Más o menos|No)$/.test(valor)) return json_({ok: false, error: 'datos'});
+  var cache = CacheService.getScriptCache(), k = 'op' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH'), n0 = Number(cache.get(k) || 0);
+  if (n0 >= MAX_POR_HORA) return json_({ok: false, error: 'demasiados envíos, intente más tarde'});
+  cache.put(k, String(n0 + 1), 3700);
+  var h = hoja_(); cabeceraReclamos_(h);
+  var ids = h.getRange(1, 2, h.getLastRow(), 1).getValues(), fila = 0;
+  for (var i = 1; i < ids.length; i++) if (String(ids[i][0]) === id) { fila = i + 1; break; }
+  if (!fila) return json_({ok: false, error: 'no existe'});
+  if (!/asesorad|respondid|resuelt/i.test(String(h.getRange(fila, 16).getValue()))) return json_({ok: false, error: 'todavía no fue asesorado'});
+  if (String(h.getRange(fila, 27).getValue())) return json_({ok: false, error: 'ya enviada'});
+  var texto = valor + (com ? ': ' + com : '') + ' (' + Utilities.formatDate(new Date(), 'GMT-3', 'dd/MM/yyyy HH:mm') + ')';
+  h.getRange(fila, 27).setValue(texto);
+  if (AVISAR_POR_CORREO) {
+    try {
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Vecino 24: opinión del vecino sobre el caso N° ' + id + ' (' + valor + ')',
+        'Caso N° ' + id + ': ' + h.getRange(fila, 6).getValue() + ', ' + h.getRange(fila, 5).getValue() + '\n¿Le sirvió el asesoramiento? ' + valor + (com ? '\nComentario: ' + com : ''));
+    } catch (e) {}
+  }
+  return json_({ok: true});
 }
 
 function instalacion_(d) {
@@ -532,6 +557,7 @@ function hoja_() {
 }
 
 function cabeceraReclamos_(h) {
+  if (String(h.getRange(1, 27).getValue()) !== 'Opinión del vecino') h.getRange(1, 27).setValue('Opinión del vecino');
   if (String(h.getRange(1, 21).getValue()) !== 'Respuesta propuesta')
     h.getRange(1, 21, 1, 6).setValues([['Respuesta propuesta', 'Respuesta enviada (medio y fecha)', 'Tipo de entrada', 'Fuente', 'Ámbito', 'Cargado por']]);
   if (String(h.getRange(1, 16).getValue()) === 'Estado del reclamo') return;
@@ -549,7 +575,7 @@ function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).se
 // =====================================================================================================
 var COL = {recibido: 1, id: 2, fecha: 3, nombre: 4, lugar: 5, tipo: 6, desc: 7, contacto: 8, pagina: 9, nfotos: 10, fotos: 11, verif: 12,
            publicado: 13, ubic: 14, responder: 15, estado: 16, organismo: 17, formal: 18, nota: 19, push: 20,
-           propuesta: 21, enviada: 22, entrada: 23, fuente: 24, ambito: 25, carga: 26};
+           propuesta: 21, enviada: 22, entrada: 23, fuente: 24, ambito: 25, carga: 26, opinion: 27};
 var ESTADOS_PANEL = ['Recibido', 'En análisis', 'Asesorado', 'Registrado'];
 
 function admin_() {
@@ -587,7 +613,7 @@ function panelDatos() {
               verif: String(f[11] || ''), ubic: String(f[13] || ''), responder: String(f[14] || ''), estado: String(f[15] || 'Recibido'),
               nota: String(f[18] || ''), propuesta: String(f[20] || ''), enviada: String(f[21] || ''),
               entrada: String(f[22] || (/no hace falta/i.test(String(f[14] || '')) || !f[14] ? 'Registro' : 'Registro con consulta')),
-              fuente: String(f[23] || (f[8] ? 'Formulario del tablero' : '')), ambito: String(f[24] || ambito_(f[5])), carga: String(f[25] || 'Vecino'),
+              fuente: String(f[23] || (f[8] ? 'Formulario del tablero' : '')), ambito: String(f[24] || ambito_(f[5])), carga: String(f[25] || 'Vecino'), opinion: String(f[26] || ''),
               prueba: /PRUEBA/i.test(String(f[4])) || /Prueba técnica/i.test(String(f[5]))});
   }
   return {yo: Session.getActiveUser().getEmail(), max: MAX_CONSULTAS, filas: out.reverse()};
@@ -677,10 +703,11 @@ function PANEL_HTML_() {
   '.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}details{margin-top:6px}summary{cursor:pointer;font-weight:700;color:var(--w)}' +
   '.pie{font-size:.8rem;color:var(--soft);white-space:pre-wrap;border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}#nuevo{display:none}#nuevo.on{display:block}' +
   '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}.grid label{display:block;font-size:.8rem;font-weight:700;color:var(--soft)}.grid label *{width:100%;margin-top:2px}' +
+  '.op{margin:8px 0;padding:6px 10px;border-radius:10px;background:#fff8e6;border:1px solid #f0c060;font-size:.88rem}' +
   '#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#13262d;color:#fff;padding:8px 14px;border-radius:999px;display:none}' +
   '</style></head><body><header><b>Vecino 24, panel de administración</b><small id="yo">Cargando…</small></header><main>' +
   '<div class="k" id="kp"></div>' +
-  '<div class="bar"><select id="fe"><option value="pend">Esperan respuesta</option><option value="">Todos los estados</option>' + ESTADOS_PANEL.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select>' +
+  '<div class="bar"><select id="fe"><option value="pend">Esperan respuesta</option><option value="">Todos los estados</option><option value="op">Con opinión del vecino</option>' + ESTADOS_PANEL.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select>' +
   '<select id="fn"><option value="">Todas las entradas</option><option>Registro con consulta</option><option>Registro</option></select>' +
   '<select id="fa"><option value="">Todos los ámbitos</option><option>Municipal</option><option>Provincial</option><option>Nacional</option><option value="-">Sin ámbito</option></select>' +
   '<select id="fc"><option value="">Vecinos y propios</option><option>Vecino</option><option>Administrador</option></select>' +
@@ -707,10 +734,10 @@ function PANEL_HTML_() {
   'function pend(x){return x.entrada==="Registro con consulta"&&!/asesorad|registrad/i.test(x.estado)&&!/no hace falta/i.test(x.responder);}' +
   'function wa(c,t){var d=String(c||"").replace(/\\D/g,"");if(d.length<10||String(c).indexOf("@")>=0)return "";if(d.indexOf("549")!==0){d=d.replace(/^0/,"").replace(/^54/,"");if(d.length===10)d="549"+d;}return "https://wa.me/"+d+"?text="+encodeURIComponent(t);}' +
   'function kpis(){var F=D.filas.filter(function(x){return !x.prueba;}),c=function(f){return F.filter(f).length;};' +
-  '$("kp").innerHTML=[["pend","Esperan respuesta",c(pend)],["Asesorado","Asesorados",c(function(x){return /asesorad/i.test(x.estado);})],["Registrado","Solo registro",c(function(x){return x.entrada==="Registro";})],["","Total",F.length]].map(function(k){return "<div data-f=\\""+k[0]+"\\"><b>"+k[2]+"</b>"+k[1]+"</div>";}).join("");' +
+  '$("kp").innerHTML=[["pend","Esperan respuesta",c(pend)],["Asesorado","Asesorados",c(function(x){return /asesorad/i.test(x.estado);})],["Registrado","Solo registro",c(function(x){return x.entrada==="Registro";})],["op","Opiniones ("+c(function(x){return /^Sí/.test(x.opinion);})+" 👍)",c(function(x){return !!x.opinion;})],["","Total",F.length]].map(function(k){return "<div data-f=\\""+k[0]+"\\"><b>"+k[2]+"</b>"+k[1]+"</div>";}).join("");' +
   '[].forEach.call($("kp").children,function(d){d.onclick=function(){$("fe").value=d.dataset.f;pintar();};});}' +
   'function pintar(){kpis();var fe=$("fe").value,fn=$("fn").value,fa=$("fa").value,fc=$("fc").value,q=$("fq").value.toLowerCase(),fp=$("fp").checked;' +
-  'var L=D.filas.filter(function(x){if(x.prueba&&!fp)return false;if(fe==="pend"&&!pend(x))return false;if(fe&&fe!=="pend"&&x.estado.toLowerCase()!==fe.toLowerCase())return false;if(fn&&x.entrada!==fn)return false;if(fa&&(fa==="-"?x.ambito:x.ambito!==fa))return false;if(fc&&x.carga!==fc)return false;' +
+  'var L=D.filas.filter(function(x){if(x.prueba&&!fp)return false;if(fe==="pend"&&!pend(x))return false;if(fe==="op"&&!x.opinion)return false;if(fe&&fe!=="pend"&&fe!=="op"&&x.estado.toLowerCase()!==fe.toLowerCase())return false;if(fn&&x.entrada!==fn)return false;if(fa&&(fa==="-"?x.ambito:x.ambito!==fa))return false;if(fc&&x.carga!==fc)return false;' +
   'if(q&&(x.id+" "+x.lugar+" "+x.tipo+" "+x.desc+" "+x.nombre+" "+x.fuente).toLowerCase().indexOf(q)<0)return false;return true;});' +
   '$("lst").innerHTML=L.length?L.map(tarjeta).join(""):"<p class=m>No hay entradas con ese filtro.</p>";' +
   'L.forEach(function(x){var g=function(s){return document.querySelector("[data-r=\\""+x.fila+"\\"] ."+s);};var t=g("tx");' +
@@ -723,7 +750,7 @@ function PANEL_HTML_() {
   'function tarjeta(x){var con=x.entrada==="Registro con consulta",mail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(x.contacto.trim()),w=wa(x.contacto,"x");' +
   'return "<article class=\\"c "+esc(x.estado.split(" ")[0])+"\\" data-r=\\""+x.fila+"\\"><h3>"+esc(x.tipo)+", "+esc(x.lugar.split(";")[0])+"</h3>"+' +
   '"<div class=m>N° "+esc(x.id)+" · recibido "+esc(x.recibido)+(x.fecha?" · hecho "+esc(x.fecha):"")+" · "+esc(x.nombre||"Anónimo")+(x.contacto?" · "+esc(x.contacto):"")+"</div>"+' +
-  '"<div style=\\"margin-top:4px\\"><span class=p>"+esc(x.carga)+"</span><span class=p>"+esc(x.fuente||"Formulario")+"</span>"+(x.verif?"<span class=p>Verificación: "+esc(x.verif)+"</span>":"")+(con?"<span class=p>Responder por: "+esc(x.responder)+"</span>":"")+(x.enviada?"<span class=p>Enviada: "+esc(x.enviada)+"</span>":"")+"</div>"+' +
+  '"<div style=\\"margin-top:4px\\"><span class=p>"+esc(x.carga)+"</span><span class=p>"+esc(x.fuente||"Formulario")+"</span>"+(x.verif?"<span class=p>Verificación: "+esc(x.verif)+"</span>":"")+(con?"<span class=p>Responder por: "+esc(x.responder)+"</span>":"")+(x.enviada?"<span class=p>Enviada: "+esc(x.enviada)+"</span>":"")+"</div>"+(x.opinion?"<div class=op>"+(/^Sí/.test(x.opinion)?"👍":/^No/.test(x.opinion)?"👎":"😐")+" <b>Opinión del vecino:</b> "+esc(x.opinion)+"</div>":"")+' +
   '"<div class=d>"+esc(x.desc)+"</div>"+(x.fotos.length?"<div class=ph>"+x.fotos.map(function(f){return "<a href=\\""+esc(f.url)+"\\" target=_blank>"+(f.id&&!f.video?"<img src=\\"https://drive.google.com/thumbnail?id="+f.id+"&sz=w400\\" alt=foto>":"🎬 Video")+"</a>";}).join("")+"</div>":"")+(x.ubic?"<div class=m>📍 "+esc(x.ubic)+"</div>":"")+' +
   '"<div class=row><label class=m>Estado <select class=es>"+["Recibido","En análisis","Asesorado","Registrado"].map(function(e){return "<option"+(e.toLowerCase()===x.estado.toLowerCase()?" selected":"")+">"+e+"</option>";}).join("")+"</select></label>"+' +
   '"<label class=m>Entrada <select class=en>"+["Registro con consulta","Registro"].map(function(e){return "<option"+(e===x.entrada?" selected":"")+">"+e+"</option>";}).join("")+"</select></label>"+' +
