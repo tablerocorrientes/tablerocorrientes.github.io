@@ -38,6 +38,11 @@ jobs:
           # choque pasajero con el ciclo continuo: no es una falla, la próxima corrida (30 min) vuelve a publicar
           echo "::warning::No se pudo publicar por choque con otra automatización; se reintenta en la próxima corrida."
           exit 0
+      - name: Disparar el control de avisos una vez por hora (respaldo del horario propio)
+        if: github.event.schedule == '20 * * * *'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run control-avisos.yml -R ${{ github.repository }} --ref main || true
       - name: Reencender el ciclo continuo si se detuvo (respaldo)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
