@@ -700,43 +700,77 @@ def sincronizar_reclamos(fuente, privada=None):
     if not d.get('ok'):
         print('Reclamos: la planilla no devolvió datos (%s); falta actualizar el programa de recepción' % d.get('error'))
         return
-    hoy = AHORA.date()
-    todos, publicos = {}, []
-    for r in d.get('reclamos') or []:
+    import base64
+    try:
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    except Exception:
+        AESGCM = None
+
+    def cifrar(caso, obj):
+        # cifrado con una clave que sale del número del caso: solo quien tiene el número lo puede leer
+        if not AESGCM:
+            return None
+        det = json.dumps(obj, ensure_ascii=False).encode()
+        clave = hashlib.sha256(('v24|' + caso).encode()).digest()
+        iv = hashlib.sha256(b'iv|' + caso.encode() + det).digest()[:12]
+        return base64.b64encode(iv + AESGCM(clave).encrypt(iv, det, None)).decode()
+
+    def hk_(i):
+        return hashlib.sha256(i.encode()).hexdigest()[:24]
+
+    # Vecino 24 es de asesoramiento: el caso termina en "Asesorado"; los estados viejos de seguimiento se muestran como asesorado
+    def norm(e):
+        e = (e or 'Recibido').strip() or 'Recibido'
+        return 'Asesorado' if re.search(r'presentad|canalizad|respondid|resuelt|sin respuesta', e, re.I) else e
+
+    filas = [r for r in (d.get('reclamos') or []) if r.get('id')]
+    todos = {}
+    for r in filas:
+        if re.search(r'-c\d+$', r['id']):
+            continue
         lugar = re.split(r';', r.get('lugar') or '')[0].strip()
-        est = (r.get('estado') or 'Recibido').strip() or 'Recibido'
-        x = {'tipo': r.get('tipo'), 'lugar': lugar, 'recibido': (r.get('recibido') or '')[:10], 'estado': est,
-             'organismo': r.get('organismo') or '', 'canalizado': r.get('canalizado') or '', 'nota': r.get('nota') or ''}
-        # privado: la clave pública es un resumen del número (no se puede listar ni recorrer); sin tipo ni lugar
-        reg = {k: x[k] for k in ('recibido', 'estado', 'organismo', 'canalizado', 'nota')}
-        try:
-            # tipo y lugar cifrados con una clave que sale del número de reclamo: solo quien tiene el número los puede leer
-            import base64
-            from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-            det = json.dumps({'tipo': x['tipo'], 'lugar': x['lugar'], 'desc': r.get('desc') or '', 'hecho': r.get('hecho') or '', 'fotos': r.get('fotos') or 0}, ensure_ascii=False).encode()
-            clave = hashlib.sha256(('v24|' + r['id']).encode()).digest()
-            iv = hashlib.sha256(b'iv|' + r['id'].encode() + det).digest()[:12]
-            reg['d'] = base64.b64encode(iv + AESGCM(clave).encrypt(iv, det, None)).decode()
-        except Exception:
-            pass
-        todos[hashlib.sha256(r['id'].encode()).hexdigest()[:24]] = reg
-        if est.lower() in ESTADOS_PUBLICOS and str(r.get('verificacion') or '').lower().startswith('coincide'):
-            dias = None
-            try:
-                dias = (hoy - datetime.strptime(x['canalizado'][:10], '%Y-%m-%d').date()).days
-            except Exception:
-                pass
-            publicos.append(dict(x, dias=dias))
-    out = {'actualizado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'aviso': 'Estado de los reclamos de Vecino 24: cada uno se consulta solo con su número; sin datos personales.',
-           'reclamos': todos, 'publicos': sorted(publicos, key=lambda z: z.get('canalizado') or '', reverse=True)}
+        reg = {'recibido': (r.get('recibido') or '')[:10], 'estado': norm(r.get('estado')), 'nota': r.get('nota') or '', 'consultas': 1, 'cons': []}
+        c = cifrar(r['id'], {'tipo': r.get('tipo'), 'lugar': lugar, 'desc': r.get('desc') or '', 'hecho': r.get('hecho') or '', 'fotos': r.get('fotos') or 0})
+        if c:
+            reg['d'] = c
+        todos[hk_(r['id'])] = reg
+    for r in filas:
+        m = re.match(r'^(.*)-c(\d+)$', r['id'])
+        if not m or hk_(m.group(1)) not in todos:
+            continue
+        p = todos[hk_(m.group(1))]
+        x = {'n': int(m.group(2)), 'recibido': (r.get('recibido') or '')[:10], 'estado': norm(r.get('estado')), 'nota': r.get('nota') or ''}
+        c = cifrar(m.group(1), {'desc': re.sub(r'^Consulta \d+ de \d+ sobre el caso N° [\d-]+: ', '', r.get('desc') or ''), 'fotos': r.get('fotos') or 0})
+        if c:
+            x['d'] = c
+        p['cons'].append(x)
+        p['cons'].sort(key=lambda z: z['n'])
+        p['consultas'] = 1 + len(p['cons'])
+    out = {'actualizado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'aviso': 'Estado de las consultas de Vecino 24: cada caso se consulta solo con su número; sin datos personales.',
+           'maximo': 3, 'reclamos': todos}
     previo = leer('data/registro/reclamos.json')
+    pr = previo.get('reclamos') or {}
+
+    def est_prev(i):
+        m = re.match(r'^(.*)-c(\d+)$', i)
+        base = m.group(1) if m else i
+        q = pr.get(hk_(base)) or pr.get(base) or {}
+        if not m:
+            return q.get('estado') and norm(q.get('estado'))
+        return next((z.get('estado') for z in q.get('cons') or [] if z.get('n') == int(m.group(2))), None)
+
+    def est_nuevo(i):
+        m = re.match(r'^(.*)-c(\d+)$', i)
+        q = todos.get(hk_(m.group(1) if m else i)) or {}
+        if not m:
+            return q.get('estado')
+        return next((z.get('estado') for z in q.get('cons') or [] if z.get('n') == int(m.group(2))), None)
+
     cambios = []
-    for r in d.get('reclamos') or []:
-        hk = hashlib.sha256(r['id'].encode()).hexdigest()[:24]
-        a = ((previo.get('reclamos') or {}).get(hk) or (previo.get('reclamos') or {}).get(r['id']) or {}).get('estado')
-        n = (todos.get(hk) or {}).get('estado')
+    for r in filas:
+        a, n = est_prev(r['id']), est_nuevo(r['id'])
         if a and n and a != n and r.get('push'):
-            cambios.append((r, dict(todos[hk], tipo=r.get('tipo'), lugar=re.split(r';', r.get('lugar') or '')[0].strip())))
+            cambios.append((r, {'estado': n, 'nota': next((z.get('nota') for z in [todos.get(hk_(r['id']))] if z), ''), 'tipo': r.get('tipo'), 'lugar': re.split(r';', r.get('lugar') or '')[0].strip()}))
     if cambios and privada:
         try:
             from pywebpush import webpush
@@ -745,11 +779,15 @@ def sincronizar_reclamos(fuente, privada=None):
                 sb = subs.get(r['push'])
                 if not sb:
                     continue
-                cuerpo = 'Su reclamo (%s, %s) ahora está: %s%s.' % (x['tipo'], x['lugar'], x['estado'], (', ' + x['organismo']) if x['organismo'] and x['estado'].lower() != 'recibido' else '')
+                caso = re.sub(r'-c\d+$', '', r['id'])
+                if x['estado'].lower().startswith('asesorad'):
+                    cuerpo = 'Su consulta (%s, %s) ya tiene respuesta: le enviamos el asesoramiento por el medio que eligió.' % (x['tipo'], x['lugar'])
+                else:
+                    cuerpo = 'Su consulta (%s, %s) ahora está: %s.' % (x['tipo'], x['lugar'], x['estado'])
                 if x.get('nota'):
                     cuerpo += ' ' + x['nota'][:160]
                 webpush({'endpoint': sb['endpoint'], 'keys': {'p256dh': sb.get('p256dh'), 'auth': sb.get('auth')}},
-                        json.dumps({'titulo': '🔔 Vecino 24: novedad en su reclamo N° ' + r['id'], 'cuerpo': cuerpo, 'url': SITIO + 'reclamo/?n=' + r['id'], 'tag': 'reclamo-' + r['id']}, ensure_ascii=False),
+                        json.dumps({'titulo': '🔔 Vecino 24: novedad en su caso N° ' + caso, 'cuerpo': cuerpo, 'url': SITIO + 'reclamo/?n=' + caso, 'tag': 'reclamo-' + caso}, ensure_ascii=False),
                         vapid_private_key=privada, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=24 * 3600, headers={'Urgency': 'normal'}, timeout=20)
                 print('Reclamos: aviso al celular del autor del reclamo %s (%s)' % (r['id'], x['estado']))
         except Exception as e:
@@ -758,7 +796,7 @@ def sincronizar_reclamos(fuente, privada=None):
         os.makedirs('data/registro', exist_ok=True)
         with open('data/registro/reclamos.json', 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, indent=1)
-        print('Reclamos: %d en total, %d públicos' % (len(todos), len(publicos)))
+        print('Reclamos: %d casos, %d consultas adicionales' % (len(todos), sum(len(v['cons']) for v in todos.values())))
 
 
 def corresponde(sub, ev):

@@ -23,6 +23,7 @@ var MAX_SUSC_HORA = 300;        // límite de altas de suscripción por hora
 var MAX_VIDEO = 20 * 1024 * 1024;   // un video por reporte, hasta 20 MB
 var PARTE_VIDEO = 3 * 1024 * 1024;  // el tablero envía el video en partes de 3 MB (múltiplo de 256 KB, exigido por Drive)
 var MAX_PARTES_HORA = 400;
+var MAX_CONSULTAS = 3;          // Vecino 24: consultas por caso (la primera y hasta dos más, cada una después del asesoramiento anterior)
 
 function doPost(e) {
   try {
@@ -34,6 +35,7 @@ function doPost(e) {
     if (d.accion === 'video_parte') return videoParte_(d);
     if (d.accion === 'completar') return completar_(d);
     if (d.accion === 'informe') return informe_(d);
+    if (d.accion === 'consulta') return consulta_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -85,8 +87,8 @@ function doPost(e) {
           'Gracias por su aporte al Tablero Ciudadano de Corrientes.\n\n' +
           'Su número de reclamo es: ' + id + '\n' +
           'Tipo: ' + tipo + '\nLugar: ' + lugar + '\n\n' +
-          'Lo vamos a analizar con los datos oficiales y le vamos a brindar asesoramiento, sin costo, sobre cómo y dónde presentar el reclamo ante el organismo que corresponde.\n\n' +
-          'Puede seguir el estado de su reclamo, desde cualquier dispositivo, en:\nhttps://tablerocorrientes.github.io/reclamo/?n=' + encodeURIComponent(id) + '\n\n' +
+          'Lo vamos a analizar con los datos oficiales y le vamos a brindar asesoramiento, sin costo, sobre cómo y dónde presentar el reclamo ante el organismo que corresponde. Vecino 24 es un servicio de consulta: el reclamo formal lo presenta usted, con nuestra orientación.\n\n' +
+          'Puede ver el estado de su consulta, desde cualquier dispositivo, en:\nhttps://tablerocorrientes.github.io/reclamo/?n=' + encodeURIComponent(id) + '\n\n' +
           'Si prefiere, escríbanos por WhatsApp indicando su número de reclamo:\nhttps://wa.me/5493794758076?text=' + encodeURIComponent('Hola Vecino 24, les escribo por mi reclamo N° ' + id + '.') + '\n\n' +
           'Vecino 24, Tablero Ciudadano de Corrientes\nhttps://tablerocorrientes.github.io',
           {name: 'Vecino 24, Tablero Ciudadano de Corrientes'});
@@ -153,6 +155,64 @@ function doGet(e) {
 
 /* Registro anónimo de los dispositivos que usan el tablero (instalado o desde el navegador): un identificador al azar por dispositivo,
    sin datos personales; se renueva una vez por día con la cantidad de aperturas, si tiene alertas y su zona */
+// Vecino 24: consulta adicional sobre un caso ya asesorado (nueva evidencia o nueva duda), hasta MAX_CONSULTAS por caso
+function consulta_(d) {
+  var caso = txt_(d.caso, 30).replace(/^N°\s*/i, '').replace(/-c\d+$/, ''), desc = txt_(d.descripcion, 800);
+  if (!/^\d{8}-\d{6}-\d{1,3}$/.test(caso)) return json_({ok: false, error: 'número de caso no válido'});
+  if (!desc) return json_({ok: false, error: 'faltan datos'});
+  var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
+  var n0 = Number(cache.get(k) || 0);
+  if (n0 >= MAX_POR_HORA) return json_({ok: false, error: 'demasiados reportes, intente más tarde'});
+  cache.put(k, String(n0 + 1), 3700);
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var hoja = hoja_(), v = hoja.getDataRange().getValues(), orig = null, ult = null, n = 0;
+    for (var r = 1; r < v.length; r++) {
+      var b = String(v[r][1] || '');
+      if (b === caso) { orig = v[r]; ult = v[r]; n++; }
+      else if (b.indexOf(caso + '-c') === 0) { ult = v[r]; n++; }
+    }
+    if (!orig) return json_({ok: false, error: 'no encontramos ese caso'});
+    if (n >= MAX_CONSULTAS) return json_({ok: false, error: 'limite', consultas: n});
+    if (!/asesorad|respondid|resuelt|presentad|canalizad/i.test(String(ult[15] || ''))) return json_({ok: false, error: 'pendiente', consultas: n});
+    var id = caso + '-c' + (n + 1), carpeta = carpeta_(), enlaces = [];
+    (d.fotos || []).slice(0, MAX_FOTOS).forEach(function (f, i) {
+      if (!f || !f.datos) return;
+      var bytes = Utilities.base64Decode(String(f.datos));
+      if (bytes.length > MAX_BYTES_FOTO) return;
+      enlaces.push(carpeta.createFile(Utilities.newBlob(bytes, 'image/jpeg', id + '-foto' + (i + 1) + '.jpg')).getUrl());
+    });
+    var pre = 'Consulta ' + (n + 1) + ' de ' + MAX_CONSULTAS + ' sobre el caso N° ' + caso + ': ';
+    hoja.appendRow([new Date(), id, Utilities.formatDate(new Date(), 'GMT-3', 'yyyy-MM-dd'), orig[3] || 'Anónimo', orig[4], orig[5], (pre + desc).slice(0, 900),
+                    orig[7], 'Vecino 24, consulta adicional', enlaces.length, enlaces.join('\n'), 'en revisión', '', orig[13],
+                    orig[14] || 'no hace falta', 'Recibido', '', '', '', txt_(d.push, 600) || orig[19] || '']);
+    lock.releaseLock();
+    var cv = String(orig[7] || '');
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv)) {
+      try {
+        MailApp.sendEmail(cv, 'Vecino 24: recibimos su consulta ' + (n + 1) + ' de ' + MAX_CONSULTAS + ' sobre el caso N° ' + caso,
+          'Recibimos su nueva consulta sobre el caso N° ' + caso + ' (' + orig[5] + ', ' + orig[4] + ').\n\n' +
+          'Es la consulta ' + (n + 1) + ' de ' + MAX_CONSULTAS + ' que admite cada caso. La vamos a analizar y le vamos a responder por el medio que eligió.\n\n' +
+          'Puede ver el estado en:\nhttps://tablerocorrientes.github.io/reclamo/?n=' + encodeURIComponent(caso) + '\n\n' +
+          'Vecino 24, Tablero Ciudadano de Corrientes\nhttps://tablerocorrientes.github.io',
+          {name: 'Vecino 24, Tablero Ciudadano de Corrientes'});
+      } catch (e1) {}
+    }
+    if (AVISAR_POR_CORREO) {
+      MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
+        'Vecino 24: consulta ' + (n + 1) + ' de ' + MAX_CONSULTAS + ' del caso N° ' + caso + ', ' + orig[5] + ', ' + orig[4],
+        'Nueva consulta N° ' + id + ' sobre el caso N° ' + caso + '\nPrefiere que le respondan por: ' + (orig[14] || 'no hace falta respuesta') +
+        '\n\nNueva consulta: ' + desc + '\nFotos nuevas: ' + enlaces.length + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
+        '\n\nCaso original: ' + orig[5] + ', ' + orig[4] + '\n' + orig[6] + '\nContacto: ' + (orig[7] || 'no informado') +
+        '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
+    }
+    return json_({ok: true, id: id, consulta: n + 1, maximo: MAX_CONSULTAS});
+  } catch (err) {
+    try { lock.releaseLock(); } catch (e2) {}
+    return json_({ok: false, error: String(err).slice(0, 120)});
+  }
+}
+
 function instalacion_(d) {
   var id = txt_(d.id, 40);
   if (!/^[a-z0-9]{8,40}$/.test(id)) return json_({ok: false, error: 'identificador inválido'});
