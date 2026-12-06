@@ -15,6 +15,7 @@ on:
       - 'tareas/control_avisos.py'
 permissions:
   contents: read
+  actions: write
 jobs:
   control:
     runs-on: ubuntu-latest
@@ -23,6 +24,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      - name: Reencender el ciclo continuo si se detuvo (reparación automática)
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ACT=$(gh run list -R ${{ github.repository }} --workflow vigilancia.yml --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued")]|length' 2>/dev/null || echo 0)
+          if [ "$ACT" = "0" ]; then gh workflow run vigilancia.yml -R ${{ github.repository }} --ref main && echo "Ciclo continuo reencendido"; else echo "Ciclo continuo en curso"; fi
       - name: Prueba del código y control del estado de los avisos
         run: |
           if [ "${{ github.event.inputs.prueba_alarma }}" = "si" ]; then echo "PRUEBA DE ALARMA: falla simulada a pedido, las notificaciones funcionan con normalidad."; exit 1; fi
