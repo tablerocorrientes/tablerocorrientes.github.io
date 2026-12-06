@@ -71,9 +71,88 @@ def deps_de_localidades():
 
 
 # ---------- hechos ----------
+DEPARTAMENTOS = ['Bella Vista', 'Berón de Astrada', 'Capital', 'Concepción', 'Curuzú Cuatiá', 'Empedrado', 'Esquina', 'General Alvear',
+                 'General Paz', 'Goya', 'Itatí', 'Ituzaingó', 'Lavalle', 'Mburucuyá', 'Mercedes', 'Monte Caseros', 'Paso de los Libres', 'Saladas',
+                 'San Cosme', 'San Luis del Palmar', 'San Martín', 'San Miguel', 'San Roque', 'Santo Tomé', 'Sauce']
+
+
+def leer_coe():
+    """Alertas "vigentes y por empezar" de la página del COE de Corrientes (data/fuentes/coe_inicio.txt), en el mismo
+    formato que el canal CAP del SMN. Respaldo indispensable: el canal CAP a veces responde vacío aunque haya alertas."""
+    try:
+        txt = open(os.path.join(RAIZ, 'data', 'fuentes', 'coe_inicio.txt'), encoding='utf-8').read()
+    except Exception:
+        return []
+    m = re.search(r'Vigentes y por empezar\s*\d*\n(.*?)(?:\nCanal oficial|\nRecibí las alertas|$)', txt, re.S)
+    if not m:
+        return []
+    lineas = [x.strip() for x in m.group(1).split('\n') if x.strip()]
+    out, i = [], 0
+
+    def fecha(t):
+        f = re.search(r'(\d{1,2})/(\d{1,2})\s*·\s*(\d{1,2}):(\d{2})', t)
+        if not f:
+            return None
+        d, mes, h, mi = map(int, f.groups())
+        anio = AHORA.year + (1 if mes < AHORA.month - 6 else 0) - (1 if mes > AHORA.month + 6 else 0)
+        return datetime(anio, mes, d, h, mi, tzinfo=AHORA.tzinfo).isoformat()
+
+    while i < len(lineas):
+        cab = re.match(r'^(Alerta|Aviso)\b\s*(.*)$', lineas[i], re.I)
+        if not cab:
+            i += 1
+            continue
+        bloque = lineas[i + 1:i + 7]
+        j = next((k for k, x in enumerate(bloque) if re.match(r'^(Alerta|Aviso)\b', x, re.I)), len(bloque))
+        bloque = bloque[:j]
+        resto = (cab.group(2) + ' ' + ' '.join(bloque)).lower()
+        nivel = 'roja' if 'roja' in resto else 'naranja' if 'naranja' in resto else 'amarilla'
+        corto = cab.group(1).lower() == 'aviso' or 'corto plazo' in resto
+        desde = next((fecha(x) for x in bloque if re.match(r'^Emp(?:ie|e)z', x)), None)
+        hasta = next((fecha(x) for x in bloque if re.match(r'^Termina', x)), None)
+        datos = [x for x in bloque if not re.match(r'^(Emp(?:ie|e)z|Termina|En curso|Todavía|Vigente)', x)]
+        fen = (datos[0] if datos else 'tormentas').lower()
+        zonas = datos[1] if len(datos) > 1 else 'Toda la provincia'
+        deps = list(DEPARTAMENTOS) if re.search(r'toda la provincia', zonas, re.I) else [z.strip() for z in re.split(r',| y ', zonas) if z.strip()]
+        if desde and hasta:
+            out.append({'tipo': 'aviso a muy corto plazo' if corto else 'alerta', 'nivel': nivel.replace('amarilla', 'amarillo').replace('roja', 'rojo'),
+                        'fenomeno': fen, 'desde_iso': desde, 'hasta_iso': hasta, 'departamentos': deps, 'zonas': zonas, 'texto': '', 'origen': 'COE'})
+        i += 1 + j
+    return out
+
+
+def alertas_fuente():
+    """Canal CAP del SMN más las alertas del COE que el canal CAP no trae (mismo nivel y fenómeno con horarios superpuestos)."""
+    cap = leer('data/fuentes/smn_alertas_local.json').get('alertas') or []
+    todas = list(cap)
+    for c in leer_coe():
+        dup = False
+        for a in cap:
+            try:
+                if (a.get('nivel') or '')[:4] == c['nivel'][:4] and (a.get('fenomeno') or '').lower()[:6] == c['fenomeno'][:6] and \
+                        datetime.fromisoformat(a['desde_iso']) < datetime.fromisoformat(c['hasta_iso']) and datetime.fromisoformat(c['desde_iso']) < datetime.fromisoformat(a['hasta_iso']):
+                    dup = True
+                    break
+            except Exception:
+                continue
+        if not dup:
+            todas.append(c)
+    return todas
+
+
+def _hasta_txt(a):
+    """Hora de fin; si la alerta termina otro día, también el día."""
+    try:
+        if (a.get('hasta_iso') or '')[:10] != (a.get('desde_iso') or '')[:10]:
+            return dia_txt(a.get('hasta_iso'))
+    except Exception:
+        pass
+    return dia_txt(a.get('hasta_iso')).split(', ')[-1]
+
+
 def ev_alertas():
     out = []
-    for a in leer('data/fuentes/smn_alertas_local.json').get('alertas') or []:
+    for a in alertas_fuente():
         try:
             if datetime.fromisoformat(a.get('hasta_iso')) < AHORA:
                 continue
@@ -84,7 +163,7 @@ def ev_alertas():
         corto = 'corto plazo' in (a.get('tipo') or '')
         titulo = ('⛈️ Aviso a muy corto plazo por ' if corto else '⚠️ Alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas')
         rango = a.get('rango_mm')
-        cuerpo = 'Desde %s hasta %s. %s: %s.' % (dia_txt(a.get('desde_iso')), dia_txt(a.get('hasta_iso')).split(', ')[-1],
+        cuerpo = 'Desde %s hasta %s. %s: %s.' % (dia_txt(a.get('desde_iso')), _hasta_txt(a),
                                                 'Departamento' if len(deps) == 1 else 'Departamentos', ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else ''))
         mr = re.search(r'r[áa]fagas?[^.]{0,20}?(?:de )?hasta (\d{2,3})\s*km', a.get('texto') or '', re.I)
         extra = []
@@ -112,8 +191,8 @@ def ev_alertas():
         if ini and ini - timedelta(minutes=60) <= AHORA <= ini + timedelta(minutes=90):
             out.append({'clave': 'inicio|' + clave, 'tipo': 'alertas', 'deps': deps,
                         'titulo': ('⏰ Comienza el aviso por ' if corto else '⏰ Comienza la alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas'),
-                        'cuerpo': 'Rige %s hasta las %s. %s.' % ('desde las ' + ini.strftime('%H:%M') + ' h' if AHORA < ini else 'desde las ' + ini.strftime('%H:%M') + ' h (ya comenzó)',
-                                                                 dia_txt(a.get('hasta_iso')).split(', ')[-1], ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else '')),
+                        'cuerpo': 'Rige %s hasta %s. %s.' % ('desde las ' + ini.strftime('%H:%M') + ' h' if AHORA < ini else 'desde las ' + ini.strftime('%H:%M') + ' h (ya comenzó)',
+                                                                 (_hasta_txt(a) if ',' in _hasta_txt(a) else 'las ' + _hasta_txt(a)), ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else '')),
                         'url': SITIO + '#capAle', 'tag': 'smn-ini-' + (a.get('desde_iso') or '')[:13], 'urgente': True, 'ttl': 2 * 3600})
     return out
 

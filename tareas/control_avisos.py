@@ -46,6 +46,21 @@ def prueba_codigo():
             pass
     finally:
         nt.urllib.request.urlopen = original
+    # las alertas del COE deben leerse aunque el canal CAP del SMN venga vacío
+    muestra = ('Vigentes y por empezar 2\nAlerta Amarilla\nTodavía no empezó\nTormentas\nGeneral Alvear, Santo Tomé\n'
+               'Empieza domingo 6/12 · 14:00 h\nTermina lunes 7/12 · 20:00 h\nAlerta Naranja\nEn curso\nTormentas\nToda la provincia\n'
+               'Empezó domingo 6/12 · 00:00 h\nTermina domingo 6/12 · 19:00 h\nCanal oficial\n')
+    orig_open = nt.open if hasattr(nt, 'open') else None
+    nt.open = lambda *a, **k: io.StringIO(muestra)
+    try:
+        r = nt.leer_coe()
+    finally:
+        if orig_open:
+            nt.open = orig_open
+        else:
+            del nt.open
+    if len(r) != 2 or not all(x.get('desde_iso') and x.get('hasta_iso') for x in r) or len(r[1]['departamentos']) < 20 or r[1]['nivel'] != 'naranja':
+        problemas.append('La lectura de alertas del COE (leer_coe) no interpreta bien la página: %r' % [(x.get('nivel'), x.get('desde_iso'), x.get('hasta_iso')) for x in r])
     for f in ('resumen_diario', 'texto_hoy', 'sincronizar_reclamos', 'leer_subs'):
         if not callable(getattr(nt, f, None)):
             problemas.append('Falta la función %s en tareas/notificar.py.' % f)
