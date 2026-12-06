@@ -482,9 +482,6 @@ def leer_subs(fuente):
     u = fuente + ('&' if '?' in fuente else '?') + 'accion=suscripciones'
     with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'TableroCiudadano'}), timeout=60) as r:
         d = json.loads(r.read().decode('utf-8'))
-    if d.get('ok') and 'reclamos' not in d:
-        print('Reclamos: la planilla respondió sin la lista de reclamos')
-        return
     if not d.get('ok'):
         raise RuntimeError('fuente de suscripciones: ' + str(d.get('error')))
     return d.get('subs') or []
@@ -699,6 +696,9 @@ def sincronizar_reclamos(fuente, privada=None):
         return
     if not d.get('ok'):
         print('Reclamos: la planilla no devolvió datos (%s); falta actualizar el programa de recepción' % d.get('error'))
+        return
+    if 'reclamos' not in d:
+        print('Reclamos: la planilla respondió sin la lista de reclamos')
         return
     import base64
     try:
