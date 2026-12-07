@@ -751,7 +751,7 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
                 titulo, cuerpo = '🌤️ Hoy en %s, %s' % (ciudad, fecha), t + ' Sin alertas del SMN.'
         try:
             webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
-                    json.dumps({'titulo': titulo, 'cuerpo': cuerpo[:400], 'url': SITIO + '#tc-hoy', 'tag': 'diario', 'renotificar': False}, ensure_ascii=False),
+                    json.dumps({'titulo': titulo, 'cuerpo': cuerpo[:400], 'url': SITIO + '#tc-hoy', 'tag': 'diario', 'renotificar': False, 'envio': (estado.get('_envio') or '') + '|d'}, ensure_ascii=False),
                     vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=10 * 3600, headers={'Urgency': 'high'}, timeout=20)
             enviados_d += 1
         except Exception as e:
@@ -976,6 +976,8 @@ def main():
             print('ALARMA: la lista de suscripciones llegó vacía o no se pudo leer')
         if subs is not None:
             muertas, cuenta = set(), {}
+            ENVIO = AHORA.strftime('%Y%m%d%H%M')   # identifica los avisos de esta vuelta para el acuse de recibo
+            por_envio = {}
             # prueba real pedida desde el celular ("Prueba real desde el servidor"): llega por el mismo camino que las alertas
             pruebas = estado.setdefault('pruebas', {})
             for s_ in subs:
@@ -990,7 +992,7 @@ def main():
                 try:
                     pedida = datetime.fromtimestamp(ts / 1000, AHORA.tzinfo).strftime('%H:%M')
                     webpush({'endpoint': s_['endpoint'], 'keys': {'p256dh': s_.get('p256dh'), 'auth': s_.get('auth')}},
-                            json.dumps({'titulo': '✅ Prueba recibida', 'cuerpo': 'Tu celular recibe los avisos del Tablero Ciudadano. Pediste la prueba a las %s y salió del servidor a las %s.' % (pedida, AHORA.strftime('%H:%M')), 'url': SITIO, 'tag': 'tc-prueba-real'}, ensure_ascii=False),
+                            json.dumps({'titulo': '✅ Prueba recibida', 'cuerpo': 'Tu celular recibe los avisos del Tablero Ciudadano. Pediste la prueba a las %s y salió del servidor a las %s.' % (pedida, AHORA.strftime('%H:%M')), 'url': SITIO, 'tag': 'tc-prueba-real', 'envio': ENVIO + '|p'}, ensure_ascii=False),
                             vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=3600, headers={'Urgency': 'high'}, timeout=20)
                     cuenta['Prueba pedida desde el celular'] = cuenta.get('Prueba pedida desde el celular', 0) + 1
                 except Exception as e:
@@ -1040,13 +1042,14 @@ def main():
             estado['conocidas'] = sorted(conocidas)
             for s in subs:
                 for ev in paquetes(s):
-                    datos = json.dumps({'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave'))}, ensure_ascii=False)
+                    datos = json.dumps({'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a'}, ensure_ascii=False)
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,
                                 vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'},
                                 ttl=ev['ttl'], headers={'Urgency': 'high'}, timeout=20)
                         for e in ev.get('grupo') or [ev]:
                             cuenta[e['titulo']] = cuenta.get(e['titulo'], 0) + 1
+                        por_envio[ENVIO + '|a'] = por_envio.get(ENVIO + '|a', 0) + 1
                     except WebPushException as e:
                         cod = getattr(getattr(e, 'response', None), 'status_code', None)
                         if cod in (404, 410):
@@ -1056,11 +1059,20 @@ def main():
                     except Exception as e:
                         print('Envío fallido:', str(e)[:120])
             try:
+                estado['_envio'] = ENVIO
                 resumen_diario(estado, subs, vapid, alertas, cuenta)
+                if cuenta.get('Resumen diario del tiempo'):
+                    por_envio[ENVIO + '|d'] = cuenta['Resumen diario del tiempo']
+                estado.pop('_envio', None)
             except Exception as e:
                 print('Resumen diario: error', str(e)[:200])
             for ev in nuevos:
                 enviados[ev['clave']] = AHORA.isoformat(timespec='minutes')
+            if por_envio:
+                env = estado.setdefault('envios', {})
+                for k, n in por_envio.items():
+                    env[k] = {'hora': AHORA.isoformat(timespec='minutes'), 'dispositivos': n}
+                estado['envios'] = dict(sorted(env.items())[-60:])
             resumen = ['%s: %d dispositivos' % (t, n) for t, n in cuenta.items()] or (['%d hechos nuevos, ningún dispositivo suscripto para esas zonas' % len(nuevos)] if nuevos else [])
             informar_bajas(fuente, sorted(muertas))
             if muertas:

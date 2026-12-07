@@ -32,6 +32,8 @@ jobs:
           ACT=$(gh run list -R ${{ github.repository }} --workflow vigilancia.yml --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued")]|length' 2>/dev/null || echo 0)
           if [ "$ACT" = "0" ]; then gh workflow run vigilancia.yml -R ${{ github.repository }} --ref main && echo "Ciclo continuo reencendido"; else echo "Ciclo continuo en curso"; fi
       - name: Prueba del código y control del estado de los avisos
+        env:
+          PUSH_FUENTE: ${{ secrets.PUSH_FUENTE }}
         run: |
           if [ "${{ github.event.inputs.prueba_alarma }}" = "si" ]; then echo "PRUEBA DE ALARMA: falla simulada a pedido, las notificaciones funcionan con normalidad."; exit 1; fi
           pip install -q pywebpush || true

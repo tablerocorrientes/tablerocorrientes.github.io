@@ -39,6 +39,7 @@ function doPost(e) {
     if (d.accion === 'consulta') return consulta_(d);
     if (d.accion === 'propuesta') return propuesta_(d);
     if (d.accion === 'opinion') return opinion_(d);
+    if (d.accion === 'acuse') return acuse_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -134,6 +135,10 @@ function doGet(e) {
                 desc: String(f[6] || '').slice(0, 800), hecho: String(f[2] || ''), fotos: Number(f[9]) || 0});
     }
     return json_({ok: true, reclamos: rec});
+  }
+  if (p.accion === 'acuses') {
+    if (!CLAVE_PUSH || /^PEGAR_AQUI/.test(CLAVE_PUSH) || p.clave !== CLAVE_PUSH) return json_({ok: false, error: 'clave'});
+    return json_({ok: true, acuses: contarAcuses_()});
   }
   if (p.accion === 'suscripciones') {
     if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
@@ -255,6 +260,29 @@ function opinion_(d) {
     } catch (e) {}
   }
   return json_({ok: true});
+}
+
+// Acuse de recibo de los avisos: cada celular avisa que recibió una notificación (sin datos personales).
+// Sirve para comprobar que los avisos que Google acepta llegan de verdad a los teléfonos.
+function acuses_() {
+  var ss = hoja_().getParent(), h = ss.getSheetByName('Acuses');
+  if (!h) { h = ss.insertSheet('Acuses'); h.appendRow(['Recibido', 'Envío', 'Aviso']); h.setFrozenRows(1); }
+  return h;
+}
+function acuse_(d) {
+  var env = txt_(d.envio, 40), tag = txt_(d.tag, 60);
+  if (!/^[\w|:.-]{4,40}$/.test(env)) return json_({ok: false});
+  var cache = CacheService.getScriptCache(), k = 'ac' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH'), n0 = Number(cache.get(k) || 0);
+  if (n0 >= 3000) return json_({ok: false});
+  cache.put(k, String(n0 + 1), 3700);
+  acuses_().appendRow([new Date(), env, tag]);
+  return json_({ok: true});
+}
+function contarAcuses_() {
+  var h = acuses_(), v = h.getDataRange().getValues(), lim = Date.now() - 3 * 864e5, c = {};
+  for (var i = 1; i < v.length; i++) if (v[i][0] instanceof Date && v[i][0].getTime() > lim) c[v[i][1]] = (c[v[i][1]] || 0) + 1;
+  if (v.length > 5000) h.deleteRows(2, v.length - 4000);   // se conservan los últimos días
+  return c;
 }
 
 function instalacion_(d) {
@@ -616,7 +644,8 @@ function panelDatos() {
               fuente: String(f[23] || (f[8] ? 'Formulario del tablero' : '')), ambito: String(f[24] || ambito_(f[5])), carga: String(f[25] || 'Vecino'), opinion: String(f[26] || ''),
               prueba: /PRUEBA/i.test(String(f[4])) || /Prueba técnica/i.test(String(f[5]))});
   }
-  return {yo: Session.getActiveUser().getEmail(), max: MAX_CONSULTAS, filas: out.reverse()};
+  var ac = {}; try { ac = contarAcuses_(); } catch (e) {}
+  return {yo: Session.getActiveUser().getEmail(), max: MAX_CONSULTAS, filas: out.reverse(), acuses: ac};
 }
 
 function panelGuardar(fila, id, campos) {
@@ -725,12 +754,16 @@ function PANEL_HTML_() {
   '<label>Cómo responder (solo con consulta)<select id="nr"><option>no hace falta</option><option>WhatsApp</option><option>Correo</option><option>Llamada</option></select></label>' +
   '</div><label class="m" style="display:block;margin-top:8px">Descripción y evidencia (copiá el mensaje, enlaces, datos)<textarea id="nx"></textarea></label>' +
   '<input type="file" id="ni" accept="image/*" multiple> <span class="m">Hasta 10 fotos o capturas.</span><div class="row"><button class="btn" id="ng">Guardar registro</button><button class="btn o" id="nk">Cancelar</button></div></section>' +
+  '<details id="envs" class="c" style="border-left-color:#1f6f8b"><summary><b>📡 Avisos enviados y recibidos</b> <span class="m" id="envr"></span></summary><div id="envl" class="m">Cargando…</div></details>' +
   '<div id="lst"><p class="m">Cargando…</p></div></main><div id="msg"></div><script>' +
   'var D=null,MAX=3;function $(i){return document.getElementById(i);}' +
   'function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}' +
   'function aviso(t){var m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(aviso.t);aviso.t=setTimeout(function(){m.style.display="none";},3500);}' +
   'function err(e){aviso("Error: "+(e&&e.message||e));}' +
-  'function cargar(){google.script.run.withSuccessHandler(function(d){D=d;MAX=d.max||3;$("yo").textContent="Sesión: "+d.yo+". "+d.filas.length+" entradas en la bitácora.";pintar();}).withFailureHandler(err).panelDatos();}' +
+  'function cargar(){google.script.run.withSuccessHandler(function(d){D=d;MAX=d.max||3;$("yo").textContent="Sesión: "+d.yo+". "+d.filas.length+" entradas en la bitácora.";pintar();envios();}).withFailureHandler(err).panelDatos();}' +
+  'function envios(){fetch("https://tablerocorrientes.github.io/data/notif_estado.json?v="+Date.now()).then(function(r){return r.json();}).then(function(e){var E=e.envios||{},A=D.acuses||{},K=Object.keys(E).sort().reverse().slice(0,15),NOM={a:"Alertas",d:"Resumen diario",p:"Prueba"};' +
+  'if(!K.length){$("envl").textContent="Todavía no hay envíos registrados.";return;}var u=E[K[0]],ru=A[K[0]]||0;$("envr").textContent="Último: "+u.hora.slice(11,16)+" h, "+ru+" de "+u.dispositivos+" confirmados";' +
+  '$("envl").innerHTML="<table style=\\"width:100%;border-collapse:collapse;margin-top:8px\\"><tr><th align=left>Fecha</th><th align=left>Aviso</th><th>Enviados</th><th>Recibidos</th></tr>"+K.map(function(k){var v=E[k],r=A[k]||0,p=v.dispositivos?Math.round(100*r/v.dispositivos):0;return "<tr><td>"+v.hora.slice(8,10)+"/"+v.hora.slice(5,7)+" "+v.hora.slice(11,16)+"</td><td>"+(NOM[k.split("|")[1]]||"")+"</td><td align=center>"+v.dispositivos+"</td><td align=center style=\\"color:"+(p>=50?"#2f9e5b":p>0?"#d98a00":"#c0392b")+";font-weight:800\\">"+r+" ("+p+" %)</td></tr>";}).join("")+"</table><p class=m>Recibidos: celulares que confirmaron que el aviso les llegó. Los que no abren el tablero hace días pueden tardar en confirmar.</p>";}).catch(function(){$("envl").textContent="No se pudo leer el registro de envíos.";});}' +
   'function pend(x){return x.entrada==="Registro con consulta"&&!/asesorad|registrad/i.test(x.estado)&&!/no hace falta/i.test(x.responder);}' +
   'function wa(c,t){var d=String(c||"").replace(/\\D/g,"");if(d.length<10||String(c).indexOf("@")>=0)return "";if(d.indexOf("549")!==0){d=d.replace(/^0/,"").replace(/^54/,"");if(d.length===10)d="549"+d;}return "https://wa.me/"+d+"?text="+encodeURIComponent(t);}' +
   'function kpis(){var F=D.filas.filter(function(x){return !x.prueba;}),c=function(f){return F.filter(f).length;};' +

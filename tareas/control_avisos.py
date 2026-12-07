@@ -140,11 +140,49 @@ def control_estado():
         problemas.append('Hoy no salió el resumen diario del tiempo (último: %s).' % e.get('diario'))
 
 
+ACUSE_DESDE = '2026-12-08T13:00-03:00'   # desde aquí todos los celulares activos tienen la versión que confirma la recepción
+
+
+def control_acuses():
+    """Compara los avisos enviados con las confirmaciones de recepción de los celulares."""
+    fuente = os.environ.get('PUSH_FUENTE', '').strip()
+    if not fuente:
+        return
+    import urllib.request, urllib.parse
+    base, _, qs = fuente.partition('?')
+    clave = urllib.parse.parse_qs(qs).get('clave', [''])[0]
+    try:
+        with urllib.request.urlopen(base + '?accion=acuses&clave=' + urllib.parse.quote(clave), timeout=60) as r:
+            d = json.loads(r.read().decode('utf-8'))
+    except Exception as x:
+        print('Acuses: no se pudieron leer (%s)' % x)
+        return
+    if 'acuses' not in d:
+        print('Acuses: el programa de recepción todavía no los registra (falta instalar la versión 19)')
+        return
+    ac = d['acuses']
+    e = json.load(open(os.path.join(RAIZ, 'data', 'notif_estado.json'), encoding='utf-8'))
+    ahora = datetime.now(ART)
+    desde = datetime.fromisoformat(ACUSE_DESDE)
+    for k, v in sorted((e.get('envios') or {}).items()):
+        try:
+            h = datetime.fromisoformat(v['hora'])
+        except Exception:
+            continue
+        if h < desde or not (timedelta(minutes=30) < ahora - h < timedelta(hours=24)) or v.get('dispositivos', 0) < 5 or k.endswith('|p'):
+            continue
+        rec = ac.get(k, 0)
+        print('Acuse %s: enviados %s, confirmados %s' % (k, v.get('dispositivos'), rec))
+        if rec == 0:
+            problemas.append('Los avisos enviados el %s a %s dispositivos no fueron confirmados por ningún celular: Google los aceptó pero no llegaron.' % (h.strftime('%d/%m %H:%M'), v.get('dispositivos')))
+
+
 if __name__ == '__main__':
     prueba_codigo()
     prueba_completa()
     if '--solo-prueba' not in sys.argv:
         control_estado()
+        control_acuses()
     if problemas:
         print('ALARMA EN LAS NOTIFICACIONES DEL TABLERO CIUDADANO:')
         for p in problemas:
