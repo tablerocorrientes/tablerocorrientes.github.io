@@ -19,8 +19,8 @@ for s in subs:
         continue
     try:
         r = webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
-                    json.dumps({'titulo': '✅ Prueba recibida (diagnóstico)', 'cuerpo': 'Tu celular recibe los avisos del Tablero Ciudadano. Enviado a las ' + nt.AHORA.strftime('%H:%M') + '.', 'url': nt.SITIO, 'tag': 'tc-prueba-diag'}, ensure_ascii=False),
-                    vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=3600, headers={'Urgency': 'high'}, timeout=20)
+                    json.dumps({'titulo': '⚠️ Prueba con formato de alerta', 'cuerpo': 'Así se ve una alerta del SMN en tu celular (prueba, no hay alerta nueva). Enviado a las ' + nt.AHORA.strftime('%H:%M') + '.', 'url': nt.SITIO + '#capAle', 'tag': 'smn-prueba', 'grave': False}, ensure_ascii=False),
+                    vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=6 * 3600, headers={'Urgency': 'high'}, timeout=20)
         print('Prueba', serv, 'respuesta', getattr(r, 'status_code', '?'), (getattr(r, 'text', '') or '')[:200], '| claves p256dh', len(s.get('p256dh') or ''), 'auth', len(s.get('auth') or ''))
     except WebPushException as e:
         rr = getattr(e, 'response', None)
