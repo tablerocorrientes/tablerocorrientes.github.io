@@ -46,6 +46,8 @@ jobs:
               timeout 300 python3 tareas/lluvia_prensa.py || true
               timeout 120 python3 tareas/lluvia_synop.py || true
               timeout 90 python3 tareas/tiempo_presente.py || true
+              # los avisos salen primero, sin esperar las descargas lentas de las fuentes (y de nuevo al final de la vuelta)
+              timeout 180 python3 tareas/notificar.py || true
               if [ $HACER_FU = 1 ]; then timeout 900 python3 tareas/fuentes_oficiales.py || true; timeout 900 python3 tareas/nino_auto.py || true; timeout 900 python3 tareas/prensa_auto.py || true; fi
               if [ $HACER_PR = 1 ]; then timeout 900 python3 tareas/extendido_ciudades.py || true; timeout 900 python3 tareas/pronostico_modelos.py || true; fi
               if [ $HACER_RI = 1 ]; then timeout 900 python3 tareas/actualizar_rios.py || true; fi
