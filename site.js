@@ -478,7 +478,7 @@
         [].forEach.call(document.querySelectorAll('.tc-clamp-off'),function(p){p.classList.remove('tc-clamp-off');p.classList.add('tc-clamp');var m=p.nextElementSibling;if(m&&m.className==='tc-more')m.textContent='Ver más ▾';});resetVis();};}
     b.hidden=!(document.querySelector('details[data-ini]')||document.querySelector('.tc-clamp-off'));}
   document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('summary');if(!sm)return;var d=sm.parentElement;if(!d||d.tagName!=='DETAILS'||d.id==='tc-inst-d')return;if(!d.hasAttribute('data-ini'))d.dataset.ini=d.open?'1':'0';setTimeout(function(){if(d.dataset.ini===(d.open?'1':'0'))d.removeAttribute('data-ini');resetVis();},30);},true);
-  function resumir(){[].forEach.call(document.querySelectorAll('p.s'),function(p){if(p.dataset.cl||p.closest('summary,#tc-rep,#tc-inst,.zbox,.tc-sh,#tc-hoy,.v24'))return;var tx=(p.textContent||'').trim();if(tx.length<170)return;
+  function resumir(){[].forEach.call(document.querySelectorAll('p.s'),function(p){if(p.dataset.cl||p.closest('summary,#tc-rep,#tc-inst,.zbox,.tc-sh,#tc-hoy,.v24,.pubs'))return;var tx=(p.textContent||'').trim();if(tx.length<170)return;
     p.dataset.cl='1';p.classList.add('tc-clamp');var m=document.createElement('button');m.type='button';m.className='tc-more';m.textContent='Ver más ▾';p.parentNode.insertBefore(m,p.nextSibling);
     m.onclick=function(){var off=p.classList.toggle('tc-clamp');p.classList.toggle('tc-clamp-off',!off);m.textContent=off?'Ver más ▾':'Ver menos ▴';resetVis();};});}
   /* Cartel grande de alerta meteorológica por localidad (simuladores) */
@@ -860,7 +860,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
    '.tc-vm{display:inline-block;margin:2px 0 6px;border:0;background:none;padding:0;font:inherit;font-size:.8rem;font-weight:800;color:var(--water,#1f6f8b);cursor:pointer}';
   document.head.appendChild(st);
   /* plegar párrafos largos (más de ~240 caracteres) fuera de formularios, tablas, alertas y paneles */
-  var EXC='.v24,form,table,.tc-sh,#tc-hoy,#tc-push,#tc-satv,.ag-big,.ag-xl,.tc-kt,.tc-ahora,.ag-hr,#tc-rep,details>summary,.tc-vm,nav,header';
+  var EXC='.v24,.pubs,form,table,.tc-sh,#tc-hoy,#tc-push,#tc-satv,.ag-big,.ag-xl,.tc-kt,.tc-ahora,.ag-hr,#tc-rep,details>summary,.tc-vm,nav,header';
   function plegar(){[].forEach.call(document.querySelectorAll('main p, .w p, section p, .s'),function(p){
     if(p.dataset.tcPl||p.closest(EXC))return;var t=(p.textContent||'').trim();if(t.length<240)return;p.dataset.tcPl='1';
     p.classList.add('tc-clamp');var b=document.createElement('button');b.type='button';b.className='tc-vm';b.textContent='Ver más ▾';

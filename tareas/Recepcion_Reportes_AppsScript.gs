@@ -136,6 +136,11 @@ function doGet(e) {
     }
     return json_({ok: true, reclamos: rec});
   }
+  if (p.accion === 'publicaciones') {
+    var lp = listarPubs_(false);
+    lp.forEach(function (x) { delete x.fila; delete x.mostrar; });
+    return json_({ok: true, publicaciones: lp});
+  }
   if (p.accion === 'acuses') {
     if (!CLAVE_PUSH || /^PEGAR_AQUI/.test(CLAVE_PUSH) || p.clave !== CLAVE_PUSH) return json_({ok: false, error: 'clave'});
     return json_({ok: true, acuses: contarAcuses_()});
@@ -628,7 +633,7 @@ function panel_() {
 
 function panelDatos() {
   if (!admin_()) throw new Error('acceso restringido');
-  var h = hoja_(); cabeceraReclamos_(h);
+  var h = hoja_(); cabeceraReclamos_(h); try { pubs_(); } catch (e0) {}
   var v = h.getDataRange().getValues(), out = [];
   for (var r = 1; r < v.length; r++) {
     var f = v[r]; if (!f[1]) continue;
@@ -741,7 +746,16 @@ function PANEL_HTML_() {
   '<select id="fa"><option value="">Todos los ámbitos</option><option>Municipal</option><option>Provincial</option><option>Nacional</option><option value="-">Sin ámbito</option></select>' +
   '<select id="fc"><option value="">Vecinos y propios</option><option>Vecino</option><option>Administrador</option></select>' +
   '<input id="fq" placeholder="Buscar texto, barrio o número" style="flex:1 1 200px"><label class="m"><input type="checkbox" id="fp"> Ver pruebas</label>' +
-  '<button class="btn" id="bn">➕ Cargar un registro propio</button> <button class="btn o" id="br">↻ Recargar</button></div>' +
+  '<button class="btn" id="bn">➕ Cargar un registro propio</button> <button class="btn" id="bpub" style="background:#1877f2">📰 Cargar una publicación</button> <button class="btn o" id="br">↻ Recargar</button></div>' +
+  '<section class="c" id="npub" style="display:none;border-left-color:#1877f2"><h3>📰 Cargar una publicación</h3><p class="m">Tus publicaciones de Facebook e Instagram, para que queden en el apartado "Publicaciones del autor" del tablero. También podés cargarlas en la pestaña "Publicaciones" de la planilla.</p><div class="grid">' +
+  '<label>Fecha<input id="pf" type="date"></label><label>Red<select id="pr"><option>Facebook</option><option>Instagram</option><option>Facebook e Instagram</option></select></label>' +
+  '<label>Tema<input id="pt" placeholder="Ej.: Desagües, LUSA, Presupuesto"></label><label>Enlace a la publicación<input id="pe" placeholder="https://www.facebook.com/…"></label></div>' +
+  '<label class="m" style="display:block;margin-top:8px">Título (opcional)<input id="pti" style="width:100%"></label>' +
+  '<label class="m" style="display:block;margin-top:8px">Texto de la publicación<textarea id="ptx" style="min-height:200px"></textarea></label>' +
+  '<input type="file" id="pfo" accept="image/*" multiple> <span class="m">Hasta 6 fotos (se muestran en el tablero).</span>' +
+  '<label class="m" style="display:block;margin-top:6px">O enlaces a fotos (uno por línea, públicos)<textarea id="pfl" style="min-height:50px"></textarea></label>' +
+  '<label class="m"><input type="checkbox" id="pmo" checked> Mostrar en el tablero</label>' +
+  '<div class="row"><button class="btn" id="pgu" style="background:#1877f2">Guardar publicación</button><button class="btn o" id="pca">Cancelar</button></div><div id="plis" class="m" style="margin-top:10px"></div></section>' +
   '<section class="c" id="nuevo"><h3>Cargar un registro propio</h3><p class="m">Para lo que te llega por Facebook, Messenger, comentarios o en persona. Queda en la bitácora privada, nunca se publica en el tablero.</p><div class="grid">' +
   '<label>Tipo de entrada<select id="ne"><option>Registro</option><option>Registro con consulta</option></select></label>' +
   '<label>Fuente<select id="nf"><option>Facebook, mensaje directo</option><option>Facebook, comentario</option><option>Instagram, mensaje directo</option><option>WhatsApp</option><option>En persona</option><option>Observación propia</option><option>Otra</option></select></label>' +
@@ -798,6 +812,67 @@ function PANEL_HTML_() {
   '$("ng").onclick=function(){var b=this;b.disabled=true;aviso("Guardando…");Promise.all([].slice.call($("ni").files||[],0,10).map(reducir)).then(function(F){' +
   'google.script.run.withSuccessHandler(function(r){b.disabled=false;aviso("Registro guardado: N° "+r.id);["nl","nx","nc","nm"].forEach(function(i){$(i).value="";});$("ni").value="";$("nuevo").classList.remove("on");cargar();}).withFailureHandler(function(e){b.disabled=false;err(e);})' +
   '.panelNuevo({entrada:$("ne").value,fuente:$("nf").value,ambito:$("na").value,tipo:$("nt").value,lugar:$("nl").value,fecha:$("nd").value,nombre:$("nm").value,contacto:$("nc").value,responder:$("nr").value,descripcion:$("nx").value,fotos:F.filter(Boolean).map(function(d){return {datos:d};})});});};' +
+  '$("bpub").onclick=function(){$("npub").style.display="block";$("pf").value=new Date().toISOString().slice(0,10);$("npub").scrollIntoView();listaPubs();};$("pca").onclick=function(){$("npub").style.display="none";};' +
+  'function listaPubs(){google.script.run.withSuccessHandler(function(L){$("plis").innerHTML="<b>Últimas publicaciones cargadas ("+L.length+")</b>"+L.map(function(p){return "<div style=\\"border-top:1px solid #d3dfe2;padding:6px 0\\">"+esc(p.fecha)+" · "+esc(p.red)+" · <b>"+esc(p.titulo||p.texto.slice(0,70))+"</b> <label><input type=checkbox data-f=\\""+p.fila+"\\""+(p.mostrar?" checked":"")+"> en el tablero</label></div>";}).join("");' +
+  '[].forEach.call($("plis").querySelectorAll("input[data-f]"),function(c){c.onchange=function(){google.script.run.withSuccessHandler(function(){aviso("Guardado");}).withFailureHandler(err).panelPubMostrar(Number(c.dataset.f),c.checked);};});}).withFailureHandler(err).panelPubs();}' +
+  '$("pgu").onclick=function(){var b=this;b.disabled=true;aviso("Guardando…");Promise.all([].slice.call($("pfo").files||[],0,6).map(reducir)).then(function(F){google.script.run.withSuccessHandler(function(){b.disabled=false;aviso("Publicación guardada. Aparece en el tablero en unos minutos.");["pti","ptx","pe","pt","pfl"].forEach(function(i){$(i).value="";});$("pfo").value="";listaPubs();}).withFailureHandler(function(e){b.disabled=false;err(e);})' +
+  '.panelPublicacion({fecha:$("pf").value,red:$("pr").value,tema:$("pt").value,enlace:$("pe").value,titulo:$("pti").value,texto:$("ptx").value,fotosEnlaces:$("pfl").value,mostrar:$("pmo").checked,fotos:F.filter(Boolean).map(function(d){return {datos:d};})});});};' +
   '["fe","fn","fa","fc","fp"].forEach(function(i){$(i).onchange=pintar;});$("fq").oninput=pintar;cargar();' +
   '</script></body></html>';
+}
+
+// =====================================================================================================
+// PUBLICACIONES DEL AUTOR: bitácora de sus publicaciones en Facebook e Instagram, que el tablero muestra.
+// Se cargan desde el panel o directamente en la pestaña "Publicaciones" de la planilla.
+// =====================================================================================================
+var CAB_PUBS = ['Fecha', 'Red', 'Título', 'Texto', 'Enlace a la publicación', 'Fotos (enlaces, uno por línea)', 'Tema', 'Mostrar en el tablero', 'Cargada'];
+function pubs_() {
+  var ss = hoja_().getParent(), h = ss.getSheetByName('Publicaciones');
+  if (!h) { h = ss.insertSheet('Publicaciones'); h.appendRow(CAB_PUBS); h.setFrozenRows(1); h.setColumnWidth(4, 420); }
+  return h;
+}
+function fotoPublica_(u) {
+  u = String(u || '').trim(); if (!u) return '';
+  var m = /\/d\/([\w-]{20,})/.exec(u) || /[?&]id=([\w-]{20,})/.exec(u);
+  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : (/^https:\/\//.test(u) ? u : '');
+}
+function listarPubs_(todas) {
+  var v = pubs_().getDataRange().getValues(), out = [];
+  for (var i = 1; i < v.length; i++) {
+    var f = v[i]; if (!f[3] && !f[2]) continue;
+    if (!todas && /^no$/i.test(String(f[7] || '').trim())) continue;
+    out.push({fila: i + 1, fecha: fecha_(f[0], 'yyyy-MM-dd'), red: String(f[1] || ''), titulo: String(f[2] || ''), texto: String(f[3] || ''),
+              enlace: String(f[4] || ''), fotos: String(f[5] || '').split(/\n|,\s*(?=https)/).map(fotoPublica_).filter(String).slice(0, 6),
+              tema: String(f[6] || ''), mostrar: !/^no$/i.test(String(f[7] || '').trim())});
+  }
+  out.sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : b.fila - a.fila; });
+  return out;
+}
+function panelPublicacion(d) {
+  if (!admin_()) throw new Error('acceso restringido');
+  var texto = String(d.texto || '').slice(0, 8000), titulo = txt_(d.titulo, 160);
+  if (!texto && !titulo) throw new Error('falta el texto');
+  var carpeta, it = DriveApp.getFoldersByName('Publicaciones del autor, tablero');
+  carpeta = it.hasNext() ? it.next() : DriveApp.createFolder('Publicaciones del autor, tablero');
+  var fotos = [];
+  (d.fotos || []).slice(0, 6).forEach(function (x, i) {
+    if (!x || !x.datos) return;
+    var bytes = Utilities.base64Decode(String(x.datos)); if (bytes.length > MAX_BYTES_FOTO) return;
+    var f = carpeta.createFile(Utilities.newBlob(bytes, 'image/jpeg', 'publicacion-' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMdd-HHmmss') + '-' + (i + 1) + '.jpg'));
+    f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);   // la foto se muestra en el tablero público
+    fotos.push(f.getUrl());
+  });
+  String(d.fotosEnlaces || '').split(/\n/).map(function (u) { return u.trim(); }).filter(String).forEach(function (u) { fotos.push(u); });
+  pubs_().appendRow([txt_(d.fecha, 20) || Utilities.formatDate(new Date(), 'GMT-3', 'yyyy-MM-dd'), txt_(d.red, 30) || 'Facebook', titulo, texto,
+                     txt_(d.enlace, 400), fotos.join('\n'), txt_(d.tema, 80), d.mostrar === false ? 'No' : 'Sí', new Date()]);
+  return {ok: true};
+}
+function panelPubs() {
+  if (!admin_()) throw new Error('acceso restringido');
+  return listarPubs_(true).slice(0, 30);
+}
+function panelPubMostrar(fila, valor) {
+  if (!admin_()) throw new Error('acceso restringido');
+  pubs_().getRange(fila, 8).setValue(valor ? 'Sí' : 'No');
+  return {ok: true};
 }

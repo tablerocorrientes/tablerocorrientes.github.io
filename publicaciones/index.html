@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publicaciones del autor · Tablero Ciudadano de Corrientes</title>
+<meta name="description" content="Bitácora de publicaciones de Mag. Ing. Marcelo Cerdán sobre la gestión pública, el clima, los ríos y los problemas de los barrios de Corrientes.">
+<meta name="theme-color" content="#0c3f52"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<meta property="og:title" content="Publicaciones del autor · Tablero Ciudadano de Corrientes"><meta property="og:description" content="Análisis y publicaciones sobre la gestión pública y los barrios de Corrientes."><meta property="og:image" content="https://tablerocorrientes.github.io/assets/og.png">
+<style>
+:root{--bg:#0f1c22;--card:#16262d;--ink:#e8f0f2;--soft:#9db1b8;--line:#2a3f47;--water:#39a7d0;--fb:#1877f2;--ig:#d62976}
+@media (prefers-color-scheme:light){:root{--bg:#eef3f4;--card:#fff;--ink:#13262d;--soft:#557079;--line:#cfdcdf;--water:#1f6f8b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:14px}
+.hero{background:linear-gradient(135deg,#0c3f52,#1f6f8b);color:#fff;border-radius:18px;padding:18px 16px;margin:8px 0 14px}
+.hero .k{font-size:.72rem;font-weight:800;letter-spacing:.1em;opacity:.85}.hero h1{margin:4px 0 6px;font-size:1.5rem;line-height:1.2}.hero p{margin:0;font-size:.95rem;opacity:.95}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.bar input,.bar select{font:inherit;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.bar input{flex:1 1 220px}
+.pub{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+.pub .m{color:var(--soft);font-size:.85rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.red{font-weight:800;font-size:.75rem;padding:2px 9px;border-radius:999px;color:#fff;background:var(--fb)}.red.ig{background:var(--ig)}.tema{font-size:.75rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.pub h2{margin:8px 0 4px;font-size:1.12rem;line-height:1.3}
+.tx{white-space:pre-wrap;margin:6px 0 0}.tx.c{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.mas{background:none;border:0;color:var(--water);font:inherit;font-weight:800;cursor:pointer;padding:4px 0}
+.ft{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}.ft img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.btn{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:9px 14px;font-weight:800;text-decoration:none;color:#fff;background:var(--fb);margin-top:10px}.btn.ig{background:var(--ig)}
+.s{color:var(--soft);font-size:.86rem}#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50}#zoom img{max-width:96vw;max-height:92vh;border-radius:8px}
+</style><script src="/site.js" defer></script></head><body><main class="pubs">
+<section class="hero"><div class="k">TABLERO CIUDADANO DE CORRIENTES</div><h1>📰 Publicaciones del autor</h1><p>Análisis, informes y publicaciones de Mag. Ing. Marcelo Cerdán sobre la gestión pública, el clima, los ríos y los problemas de los barrios de Corrientes, en Facebook e Instagram.</p></section>
+<div class="bar"><input id="q" type="search" placeholder="Buscar por tema, lugar o palabra"><select id="r"><option value="">Todas las redes</option><option>Facebook</option><option>Instagram</option></select><select id="t"><option value="">Todos los temas</option></select></div>
+<div id="lst"><p class="s">Cargando…</p></div>
+<p class="s">Facebook: <a href="https://www.facebook.com/ingenierocerdan" target="_blank" rel="noopener">ingenierocerdan</a> · Instagram: <a href="https://www.instagram.com/ingmarcelocerdan_oficial" target="_blank" rel="noopener">@ingmarcelocerdan_oficial</a></p>
+</main><div id="zoom"><img alt=""></div>
+<script>
+(function(){
+  var P=[],MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function $(i){return document.getElementById(i);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fd(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');return m?(+m[3])+' de '+MESES[+m[2]-1]+' de '+m[1]:esc(s);}
+  function enl(u){return /^https:\/\//.test(u||'')?u:'';}
+  function pintar(){var q=$('q').value.toLowerCase(),r=$('r').value,t=$('t').value;
+    var L=P.filter(function(p){return (!r||p.red.indexOf(r)>=0)&&(!t||p.tema===t)&&(!q||(p.titulo+' '+p.texto+' '+p.tema).toLowerCase().indexOf(q)>=0);});
+    $('lst').innerHTML=L.length?L.map(function(p,i){var ig=/instagram/i.test(p.red)&&!/facebook/i.test(p.red),u=enl(p.enlace),largo=p.texto.length>420;
+      return '<article class="pub"><div class="m"><span class="red'+(ig?' ig':'')+'">'+esc(p.red||'Facebook')+'</span><span>'+fd(p.fecha)+'</span>'+(p.tema?'<span class="tema">'+esc(p.tema)+'</span>':'')+'</div>'+
+        (p.titulo?'<h2>'+esc(p.titulo)+'</h2>':'')+'<div class="tx'+(largo?' c':'')+'" id="tx'+i+'">'+esc(p.texto)+'</div>'+(largo?'<button class="mas" data-i="'+i+'">Leer completa ▾</button>':'')+
+        (p.fotos&&p.fotos.length?'<div class="ft">'+p.fotos.map(function(f){return '<img loading="lazy" src="'+esc(f)+'" alt="Foto de la publicación" referrerpolicy="no-referrer">';}).join('')+'</div>':'')+
+        (u?'<a class="btn'+(ig?' ig':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">Ver en '+(ig?'Instagram':'Facebook')+' ›</a>':'')+'</article>';}).join(''):'<p class="s">'+(P.length?'No hay publicaciones con ese filtro.':'Todavía no hay publicaciones cargadas.')+'</p>';
+    [].forEach.call(document.querySelectorAll('.mas'),function(b){b.onclick=function(){var x=$('tx'+b.dataset.i),c=x.classList.toggle('c');b.textContent=c?'Leer completa ▾':'Mostrar menos ▴';};});
+    [].forEach.call(document.querySelectorAll('.ft img'),function(im){im.onclick=function(){var z=$('zoom');z.querySelector('img').src=im.src.replace(/sz=w\d+/,'sz=w2000');z.style.display='flex';};im.onerror=function(){im.style.display='none';};});}
+  $('zoom').onclick=function(){this.style.display='none';};
+  ['q','r','t'].forEach(function(i){$(i)[i==='q'?'oninput':'onchange']=pintar;});
+  fetch('/data/publicaciones.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.json();}).then(function(d){P=d.publicaciones||[];
+    var T={};P.forEach(function(p){if(p.tema)T[p.tema]=1;});$('t').innerHTML='<option value="">Todos los temas</option>'+Object.keys(T).sort().map(function(x){return '<option>'+esc(x)+'</option>';}).join('');pintar();})
+    .catch(function(){$('lst').innerHTML='<p class="s">No se pudieron cargar las publicaciones.</p>';});
+})();
+</script></body></html>
