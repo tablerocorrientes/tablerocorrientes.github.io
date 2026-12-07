@@ -765,6 +765,11 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
 ESTADOS_PUBLICOS = ('reclamo presentado', 'canalizado', 'sin respuesta', 'respondido', 'resuelto')
 
 
+def _vapid(privada):
+    from py_vapid import Vapid
+    return Vapid.from_pem(privada.replace('\\n', '\n').encode('utf-8'))
+
+
 def sincronizar_reclamos(fuente, privada=None):
     base, _, qs = fuente.partition('?')
     qs = '&'.join(x for x in qs.split('&') if x and not x.startswith('accion='))
@@ -872,7 +877,7 @@ def sincronizar_reclamos(fuente, privada=None):
                     cuerpo += ' ' + x['nota'][:160]
                 webpush({'endpoint': sb['endpoint'], 'keys': {'p256dh': sb.get('p256dh'), 'auth': sb.get('auth')}},
                         json.dumps({'titulo': '🔔 Vecino 24: novedad en su caso N° ' + caso, 'cuerpo': cuerpo, 'url': SITIO + 'reclamo/?n=' + caso, 'tag': 'reclamo-' + caso}, ensure_ascii=False),
-                        vapid_private_key=privada, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=24 * 3600, headers={'Urgency': 'normal'}, timeout=20)
+                        vapid_private_key=_vapid(privada), vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=24 * 3600, headers={'Urgency': 'high'}, timeout=20)
                 print('Reclamos: aviso al celular del autor del reclamo %s (%s)' % (r['id'], x['estado']))
         except Exception as e:
             print('Reclamos: aviso al autor fallido', str(e)[:120])
