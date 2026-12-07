@@ -918,11 +918,18 @@ function revisarCorreoPublicaciones() {
       var enl = (bloque.match(RX) || []).filter(function (u, i, a) { return a.indexOf(u) === i; });
       var fb = enl.filter(function (u) { return !/instagr/i.test(u); })[0] || '', ig = enl.filter(function (u) { return /instagr/i.test(u); })[0] || '';
       var enlace = [fb, ig].filter(String).join('\n');
+      if (!enlace) {   // sin enlace de Facebook o Instagram no se publica: se avisa al remitente
+        m.reply('No se cargó en el tablero porque el correo no trae el enlace de la publicación en Facebook o Instagram' +
+          (/chatgpt\.com|chat\.openai/i.test(cuerpo) ? ' (los enlaces de conversaciones de ChatGPT no se pueden abrir)' : '') +
+          '.\n\nReenviala a tablerocorrientes+publicar@gmail.com con este formato:\n\nAsunto: Publicación: título\n\nFecha: dd/mm/aaaa\nFacebook: enlace de la publicación\nInstagram: enlace (si corresponde)\n\nY debajo, el texto completo. Las fotos van adjuntas.');
+        return;
+      }
       if (!fecha) { var fd0 = bloque.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (fd0) fecha = fd0[0]; }
       if (fecha && /\/\d{2}$/.test(fecha)) fecha = fecha.replace(/\/(\d{2})$/, '/20$1');
       cuerpo = lineas.join('\n').trim();
       if (!red) red = fb && ig ? 'Facebook e Instagram' : ig ? 'Instagram' : 'Facebook';
       if (!titulo) titulo = String(m.getSubject()).replace(/^\s*(fwd?:\s*|rv:\s*)?(publicaci[oó]n)?\s*[:,.-]?\s*/i, '').trim();
+      titulo = titulo.replace(/^(en\s+)?(facebook|instagram)(\s+e\s+instagram)?\s*[:,.-]?\s*/i, '').trim();
       if (!titulo) { var pl = cuerpo.split('\n').filter(function (x) { return x.trim() && !/^https?:/.test(x.trim()); })[0] || ''; if (pl.length <= 120 && pl === pl.toUpperCase()) { titulo = pl.trim(); cuerpo = cuerpo.replace(pl, '').trim(); } }
       var f = fecha.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       fecha = f ? f[3] + '-' + ('0' + f[2]).slice(-2) + '-' + ('0' + f[1]).slice(-2) : Utilities.formatDate(m.getDate(), 'GMT-3', 'yyyy-MM-dd');
@@ -934,7 +941,6 @@ function revisarCorreoPublicaciones() {
         fi.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
         fotos.push(fi.getUrl());
       });
-      if (!cuerpo && !titulo) return;
       pubs_().appendRow([fecha, red, titulo, cuerpo.slice(0, 8000), enlace, fotos.join('\n'), tema, 'Sí', new Date()]);
     });
     h.addLabel(etiqueta);
