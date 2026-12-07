@@ -896,13 +896,20 @@ function revisarCorreoPublicaciones() {
   var etiqueta = GmailApp.getUserLabelByName('Tablero, publicación cargada') || GmailApp.createLabel('Tablero, publicación cargada');
   // dirección exclusiva para publicar (cualquier asunto) o asunto "Publicación" a la dirección común
   var hilos = GmailApp.search('{to:tablerocorrientes+publicar@gmail.com subject:(Publicación OR Publicacion)} -label:"Tablero, publicación cargada" newer_than:14d', 0, 20);
+  var props = PropertiesService.getScriptProperties(), vistos = JSON.parse(props.getProperty('PUB_VISTOS') || '[]');
   hilos.forEach(function (h) {
     h.getMessages().forEach(function (m) {
+      if (vistos.indexOf(m.getId()) >= 0) return;
+      vistos.push(m.getId());
       var de = (String(m.getFrom()).match(/[\w.+-]+@[\w.-]+/) || [''])[0].toLowerCase();
       var exclusiva = /tablerocorrientes\+publicar@/i.test(m.getTo() + ' ' + m.getCc());
       if (permitidos.indexOf(de) < 0 || (!exclusiva && !/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n/i.test(m.getSubject()))) return;
       if (/\bchat\b/i.test(m.getSubject())) return;   // "Publicación (chat)": la procesa la tarea que lee el chat completo
       var cuerpo = String(m.getPlainBody() || '').replace(/\r/g, '').replace(/\n-- \n[\s\S]*$/, '').trim();
+      cuerpo = cuerpo.replace(/\*([^*\n]+)\*/g, '$1');
+      // enlace seguido de la firma al final ("Link" / "Enlace" + URL): se separa y se descarta lo que sigue
+      var fin = cuerpo.match(/\n\s*(link|enlace)s?\s*:?\s*\n+\s*(https?:\/\/\S+)[\s\S]*$/i);
+      if (fin) cuerpo = cuerpo.slice(0, fin.index).trim() + '\n\n' + fin[2];
       var tema = '', red = '', titulo = '', fecha = '';
       cuerpo = cuerpo.replace(/^\s*Tema:\s*(.+)$/im, function (_, t) { tema = t.trim(); return ''; })
                      .replace(/^\s*Red:\s*(.+)$/im, function (_, t) { red = t.trim(); return ''; })
@@ -915,7 +922,7 @@ function revisarCorreoPublicaciones() {
       var pie = [];
       while (lineas.length && esDato(lineas[lineas.length - 1]) && /https?:|\d\/\d/.test(lineas[lineas.length - 1])) pie.unshift(lineas.pop());
       var bloque = cab.concat(pie).join('\n');
-      var enl = (bloque.match(RX) || []).filter(function (u, i, a) { return a.indexOf(u) === i; });
+      var enl = (bloque.match(RX) || cuerpo.match(RX) || []).filter(function (u, i, a) { return a.indexOf(u) === i; });
       var fb = enl.filter(function (u) { return !/instagr/i.test(u); })[0] || '', ig = enl.filter(function (u) { return /instagr/i.test(u); })[0] || '';
       var enlace = [fb, ig].filter(String).join('\n');
       if (!enlace) {   // sin enlace de Facebook o Instagram no se publica: se avisa al remitente
@@ -930,7 +937,9 @@ function revisarCorreoPublicaciones() {
       if (!red) red = fb && ig ? 'Facebook e Instagram' : ig ? 'Instagram' : 'Facebook';
       if (!titulo) titulo = String(m.getSubject()).replace(/^\s*(fwd?:\s*|rv:\s*)?(publicaci[oó]n)?\s*[:,.-]?\s*/i, '').trim();
       titulo = titulo.replace(/^(en\s+)?(facebook|instagram)(\s+e\s+instagram)?\s*[:,.-]?\s*/i, '').trim();
-      if (!titulo) { var pl = cuerpo.split('\n').filter(function (x) { return x.trim() && !/^https?:/.test(x.trim()); })[0] || ''; if (pl.length <= 120 && pl === pl.toUpperCase()) { titulo = pl.trim(); cuerpo = cuerpo.replace(pl, '').trim(); } }
+      cuerpo = cuerpo.replace(/^\s*fecha\b[^\n]{0,30}\n/i, '').trim();
+      if (!titulo) { var pl = cuerpo.split('\n').filter(function (x) { return x.trim() && !/^https?:/.test(x.trim()); }).slice(0, 3).filter(function (x) { return x.length <= 140 && x === x.toUpperCase() && /[A-ZÁÉÍÓÚÑ]{3}/.test(x); })[0] || ''; if (pl) { titulo = pl.trim(); cuerpo = cuerpo.replace(pl, '').trim(); } }
+      cuerpo = cuerpo.replace(RX, '').replace(/\n{3,}/g, '\n\n').trim();
       var f = fecha.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       fecha = f ? f[3] + '-' + ('0' + f[2]).slice(-2) + '-' + ('0' + f[1]).slice(-2) : Utilities.formatDate(m.getDate(), 'GMT-3', 'yyyy-MM-dd');
       var fotos = [];
@@ -945,6 +954,7 @@ function revisarCorreoPublicaciones() {
     });
     h.addLabel(etiqueta);
   });
+  props.setProperty('PUB_VISTOS', JSON.stringify(vistos.slice(-300)));
 }
 
 // publicación cargada por la tarea que procesa los chats completos (misma clave limitada que las respuestas propuestas)
