@@ -1,0 +1,17 @@
+name: Diagnóstico de avisos (prueba de envío)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          PUSH_FUENTE: ${{ secrets.PUSH_FUENTE }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+        run: |
+          pip install -q pywebpush
+          python3 tareas/prueba_push.py
