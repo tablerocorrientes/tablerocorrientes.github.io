@@ -950,7 +950,9 @@ function revisarCorreoPublicaciones() {
         fi.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
         fotos.push(fi.getUrl());
       });
-      pubs_().appendRow([fecha, red, titulo, cuerpo.slice(0, 8000), enlace, fotos.join('\n'), tema, 'Sí', new Date()]);
+      var hp = pubs_(), ya = hp.getDataRange().getValues().some(function (r) { return String(r[4]).split('\n').indexOf(fb || ig) >= 0; });
+      if (ya) return;   // esa publicación ya está cargada
+      hp.appendRow([fecha, red, titulo, cuerpo.slice(0, 8000), enlace, fotos.join('\n'), tema, 'Sí', new Date()]);
     });
     h.addLabel(etiqueta);
   });
