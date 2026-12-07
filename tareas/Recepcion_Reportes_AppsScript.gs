@@ -908,10 +908,22 @@ function revisarCorreoPublicaciones() {
                      .replace(/^\s*Red:\s*(.+)$/im, function (_, t) { red = t.trim(); return ''; })
                      .replace(/^\s*T[ií]tulo:\s*(.+)$/im, function (_, t) { titulo = t.trim(); return ''; })
                      .replace(/^\s*Fecha:\s*(.+)$/im, function (_, t) { fecha = t.trim(); return ''; }).trim();
-      var enlace = (cuerpo.match(/https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch|instagram\.com)\/\S+/i) || [''])[0];
-      if (!red) red = /instagram/i.test(enlace) ? 'Instagram' : 'Facebook';
+      // bloque inicial (y final) con enlaces y fecha: se separa del texto; los enlaces dentro del texto quedan como parte de él
+      var lineas = cuerpo.split('\n'), cab = [], RX = /https?:\/\/(?:www\.|m\.|web\.|l\.)?(?:facebook\.com|fb\.watch|fb\.me|instagram\.com|instagr\.am)\/\S+/ig;
+      function esDato(x) { x = x.trim(); return !x || /^(enlace|link|facebook|instagram|fb|ig|fecha|publicaci[oó]n)?\s*[:\-]?\s*(https?:\/\/\S+)?\s*$/i.test(x) || /^(fecha\s*:?\s*)?\d{1,2}\/\d{1,2}\/\d{2,4}$/i.test(x); }
+      while (lineas.length && esDato(lineas[0])) cab.push(lineas.shift());
+      var pie = [];
+      while (lineas.length && esDato(lineas[lineas.length - 1]) && /https?:|\d\/\d/.test(lineas[lineas.length - 1])) pie.unshift(lineas.pop());
+      var bloque = cab.concat(pie).join('\n');
+      var enl = (bloque.match(RX) || []).filter(function (u, i, a) { return a.indexOf(u) === i; });
+      var fb = enl.filter(function (u) { return !/instagr/i.test(u); })[0] || '', ig = enl.filter(function (u) { return /instagr/i.test(u); })[0] || '';
+      var enlace = [fb, ig].filter(String).join('\n');
+      if (!fecha) { var fd0 = bloque.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (fd0) fecha = fd0[0]; }
+      if (fecha && /\/\d{2}$/.test(fecha)) fecha = fecha.replace(/\/(\d{2})$/, '/20$1');
+      cuerpo = lineas.join('\n').trim();
+      if (!red) red = fb && ig ? 'Facebook e Instagram' : ig ? 'Instagram' : 'Facebook';
       if (!titulo) titulo = String(m.getSubject()).replace(/^\s*(fwd?:\s*|rv:\s*)?(publicaci[oó]n)?\s*[:,.-]?\s*/i, '').trim();
-      if (!titulo) { var pl = cuerpo.split('\n').filter(function (x) { return x.trim() && !/^https?:/.test(x.trim()); })[0] || ''; if (pl.length <= 120 && pl === pl.toUpperCase()) titulo = pl.trim(); }
+      if (!titulo) { var pl = cuerpo.split('\n').filter(function (x) { return x.trim() && !/^https?:/.test(x.trim()); })[0] || ''; if (pl.length <= 120 && pl === pl.toUpperCase()) { titulo = pl.trim(); cuerpo = cuerpo.replace(pl, '').trim(); } }
       var f = fecha.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       fecha = f ? f[3] + '-' + ('0' + f[2]).slice(-2) + '-' + ('0' + f[1]).slice(-2) : Utilities.formatDate(m.getDate(), 'GMT-3', 'yyyy-MM-dd');
       var fotos = [];

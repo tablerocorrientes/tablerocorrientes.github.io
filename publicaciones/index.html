@@ -36,11 +36,11 @@ main{max-width:760px;margin:0 auto;padding:14px}
   function enl(u){return /^https:\/\//.test(u||'')?u:'';}
   function pintar(){var q=$('q').value.toLowerCase(),r=$('r').value,t=$('t').value;
     var L=P.filter(function(p){return (!r||p.red.indexOf(r)>=0)&&(!t||p.tema===t)&&(!q||(p.titulo+' '+p.texto+' '+p.tema).toLowerCase().indexOf(q)>=0);});
-    $('lst').innerHTML=L.length?L.map(function(p,i){var ig=/instagram/i.test(p.red)&&!/facebook/i.test(p.red),u=enl(p.enlace),largo=p.texto.length>420;
+    $('lst').innerHTML=L.length?L.map(function(p,i){var ig=/instagram/i.test(p.red)&&!/facebook/i.test(p.red),largo=p.texto.length>420;
       return '<article class="pub"><div class="m"><span class="red'+(ig?' ig':'')+'">'+esc(p.red||'Facebook')+'</span><span>'+fd(p.fecha)+'</span>'+(p.tema?'<span class="tema">'+esc(p.tema)+'</span>':'')+'</div>'+
         (p.titulo?'<h2>'+esc(p.titulo)+'</h2>':'')+'<div class="tx'+(largo?' c':'')+'" id="tx'+i+'">'+esc(p.texto)+'</div>'+(largo?'<button class="mas" data-i="'+i+'">Leer completa ▾</button>':'')+
         (p.fotos&&p.fotos.length?'<div class="ft">'+p.fotos.map(function(f){return '<img loading="lazy" src="'+esc(f)+'" alt="Foto de la publicación" referrerpolicy="no-referrer">';}).join('')+'</div>':'')+
-        (u?'<a class="btn'+(ig?' ig':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener">Ver en '+(ig?'Instagram':'Facebook')+' ›</a>':'')+'</article>';}).join(''):'<p class="s">'+(P.length?'No hay publicaciones con ese filtro.':'Todavía no hay publicaciones cargadas.')+'</p>';
+        String(p.enlace||'').split(/\s+/).filter(enl).map(function(x){var esIg=/instagr/i.test(x);return '<a class="btn'+(esIg?' ig':'')+'" href="'+esc(x)+'" target="_blank" rel="noopener" style="margin-right:8px">Ver en '+(esIg?'Instagram':'Facebook')+' ›</a>';}).join('')+'</article>';}).join(''):'<p class="s">'+(P.length?'No hay publicaciones con ese filtro.':'Todavía no hay publicaciones cargadas.')+'</p>';
     [].forEach.call(document.querySelectorAll('.mas'),function(b){b.onclick=function(){var x=$('tx'+b.dataset.i),c=x.classList.toggle('c');b.textContent=c?'Leer completa ▾':'Mostrar menos ▴';};});
     [].forEach.call(document.querySelectorAll('.ft img'),function(im){im.onclick=function(){var z=$('zoom');z.querySelector('img').src=im.src.replace(/sz=w\d+/,'sz=w2000');z.style.display='flex';};im.onerror=function(){im.style.display='none';};});}
   $('zoom').onclick=function(){this.style.display='none';};
