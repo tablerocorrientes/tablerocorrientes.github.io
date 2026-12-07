@@ -40,6 +40,7 @@ function doPost(e) {
     if (d.accion === 'propuesta') return propuesta_(d);
     if (d.accion === 'opinion') return opinion_(d);
     if (d.accion === 'acuse') return acuse_(d);
+    if (d.accion === 'publicacion') return publicacionTarea_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -898,6 +899,7 @@ function revisarCorreoPublicaciones() {
     h.getMessages().forEach(function (m) {
       var de = (String(m.getFrom()).match(/[\w.+-]+@[\w.-]+/) || [''])[0].toLowerCase();
       if (permitidos.indexOf(de) < 0 || !/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n/i.test(m.getSubject())) return;
+      if (/\bchat\b/i.test(m.getSubject())) return;   // "Publicación (chat)": la procesa la tarea que lee el chat completo
       var cuerpo = String(m.getPlainBody() || '').replace(/\r/g, '').replace(/\n-- \n[\s\S]*$/, '').trim();
       var tema = '', red = '', titulo = '', fecha = '';
       cuerpo = cuerpo.replace(/^\s*Tema:\s*(.+)$/im, function (_, t) { tema = t.trim(); return ''; })
@@ -922,4 +924,17 @@ function revisarCorreoPublicaciones() {
     });
     h.addLabel(etiqueta);
   });
+}
+
+// publicación cargada por la tarea que procesa los chats completos (misma clave limitada que las respuestas propuestas)
+function publicacionTarea_(d) {
+  if (!CLAVE_PROPUESTAS || /^PEGAR_AQUI/.test(CLAVE_PROPUESTAS) || String(d.clave || '') !== CLAVE_PROPUESTAS) return json_({ok: false, error: 'clave'});
+  var enlace = txt_(d.enlace, 400), texto = String(d.texto || '').slice(0, 8000);
+  if (!/^https:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch|instagram\.com)\//i.test(enlace)) return json_({ok: false, error: 'falta el enlace de Facebook o Instagram'});
+  if (!texto) return json_({ok: false, error: 'falta el texto'});
+  var h = pubs_(), v = h.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (String(v[i][4]).trim() === enlace) return json_({ok: true, duplicada: true});
+  h.appendRow([txt_(d.fecha, 20) || Utilities.formatDate(new Date(), 'GMT-3', 'yyyy-MM-dd'), txt_(d.red, 30) || (/instagram/i.test(enlace) ? 'Instagram' : 'Facebook'),
+               txt_(d.titulo, 160), texto, enlace, String(d.fotos || '').slice(0, 2000), txt_(d.tema, 80), 'Sí', new Date()]);
+  return json_({ok: true});
 }
