@@ -7,6 +7,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location('nt', os.path.join(RAIZ, 'tareas', 'notificar.py'))
 nt = importlib.util.module_from_spec(spec); spec.loader.exec_module(nt)
 fuente, vapid = os.environ.get('PUSH_FUENTE', '').strip(), os.environ.get('VAPID_PRIVADA', '').strip()
+from py_vapid import Vapid
+vapid = Vapid.from_pem(vapid.replace('\\n', '\n').encode('utf-8'))
 subs = nt.leer_subs(fuente)
 print('Suscripciones:', len(subs))
 ahora = time.time() * 1000
