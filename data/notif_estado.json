@@ -85,7 +85,9 @@
   "smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": "2026-12-07T07:43-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": "2026-12-07T07:43-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-08T10|2026-12-08T22": "2026-12-07T10:14-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": "2026-12-07T10:22-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": "2026-12-07T10:22-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-07T19:37-03:00",
+  "smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": "2026-12-07T19:37-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -106,7 +108,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "07/12/2026, 19:35 h",
+ "actualizado": "07/12/2026, 19:37 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -132,32 +134,23 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-08T10|2026-12-08T22": {
+  "smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-08T10:00:00-03:00",
-   "hasta": "2026-12-08T22:00:00-03:00",
+   "desde": "2026-12-08T08:00:00-03:00",
+   "hasta": "2026-12-09T21:00:00-03:00",
    "deps": [
     "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
     "Concepción",
     "Curuzú Cuatiá",
-    "Empedrado",
     "Esquina",
     "General Alvear",
-    "General Paz",
     "Goya",
-    "Itatí",
     "Ituzaingó",
     "Lavalle",
-    "Mburucuyá",
     "Mercedes",
     "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
     "San Martín",
     "San Miguel",
     "San Roque",
@@ -166,12 +159,32 @@
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "faltas": 0
+  },
+  "smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-08T18:00:00-03:00",
+   "hasta": "2026-12-09T21:00:00-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "07/12/2026, 12:37 h",
+  "fecha": "07/12/2026, 19:37 h",
   "detalle": [
-   "Prueba pedida desde el celular: 2 dispositivos"
+   "⚠️ Alerta naranja por tormentas: 20 dispositivos"
   ]
  },
  "pron": {
@@ -191,10 +204,16 @@
  "planilla": {},
  "informe_usuarios": "2026-12-07",
  "diario": "2026-12-07",
- "subs_ok": "2026-12-07T19:35-03:00",
+ "subs_ok": "2026-12-07T19:37-03:00",
  "subs_n": 20,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
   "4f8086a8180362a7": 1796654645106
+ },
+ "envios": {
+  "202612071937|a": {
+   "hora": "2026-12-07T19:37-03:00",
+   "dispositivos": 20
+  }
  }
 }
