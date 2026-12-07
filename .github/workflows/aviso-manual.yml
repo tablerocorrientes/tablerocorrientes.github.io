@@ -1,0 +1,24 @@
+name: Aviso manual a todos los suscriptos
+on:
+  workflow_dispatch:
+    inputs:
+      titulo: {description: 'Título', required: true}
+      cuerpo: {description: 'Texto', required: true}
+      tag: {description: 'Etiqueta (opcional)', required: false, default: 'aviso-manual'}
+permissions:
+  contents: read
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          PUSH_FUENTE: ${{ secrets.PUSH_FUENTE }}
+          VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
+          TITULO: ${{ github.event.inputs.titulo }}
+          CUERPO: ${{ github.event.inputs.cuerpo }}
+          TAG: ${{ github.event.inputs.tag }}
+        run: |
+          pip install -q pywebpush
+          python3 tareas/aviso_manual.py
