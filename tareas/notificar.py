@@ -752,7 +752,7 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
         try:
             webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
                     json.dumps({'titulo': titulo, 'cuerpo': cuerpo[:400], 'url': SITIO + '#tc-hoy', 'tag': 'diario', 'renotificar': False}, ensure_ascii=False),
-                    vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=10 * 3600, headers={'Urgency': 'normal'}, timeout=20)
+                    vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=10 * 3600, headers={'Urgency': 'high'}, timeout=20)
             enviados_d += 1
         except Exception as e:
             print('Resumen diario fallido:', str(e)[:120])
@@ -1019,7 +1019,7 @@ def main():
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,
                                 vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'},
-                                ttl=ev['ttl'], headers={'Urgency': 'high' if ev['urgente'] else 'normal'}, timeout=20)
+                                ttl=ev['ttl'], headers={'Urgency': 'high'}, timeout=20)
                         for e in ev.get('grupo') or [ev]:
                             cuenta[e['titulo']] = cuenta.get(e['titulo'], 0) + 1
                     except WebPushException as e:
