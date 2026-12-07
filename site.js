@@ -450,7 +450,11 @@
       var b=document.getElementById('tc-push-btn');
       if(x[1]){suscripto=true;pintarEstado(true);if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
         /* refresco semanal de la suscripción en la planilla */
-        if(pr&&Date.now()-(pr.t||0)>864e5)infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){pr.t=Date.now();lsS('tc-push',pr);}).catch(function(){});
+        /* y en el acto si el navegador renovó la suscripción (otra dirección de envío): la vieja deja de recibir avisos */
+        var epN=x[1].endpoint,epV=pr&&pr.ep;
+        if(pr&&(Date.now()-(pr.t||0)>864e5||epV!==epN))infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){
+          if(epV&&epV!==epN)enviar({accion:'desuscribir',sub:{endpoint:epV}}).catch(function(){});
+          pr.t=Date.now();pr.ep=epN;lsS('tc-push',pr);}).catch(function(){});
         return;}
       pintarEstado(false);
       /* al usar el tablero instalado sin alertas: invitación a activarlas, como máximo una vez por día */

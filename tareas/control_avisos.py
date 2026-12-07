@@ -84,6 +84,37 @@ class _Resp(io.BytesIO):
         return False
 
 
+def prueba_completa():
+    """Ejecuta todo el envío de avisos (main) con la red simulada, para detectar errores como el del 07/12/2026."""
+    import subprocess, tempfile
+    guion = r'''
+import importlib.util, io, json, os, sys
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives import serialization
+os.environ['PUSH_FUENTE'] = 'https://ejemplo/exec?clave=x'
+os.environ['VAPID_PRIVADA'] = ec.generate_private_key(ec.SECP256R1()).private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
+spec = importlib.util.spec_from_file_location('nt', sys.argv[1]); nt = importlib.util.module_from_spec(spec); spec.loader.exec_module(nt)
+class R(io.BytesIO):
+    def __enter__(s): return s
+    def __exit__(s, *a): return False
+def falso(req, *a, **k):
+    u = req if isinstance(req, str) else req.full_url
+    if 'accion=reclamos' in u: return R(json.dumps({'ok': True, 'reclamos': []}).encode())
+    return R(json.dumps({'ok': True, 'subs': [{'endpoint': 'https://fcm.googleapis.com/x', 'p256dh': 'x', 'auth': 'x', 'deptos': 'todos', 'tipos': 'alertas,prueba:%d' % int(nt.AHORA.timestamp() * 1000)}]}).encode())
+nt.urllib.request.urlopen = falso
+nt.informar_bajas = lambda *a: None
+nt.ESTADO = sys.argv[2]; nt.RESPALDO = sys.argv[2] + '.2'
+nt.main()
+print('MAIN_OK')
+'''
+    with tempfile.TemporaryDirectory() as tmp:
+        g = os.path.join(tmp, 'g.py')
+        open(g, 'w').write(guion)
+        r = subprocess.run([sys.executable, g, os.path.join(RAIZ, 'tareas', 'notificar.py'), os.path.join(tmp, 'estado.json')], cwd=RAIZ, capture_output=True, text=True, timeout=240)
+    if 'MAIN_OK' not in r.stdout:
+        problemas.append('El envío completo de avisos (tareas/notificar.py) se interrumpe con un error: ' + (r.stderr.strip().splitlines() or ['sin detalle'])[-1][:300])
+
+
 def control_estado():
     ahora = datetime.now(ART)
     try:
@@ -111,6 +142,7 @@ def control_estado():
 
 if __name__ == '__main__':
     prueba_codigo()
+    prueba_completa()
     if '--solo-prueba' not in sys.argv:
         control_estado()
     if problemas:

@@ -1013,7 +1013,6 @@ def main():
                     otros = al + otros
                 return otros
 
-            import hashlib
             conocidas = set(estado.get('conocidas') or [])
             vigentes = [e for e in alertas if e.get('meta')]
             for s in subs:
