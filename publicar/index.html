@@ -21,7 +21,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <section class="hero"><h1>📣 Publicar el resumen del día</h1><p>Texto e imagen listos para Facebook e Instagram, armados con los datos del tablero de este momento.</p></section>
 
 <section class="card"><h2>1. La imagen</h2><canvas id="cv" width="1080" height="1350"></canvas>
-<div class="row"><button class="btn" id="bimg">⬇️ Descargar imagen</button><a class="btn o" href="/#satTop">🎬 Video del satélite (en el tablero)</a></div>
+<div class="row"><button class="btn o" id="botro">🎲 Otro diseño</button><button class="btn" id="bimg">⬇️ Descargar imagen</button><a class="btn o" href="/#satTop">🎬 Video del satélite (en el tablero)</a></div>
 <p class="s">Para el video: en el tablero, abrí la foto grande del satélite y usá el botón de video para Facebook e Instagram.</p></section>
 
 <section class="card"><h2>2. El texto</h2>
@@ -65,26 +65,41 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('');L.push('#Corrientes #Clima #Tormentas #RíoParaná #TableroCiudadano');
     return L.join('\n');}
   function wrap(g,t,x,y,w,lh){var p=t.split(' '),l='';for(var i=0;i<p.length;i++){var z=l?l+' '+p[i]:p[i];if(g.measureText(z).width>w&&l){g.fillText(l,x,y);y+=lh;l=p[i];}else l=z;}if(l){g.fillText(l,x,y);y+=lh;}return y;}
-  function imagen(){var cv=$('cv'),g=cv.getContext('2d'),W=1080,H=1350,x=datos(),F='Archivo,Arial,sans-serif';
-    g.fillStyle='#061015';g.fillRect(0,0,W,H);
-    g.fillStyle='#0c3f52';g.fillRect(0,0,W,230);g.fillStyle='#9fd8ec';g.font='800 32px '+F;g.fillText('TABLERO CIUDADANO DE CORRIENTES',56,72);
-    g.fillStyle='#fff';g.font='900 62px '+F;g.fillText('El tiempo hoy en Corrientes',56,150);g.fillStyle='#d6e8ee';g.font='700 36px '+F;g.fillText(x.fecha.charAt(0).toUpperCase()+x.fecha.slice(1),56,204);
+  var TEMAS=[
+    {bg:'#061015',cab:'#0c3f52',sup:'#9fd8ec',sub:'#d6e8ee',pie:'#1f6f8b',url:'#ffd27a',al:'#f0a020',alt:'#2b1d00'},
+    {bg:'#0d0b1e',cab:'#3b1f6e',sup:'#cdb8ff',sub:'#e6dcff',pie:'#5a2fa0',url:'#ffe08a',al:'#ffb020',alt:'#2b1d00'},
+    {bg:'#06140c',cab:'#0f4a2e',sup:'#9fe6c0',sub:'#d6f2e3',pie:'#16704a',url:'#ffe27a',al:'#f2b01e',alt:'#2b1d00'},
+    {bg:'#140808',cab:'#6e1f1f',sup:'#ffc2b0',sub:'#ffe3da',pie:'#9c2f2f',url:'#ffe08a',al:'#ffcf3a',alt:'#2b1d00'},
+    {bg:'#0a0f17',cab:'#16263f',sup:'#a9c4ef',sub:'#dbe6f7',pie:'#24508f',url:'#7fe3ff',al:'#f0a020',alt:'#2b1d00'},
+    {bg:'#101010',cab:'#262626',sup:'#f0a020',sub:'#e6e6e6',pie:'#c46a00',url:'#ffffff',al:'#f0a020',alt:'#1c1300'}];
+  var TITULOS=['El tiempo hoy en Corrientes','¿Cómo viene el día en Corrientes?','Corrientes hoy: tiempo y alertas','Mirá el cielo de Corrientes hoy','Así está el tiempo en Corrientes','Tu pronóstico de hoy en Corrientes'];
+  var LLAMADOS=[['Instalalo gratis y activá las alertas.','Registrá un aporte o consultá cómo reclamar.'],['Alertas al instante en tu celular.','¿Problemas en tu barrio? Te asesoramos gratis.'],['Gratis, sin registrarte: activá las alertas.','Aportes y consultas de vecinos, puede ser anónimo.'],['Enterate antes: activá las alertas gratis.','Contanos qué pasa en tu barrio.']];
+  var EST=null;
+  function azar(a){return a[Math.floor(Math.random()*a.length)];}
+  function nuevoEstilo(){var ant=EST;do{EST={t:azar(TEMAS),ti:azar(TITULOS),ll:azar(LLAMADOS),zoom:azar([0.5,0.62,0.8]),sobre:Math.random()<0.5};}while(ant&&EST.t===ant.t&&EST.ti===ant.ti);}
+  function imagen(){if(!EST)nuevoEstilo();var cv=$('cv'),g=cv.getContext('2d'),W=1080,H=1350,x=datos(),F='Archivo,Arial,sans-serif',T=EST.t;
+    g.fillStyle=T.bg;g.fillRect(0,0,W,H);
+    g.fillStyle=T.cab;g.fillRect(0,0,W,230);g.fillStyle=T.sup;g.font='800 32px '+F;g.fillText('TABLERO CIUDADANO DE CORRIENTES',56,72);
+    g.fillStyle='#fff';var fs=62;g.font='900 '+fs+'px '+F;while(g.measureText(EST.ti).width>W-110&&fs>40){fs-=2;g.font='900 '+fs+'px '+F;}g.fillText(EST.ti,56,150);g.fillStyle=T.sub;g.font='700 36px '+F;g.fillText(x.fecha.charAt(0).toUpperCase()+x.fecha.slice(1),56,204);
     var y=230;
     function resto(){var yy=y+24;
-      if(x.al.length){g.fillStyle='#f0a020';g.fillRect(0,yy-6,W,86);g.fillStyle='#2b1d00';g.font='900 36px '+F;g.fillText('⚠ '+corta(x.al[0]),40,yy+48);yy+=100;}
-      g.fillStyle='#fff';g.font='900 120px '+F;var tt=(x.act.temp!=null?x.act.temp:x.hoy.tmax)+'°';g.fillText(tt,56,yy+108);var tw=g.measureText(tt).width;
-      g.font='800 40px '+F;g.fillText(x.hoy.resumen||'',96+tw,yy+52);g.fillStyle='#d6e8ee';g.font='700 34px '+F;g.fillText('Máx '+x.hoy.tmax+'°  ·  mín '+x.hoy.tmin+'°'+(x.hoy.prob!=null?'  ·  lluvia '+x.hoy.prob+' %':''),96+tw,yy+102);
-      yy+=160;
-      if(x.pu){g.fillStyle='#9fd8ec';g.font='700 32px '+F;g.fillText('Río Paraná en Corrientes: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?' ▲':' ▼'):''),56,yy);yy+=20;}
-      g.fillStyle='#1f6f8b';g.fillRect(0,H-210,W,210);g.fillStyle='#fff';g.font='900 38px '+F;g.fillText('Instalalo gratis y activá las alertas.',56,H-148);
-      g.font='700 30px '+F;g.fillStyle='#d6e8ee';g.fillText('Registrá un aporte o consultá cómo reclamar.',56,H-100);
-      g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);
+      if(x.al.length){g.fillStyle=T.al;g.fillRect(0,yy-6,W,86);g.fillStyle=T.alt;g.font='900 36px '+F;g.fillText('⚠ '+corta(x.al[0]),40,yy+48);yy+=100;}
+      if(!EST.sobre){g.fillStyle='#fff';g.font='900 120px '+F;var tt=(x.act.temp!=null?x.act.temp:x.hoy.tmax)+'°';g.fillText(tt,56,yy+108);var tw=g.measureText(tt).width;
+        g.font='800 40px '+F;g.fillText(x.hoy.resumen||'',96+tw,yy+52);g.fillStyle=T.sub;g.font='700 34px '+F;g.fillText('Máx '+x.hoy.tmax+'°  ·  mín '+x.hoy.tmin+'°'+(x.hoy.prob!=null?'  ·  lluvia '+x.hoy.prob+' %':''),96+tw,yy+102);yy+=160;}
+      if(x.pu){g.fillStyle=T.sup;g.font='700 32px '+F;g.fillText('Río Paraná en Corrientes: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?' ▲':' ▼'):''),56,yy+(EST.sobre?30:0));}
+      g.fillStyle=T.pie;g.fillRect(0,H-210,W,210);g.fillStyle='#fff';g.font='900 38px '+F;g.fillText(EST.ll[0],56,H-148);
+      g.font='700 30px '+F;g.fillStyle=T.sub;g.fillText(EST.ll[1],56,H-100);
+      g.fillStyle=T.url;g.font='900 44px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);
       g.fillStyle='#9fb8c0';g.font='600 20px '+F;g.textAlign='right';g.fillText('Satélite GOES-19 (NOAA). Pronóstico por modelos y SMN.',W-30,H-226);g.textAlign='left';}
-    var im=new Image();im.onload=function(){var ih=500,nw=im.naturalWidth,nh=im.naturalHeight,sw=nw*0.62,sh=sw*ih/W,sx=Math.min(nw-sw,Math.max(0,nw*0.62-sw/2)),sy=Math.min(nh-sh,Math.max(0,nh*0.47-sh/2));g.drawImage(im,sx,sy,sw,sh,0,y,W,ih);
-      g.fillStyle='rgba(0,0,0,.6)';g.fillRect(W-290,y+18,262,70);g.fillStyle='#fff';g.font='900 46px '+F;g.textAlign='right';g.fillText(((D.S||{}).captura||'').split(', ')[1]||'',W-44,y+70);g.textAlign='left';y+=ih;resto();};
+    var im=new Image();im.onload=function(){var ih=EST.sobre?(x.al.length?740:830):500,nw=im.naturalWidth,nh=im.naturalHeight,sw=nw*EST.zoom,sh=Math.min(nh,sw*ih/W);sw=sh*W/ih;var sx=Math.min(nw-sw,Math.max(0,nw*0.62-sw/2)),sy=Math.min(nh-sh,Math.max(0,nh*0.47-sh/2));g.drawImage(im,sx,sy,sw,sh,0,y,W,ih);
+      g.fillStyle='rgba(0,0,0,.6)';g.fillRect(W-290,y+18,262,70);g.fillStyle='#fff';g.font='900 46px '+F;g.textAlign='right';g.fillText(((D.S||{}).captura||'').split(', ')[1]||'',W-44,y+70);g.textAlign='left';
+      if(EST.sobre){var by=y+ih-190;g.fillStyle='rgba(0,0,0,.62)';g.fillRect(30,by,W-60,170);g.fillStyle='#fff';g.font='900 110px '+F;var tt=(x.act.temp!=null?x.act.temp:x.hoy.tmax)+'°';g.fillText(tt,60,by+125);var tw=g.measureText(tt).width;
+        g.font='800 40px '+F;g.fillText(x.hoy.resumen||'',100+tw,by+70);g.fillStyle=T.sub;g.font='700 32px '+F;g.fillText('Máx '+x.hoy.tmax+'°  ·  mín '+x.hoy.tmin+'°'+(x.hoy.prob!=null?'  ·  lluvia '+x.hoy.prob+' %':''),100+tw,by+120);}
+      y+=ih;resto();};
     im.onerror=function(){y+=20;resto();};im.src=((D.S||{}).url||'/assets/sat.jpg')+'?v='+encodeURIComponent((D.S||{}).captura_utc||'');}
   function nombre(){var d=new Date();return 'tablero_corrientes_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.png';}
   function blob(){return new Promise(function(ok){$('cv').toBlob(ok,'image/png');});}
+  $('botro').onclick=function(){nuevoEstilo();imagen();};
   $('bimg').onclick=function(){blob().then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);aviso('Imagen descargada');});};
   function copiar(){var t=$('tx').value;return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){$('tx').select();document.execCommand('copy');});}
   $('bcop').onclick=function(){copiar().then(function(){aviso('Texto copiado');});};
