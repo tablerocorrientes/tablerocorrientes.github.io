@@ -894,11 +894,13 @@ function activarPublicacionesPorCorreo() {
 function revisarCorreoPublicaciones() {
   var permitidos = [Session.getEffectiveUser().getEmail()].concat(REMITENTES_PUB).map(function (x) { return String(x).toLowerCase(); });
   var etiqueta = GmailApp.getUserLabelByName('Tablero, publicación cargada') || GmailApp.createLabel('Tablero, publicación cargada');
-  var hilos = GmailApp.search('subject:(Publicación OR Publicacion) -label:"Tablero, publicación cargada" newer_than:14d', 0, 20);
+  // dirección exclusiva para publicar (cualquier asunto) o asunto "Publicación" a la dirección común
+  var hilos = GmailApp.search('{to:tablerocorrientes+publicar@gmail.com subject:(Publicación OR Publicacion)} -label:"Tablero, publicación cargada" newer_than:14d', 0, 20);
   hilos.forEach(function (h) {
     h.getMessages().forEach(function (m) {
       var de = (String(m.getFrom()).match(/[\w.+-]+@[\w.-]+/) || [''])[0].toLowerCase();
-      if (permitidos.indexOf(de) < 0 || !/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n/i.test(m.getSubject())) return;
+      var exclusiva = /tablerocorrientes\+publicar@/i.test(m.getTo() + ' ' + m.getCc());
+      if (permitidos.indexOf(de) < 0 || (!exclusiva && !/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n/i.test(m.getSubject()))) return;
       if (/\bchat\b/i.test(m.getSubject())) return;   // "Publicación (chat)": la procesa la tarea que lee el chat completo
       var cuerpo = String(m.getPlainBody() || '').replace(/\r/g, '').replace(/\n-- \n[\s\S]*$/, '').trim();
       var tema = '', red = '', titulo = '', fecha = '';
@@ -908,7 +910,8 @@ function revisarCorreoPublicaciones() {
                      .replace(/^\s*Fecha:\s*(.+)$/im, function (_, t) { fecha = t.trim(); return ''; }).trim();
       var enlace = (cuerpo.match(/https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch|instagram\.com)\/\S+/i) || [''])[0];
       if (!red) red = /instagram/i.test(enlace) ? 'Instagram' : 'Facebook';
-      if (!titulo) titulo = String(m.getSubject()).replace(/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n\s*[:,.-]?\s*/i, '').trim();
+      if (!titulo) titulo = String(m.getSubject()).replace(/^\s*(fwd?:\s*|rv:\s*)?(publicaci[oó]n)?\s*[:,.-]?\s*/i, '').trim();
+      if (!titulo) { var pl = cuerpo.split('\n').filter(function (x) { return x.trim() && !/^https?:/.test(x.trim()); })[0] || ''; if (pl.length <= 120 && pl === pl.toUpperCase()) titulo = pl.trim(); }
       var f = fecha.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
       fecha = f ? f[3] + '-' + ('0' + f[2]).slice(-2) + '-' + ('0' + f[1]).slice(-2) : Utilities.formatDate(m.getDate(), 'GMT-3', 'yyyy-MM-dd');
       var fotos = [];
