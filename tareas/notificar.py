@@ -971,6 +971,27 @@ def main():
             print('ALARMA: la lista de suscripciones llegó vacía o no se pudo leer')
         if subs is not None:
             muertas, cuenta = set(), {}
+            # prueba real pedida desde el celular ("Prueba real desde el servidor"): llega por el mismo camino que las alertas
+            pruebas = estado.setdefault('pruebas', {})
+            for s_ in subs:
+                mp = re.search(r'prueba:(\d{13})', s_.get('tipos') or '')
+                if not mp:
+                    continue
+                ts = int(mp.group(1))
+                hk = hashlib.sha256((s_.get('endpoint') or '').encode()).hexdigest()[:16]
+                if pruebas.get(hk) == ts or AHORA.timestamp() * 1000 - ts > 3 * 3600 * 1000:
+                    continue
+                pruebas[hk] = ts
+                try:
+                    pedida = datetime.fromtimestamp(ts / 1000, AHORA.tzinfo).strftime('%H:%M')
+                    webpush({'endpoint': s_['endpoint'], 'keys': {'p256dh': s_.get('p256dh'), 'auth': s_.get('auth')}},
+                            json.dumps({'titulo': '✅ Prueba recibida', 'cuerpo': 'Tu celular recibe los avisos del Tablero Ciudadano. Pediste la prueba a las %s y salió del servidor a las %s.' % (pedida, AHORA.strftime('%H:%M')), 'url': SITIO, 'tag': 'tc-prueba-real'}, ensure_ascii=False),
+                            vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=3600, headers={'Urgency': 'high'}, timeout=20)
+                    cuenta['Prueba pedida desde el celular'] = cuenta.get('Prueba pedida desde el celular', 0) + 1
+                except Exception as e:
+                    print('Prueba real fallida:', str(e)[:120])
+            if len(pruebas) > 300:
+                estado['pruebas'] = dict(list(pruebas.items())[-300:])
             BAR = leer('data/barrios.json').get('barrios') or []
             ORDEN = {'roja': 0, 'naranja': 1, 'amarilla': 2}
 
