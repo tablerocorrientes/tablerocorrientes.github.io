@@ -59,10 +59,18 @@ ol.s{padding-left:18px;margin:6px 0 0}
     if(x.pu)L.push('🌊 Río Paraná en Corrientes: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?', sube ':', baja ')+Math.abs(Math.round(x.pu.variacion*100))+' cm':'')+' (alerta: '+num(x.pu.alerta)+' m).');
     L.push('🛰️ Así se ven las nubes desde el satélite.');L.push('');
     L.push('📲 Instalá gratis el Tablero Ciudadano en tu celular y activá las alertas: te avisamos al instante cuando hay alerta del SMN, lluvia fuerte o crecida en tu zona.');
-    L.push('📣 ¿Qué pasa en tu barrio? Registrá un aporte o hacé una consulta: te asesoramos sin costo sobre cómo y dónde reclamar. Puede ser anónimo.');
+    L.push('');
+    L.push('🏘️ NUEVO: Registro Vecinal. Contanos qué pasa en tu barrio de dos formas:');
+    L.push('• Sin asistencia: dejás tu aporte (calle anegada, bache, basural, luminaria, obra sin cartel) y queda registrado como evidencia ciudadana.');
+    L.push('• Con asistencia: hacés tu consulta y te asesoramos sin costo sobre cómo y dónde reclamar, con hasta tres consultas por caso.');
+    L.push('Puede ser anónimo y seguís tu caso con el número que te damos. Cuantos más vecinos registren, más fuerza tiene el reclamo.');
+    var U=((D.U||{}).publicaciones||[]).slice(0,3);
+    if(U.length){L.push('');L.push('📰 Bitácora de publicaciones del autor: análisis y seguimiento de la gestión pública en Corrientes. Las últimas:');
+      U.forEach(function(u){L.push('• '+u.titulo);});
+      L.push('Todavía estamos cargando las publicaciones anteriores, pero ya podés consultar la bitácora como fuente de información, buscar por tema y leer cada una en el tablero.');}
     L.push('');
     if(RED==='ig')L.push('🔗 Link en mi bio: '+SITIO.replace('https://',''));else L.push('🔗 '+SITIO);
-    L.push('');L.push('#Corrientes #Clima #Tormentas #RíoParaná #TableroCiudadano');
+    L.push('');L.push('#Corrientes #Clima #Tormentas #RíoParaná #TableroCiudadano #RegistroVecinal');
     return L.join('\n');}
   function wrap(g,t,x,y,w,lh){var p=t.split(' '),l='';for(var i=0;i<p.length;i++){var z=l?l+' '+p[i]:p[i];if(g.measureText(z).width>w&&l){g.fillText(l,x,y);y+=lh;l=p[i];}else l=z;}if(l){g.fillText(l,x,y);y+=lh;}return y;}
   var TEMAS=[
@@ -73,7 +81,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     {bg:'#0a0f17',cab:'#16263f',sup:'#a9c4ef',sub:'#dbe6f7',pie:'#24508f',url:'#7fe3ff',al:'#f0a020',alt:'#2b1d00'},
     {bg:'#101010',cab:'#262626',sup:'#f0a020',sub:'#e6e6e6',pie:'#c46a00',url:'#ffffff',al:'#f0a020',alt:'#1c1300'}];
   var TITULOS=['El tiempo hoy en Corrientes','¿Cómo viene el día en Corrientes?','Corrientes hoy: tiempo y alertas','Mirá el cielo de Corrientes hoy','Así está el tiempo en Corrientes','Tu pronóstico de hoy en Corrientes'];
-  var LLAMADOS=[['Instalalo gratis y activá las alertas.','Registrá un aporte o consultá cómo reclamar.'],['Alertas al instante en tu celular.','¿Problemas en tu barrio? Te asesoramos gratis.'],['Gratis, sin registrarte: activá las alertas.','Aportes y consultas de vecinos, puede ser anónimo.'],['Enterate antes: activá las alertas gratis.','Contanos qué pasa en tu barrio.']];
+  var LLAMADOS=[['Instalalo gratis y activá las alertas.','Nuevo Registro Vecinal, con o sin asistencia.'],['Instalalo gratis y activá las alertas.','Registrá un aporte o consultá cómo reclamar.'],['Alertas al instante en tu celular.','¿Problemas en tu barrio? Te asesoramos gratis.'],['Gratis, sin registrarte: activá las alertas.','Aportes y consultas de vecinos, puede ser anónimo.'],['Enterate antes: activá las alertas gratis.','Contanos qué pasa en tu barrio.']];
   var EST=null;
   function azar(a){return a[Math.floor(Math.random()*a.length)];}
   function nuevoEstilo(){var ant=EST;do{EST={t:azar(TEMAS),ti:azar(TITULOS),ll:azar(LLAMADOS),zoom:azar([0.5,0.62,0.8]),sobre:Math.random()<0.5};}while(ant&&EST.t===ant.t&&EST.ti===ant.ti);}
@@ -106,7 +114,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   $('bsha').onclick=function(){copiar().then(function(){return blob();}).then(function(b){var f=new File([b],nombre(),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else aviso('Tu navegador no comparte archivos: descargá la imagen y pegá el texto.');});};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
-  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2]};$('tx').value=texto();imagen();
+  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/publicaciones.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],U:r[3]};$('tx').value=texto();imagen();
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
 })();
 </script></body></html>
