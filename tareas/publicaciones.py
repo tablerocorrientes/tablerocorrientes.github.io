@@ -14,6 +14,16 @@ except Exception as e:
     raise SystemExit('Publicaciones: sin respuesta (%s)' % str(e)[:100])
 if 'publicaciones' not in d:
     raise SystemExit('Publicaciones: el programa de recepción todavía no las publica')
+# solo publicaciones con enlace a Facebook o Instagram, sin repetir el mismo enlace
+_vistos, _lista = set(), []
+for _p in d['publicaciones']:
+    _e = (_p.get('enlace') or '').strip()
+    if 'facebook.com' not in _e and 'instagram.com' not in _e and 'fb.watch' not in _e:
+        continue
+    if _e in _vistos:
+        continue
+    _vistos.add(_e); _lista.append(_p)
+d['publicaciones'] = _lista
 ruta = os.path.join(RAIZ, 'data', 'publicaciones.json')
 try:
     previo = json.load(open(ruta, encoding='utf-8')).get('publicaciones')
