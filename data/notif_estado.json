@@ -81,7 +81,9 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-06T14|2026-12-07T20": "2026-12-06T14:08-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-06T00|2026-12-06T19": "2026-12-06T14:08-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-06T14|2026-12-07T20": "2026-12-06T14:43-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-06T00|2026-12-06T19": "2026-12-06T14:43-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-06T00|2026-12-06T19": "2026-12-06T14:43-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": "2026-12-07T07:43-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": "2026-12-07T07:43-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -102,7 +104,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "07/12/2026, 07:26 h",
+ "actualizado": "07/12/2026, 07:43 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -127,11 +129,39 @@
   "fe9bac7166bf30b9",
   "ffe70c5da7ecca28"
  ],
- "vig": {},
+ "vig": {
+  "smn|alerta|amarilla|tormentas|2026-12-07T08|2026-12-07T23": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-07T08:00:00-03:00",
+   "hasta": "2026-12-07T23:59:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "Esquina",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  }
+ },
  "ultimo_envio": {
-  "fecha": "07/12/2026, 07:10 h",
+  "fecha": "07/12/2026, 07:43 h",
   "detalle": [
-   "Resumen diario del tiempo: 20 dispositivos"
+   "⚠️ Alerta amarilla por tormentas: 20 dispositivos",
+   "⏰ Comienza la alerta amarilla por tormentas: 20 dispositivos"
   ]
  },
  "pron": {
@@ -151,6 +181,6 @@
  "planilla": {},
  "informe_usuarios": "2026-12-06",
  "diario": "2026-12-07",
- "subs_ok": "2026-12-07T07:26-03:00",
+ "subs_ok": "2026-12-07T07:43-03:00",
  "subs_n": 20
 }
