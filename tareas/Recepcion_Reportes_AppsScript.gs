@@ -876,3 +876,50 @@ function panelPubMostrar(fila, valor) {
   pubs_().getRange(fila, 8).setValue(valor ? 'Sí' : 'No');
   return {ok: true};
 }
+
+// =====================================================================================================
+// PUBLICACIONES POR CORREO: un correo a la cuenta del tablero con el asunto "Publicación" se carga solo
+// en la pestaña "Publicaciones". Solo se aceptan correos de los remitentes autorizados (el autor).
+// Para activarlo: en el editor, ejecutar una vez la función activarPublicacionesPorCorreo y autorizar.
+// =====================================================================================================
+var REMITENTES_PUB = [];   // correos del autor autorizados además de la cuenta del tablero (se completan en la copia privada)
+function activarPublicacionesPorCorreo() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'revisarCorreoPublicaciones') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('revisarCorreoPublicaciones').timeBased().everyMinutes(10).create();
+  pubs_();
+  revisarCorreoPublicaciones();
+  return 'Listo: el tablero revisa el correo cada 10 minutos.';
+}
+function revisarCorreoPublicaciones() {
+  var permitidos = [Session.getEffectiveUser().getEmail()].concat(REMITENTES_PUB).map(function (x) { return String(x).toLowerCase(); });
+  var etiqueta = GmailApp.getUserLabelByName('Tablero, publicación cargada') || GmailApp.createLabel('Tablero, publicación cargada');
+  var hilos = GmailApp.search('subject:(Publicación OR Publicacion) -label:"Tablero, publicación cargada" newer_than:14d', 0, 20);
+  hilos.forEach(function (h) {
+    h.getMessages().forEach(function (m) {
+      var de = (String(m.getFrom()).match(/[\w.+-]+@[\w.-]+/) || [''])[0].toLowerCase();
+      if (permitidos.indexOf(de) < 0 || !/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n/i.test(m.getSubject())) return;
+      var cuerpo = String(m.getPlainBody() || '').replace(/\r/g, '').replace(/\n-- \n[\s\S]*$/, '').trim();
+      var tema = '', red = '', titulo = '', fecha = '';
+      cuerpo = cuerpo.replace(/^\s*Tema:\s*(.+)$/im, function (_, t) { tema = t.trim(); return ''; })
+                     .replace(/^\s*Red:\s*(.+)$/im, function (_, t) { red = t.trim(); return ''; })
+                     .replace(/^\s*T[ií]tulo:\s*(.+)$/im, function (_, t) { titulo = t.trim(); return ''; })
+                     .replace(/^\s*Fecha:\s*(.+)$/im, function (_, t) { fecha = t.trim(); return ''; }).trim();
+      var enlace = (cuerpo.match(/https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch|instagram\.com)\/\S+/i) || [''])[0];
+      if (!red) red = /instagram/i.test(enlace) ? 'Instagram' : 'Facebook';
+      if (!titulo) titulo = String(m.getSubject()).replace(/^\s*(fwd?:\s*|rv:\s*)?publicaci[oó]n\s*[:,.-]?\s*/i, '').trim();
+      var f = fecha.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      fecha = f ? f[3] + '-' + ('0' + f[2]).slice(-2) + '-' + ('0' + f[1]).slice(-2) : Utilities.formatDate(m.getDate(), 'GMT-3', 'yyyy-MM-dd');
+      var fotos = [];
+      m.getAttachments().filter(function (a) { return /^image\//.test(a.getContentType()) && a.getSize() < 12e6; }).slice(0, 6).forEach(function (a, i) {
+        var it = DriveApp.getFoldersByName('Publicaciones del autor, tablero');
+        var carpeta = it.hasNext() ? it.next() : DriveApp.createFolder('Publicaciones del autor, tablero');
+        var fi = carpeta.createFile(a.copyBlob().setName('publicacion-' + fecha + '-' + (i + 1) + '-' + a.getName()));
+        fi.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        fotos.push(fi.getUrl());
+      });
+      if (!cuerpo && !titulo) return;
+      pubs_().appendRow([fecha, red, titulo, cuerpo.slice(0, 8000), enlace, fotos.join('\n'), tema, 'Sí', new Date()]);
+    });
+    h.addLabel(etiqueta);
+  });
+}
