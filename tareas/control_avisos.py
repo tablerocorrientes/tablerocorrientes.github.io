@@ -110,7 +110,7 @@ print('MAIN_OK')
     with tempfile.TemporaryDirectory() as tmp:
         g = os.path.join(tmp, 'g.py')
         open(g, 'w').write(guion)
-        r = subprocess.run([sys.executable, g, os.path.join(RAIZ, 'tareas', 'notificar.py'), os.path.join(tmp, 'estado.json')], cwd=RAIZ, capture_output=True, text=True, timeout=240)
+        r = subprocess.run([sys.executable, g, os.path.join(RAIZ, 'tareas', 'notificar.py'), os.path.join(tmp, 'estado.json')], cwd=tmp, capture_output=True, text=True, timeout=240)
     if 'MAIN_OK' not in r.stdout:
         problemas.append('El envío completo de avisos (tareas/notificar.py) se interrumpe con un error: ' + (r.stderr.strip().splitlines() or ['sin detalle'])[-1][:300])
 
