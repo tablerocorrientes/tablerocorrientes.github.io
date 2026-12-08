@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 ART = timezone(timedelta(hours=-3))
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESTADO = os.path.join(RAIZ, 'data', 'notif_estado.json')
+FEED = os.path.join(RAIZ, 'data', 'avisos_feed.json')   # canal de respaldo que lee el tablero
 RESPALDO = '/tmp/notif_estado.json'          # protege contra avisos repetidos si el push del ciclo se reintenta
 SITIO = 'https://tablerocorrientes.github.io/'
 MAX_AVISOS = 6                                # tope de avisos nuevos por corrida
@@ -29,6 +30,14 @@ PUERTO_DEP = {'Corrientes': 'Capital', 'Paso de la Patria': 'San Cosme', 'Itá I
               'Alvear': 'General Alvear', 'La Cruz': 'San Martín', 'Yapeyú': 'San Martín',
               'Paso de los Libres': 'Paso de los Libres', 'Bonpland': 'Paso de los Libres', 'Monte Caseros': 'Monte Caseros'}
 DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+
+
+def _leer_feed():
+    try:
+        with open(FEED, encoding='utf-8') as f:
+            return json.load(f)
+    except Exception:
+        return {}
 
 
 def leer(rel, defecto=None):
@@ -1283,14 +1292,14 @@ def main():
             # segundo canal, sin depender de Google: el tablero abierto (o en segundo plano) lee este archivo cada pocos
             # minutos y muestra él mismo las alertas que no le llegaron por notificación push
             try:
-                feed = [x for x in (leer('data/avisos_feed.json', {}).get('avisos') or []) if (AHORA - datetime.fromisoformat(x['t'])).total_seconds() < 48 * 3600]
+                feed = [x for x in (_leer_feed().get('avisos') or []) if (AHORA - datetime.fromisoformat(x['t'])).total_seconds() < 48 * 3600]
                 ya = {x['id'] for x in feed}
                 for ev in nuevos:
                     if ev.get('tipo') != 'alertas' or ev['clave'] in ya:
                         continue
                     feed.insert(0, {'id': ev['clave'], 't': AHORA.isoformat(timespec='minutes'), 'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev.get('url') or SITIO,
                                     'tag': ev.get('tag') or '', 'deps': ev.get('deps') or [], 'grave': bool(ev.get('grave')), 'imagen': ev.get('imagen'), 'vence': (AHORA + timedelta(seconds=ev.get('ttl') or 6 * 3600)).isoformat(timespec='minutes')})
-                json.dump({'actualizado': AHORA.isoformat(timespec='minutes'), 'avisos': feed[:40]}, open(os.path.join(RAIZ, 'data', 'avisos_feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                json.dump({'actualizado': AHORA.isoformat(timespec='minutes'), 'avisos': feed[:40]}, open(FEED, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             except Exception as e:
                 print('Canal de respaldo: error', str(e)[:200])
             if por_envio:

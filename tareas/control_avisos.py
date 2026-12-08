@@ -124,7 +124,7 @@ def falso(req, *a, **k):
     return R(json.dumps({'ok': True, 'subs': [{'endpoint': 'https://fcm.googleapis.com/x', 'p256dh': 'x', 'auth': 'x', 'deptos': 'todos', 'tipos': 'alertas,prueba:%d' % int(nt.AHORA.timestamp() * 1000)}]}).encode())
 nt.urllib.request.urlopen = falso
 nt.informar_bajas = lambda *a: None
-nt.ESTADO = sys.argv[2]; nt.RESPALDO = sys.argv[2] + '.2'
+nt.ESTADO = sys.argv[2]; nt.RESPALDO = sys.argv[2] + '.2'; nt.FEED = sys.argv[2] + '.feed'
 nt.main()
 print('MAIN_OK')
 '''
