@@ -1,6 +1,6 @@
 {
- "consultado": "08/12/2026, 08:58 h",
- "consultado_iso": "2026-12-08T08:58-03:00",
+ "consultado": "08/12/2026, 09:15 h",
+ "consultado_iso": "2026-12-08T09:15-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -42,7 +42,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11297,
+   "caracteres": 11265,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -107,6 +107,12 @@
    "caracteres": 2255,
    "archivo": "data/fuentes/coe_2026_0106_AT.txt"
   },
+  "coe_2026_0107_AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0107-AT",
+   "estado": 200,
+   "caracteres": 2082,
+   "archivo": "data/fuentes/coe_2026_0107_AT.txt"
+  },
   "coe_a_2026_0183_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0183-CP",
    "estado": 200,
@@ -144,19 +150,6 @@
    "archivo": "data/fuentes/coe_a_2026_0107_AT.txt"
   }
  },
- "pedidas": {
-  "https://www.corrienteshoy.com/info-general/lo-que-la-lluvia-dejo-en-corrientes-dos-localidades-soportaron-entre-100-y-180-milimetros.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/lo-que-la-lluvia-dejo-en-corrientes-dos-localidades-soportaron-entre-100-y-180-milimetros.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://virasorovirtual.com/2026-12-07-lluvias-intensas-en-corrientes-hasta-180-milimetros-en-empedrado": {
-   "url": "https://virasorovirtual.com/2026-12-07-lluvias-intensas-en-corrientes-hasta-180-milimetros-en-empedrado",
-   "estado": 200,
-   "caracteres": 5401,
-   "archivo": "data/fuentes/web/virasorovirtual_com_2026_12_07_lluvias_intensas_en_corrientes_hasta_180_milimetros_en_empe.txt"
-  }
- },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -187,6 +180,19 @@
    "estado": 200,
    "notas": 6,
    "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
+ "pedidas": {
+  "https://www.corrienteshoy.com/info-general/lo-que-la-lluvia-dejo-en-corrientes-dos-localidades-soportaron-entre-100-y-180-milimetros.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/lo-que-la-lluvia-dejo-en-corrientes-dos-localidades-soportaron-entre-100-y-180-milimetros.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://virasorovirtual.com/2026-12-07-lluvias-intensas-en-corrientes-hasta-180-milimetros-en-empedrado": {
+   "url": "https://virasorovirtual.com/2026-12-07-lluvias-intensas-en-corrientes-hasta-180-milimetros-en-empedrado",
+   "estado": 200,
+   "caracteres": 5401,
+   "archivo": "data/fuentes/web/virasorovirtual_com_2026_12_07_lluvias_intensas_en_corrientes_hasta_180_milimetros_en_empe.txt"
   }
  },
  "pedidas_consultado": "08/12/2026, 08:58 h"
