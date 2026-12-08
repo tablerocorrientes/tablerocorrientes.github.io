@@ -89,7 +89,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-07T19:37-03:00",
   "smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": "2026-12-07T19:37-03:00",
   "pron|Corrientes Capital|20261208|1": "2026-12-08T00:07-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-08T07:04-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-08T07:04-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-09T07|2026-12-09T20": "2026-12-08T07:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -110,7 +111,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "08/12/2026, 07:04 h",
+ "actualizado": "08/12/2026, 07:05 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -136,6 +137,42 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|alerta|amarilla|tormentas|2026-12-09T07|2026-12-09T20": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-09T07:00:00-03:00",
+   "hasta": "2026-12-09T20:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -184,10 +221,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "08/12/2026, 07:04 h",
+  "fecha": "08/12/2026, 07:05 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 7 dispositivos",
-   "Resumen diario del tiempo: 0 dispositivos"
+   "⚠️ Alerta amarilla por tormentas: 20 dispositivos"
   ]
  },
  "pron": {
@@ -207,7 +243,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-07",
  "diario": "2026-12-08",
- "subs_ok": "2026-12-08T07:04-03:00",
+ "subs_ok": "2026-12-08T07:05-03:00",
  "subs_n": 20,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -225,9 +261,31 @@
   "202612080704|a": {
    "hora": "2026-12-08T07:04-03:00",
    "dispositivos": 7
+  },
+  "202612080705|a": {
+   "hora": "2026-12-08T07:05-03:00",
+   "dispositivos": 20
   }
  },
- "pend": {},
+ "pend": {
+  "202612080705|a": {
+   "hora": "2026-12-08T07:05-03:00",
+   "vence": "2026-12-08T13:05-03:00",
+   "items": {
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Desde mañana 09/12, 07:00 h hasta 20:00 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-09",
+      "grave": false,
+      "envio": "202612080705|a",
+      "dev": "bee6c500fb590a20"
+     }
+    }
+   }
+  }
+ },
  "dev_ack": [
   "0123456789abcdef",
   "bee6c500fb590a20"
