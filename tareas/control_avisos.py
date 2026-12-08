@@ -159,6 +159,8 @@ def control_estado():
         problemas.append('El estado de avisos no registra lecturas de suscripciones (campo subs_ok).')
     if ahora.hour >= 9 and e.get('diario') != ahora.strftime('%Y-%m-%d'):
         problemas.append('Hoy no salió el resumen diario del tiempo (último: %s).' % e.get('diario'))
+    if ahora.hour >= 21 and e.get('diario_noche') != ahora.strftime('%Y-%m-%d'):
+        problemas.append('Hoy no salió el aviso de la noche con el pronóstico de mañana (último: %s).' % e.get('diario_noche'))
 
 
 ACUSE_DESDE = '2026-12-08T13:00-03:00'   # desde aquí todos los celulares activos tienen la versión que confirma la recepción

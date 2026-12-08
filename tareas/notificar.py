@@ -702,35 +702,93 @@ def texto_hoy(ciudad, con_rio=True):
     return txt
 
 
+def _alertas_de(alertas, deps, dia):
+    """Alertas del SMN que rigen ese día para los departamentos del suscriptor (todos = cualquier departamento)."""
+    out = []
+    for e in alertas:
+        m = e.get('meta')
+        if not m or m.get('corto'):
+            continue
+        try:
+            if not (datetime.fromisoformat(m['desde']).date() <= dia <= datetime.fromisoformat(m['hasta']).date()):
+                continue
+        except Exception:
+            pass
+        if 'todos' in deps or set(deps) & set(m.get('deps') or []):
+            try:
+                h = datetime.fromisoformat(m['hasta'])
+                hasta = ('hasta las %d h' % h.hour) if h.date() == dia else ('hasta el %s %d/%d a las %d h' % (DIAS_SEM[h.weekday()], h.day, h.month, h.hour))
+            except Exception:
+                hasta = ''
+            out.append((({'roja': 3, 'naranja': 2, 'amarilla': 1}).get(m['nivel'], 0), m['fen'].lower(), m.get('hasta') or '', 'alerta %s por %s %s' % (m['nivel'], m['fen'].lower(), hasta)))
+    if not out:
+        return []
+    top = max(x[0] for x in out)   # solo el nivel más alto, y la de mayor duración por fenómeno
+    res = {}
+    for r, fen, h, t in out:
+        if r == top and (fen not in res or h > res[fen][0]):
+            res[fen] = (h, t.strip())
+    return [v[1] for v in res.values()]
+
+
+def texto_dia(ciudad, fecha_iso):
+    """Pronóstico de un día futuro (mañana) para una ciudad."""
+    P = leer('data/pron.json')
+    e = (((P.get('extendido') or {}).get('ciudades') or {}).get(ciudad) or {})
+    d = next((x for x in (e.get('dias') or []) if x.get('fecha') == fecha_iso), None)
+    if not d:
+        return None
+    t = '%s, de %s a %s °C.' % (_cielo_lluvia(d.get('resumen'), d.get('mm'), d.get('prob')), d.get('tmin'), d.get('tmax'))
+    return t
+
+
+def texto_rio(ciudad):
+    if ciudad not in CIUDAD_PUERTO:
+        return ''
+    rio, pu = CIUDAD_PUERTO[ciudad]
+    d = leer('data/puertos.json')
+    lista = d.get('puertos') if rio == 'Paraná' else d.get('puertos_uruguay')
+    p = next((x for x in (lista or []) if x.get('puerto') == pu), None)
+    alt, var, al = num((p or {}).get('altura')), num((p or {}).get('variacion')), num((p or {}).get('alerta'))
+    if alt is None:
+        return ''
+    ten = 'estable' if var is None or abs(var) < 0.015 else ('en crecida, %s cm' % ('+%d' % round(var * 100)) if var > 0 else 'en bajante, %d cm' % round(var * 100))
+    return ' %s en %s: %s m, %s%s.' % (rio, pu, fmt(alt), ten, ', sobre la cota de alerta' if al is not None and alt >= al else '')
+
+
 def resumen_diario(estado, subs, vapid, alertas, cuenta):
+    """Dos avisos por día a todos los dispositivos, haya alerta o no: a la mañana (desde las 7) el tiempo de hoy,
+    y a la noche (desde las 19) el pronóstico de mañana; siempre con la altura del río y las alertas vigentes."""
     hoy = AHORA.strftime('%Y-%m-%d')
-    if estado.get('diario') == hoy or AHORA.hour < 7:
+    if AHORA.hour >= 19 and estado.get('diario_noche') != hoy:
+        turno = 'noche'
+    elif 7 <= AHORA.hour < 19 and estado.get('diario') != hoy:
+        turno = 'manana'
+    else:
         return
     from pywebpush import webpush
     P = leer('data/pron.json')
     ex = ((P.get('extendido') or {}).get('ciudades') or {})
     if not any(((v or {}).get('hoy') or {}).get('fecha') == hoy for v in ex.values()):
         return  # todavía no hay pronóstico de hoy: se intenta en el próximo ciclo
-    hoy_dt = AHORA.date()
-    deps_alerta = set()
-    for e in alertas:
-        m = e.get('meta')
-        if not m:
-            continue
-        try:
-            if datetime.fromisoformat(m['desde']).date() <= hoy_dt <= datetime.fromisoformat(m['hasta']).date():
-                deps_alerta.update(m['deps'])
-        except Exception:
-            deps_alerta.update(m.get('deps') or [])
-    fecha = '%s %d/%d' % (DIAS_SEM[AHORA.weekday()], AHORA.day, AHORA.month)
+    man = AHORA.date() + timedelta(days=1)
+    dia_obj = AHORA.date() if turno == 'manana' else man
+    man_iso = man.strftime('%Y-%m-%d')
+    fecha = '%s %d/%d' % (DIAS_SEM[dia_obj.weekday()], dia_obj.day, dia_obj.month)
     # resumen provincial (para quienes eligieron toda la provincia)
-    hs = [(c, v['hoy']) for c, v in ex.items() if ((v or {}).get('hoy') or {}).get('fecha') == hoy]
-    tmx = [x['tmax'] for _, x in hs if x.get('tmax') is not None]
-    ll = sorted([(c, ((P.get('ciudades') or {}).get(c) or {}).get('hoy', {}).get('mm') or x.get('mm') or 0) for c, x in hs], key=lambda t: -t[1])
-    conll = [t for t in ll if t[1] >= 1]
-    prov = 'Sin alertas del SMN. Máximas de %s a %s °C. ' % (min(tmx), max(tmx)) if tmx else 'Sin alertas del SMN. '
-    prov += ('Lluvia prevista en %d de %d ciudades, la mayor en %s (unos %s mm). ' % (len(conll), len(hs), conll[0][0], fmt(round(conll[0][1])))) if conll else 'Sin lluvias importantes previstas. '
-    prov += 'Mirá el pronóstico de tu localidad en el tablero.'
+    if turno == 'manana':
+        hs = [(c, v['hoy'], ((P.get('ciudades') or {}).get(c) or {}).get('hoy', {}).get('mm') or v['hoy'].get('mm') or 0) for c, v in ex.items() if ((v or {}).get('hoy') or {}).get('fecha') == hoy]
+    else:
+        hs = []
+        for c, v in ex.items():
+            d = next((x for x in ((v or {}).get('dias') or []) if x.get('fecha') == man_iso), None)
+            if d:
+                hs.append((c, d, d.get('mm') or 0))
+    tmx = [x.get('tmax') for _, x, _ in hs if x.get('tmax') is not None]
+    conll = sorted([(c, mm) for c, _, mm in hs if mm >= 1], key=lambda t: -t[1])
+    prov = ('Máximas de %s a %s °C. ' % (min(tmx), max(tmx))) if tmx else ''
+    prov += ('Lluvia prevista en %d de %d ciudades, la mayor en %s (unos %s mm). ' % (len(conll), len(hs), conll[0][0], int(round(conll[0][1])))) if conll else 'Sin lluvias importantes previstas. '
+    rio_cap = texto_rio('Corrientes Capital')
     enviados_d = 0
     for s in subs:
         tipos = [t.strip() for t in (s.get('tipos') or '').split(',') if t.strip()]
@@ -738,26 +796,86 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
             continue
         deps = [x.strip() for x in (s.get('deptos') or 'todos').split(',') if x.strip()]
         todos = 'todos' in deps
-        if (todos and deps_alerta) or (not todos and set(deps) & deps_alerta):
-            continue  # con alerta para su zona, los avisos se concentran en la alerta
-        if todos:
-            titulo, cuerpo = '🌤️ El tiempo de hoy en Corrientes, %s' % fecha, prov
-        else:
-            ciudad = DEP_CIUDAD.get(deps[0])
-            t = texto_hoy(ciudad, 'rio' in tipos or True) if ciudad else None
-            if not t:
-                titulo, cuerpo = '🌤️ El tiempo de hoy en Corrientes, %s' % fecha, prov
+        al = _alertas_de(alertas, deps, dia_obj)
+        lin_al = ('⚠️ Rige ' + '; '.join(al) + '. ') if al else 'Sin alertas del SMN. '
+        ciudad = None if todos else DEP_CIUDAD.get(deps[0])
+        if turno == 'manana':
+            t = texto_hoy(ciudad, True) if ciudad else None
+            if t:
+                titulo, cuerpo = ('⚠️' if al else '🌤️') + ' Hoy en %s, %s' % (ciudad, fecha), lin_al + t
             else:
-                titulo, cuerpo = '🌤️ Hoy en %s, %s' % (ciudad, fecha), t + ' Sin alertas del SMN.'
+                titulo, cuerpo = ('⚠️' if al else '🌤️') + ' El tiempo de hoy en Corrientes, %s' % fecha, lin_al + prov + rio_cap.strip()
+        else:
+            t = texto_dia(ciudad, man_iso) if ciudad else None
+            if t:
+                titulo, cuerpo = ('⚠️' if al else '🌙') + ' Mañana en %s, %s' % (ciudad, fecha), lin_al + t + texto_rio(ciudad)
+            else:
+                titulo, cuerpo = ('⚠️' if al else '🌙') + ' Pronóstico para mañana en Corrientes, %s' % fecha, lin_al + prov + rio_cap.strip()
         try:
             webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
-                    json.dumps({'titulo': titulo, 'cuerpo': cuerpo[:400], 'url': SITIO + '#tc-hoy', 'tag': 'diario', 'renotificar': False, 'envio': (estado.get('_envio') or '') + '|d'}, ensure_ascii=False),
+                    json.dumps({'titulo': titulo, 'cuerpo': cuerpo[:400], 'url': SITIO + '#tc-hoy', 'tag': 'diario-' + turno, 'renotificar': False, 'envio': (estado.get('_envio') or '') + '|d'}, ensure_ascii=False),
                     vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=10 * 3600, headers={'Urgency': 'high'}, timeout=20)
             enviados_d += 1
         except Exception as e:
             print('Resumen diario fallido:', str(e)[:120])
-    estado['diario'] = hoy
-    cuenta['Resumen diario del tiempo'] = enviados_d
+    if turno == 'manana':
+        estado['diario'] = hoy
+    else:
+        estado['diario_noche'] = hoy
+    cuenta['Resumen diario del tiempo' + (' (noche)' if turno == 'noche' else '')] = enviados_d
+
+
+CIUDAD_DEPS = {}
+for _d, _c in DEP_CIUDAD.items():
+    CIUDAD_DEPS.setdefault(_c, []).append(_d)
+
+
+def ev_peor_hora(alertas):
+    """Aviso URGENTE (vibración fuerte y se queda en pantalla) entre 90 y 30 minutos antes de la hora más intensa
+    de la tormenta, según los modelos (riesgo_horario), solo mientras rige una alerta naranja o roja para esa zona."""
+    R = (leer('data/pron.json') or {}).get('riesgo_horario') or {}
+    out = []
+    for ciudad, C in (R.get('ciudades') or {}).items():
+        deps = CIUDAD_DEPS.get(ciudad) or []
+        vig = []
+        for e in alertas:
+            m = e.get('meta')
+            if not m or m.get('corto') or m.get('nivel') not in ('naranja', 'roja') or not set(deps) & set(m.get('deps') or []):
+                continue
+            try:
+                vig.append((datetime.fromisoformat(m['desde']), datetime.fromisoformat(m['hasta']), m))
+            except Exception:
+                continue
+        if not vig:
+            continue
+        H = []
+        for i, h in enumerate(C.get('horas') or []):
+            try:
+                t = datetime.fromisoformat(h + ':00:00-03:00')
+            except Exception:
+                continue
+            if any(a <= t <= b for a, b, _ in vig):
+                H.append((t, (C.get('lluvia_max') or [0])[i] or 0, (C.get('rafaga_max') or [0])[i] or 0))
+        if not H:
+            continue
+        pk = max(H, key=lambda x: (x[1], x[2]))
+        if pk[1] < 5 and pk[2] < 60:
+            continue  # los modelos no muestran un pico marcado
+        falta = (pk[0] - AHORA).total_seconds() / 60
+        if not (30 <= falta <= 90):
+            continue
+        m = max(vig, key=lambda v: v[2]['nivel'] == 'roja')[2]
+        cuerpo = 'Entre las %d y las %d h se espera lo más intenso de la tormenta' % ((pk[0] - timedelta(hours=1)).hour, (pk[0] + timedelta(hours=1)).hour)
+        det = []
+        if pk[1] >= 5:
+            det.append('lluvia de hasta %s mm en una hora' % str(round(pk[1], 1)).replace('.', ',').replace(',0', ''))
+        if pk[2] >= 40:
+            det.append('ráfagas de %d km/h' % pk[2])
+        cuerpo += (' (' + ', '.join(det) + ')' if det else '') + '. Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103.'
+        out.append({'clave': 'peor|%s|%s' % (ciudad, pk[0].strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': deps, 'grave': True,
+                    'titulo': '🔴 URGENTE: se acerca lo peor de la tormenta en %s' % ciudad, 'cuerpo': cuerpo,
+                    'url': SITIO + '#capAle', 'tag': 'peor-' + ciudad, 'urgente': True, 'ttl': 2 * 3600})
+    return out
 
 
 
@@ -980,6 +1098,8 @@ def main():
         estado.setdefault('planilla', {}).update(r.get('planilla') or {})
         if r.get('diario', '') > estado.get('diario', ''):
             estado['diario'] = r['diario']
+        if r.get('diario_noche', '') > estado.get('diario_noche', ''):
+            estado['diario_noche'] = r['diario_noche']
         if r.get('informe_usuarios', '') > estado.get('informe_usuarios', ''):
             estado['informe_usuarios'] = r['informe_usuarios']
     except Exception:
@@ -1010,7 +1130,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
+    eventos = alertas + cambios + ev_peor_hora(alertas) + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
@@ -1136,8 +1256,8 @@ def main():
             try:
                 estado['_envio'] = ENVIO
                 resumen_diario(estado, subs, vapid, alertas, cuenta)
-                if cuenta.get('Resumen diario del tiempo'):
-                    por_envio[ENVIO + '|d'] = cuenta['Resumen diario del tiempo']
+                if cuenta.get('Resumen diario del tiempo') or cuenta.get('Resumen diario del tiempo (noche)'):
+                    por_envio[ENVIO + '|d'] = cuenta.get('Resumen diario del tiempo') or cuenta.get('Resumen diario del tiempo (noche)')
                 estado.pop('_envio', None)
             except Exception as e:
                 print('Resumen diario: error', str(e)[:200])
