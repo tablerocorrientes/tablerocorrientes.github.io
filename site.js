@@ -300,6 +300,13 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
       return navigator.userAgentData.getHighEntropyValues(['model','platformVersion']).then(function(h){if(h.model)base.modelo=h.model;if(esAnd&&h.platformVersion)base.sistema='Android '+h.platformVersion.split('.')[0];return base;}).catch(function(){return base;});
     }
     function plataforma(){return (esIOS?'iPhone/iPad':esAnd?'Android':esWin?'Windows':esMac?'Mac':'otro')+(instalada?', instalada':', navegador');}
+    function revisarSusc(x){var pr=lsG('tc-push');if(!x||!x[1]||!pr)return;
+      var epN=x[1].endpoint,epV=pr.ep;
+      /* copia de las preferencias para el service worker (renovación automática de la suscripción) */
+      try{caches.open('tc-avisos').then(function(c){c.put('/prefs.json',new Response(JSON.stringify({deptos:pr.deptos||'todos',barrio:pr.barrio||'',tipos:(pr.tipos||'alertas,rio,lluvia,aneg').replace(/,?prueba:\d+/g,''),plataforma:plataforma(),clave:CLAVE}),{headers:{'Content-Type':'application/json'}}));});}catch(e){}
+      if(Date.now()-(pr.t||0)>864e5||epV!==epN)infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){
+        if(epV&&epV!==epN)enviar({accion:'desuscribir',sub:{endpoint:epV}}).catch(function(){});
+        pr.t=Date.now();pr.ep=epN;lsS('tc-push',pr);}).catch(function(){});}
     function suscActual(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(s){return [r,s];});});}
     function cerrarP(){var m=document.getElementById('tc-push');if(m)m.remove();}
     function abrirP(auto){
@@ -464,10 +471,10 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
       if(x[1]){suscripto=true;pintarEstado(true);if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
         /* refresco semanal de la suscripción en la planilla */
         /* y en el acto si el navegador renovó la suscripción (otra dirección de envío): la vieja deja de recibir avisos */
-        var epN=x[1].endpoint,epV=pr&&pr.ep;
-        if(pr&&(Date.now()-(pr.t||0)>864e5||epV!==epN))infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){
-          if(epV&&epV!==epN)enviar({accion:'desuscribir',sub:{endpoint:epV}}).catch(function(){});
-          pr.t=Date.now();pr.ep=epN;lsS('tc-push',pr);}).catch(function(){});
+        revisarSusc(x);
+        /* también con el tablero abierto por días: al volver a la ventana y cada 3 horas */
+        document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')suscActual().then(revisarSusc).catch(function(){});});
+        setInterval(function(){suscActual().then(revisarSusc).catch(function(){});},3*36e5);
         return;}
       pintarEstado(false);
       /* al usar el tablero instalado sin alertas: invitación a activarlas, como máximo una vez por día */

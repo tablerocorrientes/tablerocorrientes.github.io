@@ -1,5 +1,5 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v207';
+var VERSION='tc-v208';
 var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
@@ -41,6 +41,17 @@ function mostrar2(d,ya){
 /* acuse de recibo: el celular avisa que le llegó el aviso (sin datos personales), para comprobar que los envíos llegan */
 var RECEPCION='https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec';
 function acuse(d){if(!d.envio)return Promise.resolve();return fetch(RECEPCION,{method:'POST',mode:'no-cors',body:JSON.stringify({accion:'acuse',envio:String(d.envio).slice(0,40),tag:String(d.tag||'').slice(0,60),dev:String(d.dev||'').slice(0,16)})}).catch(function(){});}
+/* si el navegador renueva la suscripción por su cuenta, se registra la nueva sin esperar a que se abra el tablero */
+function b64u(x){var p='='.repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+self.addEventListener('pushsubscriptionchange',function(e){
+  e.waitUntil(caches.open('tc-avisos').then(function(c){return c.match('/prefs.json');}).then(function(r){return r?r.json():null;}).then(function(pf){
+    if(!pf||!pf.clave)return;
+    var vieja=e.oldSubscription&&e.oldSubscription.endpoint;
+    return (e.newSubscription?Promise.resolve(e.newSubscription):self.registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(pf.clave)})).then(function(sub){
+      return fetch(RECEPCION,{method:'POST',body:JSON.stringify({accion:'suscribir',sub:sub.toJSON(),deptos:pf.deptos,barrio:pf.barrio,tipos:pf.tipos,plataforma:pf.plataforma,disp:{origen:'renovación automática'}})}).then(function(){
+        if(vieja&&vieja!==sub.endpoint)return fetch(RECEPCION,{method:'POST',body:JSON.stringify({accion:'desuscribir',sub:{endpoint:vieja}})});});});
+  }).catch(function(){}));
+});
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{};}catch(x){d={cuerpo:e.data?e.data.text():''};}
   e.waitUntil(Promise.all([mostrar(d),acuse(d)]));
