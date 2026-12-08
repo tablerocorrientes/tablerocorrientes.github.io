@@ -1,5 +1,5 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v206';
+var VERSION='tc-v207';
 var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
@@ -22,18 +22,25 @@ self.addEventListener('fetch',function(e){
 function guardarAviso(d){
   return caches.open('tc-avisos').then(function(c){return c.match('/avisos.json').then(function(r){return r?r.json():[];}).catch(function(){return [];}).then(function(l){
     if(d.tag==='smn-bienvenida')l=l.filter(function(x){return !(x.tag==='smn-bienvenida'&&Date.now()-x.t<6*36e5);});
-    l.unshift({t:Date.now(),titulo:d.titulo||'',cuerpo:d.cuerpo||'',url:d.url||'/',tag:d.tag||''});l=l.slice(0,30);
+    if(d.reenvio&&d.envio&&l.some(function(x){return x.envio===d.envio&&x.tag===(d.tag||'');}))return;
+    l.unshift({t:Date.now(),titulo:d.titulo||'',cuerpo:d.cuerpo||'',url:d.url||'/',tag:d.tag||'',envio:d.envio||''});l=l.slice(0,30);
     return c.put('/avisos.json',new Response(JSON.stringify(l),{headers:{'Content-Type':'application/json'}}));});});
 }
+/* reenvío automático: si este celular ya había recibido ese aviso, se repone en silencio (sin sonar dos veces) */
+function yaRecibido(d){if(!d.reenvio||!d.envio)return Promise.resolve(false);
+  return caches.open('tc-avisos').then(function(c){return c.match('/avisos.json');}).then(function(r){return r?r.json():[];}).then(function(l){return l.some(function(x){return x.envio===d.envio&&x.tag===(d.tag||'');});}).catch(function(){return false;});}
 function mostrar(d){
+  return yaRecibido(d).then(function(ya){if(ya){d.renotificar=false;d.grave=false;}return mostrar2(d,ya);});
+}
+function mostrar2(d,ya){
   var t=d.titulo||'Tablero Ciudadano de Corrientes';
   return Promise.all([
-    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:d.grave?[600,200,600,200,600,200,1200]:[200,100,200],requireInteraction:!!d.grave,silent:false}),
+    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:d.grave?[600,200,600,200,600,200,1200]:[200,100,200],requireInteraction:!!d.grave,silent:!!ya}),
     guardarAviso(d).catch(function(){})]);
 }
 /* acuse de recibo: el celular avisa que le llegó el aviso (sin datos personales), para comprobar que los envíos llegan */
 var RECEPCION='https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec';
-function acuse(d){if(!d.envio)return Promise.resolve();return fetch(RECEPCION,{method:'POST',mode:'no-cors',body:JSON.stringify({accion:'acuse',envio:String(d.envio).slice(0,40),tag:String(d.tag||'').slice(0,60)})}).catch(function(){});}
+function acuse(d){if(!d.envio)return Promise.resolve();return fetch(RECEPCION,{method:'POST',mode:'no-cors',body:JSON.stringify({accion:'acuse',envio:String(d.envio).slice(0,40),tag:String(d.tag||'').slice(0,60),dev:String(d.dev||'').slice(0,16)})}).catch(function(){});}
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{};}catch(x){d={cuerpo:e.data?e.data.text():''};}
   e.waitUntil(Promise.all([mostrar(d),acuse(d)]));

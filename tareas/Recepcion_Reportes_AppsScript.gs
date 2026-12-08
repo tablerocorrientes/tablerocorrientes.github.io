@@ -144,7 +144,7 @@ function doGet(e) {
   }
   if (p.accion === 'acuses') {
     if (!CLAVE_PUSH || /^PEGAR_AQUI/.test(CLAVE_PUSH) || p.clave !== CLAVE_PUSH) return json_({ok: false, error: 'clave'});
-    return json_({ok: true, acuses: contarAcuses_()});
+    return json_({ok: true, acuses: contarAcuses_(), dev: devAcuses_()});
   }
   if (p.accion === 'suscripciones') {
     if (!clave_ok_(p.clave)) return json_({ok: false, error: 'clave'});
@@ -272,17 +272,25 @@ function opinion_(d) {
 // Sirve para comprobar que los avisos que Google acepta llegan de verdad a los teléfonos.
 function acuses_() {
   var ss = hoja_().getParent(), h = ss.getSheetByName('Acuses');
-  if (!h) { h = ss.insertSheet('Acuses'); h.appendRow(['Recibido', 'Envío', 'Aviso']); h.setFrozenRows(1); }
+  if (!h) { h = ss.insertSheet('Acuses'); h.appendRow(['Recibido', 'Envío', 'Aviso', 'Dispositivo']); h.setFrozenRows(1); }
   return h;
 }
 function acuse_(d) {
-  var env = txt_(d.envio, 40), tag = txt_(d.tag, 60);
+  var env = txt_(d.envio, 40), tag = txt_(d.tag, 60), dev = /^[0-9a-f]{16}$/.test(String(d.dev || '')) ? String(d.dev) : '';
   if (!/^[\w|:.-]{4,40}$/.test(env)) return json_({ok: false});
   var cache = CacheService.getScriptCache(), k = 'ac' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH'), n0 = Number(cache.get(k) || 0);
   if (n0 >= 3000) return json_({ok: false});
   cache.put(k, String(n0 + 1), 3700);
-  acuses_().appendRow([new Date(), env, tag]);
+  acuses_().appendRow([new Date(), env, tag, dev]);
   return json_({ok: true});
+}
+// confirmaciones por dispositivo (identificador anónimo de 16 caracteres) de los últimos 2 días, para el reenvío automático
+function devAcuses_() {
+  var h = acuses_(), v = h.getDataRange().getValues(), lim = Date.now() - 2 * 864e5, c = {};
+  for (var i = 1; i < v.length; i++) if (v[i][0] instanceof Date && v[i][0].getTime() > lim && v[i][3]) {
+    var e = String(v[i][1]); (c[e] = c[e] || []); if (c[e].indexOf(String(v[i][3])) < 0) c[e].push(String(v[i][3]));
+  }
+  return c;
 }
 function contarAcuses_() {
   var h = acuses_(), v = h.getDataRange().getValues(), lim = Date.now() - 3 * 864e5, c = {};

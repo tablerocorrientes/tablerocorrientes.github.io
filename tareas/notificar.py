@@ -888,6 +888,69 @@ def sincronizar_reclamos(fuente, privada=None):
         print('Reclamos: %d casos, %d consultas adicionales' % (len(todos), sum(len(v['cons']) for v in todos.values())))
 
 
+REENVIO_MIN, REENVIO_MAX = 15, 3   # minutos entre intentos y cantidad máxima de reenvíos por celular
+
+
+def leer_acuses_dev(fuente):
+    """Confirmaciones de recepción por celular (identificador anónimo). Devuelve None si no se pudieron leer."""
+    import urllib.parse
+    base, _, qs = fuente.partition('?')
+    clave = urllib.parse.parse_qs(qs).get('clave', [''])[0]
+    try:
+        with urllib.request.urlopen(base + '?accion=acuses&clave=' + urllib.parse.quote(clave), timeout=60) as r:
+            d = json.loads(r.read().decode('utf-8'))
+    except Exception as e:
+        print('Reenvío: no se pudieron leer los acuses (%s)' % str(e)[:100])
+        return None
+    return d.get('dev') if isinstance(d.get('dev'), dict) else None
+
+
+def reenviar(estado, subs, vapid, fuente, webpush):
+    """Reenvía las alertas a los celulares que no confirmaron la recepción. Solo a celulares que ya confirmaron
+    alguna vez (tienen la versión con acuse), para no repetir avisos a quien no puede confirmar."""
+    pend = estado.get('pend') or {}
+    dev = leer_acuses_dev(fuente)
+    if dev is None:
+        return 0
+    conf = set(estado.get('dev_ack') or [])
+    for lst in dev.values():
+        conf.update(lst)
+    estado['dev_ack'] = sorted(conf)[-2000:]
+    if not pend:
+        return 0
+    por_hash = {hashlib.sha256((x.get('endpoint') or '').encode()).hexdigest()[:16]: x for x in subs}
+    n = 0
+    for env in list(pend):
+        p = pend[env]
+        ok = set(dev.get(env) or [])
+        vence = datetime.fromisoformat(p['vence'])
+        for hk in list(p['items']):
+            it = p['items'][hk]
+            if hk in ok or hk not in por_hash or it.get('n', 0) >= REENVIO_MAX or AHORA >= vence:
+                del p['items'][hk]
+                continue
+            ult = datetime.fromisoformat(it.get('ult') or p['hora'])
+            if (AHORA - ult).total_seconds() < REENVIO_MIN * 60:
+                continue
+            s = por_hash[hk]
+            datos = dict(it['d'], reenvio=it.get('n', 0) + 1)
+            try:
+                webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, json.dumps(datos, ensure_ascii=False),
+                        vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'},
+                        ttl=max(60, int((vence - AHORA).total_seconds())), headers={'Urgency': 'high'}, timeout=20)
+                n += 1
+            except Exception as e:
+                print('Reenvío fallido:', str(e)[:120])
+            it['n'] = it.get('n', 0) + 1
+            it['ult'] = AHORA.isoformat(timespec='minutes')
+        if not p['items']:
+            del pend[env]
+    estado['pend'] = pend
+    if n:
+        print('Reenvío automático: %d avisos a celulares que no confirmaron' % n)
+    return n
+
+
 def corresponde(sub, ev):
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
@@ -977,6 +1040,12 @@ def main():
         if subs is not None:
             muertas, cuenta = set(), {}
             ENVIO = AHORA.strftime('%Y%m%d%H%M')   # identifica los avisos de esta vuelta para el acuse de recibo
+            try:
+                reenviar(estado, subs, vapid, fuente, webpush)
+            except Exception as e:
+                print('Reenvío: error', str(e)[:200])
+            DEV_ACK = set(estado.get('dev_ack') or [])
+            PEND = estado.setdefault('pend', {})
             por_envio = {}
             # prueba real pedida desde el celular ("Prueba real desde el servidor"): llega por el mismo camino que las alertas
             pruebas = estado.setdefault('pruebas', {})
@@ -1042,7 +1111,9 @@ def main():
             estado['conocidas'] = sorted(conocidas)
             for s in subs:
                 for ev in paquetes(s):
-                    datos = json.dumps({'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a'}, ensure_ascii=False)
+                    hk = hashlib.sha256((s.get('endpoint') or '').encode()).hexdigest()[:16]
+                    base_d = {'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a', 'dev': hk}
+                    datos = json.dumps(base_d, ensure_ascii=False)
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,
                                 vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'},
@@ -1050,6 +1121,10 @@ def main():
                         for e in ev.get('grupo') or [ev]:
                             cuenta[e['titulo']] = cuenta.get(e['titulo'], 0) + 1
                         por_envio[ENVIO + '|a'] = por_envio.get(ENVIO + '|a', 0) + 1
+                        if ev.get('urgente') and hk in DEV_ACK:   # alertas: se reenvían si el celular no confirma
+                            pe = PEND.setdefault(ENVIO + '|a', {'hora': AHORA.isoformat(timespec='minutes'), 'vence': (AHORA + timedelta(seconds=ev['ttl'])).isoformat(timespec='minutes'), 'items': {}})
+                            pe['vence'] = min(pe['vence'], (AHORA + timedelta(seconds=ev['ttl'])).isoformat(timespec='minutes'))
+                            pe['items'].setdefault(hk, {'d': base_d})
                     except WebPushException as e:
                         cod = getattr(getattr(e, 'response', None), 'status_code', None)
                         if cod in (404, 410):

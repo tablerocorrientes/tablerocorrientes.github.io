@@ -46,6 +46,27 @@ def prueba_codigo():
             pass
     finally:
         nt.urllib.request.urlopen = original
+    # reenvío automático: reenvía solo a los celulares que no confirmaron, sin repetir a los que sí
+    try:
+        import hashlib as _h
+        from datetime import timedelta as _td
+        subs_r = [{'endpoint': 'https://x/a'}, {'endpoint': 'https://x/b'}]
+        ha, hb = [_h.sha256(x['endpoint'].encode()).hexdigest()[:16] for x in subs_r]
+        hace = (nt.AHORA - _td(minutes=20)).isoformat(timespec='minutes')
+        est = {'dev_ack': [ha, hb], 'pend': {'E|a': {'hora': hace, 'vence': (nt.AHORA + _td(hours=2)).isoformat(timespec='minutes'),
+               'items': {ha: {'d': {'titulo': 't', 'envio': 'E|a', 'dev': ha}}, hb: {'d': {'titulo': 't', 'envio': 'E|a', 'dev': hb}}}}}}
+        enviados_r = []
+        nt.urllib.request.urlopen = lambda *a, **k: _Resp({'ok': True, 'acuses': {'E|a': 1}, 'dev': {'E|a': [ha]}})
+        n = nt.reenviar(est, subs_r, None, 'https://ejemplo/exec?clave=x', lambda sub, datos, **k: enviados_r.append((sub['endpoint'], json.loads(datos))))
+        if n != 1 or len(enviados_r) != 1 or enviados_r[0][0] != 'https://x/b' or enviados_r[0][1].get('reenvio') != 1:
+            problemas.append('El reenvío automático no funciona como se espera (reenviados: %r).' % enviados_r)
+        n2 = nt.reenviar(est, subs_r, None, 'https://ejemplo/exec?clave=x', lambda sub, datos, **k: enviados_r.append(1))
+        if n2 != 0:
+            problemas.append('El reenvío automático repite antes de los %d minutos.' % nt.REENVIO_MIN)
+    except Exception as e:
+        problemas.append('Prueba del reenvío automático: error %s' % str(e)[:200])
+    finally:
+        nt.urllib.request.urlopen = original
     # las alertas del COE deben leerse aunque el canal CAP del SMN venga vacío
     muestra = ('Vigentes y por empezar 2\nAlerta Amarilla\nTodavía no empezó\nTormentas\nGeneral Alvear, Santo Tomé\n'
                'Empieza domingo 6/12 · 14:00 h\nTermina lunes 7/12 · 20:00 h\nAlerta Naranja\nEn curso\nTormentas\nToda la provincia\n'
