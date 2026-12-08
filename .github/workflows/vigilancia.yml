@@ -50,7 +50,7 @@ jobs:
               timeout 180 python3 tareas/notificar.py || true
               timeout 90 python3 tareas/publicaciones.py || true
               # el estado de los avisos se publica enseguida, aunque el resto de la vuelta tarde
-              git add data/notif_estado.json data/registro data/publicaciones.json 2>/dev/null || true
+              git add data/notif_estado.json data/registro data/publicaciones.json data/avisos_feed.json 2>/dev/null || true
               if ! git diff --cached --quiet; then git commit -qm "Avisos enviados, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h" && { git push -q origin HEAD:main || { git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; } || git rebase --abort 2>/dev/null || true; }; fi
               if [ $HACER_FU = 1 ]; then timeout 900 python3 tareas/fuentes_oficiales.py || true; timeout 900 python3 tareas/nino_auto.py || true; timeout 900 python3 tareas/prensa_auto.py || true; timeout 300 python3 tareas/eby_auto.py || true; fi
               if [ $HACER_PR = 1 ]; then timeout 900 python3 tareas/extendido_ciudades.py || true; timeout 900 python3 tareas/pronostico_modelos.py || true; fi
@@ -59,7 +59,7 @@ jobs:
               timeout 300 python3 tareas/esperado_dia.py || true
               timeout 300 python3 tareas/registro.py || true
               timeout 300 python3 tareas/notificar.py || true
-              [ -f data/notif_estado.json ] && git add data/notif_estado.json
+              [ -f data/notif_estado.json ] && git add data/notif_estado.json; [ -f data/avisos_feed.json ] && git add data/avisos_feed.json
               git add data/publicaciones.json data/esperado_dia.json data/bitacora data/registro data/lluvia.json data/obs.json data/sat.json assets/sat.jpg assets/sat data/observacion_lluvia.json data/anegamientos_lluvia.json data/lluvia_synop.json data/tiempo_presente.json data/fuentes data/pron.json data/barrio.json data/prov.json data/puertos.json data/hist.json data/nino.json
               if git diff --cached --quiet; then echo "Ciclo $N ($MODO): sin cambios"; break; fi
               git commit -qm "Ciclo continuo ($MODO): lluvia, satélite, pronóstico, fuentes y ríos, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h"

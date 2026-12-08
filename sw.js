@@ -1,5 +1,5 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v210';
+var VERSION='tc-v211';
 var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/icons/urgente.png','/icons/alerta-naranja.png','/icons/alerta-roja.png','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
@@ -57,7 +57,7 @@ self.addEventListener('push',function(e){
   e.waitUntil(Promise.all([mostrar(d),acuse(d)]));
 });
 /* aviso generado por el propio tablero (por ejemplo, las alertas vigentes al activar las notificaciones) */
-self.addEventListener('message',function(e){var m=e.data||{};if(m.tipo==='aviso'&&m.d)e.waitUntil(mostrar(m.d));});
+self.addEventListener('message',function(e){var m=e.data||{};if(m.tipo==='aviso'&&m.d)e.waitUntil(Promise.all([mostrar(m.d),acuse(m.d)]));});
 /* al tocar un aviso: se abre (o se recarga, si ya estaba abierto) el tablero con el panel "Sus avisos" */
 self.addEventListener('notificationclick',function(e){
   e.notification.close();

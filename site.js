@@ -307,6 +307,23 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
       if(Date.now()-(pr.t||0)>864e5||epV!==epN)infoDisp().then(function(di){di.origen='';return enviar({accion:'suscribir',sub:x[1].toJSON(),deptos:pr.deptos,barrio:pr.barrio||'',tipos:pr.tipos,plataforma:plataforma(),disp:di});}).then(function(){
         if(epV&&epV!==epN)enviar({accion:'desuscribir',sub:{endpoint:epV}}).catch(function(){});
         pr.t=Date.now();pr.ep=epN;lsS('tc-push',pr);}).catch(function(){});}
+    /* canal de respaldo: con el tablero abierto (aunque sea en segundo plano), cada 3 minutos se leen las alertas
+       enviadas y se muestran las que no llegaron por notificación push */
+    function revisarFeed(){var pr=lsG('tc-push');if(!pr||!('serviceWorker' in navigator))return;
+      var deps=String(pr.deptos||'todos').split(',').map(function(x){return x.trim();}),vistos=lsG('tc-feed-vistos')||[];
+      fetch('/data/avisos_feed.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(F){
+        return caches.open('tc-avisos').then(function(c){return c.match('/avisos.json');}).then(function(r){return r?r.json():[];}).catch(function(){return [];}).then(function(L){
+          var ahora=Date.now(),nuevos=0;
+          (F.avisos||[]).forEach(function(a){
+            if(vistos.indexOf(a.id)>=0)return;
+            if(a.vence&&Date.parse(a.vence)<ahora){vistos.push(a.id);return;}
+            if(deps.indexOf('todos')<0&&!(a.deps||[]).some(function(d){return deps.indexOf(d)>=0;})){vistos.push(a.id);return;}
+            var llego=L.some(function(x){return x.titulo===a.titulo&&Math.abs(x.t-Date.parse(a.t))<6*36e5;});
+            vistos.push(a.id);if(llego)return;
+            nuevos++;navigator.serviceWorker.ready.then(function(reg){(reg.active||navigator.serviceWorker.controller).postMessage({tipo:'aviso',d:{titulo:a.titulo,cuerpo:a.cuerpo,url:a.url,tag:a.tag,grave:a.grave,imagen:a.imagen,envio:'feed|'+a.id.slice(0,30)}});});
+          });
+          lsS('tc-feed-vistos',vistos.slice(-200));
+        });}).catch(function(){});}
     function suscActual(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(s){return [r,s];});});}
     function cerrarP(){var m=document.getElementById('tc-push');if(m)m.remove();}
     function abrirP(auto){
@@ -471,9 +488,9 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
       if(x[1]){suscripto=true;pintarEstado(true);if(b)b.textContent='🔔 Mis avisos';var pr=lsG('tc-push');
         /* refresco semanal de la suscripción en la planilla */
         /* y en el acto si el navegador renovó la suscripción (otra dirección de envío): la vieja deja de recibir avisos */
-        revisarSusc(x);
+        revisarSusc(x);revisarFeed();setInterval(revisarFeed,3*6e4);
         /* también con el tablero abierto por días: al volver a la ventana y cada 3 horas */
-        document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')suscActual().then(revisarSusc).catch(function(){});});
+        document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){suscActual().then(revisarSusc).catch(function(){});revisarFeed();}});
         setInterval(function(){suscActual().then(revisarSusc).catch(function(){});},3*36e5);
         return;}
       pintarEstado(false);

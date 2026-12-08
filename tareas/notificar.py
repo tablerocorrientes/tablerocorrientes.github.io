@@ -1280,6 +1280,19 @@ def main():
                 print('Resumen diario: error', str(e)[:200])
             for ev in nuevos:
                 enviados[ev['clave']] = AHORA.isoformat(timespec='minutes')
+            # segundo canal, sin depender de Google: el tablero abierto (o en segundo plano) lee este archivo cada pocos
+            # minutos y muestra él mismo las alertas que no le llegaron por notificación push
+            try:
+                feed = [x for x in (leer('data/avisos_feed.json', {}).get('avisos') or []) if (AHORA - datetime.fromisoformat(x['t'])).total_seconds() < 48 * 3600]
+                ya = {x['id'] for x in feed}
+                for ev in nuevos:
+                    if ev.get('tipo') != 'alertas' or ev['clave'] in ya:
+                        continue
+                    feed.insert(0, {'id': ev['clave'], 't': AHORA.isoformat(timespec='minutes'), 'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev.get('url') or SITIO,
+                                    'tag': ev.get('tag') or '', 'deps': ev.get('deps') or [], 'grave': bool(ev.get('grave')), 'imagen': ev.get('imagen'), 'vence': (AHORA + timedelta(seconds=ev.get('ttl') or 6 * 3600)).isoformat(timespec='minutes')})
+                json.dump({'actualizado': AHORA.isoformat(timespec='minutes'), 'avisos': feed[:40]}, open(os.path.join(RAIZ, 'data', 'avisos_feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            except Exception as e:
+                print('Canal de respaldo: error', str(e)[:200])
             if por_envio:
                 env = estado.setdefault('envios', {})
                 for k, n in por_envio.items():
