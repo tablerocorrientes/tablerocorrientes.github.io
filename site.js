@@ -437,10 +437,12 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
     function alertasAlActivar(reg,dep,barrio){
       var zona=dep==='todos'?'toda la provincia de Corrientes':barrio?'el barrio '+barrio+', Corrientes Capital':'el departamento '+dep;
       var enviarAv=function(d){try{if(reg.active)reg.active.postMessage({tipo:'aviso',d:d});else reg.showNotification(d.titulo,{body:d.cuerpo,icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag});}catch(e){}};
-      var basico=function(){enviarAv({titulo:'🔔 Alertas activadas',cuerpo:'Te vamos a avisar acá sobre '+zona+'. Por ahora no hay alertas del SMN vigentes ni previstas para tu zona.',url:'/#capAle',tag:'smn-bienvenida'});};
-      fetch('/data/fuentes/smn_alertas_local.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){
+      var basico=function(){enviarAv({titulo:'🔔 Alertas activadas',cuerpo:'Te vamos a avisar acá sobre '+zona+'. Por ahora no hay alertas oficiales (SMN y COE) vigentes ni previstas para tu zona.',url:'/#capAle',tag:'smn-bienvenida'});};
+      /* alertas vigentes o previstas de todas las fuentes oficiales (SMN y COE), las mismas que muestra el tablero */
+      fetch('/data/pron.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(P){
         var ahora=Date.now(),N={roja:0,rojo:0,naranja:1,amarilla:2,amarillo:2};
-        var A=(j.alertas||[]).filter(function(a){var h=Date.parse(a.hasta_iso||'');return (!h||h>ahora)&&(dep==='todos'||(a.departamentos||[]).some(function(x){return nrm(x)===nrm(dep);}));});
+        var depsDe=function(a){if(a.departamentos&&a.departamentos.length)return a.departamentos;var z=String(a.zonas||'');if(/toda la provincia/i.test(z))return null;return z.split(/,\s*|\s+y\s+|\s+-\s+/).map(function(x){return x.trim();}).filter(Boolean);};
+        var A=(P.smn||[]).filter(function(a){if(a.incluye_corrientes===false)return false;var h=Date.parse(a.hasta_iso||'');if(h&&h<=ahora)return false;var D=depsDe(a);return dep==='todos'||D===null||D.some(function(x){return nrm(x)===nrm(dep);});}).map(function(a){var D=depsDe(a);return Object.assign({},a,{departamentos:D||['toda la provincia']});});
         if(!A.length)return basico();
         A.sort(function(a,b){return (Date.parse(a.desde_iso)||0)-(Date.parse(b.desde_iso)||0);});
         var hm=function(iso){var d=new Date(iso);return isNaN(d)?'':('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' h';};
@@ -448,7 +450,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         var cuerpo=A.slice(0,4).map(function(a){var niv=String(a.nivel||'').replace(/o$/,'a'),tx=a.texto||'',m=/(\d{2,3})\s*km\/h/i.exec(tx),mm=a.rango_mm&&a.rango_mm.length?a.rango_mm.join(' a ')+' mm':'';
           return (N[a.nivel]<=1?'🟠':'🟡').replace('🟠',niv==='roja'?'🔴':'🟠')+' Alerta '+niv+' por '+(a.fenomeno||'tormentas')+', '+dia(a.desde_iso)+' de '+hm(a.desde_iso)+' a '+hm(a.hasta_iso)+(dia(a.hasta_iso)!==dia(a.desde_iso)?' de '+dia(a.hasta_iso):'')+(m?', ráfagas de hasta '+m[1]+' km/h':'')+(mm?', '+mm:'')+(/granizo/i.test(tx)?', posible granizo':'')+'.';}).join('\n');
         var grave=A.some(function(a){return N[a.nivel]<=1;});
-        var d={titulo:'⚠️ Alertas del SMN para tu zona ('+A.length+')',cuerpo:cuerpo,url:'/#capAle',tag:'smn-bienvenida',grave:grave};
+        var d={titulo:'⚠️ Alertas oficiales para tu zona ('+A.length+')',cuerpo:cuerpo,url:'/#capAle',tag:'smn-bienvenida',grave:grave};
         enviarAv(d);
       }).catch(basico);
     }
