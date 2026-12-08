@@ -21,7 +21,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <section class="hero"><h1>📣 Publicar el resumen del día</h1><p>Texto e imagen listos para Facebook e Instagram, armados con los datos del tablero de este momento.</p></section>
 
 <section class="card"><h2>1. La imagen</h2><canvas id="cv" width="1080" height="1350"></canvas>
-<div class="row"><button class="btn o" id="botro">🎲 Otro diseño</button><button class="btn" id="bimg">⬇️ Descargar imagen</button><a class="btn o" href="/#satTop">🎬 Video del satélite (en el tablero)</a></div>
+<div class="row"><button class="btn o" id="botro">🎲 Otra imagen</button><button class="btn" id="bimg">⬇️ Descargar imagen</button><a class="btn o" href="/#satTop">🎬 Video del satélite (en el tablero)</a></div>
 <p class="s">Para el video: en el tablero, abrí la foto grande del satélite y usá el botón de video para Facebook e Instagram.</p></section>
 
 <section class="card"><h2>2. El texto</h2>
@@ -84,8 +84,28 @@ ol.s{padding-left:18px;margin:6px 0 0}
   var LLAMADOS=[['Instalalo gratis y activá las alertas.','Nuevo Registro Vecinal, con o sin asistencia.'],['Instalalo gratis y activá las alertas.','Registrá un aporte o consultá cómo reclamar.'],['Alertas al instante en tu celular.','¿Problemas en tu barrio? Te asesoramos gratis.'],['Gratis, sin registrarte: activá las alertas.','Aportes y consultas de vecinos, puede ser anónimo.'],['Enterate antes: activá las alertas gratis.','Contanos qué pasa en tu barrio.']];
   var EST=null;
   function azar(a){return a[Math.floor(Math.random()*a.length)];}
-  function nuevoEstilo(){var ant=EST;do{EST={t:azar(TEMAS),ti:azar(TITULOS),ll:azar(LLAMADOS),zoom:azar([0.5,0.62,0.8]),sobre:Math.random()<0.5};}while(ant&&EST.t===ant.t&&EST.ti===ant.ti);}
-  function imagen(){if(!EST)nuevoEstilo();var cv=$('cv'),g=cv.getContext('2d'),W=1080,H=1350,x=datos(),F='Archivo,Arial,sans-serif',T=EST.t;
+  var CAPS=[],CAPT='';
+  var BOLSA=[];
+  function sigCap(){if(!BOLSA.length){BOLSA=[null].concat(CAPS);for(var i=BOLSA.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=BOLSA[i];BOLSA[i]=BOLSA[k];BOLSA[k]=t;}}return BOLSA.pop();}
+  function nuevoEstilo(){var ant=EST;do{EST={t:azar(TEMAS),ti:azar(TITULOS),ll:azar(LLAMADOS),zoom:azar([0.5,0.62,0.8]),sobre:Math.random()<0.5};}while(ant&&EST.t===ant.t);EST.cap=sigCap();}
+  function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  function imagenCaptura(){var cv=$('cv'),g=cv.getContext('2d'),W=1080,H=1350,x=datos(),F='Archivo,Arial,sans-serif',T=EST.t,C=EST.cap;
+    g.fillStyle=T.bg;g.fillRect(0,0,W,H);
+    g.fillStyle=T.cab;g.fillRect(0,0,W,230);g.fillStyle=T.sup;g.font='800 32px '+F;g.fillText('TABLERO CIUDADANO DE CORRIENTES',56,72);
+    g.fillStyle='#fff';var fs=62;g.font='900 '+fs+'px '+F;while(g.measureText(C.titulo).width>W-110&&fs>40){fs-=2;g.font='900 '+fs+'px '+F;}g.fillText(C.titulo,56,150);
+    g.fillStyle=T.sub;g.font='700 36px '+F;g.fillText(x.fecha.charAt(0).toUpperCase()+x.fecha.slice(1),56,204);
+    var y0=262,alto=H-210-y0-32,ancho=W-80;
+    if(x.al.length&&C.archivo!=='alertas.jpg'){g.fillStyle=T.al;g.fillRect(0,236,W,78);g.fillStyle=T.alt;g.font='900 34px '+F;g.fillText('⚠ '+corta(x.al[0]),40,287);y0=336;alto=H-210-y0-32;}
+    function pie(){g.fillStyle=T.pie;g.fillRect(0,H-210,W,210);g.fillStyle='#fff';g.font='900 38px '+F;g.fillText(EST.ll[0],56,H-148);
+      g.font='700 30px '+F;g.fillStyle=T.sub;g.fillText(EST.ll[1],56,H-100);g.fillStyle=T.url;g.font='900 44px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);}
+    var im=new Image();im.onload=function(){var esc=ancho/im.naturalWidth,h=Math.min(alto,im.naturalHeight*esc),sh=h/esc,x0=(W-ancho)/2;
+      g.save();g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=28;rrect(g,x0,y0,ancho,h,26);g.fillStyle='#fff';g.fill();g.restore();
+      g.save();rrect(g,x0,y0,ancho,h,26);g.clip();g.drawImage(im,0,0,im.naturalWidth,sh,x0,y0,ancho,h);
+      if(h>=alto-2){var gr=g.createLinearGradient(0,y0+h-120,0,y0+h);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(255,255,255,.95)');g.fillStyle=gr;g.fillRect(x0,y0+h-120,ancho,120);
+        g.fillStyle=T.cab;g.font='800 30px '+F;g.textAlign='center';g.fillText('Mirá todo en el tablero ›',W/2,y0+h-30);g.textAlign='left';}
+      g.restore();pie();};
+    im.onerror=function(){EST.cap=null;imagen();};im.src='/data/capturas/'+C.archivo+'?v='+encodeURIComponent(CAPT);}
+  function imagen(){if(!EST)nuevoEstilo();if(EST.cap)return imagenCaptura();var cv=$('cv'),g=cv.getContext('2d'),W=1080,H=1350,x=datos(),F='Archivo,Arial,sans-serif',T=EST.t;
     g.fillStyle=T.bg;g.fillRect(0,0,W,H);
     g.fillStyle=T.cab;g.fillRect(0,0,W,230);g.fillStyle=T.sup;g.font='800 32px '+F;g.fillText('TABLERO CIUDADANO DE CORRIENTES',56,72);
     g.fillStyle='#fff';var fs=62;g.font='900 '+fs+'px '+F;while(g.measureText(EST.ti).width>W-110&&fs>40){fs-=2;g.font='900 '+fs+'px '+F;}g.fillText(EST.ti,56,150);g.fillStyle=T.sub;g.font='700 36px '+F;g.fillText(x.fecha.charAt(0).toUpperCase()+x.fecha.slice(1),56,204);
@@ -114,7 +134,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   $('bsha').onclick=function(){copiar().then(function(){return blob();}).then(function(b){var f=new File([b],nombre(),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else aviso('Tu navegador no comparte archivos: descargá la imagen y pegá el texto.');});};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
-  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/publicaciones.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],U:r[3]};$('tx').value=texto();imagen();
+  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/publicaciones.json'),j('/data/capturas/capturas.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],U:r[3]};CAPS=(r[4]||{}).capturas||[];CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
 })();
 </script></body></html>
