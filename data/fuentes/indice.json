@@ -1,6 +1,6 @@
 {
- "consultado": "08/12/2026, 01:24 h",
- "consultado_iso": "2026-12-08T01:24-03:00",
+ "consultado": "08/12/2026, 02:00 h",
+ "consultado_iso": "2026-12-08T02:00-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -40,8 +40,9 @@
   },
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
-   "estado": "error",
-   "detalle": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently"
+   "estado": 200,
+   "caracteres": 11299,
+   "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
    "url": "https://contenidosweb.prefecturanaval.gob.ar/alturas/",
@@ -51,7 +52,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8261,
+   "caracteres": 8265,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
