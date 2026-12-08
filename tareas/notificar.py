@@ -906,8 +906,8 @@ def leer_acuses_dev(fuente):
 
 
 def reenviar(estado, subs, vapid, fuente, webpush):
-    """Reenvía las alertas a los celulares que no confirmaron la recepción. Solo a celulares que ya confirmaron
-    alguna vez (tienen la versión con acuse), para no repetir avisos a quien no puede confirmar."""
+    """Reenvía las alertas a los celulares que no confirmaron la recepción: hasta 3 veces a los que ya confirmaron
+    alguna vez (tienen la versión con acuse) y una sola vez a los demás, que quizá no pueden confirmar."""
     pend = estado.get('pend') or {}
     dev = leer_acuses_dev(fuente)
     if dev is None:
@@ -926,7 +926,7 @@ def reenviar(estado, subs, vapid, fuente, webpush):
         vence = datetime.fromisoformat(p['vence'])
         for hk in list(p['items']):
             it = p['items'][hk]
-            if hk in ok or hk not in por_hash or it.get('n', 0) >= REENVIO_MAX or AHORA >= vence:
+            if hk in ok or hk not in por_hash or it.get('n', 0) >= it.get('max', REENVIO_MAX) or AHORA >= vence:
                 del p['items'][hk]
                 continue
             ult = datetime.fromisoformat(it.get('ult') or p['hora'])
@@ -1121,10 +1121,10 @@ def main():
                         for e in ev.get('grupo') or [ev]:
                             cuenta[e['titulo']] = cuenta.get(e['titulo'], 0) + 1
                         por_envio[ENVIO + '|a'] = por_envio.get(ENVIO + '|a', 0) + 1
-                        if ev.get('urgente') and hk in DEV_ACK:   # alertas: se reenvían si el celular no confirma
+                        if ev.get('urgente'):   # alertas: se reenvían si el celular no confirma (1 vez a los que nunca confirmaron, 3 a los que sí)
                             pe = PEND.setdefault(ENVIO + '|a', {'hora': AHORA.isoformat(timespec='minutes'), 'vence': (AHORA + timedelta(seconds=ev['ttl'])).isoformat(timespec='minutes'), 'items': {}})
                             pe['vence'] = min(pe['vence'], (AHORA + timedelta(seconds=ev['ttl'])).isoformat(timespec='minutes'))
-                            pe['items'].setdefault(hk, {'d': base_d})
+                            pe['items'].setdefault(hk, {'d': base_d, 'max': REENVIO_MAX if hk in DEV_ACK else 1})
                     except WebPushException as e:
                         cod = getattr(getattr(e, 'response', None), 'status_code', None)
                         if cod in (404, 410):

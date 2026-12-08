@@ -54,7 +54,7 @@ def prueba_codigo():
         ha, hb = [_h.sha256(x['endpoint'].encode()).hexdigest()[:16] for x in subs_r]
         hace = (nt.AHORA - _td(minutes=20)).isoformat(timespec='minutes')
         est = {'dev_ack': [ha, hb], 'pend': {'E|a': {'hora': hace, 'vence': (nt.AHORA + _td(hours=2)).isoformat(timespec='minutes'),
-               'items': {ha: {'d': {'titulo': 't', 'envio': 'E|a', 'dev': ha}}, hb: {'d': {'titulo': 't', 'envio': 'E|a', 'dev': hb}}}}}}
+               'items': {ha: {'d': {'titulo': 't', 'envio': 'E|a', 'dev': ha}}, hb: {'d': {'titulo': 't', 'envio': 'E|a', 'dev': hb}, 'max': 1}}}}}
         enviados_r = []
         nt.urllib.request.urlopen = lambda *a, **k: _Resp({'ok': True, 'acuses': {'E|a': 1}, 'dev': {'E|a': [ha]}})
         n = nt.reenviar(est, subs_r, None, 'https://ejemplo/exec?clave=x', lambda sub, datos, **k: enviados_r.append((sub['endpoint'], json.loads(datos))))
