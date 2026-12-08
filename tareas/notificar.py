@@ -757,12 +757,13 @@ def texto_rio(ciudad):
 
 
 def resumen_diario(estado, subs, vapid, alertas, cuenta):
-    """Dos avisos por día a todos los dispositivos, haya alerta o no: a la mañana (desde las 7) el tiempo de hoy,
+    """Dos avisos por día a todos los dispositivos, haya alerta o no: a la mañana (lunes a viernes a las 9, sábados y
+    domingos a las 11) el tiempo de hoy,
     y a la noche (desde las 19) el pronóstico de mañana; siempre con la altura del río y las alertas vigentes."""
     hoy = AHORA.strftime('%Y-%m-%d')
     if AHORA.hour >= 19 and estado.get('diario_noche') != hoy:
         turno = 'noche'
-    elif 7 <= AHORA.hour < 19 and estado.get('diario') != hoy:
+    elif (9 if AHORA.weekday() < 5 else 11) <= AHORA.hour < 19 and estado.get('diario') != hoy:   # lunes a viernes 9 h, fines de semana 11 h
         turno = 'manana'
     else:
         return

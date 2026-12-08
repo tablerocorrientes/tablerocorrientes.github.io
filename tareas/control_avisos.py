@@ -157,7 +157,7 @@ def control_estado():
             problemas.append('No hay una lectura correcta de suscripciones desde %s.' % ok)
     else:
         problemas.append('El estado de avisos no registra lecturas de suscripciones (campo subs_ok).')
-    if ahora.hour >= 9 and e.get('diario') != ahora.strftime('%Y-%m-%d'):
+    if ahora.hour >= (10 if ahora.weekday() < 5 else 12) and e.get('diario') != ahora.strftime('%Y-%m-%d'):
         problemas.append('Hoy no salió el resumen diario del tiempo (último: %s).' % e.get('diario'))
     if ahora.hour >= 21 and e.get('diario_noche') != ahora.strftime('%Y-%m-%d'):
         problemas.append('Hoy no salió el aviso de la noche con el pronóstico de mañana (último: %s).' % e.get('diario_noche'))
