@@ -52,7 +52,7 @@ jobs:
               # el estado de los avisos se publica enseguida, aunque el resto de la vuelta tarde
               git add data/notif_estado.json data/registro data/publicaciones.json 2>/dev/null || true
               if ! git diff --cached --quiet; then git commit -qm "Avisos enviados, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h" && { git push -q origin HEAD:main || { git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; } || git rebase --abort 2>/dev/null || true; }; fi
-              if [ $HACER_FU = 1 ]; then timeout 900 python3 tareas/fuentes_oficiales.py || true; timeout 900 python3 tareas/nino_auto.py || true; timeout 900 python3 tareas/prensa_auto.py || true; fi
+              if [ $HACER_FU = 1 ]; then timeout 900 python3 tareas/fuentes_oficiales.py || true; timeout 900 python3 tareas/nino_auto.py || true; timeout 900 python3 tareas/prensa_auto.py || true; timeout 300 python3 tareas/eby_auto.py || true; fi
               if [ $HACER_PR = 1 ]; then timeout 900 python3 tareas/extendido_ciudades.py || true; timeout 900 python3 tareas/pronostico_modelos.py || true; fi
               if [ $HACER_RI = 1 ]; then timeout 900 python3 tareas/actualizar_rios.py || true; fi
               timeout 300 python3 tareas/resumenes_rios.py || true
