@@ -151,6 +151,14 @@ def _hasta_txt(a):
     return dia_txt(a.get('hasta_iso')).split(', ')[-1]
 
 
+DIFUSION = 'Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.'
+IMG = {k: SITIO.rstrip('/') + '/icons/' + v for k, v in (('naranja', 'alerta-naranja.png'), ('roja', 'alerta-roja.png'), ('urgente', 'urgente.png'))}
+
+
+def fuente_txt(a):
+    return 'Fuente oficial: ' + ('COE de la Provincia de Corrientes' if a.get('origen') == 'COE' else 'Servicio Meteorológico Nacional (SMN)') + '.'
+
+
 def ev_alertas():
     out = []
     for a in alertas_fuente():
@@ -180,10 +188,11 @@ def ev_alertas():
         clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], (a.get('hasta_iso') or '')[:13])
         if nivel == 'roja' and not corto:
             titulo = '🚨 Alerta roja por ' + (a.get('fenomeno') or 'tormentas')
-        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja' and not corto,
+        cuerpo += ' ' + fuente_txt(a) + (' ' + DIFUSION if nivel in ('naranja', 'roja') else '')
+        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja' and not corto, 'imagen': IMG.get(nivel) if not corto else None,
                     'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
                     'meta': {'nivel': nivel, 'fen': a.get('fenomeno') or 'tormentas', 'corto': corto, 'desde': a.get('desde_iso'),
-                             'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo}})
+                             'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo, 'origen': a.get('origen') or 'SMN'}})
         # recordatorio al comenzar: desde una hora antes del inicio hasta una hora y media después
         try:
             ini = datetime.fromisoformat(a.get('desde_iso'))
@@ -194,7 +203,9 @@ def ev_alertas():
                         'titulo': ('⏰ Comienza el aviso por ' if corto else '⏰ Comienza la alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas'),
                         'cuerpo': 'Rige %s hasta %s. %s.' % ('desde las ' + ini.strftime('%H:%M') + ' h' if AHORA < ini else 'desde las ' + ini.strftime('%H:%M') + ' h (ya comenzó)',
                                                                  (_hasta_txt(a) if ',' in _hasta_txt(a) else 'las ' + _hasta_txt(a)), ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else '')),
-                        'url': SITIO + '#capAle', 'tag': 'smn-ini-' + (a.get('desde_iso') or '')[:13], 'urgente': True, 'ttl': 2 * 3600})
+                        'url': SITIO + '#capAle', 'tag': 'smn-ini-' + (a.get('desde_iso') or '')[:13], 'urgente': True, 'ttl': 2 * 3600,
+                        'imagen': IMG.get(nivel) if not corto else None})
+            out[-1]['cuerpo'] += ' ' + fuente_txt(a)
     return out
 
 
@@ -873,9 +884,10 @@ def ev_peor_hora(alertas):
         if pk[2] >= 40:
             det.append('ráfagas de %d km/h' % pk[2])
         cuerpo += (' (' + ', '.join(det) + ')' if det else '') + '. Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103.'
+        cuerpo += ' Rige alerta %s, fuente oficial: %s. Horario estimado con los modelos GFS, ICON y ECMWF. %s' % (m['nivel'], 'COE de la Provincia de Corrientes' if m.get('origen') == 'COE' else 'SMN', DIFUSION)
         out.append({'clave': 'peor|%s|%s' % (ciudad, pk[0].strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': deps, 'grave': True,
                     'titulo': '🔴 URGENTE: se acerca lo peor de la tormenta en %s' % ciudad, 'cuerpo': cuerpo,
-                    'url': SITIO + '#capAle', 'tag': 'peor-' + ciudad, 'urgente': True, 'ttl': 2 * 3600})
+                    'url': SITIO + '#capAle', 'tag': 'peor-' + ciudad, 'urgente': True, 'ttl': 2 * 3600, 'imagen': IMG['urgente']})
     return out
 
 
@@ -1199,8 +1211,10 @@ def main():
                 if len(al) > 1:
                     al.sort(key=lambda e: min([ORDEN[n] for n in ORDEN if n in e['titulo']] or [3]))
                     otros.insert(0, {'titulo': ('🚨' if any(e.get('grave') for e in al) else '⚠️') + ' %d alertas del SMN para su zona' % len(al),
-                                     'cuerpo': ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in al)[:400],
-                                     'url': SITIO + '#capAle', 'tag': 'smn-grupo', 'urgente': True, 'ttl': 6 * 3600, 'grupo': al, 'grave': any(e.get('grave') for e in al)})
+                                     'cuerpo': ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in al)[:300] +
+                                               ' Fuente oficial: SMN' + (' y COE Corrientes' if any('COE' in e['cuerpo'] for e in al) else '') + '.' + (' ' + DIFUSION if any(e.get('imagen') for e in al) else ''),
+                                     'url': SITIO + '#capAle', 'tag': 'smn-grupo', 'urgente': True, 'ttl': 6 * 3600, 'grupo': al, 'grave': any(e.get('grave') for e in al),
+                                     'imagen': next((e.get('imagen') for e in al if e.get('imagen') and 'roja' in e['imagen']), None) or next((e.get('imagen') for e in al if e.get('imagen')), None)})
                 else:
                     otros = al + otros
                 return otros
@@ -1234,6 +1248,8 @@ def main():
                 for ev in paquetes(s):
                     hk = hashlib.sha256((s.get('endpoint') or '').encode()).hexdigest()[:16]
                     base_d = {'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a', 'dev': hk}
+                    if ev.get('imagen'):
+                        base_d['imagen'] = ev['imagen']
                     datos = json.dumps(base_d, ensure_ascii=False)
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,

@@ -1,6 +1,6 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v209';
-var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
+var VERSION='tc-v210';
+var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/icons/urgente.png','/icons/alerta-naranja.png','/icons/alerta-roja.png','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener('fetch',function(e){
@@ -35,7 +35,7 @@ function mostrar(d){
 function mostrar2(d,ya){
   var t=d.titulo||'Tablero Ciudadano de Corrientes';
   return Promise.all([
-    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:d.grave?[600,200,600,200,600,200,1200]:[200,100,200],requireInteraction:!!d.grave,silent:!!ya}),
+    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:d.grave?[600,200,600,200,600,200,1200]:[200,100,200],requireInteraction:!!d.grave,silent:!!ya,image:d.imagen||undefined,actions:d.imagen?[{action:'ver',title:'Ver en el tablero'}]:undefined}),
     guardarAviso(d).catch(function(){})]);
 }
 /* acuse de recibo: el celular avisa que le llegó el aviso (sin datos personales), para comprobar que los envíos llegan */
