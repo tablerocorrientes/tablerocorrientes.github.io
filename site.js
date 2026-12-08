@@ -552,12 +552,16 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     if(!R||!R.ciudades)return '';var C=null;nombres.forEach(function(n){if(!C&&n&&R.ciudades[n])C=R.ciudades[n];});if(!C)return '';
     var now=new Date(),a=d?new Date(d.getTime()-2*36e5):now,b=f||new Date(now.getTime()+24*36e5);if(a<now)a=new Date(now.getTime()-36e5);
     var H=[];C.horas.forEach(function(h,i){var t=new Date(h+':00:00-03:00');if(t>=a&&t<=b)H.push({t:t,ll:C.lluvia_max[i]||0,rf:C.rafaga_max[i]||0});});if(!H.length)return '';
-    var pk=H.reduce(function(m,x){return x.ll>m.ll?x:m;},H[0]),pr=H.reduce(function(m,x){return x.rf>m.rf?x:m;},H[0]),hh=function(t){return t.getHours()+' h';};
+    var pk=H.reduce(function(m,x){return x.ll>m.ll?x:m;},H[0]),pr=H.reduce(function(m,x){return x.rf>m.rf?x:m;},H[0]),hh=function(t){return t.getHours()+' h';},
+      DSN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
+      dia=function(t){var k=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);return k===0?'hoy':k===1?'mañana '+DSN[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1):DSN[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1);},
+      cuando=function(t){return dia(t)+' cerca de las '+hh(t);};
     var txt='';
     if(pk.ll>=2){var u=Math.max(2,pk.ll*0.5),V=H.filter(function(x){return x.ll>=u;}),v1=V[0].t,v2=new Date(V[V.length-1].t.getTime()+36e5);
-      txt+='<div>☔ Lluvia más fuerte: <b>de '+v1.getHours()+' a '+(v2.getHours()||24)+' h</b>, con hasta <b>'+String(pk.ll).replace('.',',')+' mm en una hora</b> cerca de las '+hh(pk.t)+'.</div>';}
+      var fin=new Date(v2.getTime()-1),mismo=dia(v1)===dia(fin),fr=mismo?dia(v1)+' de '+v1.getHours()+' a '+(v2.getHours()||24)+' h':'desde '+dia(v1)+' a las '+v1.getHours()+' h hasta '+dia(fin)+' a las '+(v2.getHours()||24)+' h';
+      txt+='<div>☔ Lluvia más fuerte: <b>'+fr+'</b>, con el pico de hasta <b>'+String(pk.ll).replace('.',',')+' mm en una hora</b> '+cuando(pk.t)+'.</div>';}
     else txt+='<div>☔ Los modelos no muestran lluvia fuerte en esa franja: puede ser una tormenta aislada, difícil de ubicar con anticipación.</div>';
-    if(pr.rf>0)txt+='<div>💨 Ráfagas más fuertes: <b>cerca de las '+hh(pr.t)+'</b> (los modelos calculan '+pr.rf+' km/h'+(rfAl&&rfAl>pr.rf?'; en la tormenta pueden llegar a '+rfAl+' km/h':'')+').</div>';
+    if(pr.rf>0)txt+='<div>💨 Ráfagas más fuertes: <b>'+cuando(pr.t)+'</b> (los modelos calculan '+pr.rf+' km/h'+(rfAl&&rfAl>pr.rf?'; en la tormenta pueden llegar a '+rfAl+' km/h':'')+').</div>';
     return '<div class="ag-hr"><div class="t">🕒 Horario más probable de lo peor</div>'+txt+'<small>Modelos '+(R.modelos||[]).join(', ')+', actualizado '+(R.actualizado||'').split(', ')[1]+'. Es una estimación: la tormenta puede adelantarse o atrasarse.</small></div>';
   }
   window.tcAlertaGrande=function(smn,dep,nombre,pron,ciudad){setTimeout(function(){[].forEach.call(document.querySelectorAll('.ag-ll:empty'),function(el){if(window.tcLluviaComp&&el.getAttribute('data-n')){tcLluviaComp(el,{n:el.getAttribute('data-n'),dep:el.getAttribute('data-dep')});var mo=new MutationObserver(function(){var g=el.querySelector('.tcgl-g'),k=el.querySelector(':scope > div[style*="grid-template-columns"]');if(g&&k&&!el.dataset.ord){el.dataset.ord='1';var det=el.querySelector(':scope > details');el.insertBefore(k,det||null);k.style.margin='10px 0 0';mo.disconnect();}});mo.observe(el,{childList:true,subtree:true});}});[].forEach.call(document.querySelectorAll('.ag-ini:empty'),function(el){tcInicioLluvia(el.getAttribute('data-dep'),el,el.getAttribute('data-loc'),el.getAttribute('data-cur'));});},50);
