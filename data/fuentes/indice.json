@@ -1,6 +1,6 @@
 {
- "consultado": "09/12/2026, 00:27 h",
- "consultado_iso": "2026-12-09T00:27-03:00",
+ "consultado": "09/12/2026, 01:02 h",
+ "consultado_iso": "2026-12-09T01:02-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -55,7 +55,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8268,
+   "caracteres": 8185,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -81,21 +81,18 @@
   },
   "smn_datos_horarios_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261208.txt",
-   "estado": 200,
-   "caracteres": 58,
-   "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
+   "estado": "error",
+   "detalle": "The read operation timed out"
   },
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261209.txt",
-   "estado": 200,
-   "caracteres": 44,
-   "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
+   "estado": "error",
+   "detalle": "The read operation timed out"
   },
   "smn_pronostico_5_dias_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261208.txt",
-   "estado": 200,
-   "caracteres": 17711,
-   "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
+   "estado": "error",
+   "detalle": "The read operation timed out"
   },
   "coe_": {
    "url": "https://coe.corrientes.gob.ar/",
