@@ -145,7 +145,9 @@
   "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-09T15|2026-12-09T18": "2026-12-09T18:58-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T20:02-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T20:02-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-09T07|2026-12-09T20": "2026-12-09T20:02-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-09T07|2026-12-09T20": "2026-12-09T20:02-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-09T20:41-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-09T20:41-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -166,7 +168,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "09/12/2026, 20:39 h",
+ "actualizado": "09/12/2026, 20:41 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -192,6 +194,24 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-09T20:00:00-03:00",
+   "hasta": "2026-12-10T07:00:00-03:00",
+   "deps": [
+    "General Alvear",
+    "Ituzaingó",
+    "Paso de los Libres",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -302,10 +322,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "09/12/2026, 20:02 h",
+  "fecha": "09/12/2026, 20:41 h",
   "detalle": [
-   "✅ Terminó: alerta naranja por tormentas: 19 dispositivos",
-   "✅ Terminó: alerta amarilla por tormentas: 26 dispositivos"
+   "⚠️ Alerta amarilla por tormentas: 7 dispositivos",
+   "⏰ Comienza la alerta amarilla por tormentas: 7 dispositivos"
   ]
  },
  "pron": {
@@ -325,7 +345,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-09",
  "diario": "2026-12-09",
- "subs_ok": "2026-12-09T20:39-03:00",
+ "subs_ok": "2026-12-09T20:41-03:00",
  "subs_n": 19,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -480,6 +500,10 @@
   "202612092002|a": {
    "hora": "2026-12-09T20:02-03:00",
    "dispositivos": 19
+  },
+  "202612092041|a": {
+   "hora": "2026-12-09T20:41-03:00",
+   "dispositivos": 7
   }
  },
  "pend": {
@@ -584,6 +608,96 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-09T20:33-03:00"
+    }
+   }
+  },
+  "202612092041|a": {
+   "hora": "2026-12-09T20:41-03:00",
+   "vence": "2026-12-10T02:41-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 1
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Desde hoy 09/12, 20:00 h hasta mañana 10/12, 07:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:00 h (ya comenzó) hasta mañana 10/12, 07:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612092041|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
     }
    }
   }

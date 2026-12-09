@@ -1,6 +1,6 @@
 {
- "consultado": "09/12/2026, 20:10 h",
- "consultado_iso": "2026-12-09T20:10-03:00",
+ "consultado": "09/12/2026, 20:39 h",
+ "consultado_iso": "2026-12-09T20:39-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -22,6 +22,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0183-CP",
     "https://coe.corrientes.gob.ar/a/2026-0182-CP",
     "https://coe.corrientes.gob.ar/a/2026-0181-CP",
+    "https://coe.corrientes.gob.ar/a/2026-0112-AT",
     "https://coe.corrientes.gob.ar/a/2026-0111-AT",
     "https://coe.corrientes.gob.ar/a/2026-0109-AT",
     "https://coe.corrientes.gob.ar/a/2026-0108-AT",
@@ -31,7 +32,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0033-NT"
    ],
    "estado": 200,
-   "caracteres": 4194,
+   "caracteres": 4374,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -80,18 +81,21 @@
   },
   "smn_datos_horarios_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261208.txt",
-   "estado": "error",
-   "detalle": "HTTP Error 503: Service Unavailable"
+   "estado": 200,
+   "caracteres": 10301,
+   "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
   },
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261209.txt",
-   "estado": "error",
-   "detalle": "HTTP Error 503: Service Unavailable"
+   "estado": 200,
+   "caracteres": 17711,
+   "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261208.txt",
-   "estado": "error",
-   "detalle": "HTTP Error 503: Service Unavailable"
+   "estado": 200,
+   "caracteres": 17711,
+   "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
   "coe_2026_0187_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0187-CP",
@@ -102,7 +106,7 @@
   "coe_": {
    "url": "https://coe.corrientes.gob.ar/",
    "estado": 200,
-   "caracteres": 4194,
+   "caracteres": 4374,
    "archivo": "data/fuentes/coe_.txt"
   },
   "coe_2026_0106_AT": {
