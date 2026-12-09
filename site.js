@@ -1082,7 +1082,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
       L.push('🔔 *Tablero Ciudadano de Corrientes*');
       L.push(top?'⚠️ Hoy rige alerta '+String(top.nivel||'').replace(/o$/,'a')+' por '+(top.fenomeno||'tormentas')+'.':'✅ Hoy sin alertas oficiales.');
       L.push('📲 Recibí las alertas oficiales (SMN y COE) en tu celular, como notificación, sin tener que salir a buscarlas.');
-      L.push('🛰️ Seguí el satélite en tiempo real, con registro diario de la evolución de las tormentas.');
+      L.push('🛰️ El tablero registra en tiempo real las imágenes del satélite GOES-19 (NOAA y NASA) y lleva una bitácora diaria acumulativa de lluvias y alertas.');
       L.push('🏘️ Registrá lo que pasa en tu barrio, con o sin asesoramiento. Gratis y puede ser anónimo.');
       L.push('👉 https://tablerocorrientes.github.io');
       return L.join('\n');
