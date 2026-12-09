@@ -1076,23 +1076,14 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function texto(){
     return Promise.all([fetch('/data/pron.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};}),
                         fetch('/data/puertos.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};})]).then(function(R){
-      var P=R[0]||{},D=R[1]||{},ahora=Date.now(),L=[];
-      L.push('🌦️ *Tablero Ciudadano de Corrientes*');
-      L.push('👉 https://tablerocorrientes.github.io');
-      L.push('Clima, ríos, alertas y vecinos de toda la provincia, en un solo lugar y con fuentes oficiales.');
+      var P=R[0]||{},ahora=Date.now(),L=[];
       var A=(P.smn||[]).filter(function(a){var h=Date.parse(a.hasta_iso||'');return !h||h>ahora;});
-      if(A.length){var top=A.slice().sort(function(a,b){var N={roja:0,rojo:0,naranja:1,amarilla:2,amarillo:2};return (N[a.nivel]||3)-(N[b.nivel]||3);})[0];
-        L.push('');L.push('⚠️ Ahora: alerta '+String(top.nivel||'').replace(/o$/,'a')+' por '+(top.fenomeno||'tormentas')+'. Detalle por zona en el tablero.');}
-      else{L.push('');L.push('✅ Ahora: sin alertas oficiales para Corrientes.');}
-      var pu=(D.puertos||[]).filter(function(x){return nrm(x.puerto)==='corrientes';})[0];
-      if(pu&&pu.altura!=null)L.push('🌊 Río Paraná en Corrientes: '+String(pu.altura).replace('.',',')+' m.');
-      var h=(((P.extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy;
-      if(h&&h.tmax!=null)L.push('🌡️ Hoy en Capital: de '+h.tmin+' a '+h.tmax+' °C'+(h.mm>=1?', lluvia prevista de unos '+Math.round(h.mm)+' mm':'')+'.');
-      L.push('');
-      L.push('📲 Instalalo gratis y activá las alertas: te llegan al celular como notificación, de fuente oficial (SMN y COE). La información tiene que llegar al ciudadano, no que el ciudadano tenga que salir a buscarla.');
-      L.push('🏘️ Además podés registrar lo que pasa en tu barrio, con o sin asesoramiento, y consultar los simuladores de anegamiento.');
-      L.push('');
-      L.push('Entrá acá 👉 https://tablerocorrientes.github.io');
+      var top=A.slice().sort(function(a,b){var N={roja:0,rojo:0,naranja:1,amarilla:2,amarillo:2};return (N[a.nivel]||3)-(N[b.nivel]||3);})[0];
+      L.push('🔔 *Tablero Ciudadano de Corrientes*');
+      L.push(top?'⚠️ Hoy rige alerta '+String(top.nivel||'').replace(/o$/,'a')+' por '+(top.fenomeno||'tormentas')+'.':'✅ Hoy sin alertas oficiales.');
+      L.push('📲 Recibí las alertas oficiales (SMN y COE) en tu celular, como notificación, sin tener que salir a buscarlas.');
+      L.push('🏘️ Registrá lo que pasa en tu barrio, con o sin asesoramiento. Gratis y puede ser anónimo.');
+      L.push('👉 https://tablerocorrientes.github.io');
       return L.join('\n');
     });
   }
