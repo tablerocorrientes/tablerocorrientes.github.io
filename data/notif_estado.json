@@ -118,7 +118,9 @@
   "inicio|smn|alerta|naranja|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
   "peor|Goya|2026120913": "2026-12-09T11:30-03:00",
   "peor|Esquina|2026120913": "2026-12-09T11:30-03:00",
-  "peor|Bella Vista|2026120913": "2026-12-09T11:30-03:00"
+  "peor|Bella Vista|2026120913": "2026-12-09T11:30-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T18": "2026-12-09T11:58-03:00",
+  "fin|smn|alerta|naranja|tormentas|2026-12-09T17|2026-12-09T23": "2026-12-09T11:58-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -139,7 +141,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "09/12/2026, 11:52 h",
+ "actualizado": "09/12/2026, 11:58 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -165,56 +167,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T18": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-09T06:30:00-03:00",
-   "hasta": "2026-12-09T18:00:00-03:00",
-   "deps": [
-    "General Alvear",
-    "Ituzaingó",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 1,
-   "falta_en": "2026-12-09T11:49:55-03:00"
-  },
-  "smn|alerta|naranja|tormentas|2026-12-09T17|2026-12-09T23": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-09T17:00:00-03:00",
-   "hasta": "2026-12-09T23:30:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
-    "Esquina",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Lavalle",
-    "Mburucuyá",
-    "Mercedes",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "COE",
-   "faltas": 1,
-   "falta_en": "2026-12-09T11:49:55-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -411,11 +363,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "09/12/2026, 11:30 h",
+  "fecha": "09/12/2026, 11:58 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Goya: 7 dispositivos",
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Esquina: 7 dispositivos",
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Bella Vista: 7 dispositivos"
+   "✅ Se levantó: alerta naranja por tormentas: 19 dispositivos",
+   "✅ Se levantó: alerta amarilla por tormentas: 7 dispositivos"
   ]
  },
  "pron": {
@@ -435,7 +386,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-09",
  "diario": "2026-12-09",
- "subs_ok": "2026-12-09T11:52-03:00",
+ "subs_ok": "2026-12-09T11:58-03:00",
  "subs_n": 19,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -526,6 +477,10 @@
   "202612091130|a": {
    "hora": "2026-12-09T11:30-03:00",
    "dispositivos": 7
+  },
+  "202612091158|a": {
+   "hora": "2026-12-09T11:58-03:00",
+   "dispositivos": 19
   }
  },
  "pend": {
@@ -628,6 +583,96 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-09T11:49-03:00"
+    }
+   }
+  },
+  "202612091158|a": {
+   "hora": "2026-12-09T11:58-03:00",
+   "vence": "2026-12-09T17:58-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 1
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 1
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Se levantó: alerta naranja por tormentas: El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612091158|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
     }
    }
   }
