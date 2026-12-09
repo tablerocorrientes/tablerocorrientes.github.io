@@ -851,11 +851,23 @@ for _d, _c in DEP_CIUDAD.items():
     CIUDAD_DEPS.setdefault(_c, []).append(_d)
 
 
-def ev_peor_hora(alertas):
-    """Aviso URGENTE (vibración fuerte y se queda en pantalla) entre 90 y 30 minutos antes de la hora más intensa
-    de la tormenta, según los modelos (riesgo_horario), solo mientras rige una alerta naranja o roja para esa zona."""
+def ev_peor_hora(alertas, estado=None):
+    """Aviso URGENTE (vibración fuerte, imagen y se queda en pantalla) antes de la hora más intensa de la tormenta,
+    según los modelos (riesgo_horario), solo mientras rige una alerta naranja o roja para esa zona.
+    - Por departamento: uno por ciudad y por alerta, entre 90 y 30 minutos antes del pico; se repite solo si el
+      nuevo pico es al menos un 50 % más fuerte que el ya avisado.
+    - Para quienes siguen toda la provincia: un único aviso que agrupa las ciudades con pico en las próximas 3 horas,
+      como máximo uno cada 3 horas."""
+    estado = estado if estado is not None else {}
+    hechos = estado.setdefault('peor_hechos', {})
+    for k in list(hechos):   # se olvidan las alertas ya vencidas
+        try:
+            if datetime.fromisoformat(k.split('|')[-1] + ':00:00-03:00') < AHORA - timedelta(hours=6):
+                del hechos[k]
+        except Exception:
+            del hechos[k]
     R = (leer('data/pron.json') or {}).get('riesgo_horario') or {}
-    out = []
+    out, proximos = [], []
     for ciudad, C in (R.get('ciudades') or {}).items():
         deps = CIUDAD_DEPS.get(ciudad) or []
         vig = []
@@ -875,7 +887,7 @@ def ev_peor_hora(alertas):
                 t = datetime.fromisoformat(h + ':00:00-03:00')
             except Exception:
                 continue
-            if any(a <= t <= b for a, b, _ in vig):
+            if t >= AHORA and any(a <= t <= b for a, b, _ in vig):
                 H.append((t, (C.get('lluvia_max') or [0])[i] or 0, (C.get('rafaga_max') or [0])[i] or 0))
         if not H:
             continue
@@ -883,20 +895,45 @@ def ev_peor_hora(alertas):
         if pk[1] < 5 and pk[2] < 60:
             continue  # los modelos no muestran un pico marcado
         falta = (pk[0] - AHORA).total_seconds() / 60
+        m = max(vig, key=lambda v: v[2]['nivel'] == 'roja')[2]
+        if 30 <= falta <= 180:
+            proximos.append((ciudad, pk, m))
         if not (30 <= falta <= 90):
             continue
-        m = max(vig, key=lambda v: v[2]['nivel'] == 'roja')[2]
-        cuerpo = 'Entre las %d y las %d h se espera lo más intenso de la tormenta' % ((pk[0] - timedelta(hours=1)).hour, (pk[0] + timedelta(hours=1)).hour)
+        clave_al = '%s|%s|%s|%s' % (ciudad, m['nivel'], m.get('desde', '')[:13], m.get('hasta', '')[:13])
+        previo = hechos.get(clave_al)
+        if previo is not None and pk[1] < 1.5 * max(previo, 0.1):
+            continue  # ya se avisó lo peor de esta alerta en esta ciudad
         det = []
         if pk[1] >= 5:
             det.append('lluvia de hasta %s mm en una hora' % str(round(pk[1], 1)).replace('.', ',').replace(',0', ''))
         if pk[2] >= 40:
             det.append('ráfagas de %d km/h' % pk[2])
-        cuerpo += (' (' + ', '.join(det) + ')' if det else '') + '. Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103.'
+        cuerpo = 'Entre las %d y las %d h se espera lo más intenso de la tormenta' % ((pk[0] - timedelta(hours=1)).hour, (pk[0] + timedelta(hours=1)).hour)
+        cuerpo += (' (' + ', '.join(det) + ')' if det else '') + '. Quedate en un lugar seguro y no circules por calles anegadas. Emergencias: 103.'
         cuerpo += ' Rige alerta %s, fuente oficial: %s. Horario estimado con los modelos GFS, ICON y ECMWF. %s' % (m['nivel'], 'COE de la Provincia de Corrientes' if m.get('origen') == 'COE' else 'SMN', DIFUSION)
-        out.append({'clave': 'peor|%s|%s' % (ciudad, pk[0].strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': deps, 'grave': True,
+        hechos[clave_al] = pk[1]
+        out.append({'clave': 'peor|%s|%s' % (ciudad, pk[0].strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': deps, 'grave': True, 'solo_deps': True,
                     'titulo': '🔴 URGENTE: se acerca lo peor de la tormenta en %s' % ciudad, 'cuerpo': cuerpo,
                     'url': SITIO + '#capAle', 'tag': 'peor-' + ciudad, 'urgente': True, 'ttl': 2 * 3600, 'imagen': IMG['urgente']})
+    # aviso agrupado para quienes siguen toda la provincia
+    ult = estado.get('peor_todos')
+    try:
+        reciente = ult and (AHORA - datetime.fromisoformat(ult)).total_seconds() < 3 * 3600
+    except Exception:
+        reciente = False
+    if proximos and not reciente:
+        proximos.sort(key=lambda x: x[1][0])
+        a, b = proximos[0][1][0], proximos[-1][1][0]
+        nombres = [c for c, _, _ in proximos]
+        lista = ', '.join(nombres[:-1]) + ' y ' + nombres[-1] if len(nombres) > 1 else nombres[0]
+        franja = ('cerca de las %d h' % a.hour) if a == b else ('entre las %d y las %d h' % (a.hour, b.hour))
+        estado['peor_todos'] = AHORA.isoformat(timespec='minutes')
+        roja = any(m['nivel'] == 'roja' for _, _, m in proximos)
+        out.append({'clave': 'peor-todos|%s' % AHORA.strftime('%Y%m%d%H'), 'tipo': 'alertas', 'deps': [], 'grave': True, 'solo_todos': True,
+                    'titulo': '🔴 URGENTE: se acerca lo peor de la tormenta en ' + (nombres[0] if len(nombres) == 1 else '%d ciudades' % len(nombres)),
+                    'cuerpo': 'Lo más intenso se espera %s en %s. Rige alerta %s, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. %s' % (franja, lista, 'roja' if roja else 'naranja', DIFUSION),
+                    'url': SITIO + '#capAle', 'tag': 'peor-todos', 'urgente': True, 'ttl': 3 * 3600, 'imagen': IMG['urgente']})
     return out
 
 
@@ -1096,6 +1133,10 @@ def corresponde(sub, ev):
     if ev['tipo'] not in tipos:
         return False
     deps = [x.strip() for x in (sub.get('deptos') or 'todos').split(',') if x.strip()]
+    if ev.get('solo_todos'):
+        return 'todos' in deps
+    if ev.get('solo_deps') and 'todos' in deps:
+        return False   # quien sigue toda la provincia recibe el aviso urgente agrupado
     return 'todos' in deps or any(d and d in deps for d in ev['deps'])
 
 
@@ -1152,7 +1193,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_peor_hora(alertas) + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
+    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes

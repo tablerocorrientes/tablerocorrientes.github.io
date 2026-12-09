@@ -569,19 +569,26 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
   function riesgoHorario(pron,nombres,d,f,rfAl){
     var R=pron&&pron.riesgo_horario;if(!R){try{R=JSON.parse(document.getElementById('pron-data').textContent).riesgo_horario;}catch(e){}}
     if(!R||!R.ciudades)return '';var C=null;nombres.forEach(function(n){if(!C&&n&&R.ciudades[n])C=R.ciudades[n];});if(!C)return '';
-    var now=new Date(),a=d?new Date(d.getTime()-2*36e5):now,b=f||new Date(now.getTime()+24*36e5);if(a<now)a=new Date(now.getTime()-36e5);
-    var H=[];C.horas.forEach(function(h,i){var t=new Date(h+':00:00-03:00');if(t>=a&&t<=b)H.push({t:t,ll:C.lluvia_max[i]||0,rf:C.rafaga_max[i]||0});});if(!H.length)return '';
-    var pk=H.reduce(function(m,x){return x.ll>m.ll?x:m;},H[0]),pr=H.reduce(function(m,x){return x.rf>m.rf?x:m;},H[0]),hh=function(t){return t.getHours()+' h';},
+    var now=new Date(),h0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()),a0=d?new Date(d.getTime()-2*36e5):h0,b=f||new Date(now.getTime()+24*36e5);
+    var T=[],H=[];C.horas.forEach(function(h,i){var t=new Date(h+':00:00-03:00');if(t>=a0&&t<=b){var x={t:t,ll:C.lluvia_max[i]||0,rf:C.rafaga_max[i]||0};T.push(x);if(t>=h0)H.push(x);}});
+    if(!T.length)return '';
+    var mx=function(L,k){return L.reduce(function(m,x){return x[k]>m[k]?x:m;},L[0]);},
       DSN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
-      dia=function(t){var k=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);return k===0?'hoy':k===1?'mañana '+DSN[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1):DSN[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1);},
-      cuando=function(t){return dia(t)+' cerca de las '+hh(t);};
-    var txt='';
-    if(pk.ll>=2){var u=Math.max(2,pk.ll*0.5),V=H.filter(function(x){return x.ll>=u;}),v1=V[0].t,v2=new Date(V[V.length-1].t.getTime()+36e5);
-      var fin=new Date(v2.getTime()-1),mismo=dia(v1)===dia(fin),fr=mismo?dia(v1)+' de '+v1.getHours()+' a '+(v2.getHours()||24)+' h':'desde '+dia(v1)+' a las '+v1.getHours()+' h hasta '+dia(fin)+' a las '+(v2.getHours()||24)+' h';
-      txt+='<div>☔ Lluvia más fuerte: <b>'+fr+'</b>, con el pico de hasta <b>'+String(pk.ll).replace('.',',')+' mm en una hora</b> '+cuando(pk.t)+'.</div>';}
-    else txt+='<div>☔ Los modelos no muestran lluvia fuerte en esa franja: puede ser una tormenta aislada, difícil de ubicar con anticipación.</div>';
-    if(pr.rf>0)txt+='<div>💨 Ráfagas más fuertes: <b>'+cuando(pr.t)+'</b> (los modelos calculan '+pr.rf+' km/h'+(rfAl&&rfAl>pr.rf?'; en la tormenta pueden llegar a '+rfAl+' km/h':'')+').</div>';
-    return '<div class="ag-hr"><div class="t">🕒 Horario más probable de lo peor</div>'+txt+'<small>Modelos '+(R.modelos||[]).join(', ')+', actualizado '+(R.actualizado||'').split(', ')[1]+'. Es una estimación: la tormenta puede adelantarse o atrasarse.</small></div>';
+      dia=function(t){var k=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);return k===0?'hoy':k===1?'mañana '+DSN[t.getDay()]:DSN[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1);},
+      mm=function(v){return String(Math.round(v*10)/10).replace('.',',');},
+      pie='<small>Estimación de los modelos '+(R.modelos||[]).join(', ')+' ('+(R.actualizado||'').split(', ')[1]+'); la tormenta puede adelantarse o atrasarse.</small>';
+    var pkT=mx(T,'ll'),pk=H.length?mx(H,'ll'):null,pr=H.length?mx(H,'rf'):null,txt;
+    /* lo más intenso ya pasó: se dice en una línea, sin repetir horarios vencidos */
+    if((!pk||pk.ll<2)&&pkT.ll>=2&&pkT.t<h0){
+      return '<div class="ag-hr"><div class="t">✅ Lo más intenso ya pasó</div><div>Estaba previsto '+dia(pkT.t)+' cerca de las '+pkT.t.getHours()+' h. Los modelos no muestran más lluvia fuerte'+(f?' hasta el fin de la alerta ('+f.getHours()+' h)':'')+'. La alerta oficial sigue vigente mientras el SMN o el COE no la levanten.</div>'+pie+'</div>';}
+    if(!pk)return '';
+    if(pk.ll<2&&d&&now>=d)return '<div class="ag-hr"><div class="t">✅ Lo más intenso ya habría pasado</div><div>Los modelos no muestran más lluvia fuerte'+(f?' hasta el fin de la alerta ('+f.getHours()+' h)':'')+'. La alerta oficial sigue vigente mientras el SMN o el COE no la levanten.</div>'+pie+'</div>';
+    if(pk.ll>=2){var u=Math.max(2,pk.ll*0.5),V=H.filter(function(x){return x.ll>=u;}),v1=V[0].t,v2=new Date(V[V.length-1].t.getTime()+36e5),fin=new Date(v2.getTime()-1);
+      var fr=dia(v1)===dia(fin)?dia(v1)+' de '+v1.getHours()+' a '+(v2.getHours()||24)+' h':'de '+dia(v1)+' '+v1.getHours()+' h a '+dia(fin)+' '+(v2.getHours()||24)+' h';
+      txt='<div>☔ <b>'+fr+'</b>, con hasta <b>'+mm(pk.ll)+' mm en una hora</b>.</div>';}
+    else txt='<div>☔ Sin lluvia fuerte en los modelos: puede haber tormentas aisladas, difíciles de ubicar con anticipación.</div>';
+    if(pr&&pr.rf>=40)txt+='<div>💨 Ráfagas de '+pr.rf+' km/h'+(rfAl&&rfAl>pr.rf?' (hasta '+rfAl+' km/h en la tormenta)':'')+', '+dia(pr.t)+' cerca de las '+pr.t.getHours()+' h.</div>';
+    return '<div class="ag-hr"><div class="t">🕒 Lo peor, según los modelos</div>'+txt+pie+'</div>';
   }
   window.tcAlertaGrande=function(smn,dep,nombre,pron,ciudad){setTimeout(function(){[].forEach.call(document.querySelectorAll('.ag-ll:empty'),function(el){if(window.tcLluviaComp&&el.getAttribute('data-n')){tcLluviaComp(el,{n:el.getAttribute('data-n'),dep:el.getAttribute('data-dep')});var mo=new MutationObserver(function(){var g=el.querySelector('.tcgl-g'),k=el.querySelector(':scope > div[style*="grid-template-columns"]');if(g&&k&&!el.dataset.ord){el.dataset.ord='1';var det=el.querySelector(':scope > details');el.insertBefore(k,det||null);k.style.margin='10px 0 0';mo.disconnect();}});mo.observe(el,{childList:true,subtree:true});}});[].forEach.call(document.querySelectorAll('.ag-ini:empty'),function(el){tcInicioLluvia(el.getAttribute('data-dep'),el,el.getAttribute('data-loc'),el.getAttribute('data-cur'));});},50);
     var now=new Date(),S=(smn||[]).filter(function(a){if(a.incluye_corrientes===false)return false;var h=a.hasta_iso?Date.parse(a.hasta_iso):NaN;return isNaN(h)||h>now;}).filter(function(a){return alcanza(a,dep);});
@@ -593,7 +600,8 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
     if(d&&f){cu=(d.toDateString()===f.toDateString()?dn(d)+', de '+hh(d)+' a '+hh(f)+' h':dn(d)+' '+hh(d)+' h a '+dn(f)+' '+hh(f)+' h')+' · duración '+Math.round((f-d)/36e5)+' h';
       if(now>=d){var r=Math.max(1,Math.round((f-now)/36e5));est='EN CURSO · termina en '+r+' h';}else{var q=Math.max(1,Math.round((d-now)/36e5));est='COMIENZA EN '+q+' H';}}
     var tor=/torment/.test(nrm(a.fenomeno||a.aviso)),fen=a.fenomeno?(/torment/.test(nrm(a.fenomeno))?'tormentas':a.fenomeno):'tormentas';
-    var mm=null;S.forEach(function(x){if(x.rango_mm&&(!mm||x.rango_mm[1]>mm[1]))mm=x.rango_mm;});
+    var rgo=function(v){if(!v)return null;if(typeof v==='string'){var m=v.match(/(\d+)\D+(\d+)/);return m?[+m[1],+m[2]]:null;}return v.length===2?[+v[0],+v[1]]:null;};
+    var mm=null;S.forEach(function(x){var r=rgo(x.rango_mm);if(r&&(!mm||r[1]>mm[1]))mm=r;});
     var ex=pron&&pron.extendido&&pron.extendido.ciudades&&(pron.extendido.ciudades[ciudad]||pron.extendido.ciudades[nombre]),dia=null,key=(d&&now<d?d:now);key=key.getFullYear()+'-'+String(key.getMonth()+1).padStart(2,'0')+'-'+String(key.getDate()).padStart(2,'0');
     if(ex&&ex.dias)dia=ex.dias.filter(function(x){return x.fecha===key;})[0];
     var hor='';if(dep==='Capital'&&pron&&pron.horario_capital){var HC=pron.horario_capital,k0=(d&&now<d?d:now),fk=function(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');},v=[],lb=[];
