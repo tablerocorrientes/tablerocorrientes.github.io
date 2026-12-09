@@ -1,6 +1,6 @@
 {
- "consultado": "09/12/2026, 15:02 h",
- "consultado_iso": "2026-12-09T15:02-03:00",
+ "consultado": "09/12/2026, 15:33 h",
+ "consultado_iso": "2026-12-09T15:33-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -58,7 +58,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8127,
+   "caracteres": 8181,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -99,6 +99,12 @@
    "estado": 200,
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
+  },
+  "coe_2026_0185_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0185-CP",
+   "estado": 200,
+   "caracteres": 2271,
+   "archivo": "data/fuentes/coe_2026_0185_CP.txt"
   },
   "coe_": {
    "url": "https://coe.corrientes.gob.ar/",
@@ -176,8 +182,9 @@
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": "error",
-   "detalle": "<urlopen error [Errno 104] Connection reset by peer>"
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
   },
   "munired_municipio_corrientes_p2": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",

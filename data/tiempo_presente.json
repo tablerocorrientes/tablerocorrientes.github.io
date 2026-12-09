@@ -1,27 +1,29 @@
 {
- "actualizado": "09/12/2026, 15:26 h",
+ "actualizado": "09/12/2026, 15:33 h",
  "fuente": "Partes METAR oficiales de los aeropuertos (SMN), difundidos por aviationweather.gov (NOAA)",
  "aeropuertos": {
-  "SARC": {
-   "texto_original": "23025G36KT 180V290 9999 SCT025 SCT040TCU OVC100 30/22 Q1007",
-   "viento_kmh": 46,
-   "rafagas_kmh": 67,
-   "estado": "sin precipitación",
-   "lloviendo": false,
-   "lugar": "Corrientes Capital",
-   "aeropuerto": "SARC",
-   "hora": "15:05",
-   "hora_iso": "2026-12-09T15:05-03:00"
-  },
   "SARL": {
-   "texto_original": "07004KT 9999 BKN020 OVC100 28/23 Q1003",
+   "texto_original": "07004KT 9999 TS BKN020 OVC040 FEW050CB 28/23 Q1003",
    "viento_kmh": 7,
-   "estado": "sin precipitación",
    "lloviendo": false,
+   "tormenta": true,
+   "estado": "tormenta",
    "lugar": "Paso de los Libres",
    "aeropuerto": "SARL",
-   "hora": "15:00",
-   "hora_iso": "2026-12-09T15:00-03:00"
+   "hora": "15:24",
+   "hora_iso": "2026-12-09T15:24-03:00"
+  },
+  "SARC": {
+   "texto_original": "20020G34KT 2000 +RA BKN015 OVC045 30/22 Q1006",
+   "viento_kmh": 37,
+   "rafagas_kmh": 63,
+   "lloviendo": true,
+   "tormenta": false,
+   "estado": "lluvia fuerte",
+   "lugar": "Corrientes Capital",
+   "aeropuerto": "SARC",
+   "hora": "15:20",
+   "hora_iso": "2026-12-09T15:20-03:00"
   },
   "SARP": {
    "texto_original": "36003KT 330V070 9999 SCT015 BKN080 24/23 Q1006",
