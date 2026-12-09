@@ -120,7 +120,10 @@
   "peor|Esquina|2026120913": "2026-12-09T11:30-03:00",
   "peor|Bella Vista|2026120913": "2026-12-09T11:30-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T18": "2026-12-09T11:58-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-09T17|2026-12-09T23": "2026-12-09T11:58-03:00"
+  "fin|smn|alerta|naranja|tormentas|2026-12-09T17|2026-12-09T23": "2026-12-09T11:58-03:00",
+  "peor|Corrientes Capital|2026120914": "2026-12-09T12:32-03:00",
+  "peor|Mercedes|2026120914": "2026-12-09T12:32-03:00",
+  "peor|Saladas|2026120914": "2026-12-09T12:32-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -141,7 +144,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "09/12/2026, 12:26 h",
+ "actualizado": "09/12/2026, 12:32 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -363,10 +366,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "09/12/2026, 11:58 h",
+  "fecha": "09/12/2026, 12:32 h",
   "detalle": [
-   "✅ Se levantó: alerta naranja por tormentas: 19 dispositivos",
-   "✅ Se levantó: alerta amarilla por tormentas: 7 dispositivos"
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: 19 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: 7 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Saladas: 7 dispositivos"
   ]
  },
  "pron": {
@@ -386,7 +390,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-09",
  "diario": "2026-12-09",
- "subs_ok": "2026-12-09T12:26-03:00",
+ "subs_ok": "2026-12-09T12:32-03:00",
  "subs_n": 19,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -481,9 +485,267 @@
   "202612091158|a": {
    "hora": "2026-12-09T11:58-03:00",
    "dispositivos": 19
+  },
+  "202612091232|a": {
+   "hora": "2026-12-09T12:32-03:00",
+   "dispositivos": 19
   }
  },
- "pend": {},
+ "pend": {
+  "202612091232|a": {
+   "hora": "2026-12-09T12:32-03:00",
+   "vence": "2026-12-09T14:32-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 1
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 1
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 1
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0d78d522a441f264": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "0d78d522a441f264",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
+      "cuerpo": "Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). Quedate en un lugar seguro, no circules por calles anegadas y asegurá objetos sueltos. Emergencias: 103. Rige alerta naranja, fuente oficial: COE de la Provincia de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Corrientes Capital",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 1
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de hasta 5 mm en una hora). 🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: Entre las 13 y las 15 h se espera lo más intenso de la tormenta (lluvia de h Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091232|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "0123456789abcdef",
   "05b2892bf12f10f1",
