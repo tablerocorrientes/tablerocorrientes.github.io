@@ -181,7 +181,7 @@
       '<p class="s">'+(URL_R?'':'Se abrirá tu aplicación de correo con el registro listo. ')+'Al enviar recibís un número de caso.</p><p class="s" id="tc-msg" role="status" style="font-weight:700"></p></div>';
     var slot=document.getElementById('tc-rep-slot');if(slot)slot.appendChild(s);else document.body.appendChild(s);
     var fl=document.createElement('button');fl.id='tc-flot';fl.type='button';fl.className='tc-go-rep';fl.textContent='📣 Aporte o consulta';document.body.appendChild(fl);var enV=false,yA=window.scrollY;window.addEventListener('scroll',function(){var y=window.scrollY;fl.classList.toggle('oc',y>yA+4&&y>200);if(y<yA-4)fl.classList.remove('oc');yA=y;},{passive:true});if('IntersectionObserver' in window)new IntersectionObserver(function(es){fl.hidden=es[0].isIntersecting;}).observe(s);void enV;
-    var f=document.createElement('p');f.id='tc-foot';f.innerHTML='<a href="/publicar/" style="display:inline-block;margin:0 0 8px;padding:8px 14px;border-radius:999px;background:#1877f2;color:#fff;font-weight:800;text-decoration:none">📣 Publicar el resumen del día en Facebook</a><br>Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
+    var f=document.createElement('p');f.id='tc-foot';f.innerHTML='<a href="#" class="tc-wa" style="display:inline-block;margin:0 6px 8px 0;padding:8px 14px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;text-decoration:none">💬 Invitar por WhatsApp</a><a href="/publicar/" style="display:inline-block;margin:0 0 8px;padding:8px 14px;border-radius:999px;background:#1877f2;color:#fff;font-weight:800;text-decoration:none">📣 Publicar el resumen del día en Facebook</a><br>Tablero Ciudadano de Corrientes, información de fuentes oficiales. Contacto: <a href="mailto:'+(cfg.email||EMAIL)+'">'+(cfg.email||EMAIL)+'</a>';document.body.appendChild(f);
     var ab=document.getElementById('tc-abrir'),fm=document.getElementById('tc-form');
     var MODO='aporte';
     function modo(m){MODO=m==='consulta'?'consulta':'aporte';var c=MODO==='consulta';document.getElementById('tc-resp').hidden=!c;
@@ -1068,4 +1068,40 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     var top=document.getElementById('inicioTop')||document.querySelector('main')||document.body;top.insertBefore(b,top.firstChild);
     });
   }).catch(function(){});
+})();
+
+/* Invitar por WhatsApp: enlace al tablero con un resumen del momento (alertas, río y pronóstico) */
+(function(){
+  function nrm(x){return String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();}
+  function texto(){
+    return Promise.all([fetch('/data/pron.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};}),
+                        fetch('/data/puertos.json',{cache:'no-cache'}).then(function(r){return r.json();}).catch(function(){return {};})]).then(function(R){
+      var P=R[0]||{},D=R[1]||{},ahora=Date.now(),L=[];
+      L.push('🌦️ *Tablero Ciudadano de Corrientes*');
+      L.push('👉 https://tablerocorrientes.github.io');
+      L.push('Clima, ríos, alertas y vecinos de toda la provincia, en un solo lugar y con fuentes oficiales.');
+      var A=(P.smn||[]).filter(function(a){var h=Date.parse(a.hasta_iso||'');return !h||h>ahora;});
+      if(A.length){var top=A.slice().sort(function(a,b){var N={roja:0,rojo:0,naranja:1,amarilla:2,amarillo:2};return (N[a.nivel]||3)-(N[b.nivel]||3);})[0];
+        L.push('');L.push('⚠️ Ahora: alerta '+String(top.nivel||'').replace(/o$/,'a')+' por '+(top.fenomeno||'tormentas')+'. Detalle por zona en el tablero.');}
+      else{L.push('');L.push('✅ Ahora: sin alertas oficiales para Corrientes.');}
+      var pu=(D.puertos||[]).filter(function(x){return nrm(x.puerto)==='corrientes';})[0];
+      if(pu&&pu.altura!=null)L.push('🌊 Río Paraná en Corrientes: '+String(pu.altura).replace('.',',')+' m.');
+      var h=(((P.extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy;
+      if(h&&h.tmax!=null)L.push('🌡️ Hoy en Capital: de '+h.tmin+' a '+h.tmax+' °C'+(h.mm>=1?', lluvia prevista de unos '+Math.round(h.mm)+' mm':'')+'.');
+      L.push('');
+      L.push('📲 Instalalo gratis y activá las alertas: te llegan al celular como notificación, de fuente oficial (SMN y COE). La información tiene que llegar al ciudadano, no que el ciudadano tenga que salir a buscarla.');
+      L.push('🏘️ Además podés registrar lo que pasa en tu barrio, con o sin asesoramiento, y consultar los simuladores de anegamiento.');
+      L.push('');
+      L.push('Entrá acá 👉 https://tablerocorrientes.github.io');
+      return L.join('\n');
+    });
+  }
+  function invitar(e){if(e)e.preventDefault();var w=window.open('about:blank','_blank');
+    texto().then(function(t){var u='https://wa.me/?text='+encodeURIComponent(t);if(w)w.location.href=u;else location.href=u;}).catch(function(){var u='https://wa.me/?text='+encodeURIComponent('🌦️ Tablero Ciudadano de Corrientes: clima, ríos y alertas oficiales en tu celular. https://tablerocorrientes.github.io');if(w)w.location.href=u;else location.href=u;});}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.tc-wa');if(a)invitar(e);});
+  function boton(){var t=document.getElementById('temas');if(!t||document.getElementById('tc-wa-top'))return;
+    var b=document.createElement('a');b.id='tc-wa-top';b.href='#';b.className='tc-wa';
+    b.setAttribute('style','display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0;padding:13px 16px;border-radius:14px;background:#25d366;color:#fff;font-weight:800;font-size:1.02rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)');
+    b.innerHTML='💬 Invitá a tus vecinos por WhatsApp';t.parentNode.insertBefore(b,t);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boton);else boton();
 })();
