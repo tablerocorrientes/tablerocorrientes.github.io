@@ -130,7 +130,8 @@
   "peor|Curuzú Cuatiá|2026120916": "2026-12-09T14:33-03:00",
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-09T14|2026-12-09T16": "2026-12-09T15:04-03:00",
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-09T14|2026-12-09T16": "2026-12-09T15:04-03:00",
-  "peor|Ituzaingó|2026120916": "2026-12-09T15:04-03:00"
+  "peor|Ituzaingó|2026120916": "2026-12-09T15:04-03:00",
+  "ll|Curuzú Cuatiá|20261209|2": "2026-12-09T15:26-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -151,7 +152,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "09/12/2026, 15:20 h",
+ "actualizado": "09/12/2026, 15:26 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -391,11 +392,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "09/12/2026, 15:04 h",
+  "fecha": "09/12/2026, 15:26 h",
   "detalle": [
-   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 7 dispositivos",
-   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 7 dispositivos",
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: 7 dispositivos"
+   "🌧️ Lluvia intensa en Curuzú Cuatiá: 7 dispositivos"
   ]
  },
  "pron": {
@@ -415,7 +414,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-09",
  "diario": "2026-12-09",
- "subs_ok": "2026-12-09T15:20-03:00",
+ "subs_ok": "2026-12-09T15:26-03:00",
  "subs_n": 19,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -526,6 +525,10 @@
   "202612091504|a": {
    "hora": "2026-12-09T15:04-03:00",
    "dispositivos": 7
+  },
+  "202612091526|a": {
+   "hora": "2026-12-09T15:26-03:00",
+   "dispositivos": 7
   }
  },
  "pend": {
@@ -584,21 +587,6 @@
      "n": 1,
      "ult": "2026-12-09T15:20-03:00"
     },
-    "be42062553499c7e": {
-     "d": {
-      "titulo": "🚨 3 alertas del SMN para su zona",
-      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612091504|a",
-      "dev": "be42062553499c7e",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-09T15:20-03:00"
-    },
     "f566ba44fca9e563": {
      "d": {
       "titulo": "🚨 3 alertas del SMN para su zona",
@@ -628,6 +616,96 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-09T15:20-03:00"
+    }
+   }
+  },
+  "202612091526|a": {
+   "hora": "2026-12-09T15:26-03:00",
+   "vence": "2026-12-09T18:26-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 1
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Curuzú Cuatiá",
+      "cuerpo": "10 mm en la hora de las 15 h y 10 mm en las últimas tres horas, según la estación RMA08_CC - Curuzú Cuatiá (SNIH).",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Curuzú Cuatiá",
+      "grave": false,
+      "envio": "202612091526|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
     }
    }
   }
