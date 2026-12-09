@@ -127,7 +127,10 @@
   "peor|Curuzú Cuatiá|2026120915": "2026-12-09T13:37-03:00",
   "peor|Paso de los Libres|2026120915": "2026-12-09T13:37-03:00",
   "peor|Monte Caseros|2026120915": "2026-12-09T13:37-03:00",
-  "peor|Curuzú Cuatiá|2026120916": "2026-12-09T14:33-03:00"
+  "peor|Curuzú Cuatiá|2026120916": "2026-12-09T14:33-03:00",
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-09T14|2026-12-09T16": "2026-12-09T15:04-03:00",
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-09T14|2026-12-09T16": "2026-12-09T15:04-03:00",
+  "peor|Ituzaingó|2026120916": "2026-12-09T15:04-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -148,7 +151,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "09/12/2026, 15:02 h",
+ "actualizado": "09/12/2026, 15:04 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -174,6 +177,24 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-09T14|2026-12-09T16": {
+   "nivel": "roja",
+   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
+   "corto": false,
+   "desde": "2026-12-09T14:31:00-03:00",
+   "hasta": "2026-12-09T16:31:00-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Ituzaingó",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín"
+   ],
+   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -370,9 +391,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "09/12/2026, 14:33 h",
+  "fecha": "09/12/2026, 15:04 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Curuzú Cuatiá: 7 dispositivos"
+   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 7 dispositivos",
+   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 7 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: 7 dispositivos"
   ]
  },
  "pron": {
@@ -392,7 +415,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-09",
  "diario": "2026-12-09",
- "subs_ok": "2026-12-09T15:02-03:00",
+ "subs_ok": "2026-12-09T15:04-03:00",
  "subs_n": 19,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -499,6 +522,10 @@
   "202612091433|a": {
    "hora": "2026-12-09T14:33-03:00",
    "dispositivos": 7
+  },
+  "202612091504|a": {
+   "hora": "2026-12-09T15:04-03:00",
+   "dispositivos": 7
   }
  },
  "pend": {
@@ -535,6 +562,103 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-09T14:54-03:00"
+    }
+   }
+  },
+  "202612091504|a": {
+   "hora": "2026-12-09T15:04-03:00",
+   "vence": "2026-12-09T21:04-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 1
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 09/12, 14:31 h hasta 16:31 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:31 h (ya comenzó) hasta las 16:31 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612091504|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
     }
    }
   }
