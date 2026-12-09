@@ -96,7 +96,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": "2026-12-08T18:46-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-08T20|2026-12-09T23": "2026-12-08T19:08-03:00",
   "smn|alerta|roja|tormentas|2026-12-08T20|2026-12-08T21": "2026-12-08T21:14-03:00",
-  "inicio|smn|alerta|roja|tormentas|2026-12-08T20|2026-12-08T21": "2026-12-08T21:14-03:00"
+  "inicio|smn|alerta|roja|tormentas|2026-12-08T20|2026-12-08T21": "2026-12-08T21:14-03:00",
+  "fin|smn|alerta|roja|tormentas|2026-12-08T20|2026-12-08T21": "2026-12-08T21:26-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -117,7 +118,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "08/12/2026, 21:20 h",
+ "actualizado": "08/12/2026, 21:26 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -143,19 +144,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|roja|tormentas|2026-12-08T20|2026-12-08T21": {
-   "nivel": "roja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-08T20:22:00-03:00",
-   "hasta": "2026-12-08T21:22:00-03:00",
-   "deps": [
-    "Ituzaingó"
-   ],
-   "titulo": "🚨 Alerta roja por tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -303,10 +291,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "08/12/2026, 21:14 h",
+  "fecha": "08/12/2026, 21:26 h",
   "detalle": [
-   "🚨 Alerta roja por tormentas: 7 dispositivos",
-   "⏰ Comienza la alerta roja por tormentas: 7 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por tormentas: 7 dispositivos"
   ]
  },
  "pron": {
@@ -326,7 +313,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-08",
  "diario": "2026-12-08",
- "subs_ok": "2026-12-08T21:20-03:00",
+ "subs_ok": "2026-12-08T21:26-03:00",
  "subs_n": 20,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -372,6 +359,10 @@
   },
   "202612082114|a": {
    "hora": "2026-12-08T21:14-03:00",
+   "dispositivos": 7
+  },
+  "202612082126|a": {
+   "hora": "2026-12-08T21:26-03:00",
    "dispositivos": 7
   }
  },
@@ -431,19 +422,6 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 1
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "🚨 2 alertas del SMN para su zona",
-      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 08/12, 20:22 h hasta 21:22 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 20:22 h (ya comenzó) hasta las 21:22 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612082114|a",
-      "dev": "0d8e6faf53b4a467",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3
     }
    }
   }
