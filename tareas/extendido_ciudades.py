@@ -17,6 +17,21 @@ WMO = {0: 'Despejado', 1: 'Mayormente despejado', 2: 'Parcialmente nublado', 3: 
        51: 'Llovizna débil', 53: 'Llovizna', 55: 'Llovizna intensa', 61: 'Lluvia débil', 63: 'Lluvia', 65: 'Lluvia fuerte',
        80: 'Chaparrones', 81: 'Chaparrones', 82: 'Chaparrones fuertes', 95: 'Tormentas', 96: 'Tormentas con granizo', 99: 'Tormentas con granizo'}
 
+def resumen_dia(code, mm, prob):
+    """Descripción del día a partir del código del modelo, corregida con la lluvia y la probabilidad: el código
+    de llovizna (51-57) se usa en modelos para cualquier lluvia leve y confundía ("llovizna intensa" con 2 mm)."""
+    t = WMO.get(code, 'Variable')
+    try:
+        mm = float(mm or 0); prob = float(prob or 0)
+    except Exception:
+        return t
+    if code in (51, 53, 55, 56, 57):
+        if mm < 1:
+            return 'Lloviznas aisladas' if prob >= 30 else 'Nublado'
+        return 'Lluvias débiles' if mm < 5 else 'Lluvias'
+    return t
+
+
 def bajar(lat, lon):
     u = ('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=America%%2FArgentina%%2FBuenos_Aires'
          '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max&current=temperature_2m,weather_code') % (lat, lon)
@@ -26,7 +41,7 @@ def bajar(lat, lon):
             d = j['daily']
             c = j.get('current') or {}
             if c.get('temperature_2m') is not None:
-                d['_actual'] = {'temp': round(c['temperature_2m']), 'hora': str(c.get('time', ''))[-5:], 'resumen': WMO.get(c.get('weather_code'), '')}
+                d['_actual'] = {'temp': round(c['temperature_2m']), 'hora': str(c.get('time', ''))[-5:], 'resumen': ('Nublado, con posibles lloviznas' if c.get('weather_code') in (51, 53, 55, 56, 57) else WMO.get(c.get('weather_code'), ''))}
             return d
         except Exception:
             time.sleep(5 * (i + 1))
@@ -42,7 +57,7 @@ def dia_hoy(d):
     except (ValueError, KeyError):
         return None
     g = (d.get('wind_gusts_10m_max') or [None] * len(d['time']))[i]
-    return {'fecha': hoy, 'resumen': WMO.get(d['weather_code'][i], 'Variable'), 'prob': r(d['precipitation_probability_max'][i]),
+    return {'fecha': hoy, 'resumen': resumen_dia(d['weather_code'][i], d['precipitation_sum'][i], d['precipitation_probability_max'][i]), 'prob': r(d['precipitation_probability_max'][i]),
             'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
             'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i]), 'rafaga': r(g), 'emision': sello}
 
@@ -81,7 +96,7 @@ for c, (lat, lon) in CIUDADES.items():
     for i, f in enumerate(d['time']):
         if f <= hoy:
             continue
-        dias.append({'fecha': f, 'resumen': WMO.get(d['weather_code'][i], 'Variable'),
+        dias.append({'fecha': f, 'resumen': resumen_dia(d['weather_code'][i], d['precipitation_sum'][i], d['precipitation_probability_max'][i]),
                      'prob': r(d['precipitation_probability_max'][i]), 'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
                      'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i])})
     cs[c] = {'fuente': 'Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)',
