@@ -1151,39 +1151,43 @@ window.tcEstadoAlerta=function(P,loc){
 };
 /* Compartir el gráfico de lluvia (caída y esperada, con alertas) como imagen por WhatsApp */
 (function(){
-  function svgPng(svgEl,ancho){return new Promise(function(ok,no){
-    var cs=getComputedStyle(document.documentElement),cl=svgEl.cloneNode(true),vb=(svgEl.getAttribute('viewBox')||'0 0 380 260').split(/\s+/).map(Number);
-    var fix=function(v){return String(v).replace(/var\((--[a-z0-9-]+)\)/gi,function(m,n){return (cs.getPropertyValue(n)||'#888').trim();});};
+  function svgImg(svgEl){return new Promise(function(ok,no){
+    var cs=getComputedStyle(document.documentElement),cl=svgEl.cloneNode(true),vb=(svgEl.getAttribute('viewBox')||'0 0 380 260').split(/[\s,]+/).map(Number);
+    var fix=function(v){return String(v).replace(/var\((--[a-z0-9-]+)(?:,([^)]+))?\)/gi,function(m,n,d){return (cs.getPropertyValue(n)||d||'#888').trim();});};
     [cl].concat([].slice.call(cl.querySelectorAll('*'))).forEach(function(e){['fill','stroke','style','color','stop-color'].forEach(function(at){var v=e.getAttribute(at);if(v&&v.indexOf('var(')>=0)e.setAttribute(at,fix(v));});});
-    cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',ancho);cl.setAttribute('height',Math.round(ancho*vb[3]/vb[2]));
+    var esc=2,w=vb[2]*esc,h=vb[3]*esc;cl.setAttribute('xmlns','http://www.w3.org/2000/svg');cl.setAttribute('width',w);cl.setAttribute('height',h);cl.removeAttribute('style');
     var st=document.createElementNS('http://www.w3.org/2000/svg','style');st.textContent='text{font-family:Arial,Helvetica,sans-serif}';cl.insertBefore(st,cl.firstChild);
-    var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));});}
+    var im=new Image();im.onload=function(){ok({im:im,w:w,h:h,esc:esc,vb:vb});};im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));});}
   function hoyTx(){var d=new Date(),D=['dom','lun','mar','mié','jue','vie','sáb'];return D[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+', '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+' h';}
-  function compartir(btn){
-    var g=document.getElementById('cmpG'),sv=g&&g.querySelector('svg'),sel=document.getElementById('cmpSel'),loc=sel?sel.value:'Corrientes Capital';if(!sv)return;
+  function compartir(btn,box){
+    var sc=box.querySelector('.tcgl-g .tcsc'),sv=(sc&&sc.querySelector('svg'))||[].slice.call(box.querySelectorAll('.tcgl-g svg')).pop(),ax=box.querySelector('.tcgl-g > div > svg'),h3=box.querySelector('h3'),loc=h3?h3.textContent.replace(/^.*esperada en\s*/,'').trim():'Corrientes Capital';if(!sv)return;
     var P=window.tcPron||{},ll=(window.tcCuandoLlueve?window.tcCuandoLlueve(P,loc,P.smn||[]):'').replace(/<[^>]+>/g,''),ae=window.tcEstadoAlerta?window.tcEstadoAlerta(P,loc):null;
     var tx='*🌧️ Lluvia caída y esperada en '+loc+'* ('+hoyTx()+')\n\n'+(ll?ll+'\n':'')+(ae?'⚠️ '+ae.largo+'\n':'✅ Sin alertas oficiales para hoy.\n')+'\nGráfico hora por hora y alertas en tu celular:\nhttps://tablerocorrientes.github.io/#blkMed';
-    btn.disabled=true;var W=1080;
-    svgPng(sv,W-80).then(function(im){
-      var H=im.height+420,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+    btn.disabled=true;btn.textContent='Preparando la imagen…';var W=1080;
+    Promise.all([svgImg(sv),ax&&ax!==sv?svgImg(ax).catch(function(){return null;}):Promise.resolve(null)]).then(function(RR){var r=RR[0],ra=RR[1];
+      var xn=sc?(+sc.getAttribute('data-xn')||0):0,vis=Math.min(r.vb[2],Math.max(360,r.vb[2]*0.55)),x0=Math.max(0,Math.min(r.vb[2]-vis,xn-vis*0.4));
+      var sw=vis*r.esc,sh=r.h,dw=W-80,dh=Math.min(620,Math.round(sh*dw/sw)),H=dh+520,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
       x.fillStyle='#0b1a20';x.fillRect(0,0,W,H);x.fillStyle='#7fd3e6';x.font='bold 30px Arial';x.fillText('TABLERO CIUDADANO DE CORRIENTES',40,56);
-      x.fillStyle='#fff';x.font='bold 52px Arial';x.fillText('Lluvia caída y esperada',40,122);x.font='bold 40px Arial';x.fillText(loc,40,176);
-      x.fillStyle='#cfe3ea';x.font='28px Arial';x.fillText(hoyTx(),40,220);
-      x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(24,244,W-48,im.height+32,22):x.rect(24,244,W-48,im.height+32);x.fill();x.drawImage(im,40,260);
-      var y=im.height+320;x.font='26px Arial';
-      [['#3b9eff','Lluvia caída'],['#9b7bff','Lluvia esperada'],['#e0b416','Alertas (color del nivel)']].forEach(function(l,i){var cx=40+i*330;x.fillStyle=l[0];x.fillRect(cx,y-20,26,20);x.fillStyle='#cfe3ea';x.fillText(l[1],cx+36,y-2);});
-      if(ll){x.fillStyle='#fff';x.font='bold 28px Arial';var t=ll.replace(/^☔\s*/,'');x.fillText(t.length>62?t.slice(0,60)+'…':t,40,y+50);}
-      x.fillStyle='#7fd3e6';x.font='bold 30px Arial';x.fillText('tablerocorrientes.github.io',40,H-34);
+      x.fillStyle='#fff';x.font='bold 50px Arial';x.fillText('Lluvia caída y esperada',40,118);x.font='bold 40px Arial';x.fillText(loc,40,170);
+      x.fillStyle='#cfe3ea';x.font='28px Arial';x.fillText(hoyTx(),40,212);
+      x.fillStyle='#ffffff';x.fillRect(24,236,W-48,dh+24);var axw=ra?Math.round(ra.w*dh/ra.h):0;if(ra)x.drawImage(ra.im,0,0,ra.w,ra.h,40,248,axw,dh);x.drawImage(r.im,x0*r.esc,0,sw,sh,40+axw,248,dw-axw,dh);
+      var y=dh+300;x.font='26px Arial';
+      [['#2a7da0','Lluvia caída'],['#7a5cc4','Lluvia esperada'],['#e0b416','Alertas']].forEach(function(l,i){var cx=40+i*300;x.fillStyle=l[0];x.fillRect(cx,y-20,26,20);x.fillStyle='#cfe3ea';x.fillText(l[1],cx+36,y-2);});
+      var lin=[];if(ll)lin.push(ll.replace(/^☔\s*/,''));if(ae)lin.push(ae.largo);
+      x.fillStyle='#fff';x.font='bold 27px Arial';var yy=y+46;lin.forEach(function(t){var pal=t.split(' '),ln='';pal.forEach(function(w){if(x.measureText(ln+w).width>W-80){x.fillText(ln.trim(),40,yy);yy+=36;ln='';}ln+=w+' ';});x.fillText(ln.trim(),40,yy);yy+=42;});
+      x.fillStyle='#7fd3e6';x.font='bold 30px Arial';x.fillText('tablerocorrientes.github.io',40,H-30);
       return new Promise(function(ok){c.toBlob(ok,'image/png');});
     }).then(function(bl){
       var f=new File([bl],'lluvia-'+loc.replace(/\s+/g,'-').toLowerCase()+'.png',{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:tx}).catch(function(){});
       var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
       window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank');
-    }).catch(function(){window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank');}).then(function(){btn.disabled=false;});
+    }).catch(function(){window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank');}).then(function(){btn.disabled=false;btn.textContent='💬 Compartir el gráfico por WhatsApp';});
   }
-  setInterval(function(){var n=document.getElementById('cmpN');if(!n||document.getElementById('tc-wa-graf'))return;
-    var b=document.createElement('button');b.type='button';b.id='tc-wa-graf';b.className='tc-wa tc-wa-s';b.style.cssText='display:inline-flex;align-items:center;gap:8px;margin:10px 0;padding:10px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;border:0;font-size:.98rem;cursor:pointer';
-    b.textContent='💬 Compartir el gráfico por WhatsApp';b.onclick=function(){compartir(b);};n.parentNode.insertBefore(b,n.nextSibling);},1500);
+  setInterval(function(){[].forEach.call(document.querySelectorAll('#cmpComp, .tcgl'),function(box){if(!box.querySelector('.tcgl-g svg')||box.querySelector('.tc-wa-graf'))return;
+    var P=window.tcPron||null,h3=box.querySelector('h3'),loc=h3?h3.textContent.replace(/^.*esperada en\s*/,'').trim():'';
+    var ae=P&&window.tcEstadoAlerta?window.tcEstadoAlerta(P,loc):null;
+    if(ae&&!/vigente/.test(ae.corto)){var nt=document.createElement('div');nt.style.cssText='font-size:.82rem;margin:8px 0 0;padding:6px 8px;border-left:3px solid #e0b416;background:rgba(224,180,22,.10);border-radius:6px';nt.innerHTML='⚠️ <b>'+ae.largo+'</b> En el gráfico se marca con su color en ese horario.';box.appendChild(nt);}
+    var b=document.createElement('button');b.type='button';b.className='tc-wa-graf';b.style.cssText='display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:10px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;border:0;font-size:.98rem;cursor:pointer';
+    b.textContent='💬 Compartir el gráfico por WhatsApp';b.onclick=function(){compartir(b,box);};box.appendChild(b);});},1500);
 })();
-
