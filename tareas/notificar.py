@@ -285,8 +285,8 @@ def ev_cambios(estado, actuales):
         if vencida and not empezo:
             continue
         eventos.append({'clave': 'fin|' + kp, 'tipo': 'alertas', 'deps': p.get('deps') or [],
-                        'titulo': ('✅ Terminó: ' if vencida else '✅ Se levantó: ') + tit[0].lower() + tit[1:],
-                        'cuerpo': ('Finalizó a las %s h.' % datetime.fromisoformat(p['hasta']).strftime('%H:%M') if vencida else 'El SMN ya no la incluye entre sus alertas vigentes.') + ' Departamentos: %s.' % deps_txt(p.get('deps') or []),
+                        'titulo': ('✅ Terminó: ' if vencida else '✅ Se levantó: ') + tit[0].lower() + tit[1:] + ('' if 'Capital' in (p.get('deps') or []) else ' (no incluye Capital)'),
+                        'cuerpo': ('Finalizó a las %s h.' % datetime.fromisoformat(p['hasta']).strftime('%H:%M') if vencida else 'El SMN ya no la incluye entre sus alertas vigentes.') + ' Departamentos: %s. ' % deps_txt(p.get('deps') or []) + vigentes_txt([e['meta'] for e in cur.values()]),
                         'url': SITIO + '#capAle', 'tag': 'smn-fin-' + (p.get('desde') or '')[:13], 'urgente': False, 'ttl': 3 * 3600})
     for k, e in cur.items():
         nuevo_vig[k] = dict(e['meta'], faltas=0)
@@ -695,6 +695,86 @@ def _cielo_lluvia(res, mm, prob):
     return (res if llueve else res + ', con lluvia') + ' (%s)' % q
 
 
+NIVEL_RANGO = {'roja': 3, 'naranja': 2, 'amarilla': 1}
+
+
+def vigentes_txt(metas, ahora=None):
+    """Resumen corto de las alertas que siguen vigentes, con la Capital siempre explícita."""
+    ahora = ahora or AHORA
+    vivos = []
+    for m in metas:
+        try:
+            if datetime.fromisoformat(m['hasta']) <= ahora:
+                continue
+        except Exception:
+            pass
+        vivos.append(m)
+    if not vivos:
+        return 'No queda ninguna alerta vigente en la provincia.'
+    cap = [m for m in vivos if 'Capital' in (m.get('deps') or [])]
+    partes = []
+    if cap:
+        m = max(cap, key=lambda x: NIVEL_RANGO.get(x.get('nivel'), 0))
+        cuando_d = lambda t: ('las %d h' % t.hour) + ('' if t.date() == ahora.date() else ' del %s %d/%d' % (DIAS_SEM[t.weekday()], t.day, t.month))
+        try:
+            d0, h = datetime.fromisoformat(m['desde']), datetime.fromisoformat(m['hasta'])
+            if d0 > ahora:
+                partes.append('en Capital está prevista la alerta %s desde %s hasta %s' % (m.get('nivel'), cuando_d(d0), cuando_d(h)))
+            else:
+                partes.append('en Capital sigue la alerta %s hasta %s' % (m.get('nivel'), cuando_d(h)))
+        except Exception:
+            partes.append('en Capital rige la alerta %s' % m.get('nivel'))
+    else:
+        partes.append('Capital ya no tiene alerta')
+    otros = {}
+    for m in vivos:
+        for d in (m.get('deps') or []):
+            if d != 'Capital':
+                otros.setdefault(m.get('nivel'), set()).add(d)
+    for niv in ('roja', 'naranja', 'amarilla'):
+        if otros.get(niv):
+            L = sorted(otros[niv]); partes.append('alerta %s en %s' % (niv, ', '.join(L[:4]) + (' y %d departamentos más' % (len(L) - 4) if len(L) > 4 else '')))
+    return 'Siguen vigentes o previstas: ' + '; '.join(partes) + '.'
+
+
+def franja_lluvia(ciudad, dia):
+    """Franja horaria de lluvia prevista para ese día (desde ahora si es hoy), según los modelos hora por hora."""
+    P = leer('data/pron.json') or {}
+    serie = []
+    C = ((P.get('riesgo_horario') or {}).get('ciudades') or {}).get(ciudad)
+    if C and C.get('horas'):
+        for i, h in enumerate(C['horas']):
+            try:
+                t = datetime.fromisoformat(h + ':00:00-03:00')
+            except Exception:
+                continue
+            serie.append((t, (C.get('lluvia_max') or [0])[i] or 0))
+    elif ciudad == 'Corrientes Capital' and P.get('horario_capital'):
+        for f, L in P['horario_capital'].items():
+            for i, v in enumerate(L or []):
+                serie.append((datetime.fromisoformat('%sT%02d:00:00-03:00' % (f, i)), v or 0))
+    h0 = AHORA.replace(minute=0, second=0, microsecond=0)
+    serie = sorted((t, v) for t, v in serie if t.date() == dia and t >= h0)
+    if not serie:
+        return None
+    i0 = i1 = None
+    for i, (t, v) in enumerate(serie):
+        if v >= 0.5:
+            if i0 is None:
+                i0 = i
+            i1 = i
+        elif i0 is not None and i - i1 > 2:
+            break
+    if i0 is None:
+        return 'sin lluvia prevista' + (' en lo que queda del día' if dia == AHORA.date() else '')
+    a, b = serie[i0][0], serie[i1][0] + timedelta(hours=1)
+    pk = max(serie[i0:i1 + 1], key=lambda x: x[1])
+    txt = ('lluvia ahora y hasta las %d h' % (b.hour or 24)) if a <= h0 else ('lluvia de %d a %d h' % (a.hour, b.hour or 24))
+    if pk[1] >= 2:
+        txt += ', lo más intenso cerca de las %d h' % pk[0].hour
+    return txt
+
+
 def texto_hoy(ciudad, con_rio=True):
     P = leer('data/pron.json')
     h = (((P.get('extendido') or {}).get('ciudades') or {}).get(ciudad) or {}).get('hoy') or {}
@@ -738,6 +818,9 @@ def _alertas_de(alertas, deps, dia):
             try:
                 h = datetime.fromisoformat(m['hasta'])
                 hasta = ('hasta las %d h' % h.hour) if h.date() == dia else ('hasta el %s %d/%d a las %d h' % (DIAS_SEM[h.weekday()], h.day, h.month, h.hour))
+                d0 = datetime.fromisoformat(m['desde'])
+                if d0.date() == dia and d0 > AHORA:
+                    hasta = ('de %d a %d h' % (d0.hour, h.hour)) if h.date() == dia else ('desde las %d h ' % d0.hour + hasta)
             except Exception:
                 hasta = ''
             out.append((({'roja': 3, 'naranja': 2, 'amarilla': 1}).get(m['nivel'], 0), m['fen'].lower(), m.get('hasta') or '', 'alerta %s por %s %s' % (m['nivel'], m['fen'].lower(), hasta)))
@@ -811,30 +894,68 @@ def resumen_diario(estado, subs, vapid, alertas, cuenta):
     prov += ('Lluvia prevista en %d de %d ciudades, la mayor en %s (unos %s mm). ' % (len(conll), len(hs), conll[0][0], int(round(conll[0][1])))) if conll else 'Sin lluvias importantes previstas. '
     rio_cap = texto_rio('Corrientes Capital')
     enviados_d = 0
+    metas_dia = []
+    for e in alertas:
+        m = e.get('meta')
+        if not m or m.get('corto'):
+            continue
+        try:
+            if datetime.fromisoformat(m['desde']).date() <= dia_obj <= datetime.fromisoformat(m['hasta']).date():
+                metas_dia.append(m)
+        except Exception:
+            metas_dia.append(m)
+    # lluvia por horario: Capital siempre, y las otras ciudades con lluvia ese día
+    fr_cap = franja_lluvia('Corrientes Capital', dia_obj)
+    otras = []
+    for c in ex:
+        if c == 'Corrientes Capital':
+            continue
+        f = franja_lluvia(c, dia_obj)
+        if f and not f.startswith('sin'):
+            otras.append('%s (%s)' % (c, f.replace('lluvia ', '').split(',')[0]))
+    cuando = 'hoy' if turno == 'manana' else 'mañana'
     for s in subs:
         tipos = [t.strip() for t in (s.get('tipos') or '').split(',') if t.strip()]
         if not set(tipos) & {'alertas', 'lluvia', 'pron', 'rio', 'aneg'}:
             continue
         deps = [x.strip() for x in (s.get('deptos') or 'todos').split(',') if x.strip()]
         todos = 'todos' in deps
-        al = _alertas_de(alertas, deps, dia_obj)
-        lin_al = ('⚠️ Rige ' + '; '.join(al) + '. ') if al else 'Sin alertas del SMN. '
-        ciudad = None if todos else DEP_CIUDAD.get(deps[0])
-        if turno == 'manana':
-            t = texto_hoy(ciudad, True) if ciudad else None
-            if t:
-                titulo, cuerpo = ('⚠️' if al else '🌤️') + ' Hoy en %s, %s' % (ciudad, fecha), lin_al + t
-            else:
-                titulo, cuerpo = ('⚠️' if al else '🌤️') + ' El tiempo de hoy en Corrientes, %s' % fecha, lin_al + prov + rio_cap.strip()
+        mias = metas_dia if todos else [m for m in metas_dia if set(deps) & set(m.get('deps') or [])]
+        top = max([NIVEL_RANGO.get(m.get('nivel'), 0) for m in mias] or [0])
+        niv = {3: 'roja', 2: 'naranja', 1: 'amarilla'}.get(top)
+        ico = {3: '🔴', 2: '🟠', 1: '⚠️'}.get(top, '🌤️' if turno == 'manana' else '🌙')
+        if todos:
+            lin_al = ('⚠️ ' + vigentes_txt(mias).replace('Siguen vigentes o previstas: ', 'Alertas: ') + ' ') if mias else 'Sin alertas oficiales en la provincia para %s. ' % cuando
+            if not mias and turno == 'manana':
+                prox = [e['meta'] for e in alertas if e.get('meta') and not e['meta'].get('corto')]
+                if prox:
+                    lin_al += vigentes_txt(prox).replace('Siguen vigentes o previstas: ', 'Próximas alertas: ') + ' '
+            llu = '☔ Capital: %s.' % (fr_cap or 'sin datos de lluvia por horario')
+            if otras:
+                llu += ' También %s en %s.' % ('llueve' if turno == 'manana' else 'lloverá', '; '.join(otras[:4]) + ('; y otras' if len(otras) > 4 else ''))
+            base = (texto_hoy('Corrientes Capital', False) if turno == 'manana' else texto_dia('Corrientes Capital', man_iso)) or prov
+            titulo = ico + (' Hoy en Corrientes, %s' if turno == 'manana' else ' Mañana en Corrientes, %s') % fecha + (' (alerta %s)' % niv if niv else '')
+            cuerpo = lin_al + llu + ' Capital: ' + base + ' ' + rio_cap.strip()
         else:
-            t = texto_dia(ciudad, man_iso) if ciudad else None
-            if t:
-                titulo, cuerpo = ('⚠️' if al else '🌙') + ' Mañana en %s, %s' % (ciudad, fecha), lin_al + t + texto_rio(ciudad)
-            else:
-                titulo, cuerpo = ('⚠️' if al else '🌙') + ' Pronóstico para mañana en Corrientes, %s' % fecha, lin_al + prov + rio_cap.strip()
+            ciudad = DEP_CIUDAD.get(deps[0]) or 'Corrientes Capital'
+            al = _alertas_de(alertas, deps, dia_obj)
+            lin_al = ('⚠️ Rige ' + '; '.join(al) + '. ') if al else 'Sin alertas oficiales para %s. ' % cuando
+            if not al and turno == 'manana':
+                al2 = _alertas_de(alertas, deps, man)
+                if al2:
+                    lin_al += 'Mañana: ' + '; '.join(al2) + '. '
+            fr = franja_lluvia(ciudad, dia_obj)
+            llu = ('☔ %s: %s.' % (cuando.capitalize(), fr)) if fr else ''
+            t = texto_hoy(ciudad, True) if turno == 'manana' else ((texto_dia(ciudad, man_iso) or '') + texto_rio(ciudad))
+            titulo = ico + (' Hoy en %s, %s' if turno == 'manana' else ' Mañana en %s, %s') % (ciudad, fecha) + (' (alerta %s)' % niv if niv else '')
+            cuerpo = lin_al + llu + ' ' + (t or prov)
+        datos = {'titulo': titulo, 'cuerpo': (cuerpo.strip() + ' Gráfico de lluvia hora por hora en el tablero.')[:480], 'url': SITIO + '#blkMed', 'tag': 'diario-' + turno, 'renotificar': False, 'envio': (estado.get('_envio') or '') + '|d'}
+        if niv in ('naranja', 'roja'):
+            datos['imagen'] = IMG[niv]
+            datos['renotificar'] = True
         try:
             webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}},
-                    json.dumps({'titulo': titulo, 'cuerpo': cuerpo[:400], 'url': SITIO + '#tc-hoy', 'tag': 'diario-' + turno, 'renotificar': False, 'envio': (estado.get('_envio') or '') + '|d'}, ensure_ascii=False),
+                    json.dumps(datos, ensure_ascii=False),
                     vapid_private_key=vapid, vapid_claims={'sub': 'mailto:tablerocorrientes@gmail.com'}, ttl=10 * 3600, headers={'Urgency': 'high'}, timeout=20)
             enviados_d += 1
         except Exception as e:

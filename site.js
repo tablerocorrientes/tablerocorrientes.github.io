@@ -431,6 +431,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
     function escH(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     /* al llegar desde una notificación: panel de avisos y dirección limpia */
     var qs=new URLSearchParams(location.search);
+    if(/^#(cap|blk|sat)[A-Za-z]+$/.test(location.hash)){var hh0=location.hash;setTimeout(function(){irA(hh0);},1500);}
     if(qs.has('avisos')){try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}setTimeout(function(){abrirAvisos(true);},900);}
     /* franja fija arriba: estado de las alertas en este dispositivo */
     /* al activar: muestra enseguida las alertas del SMN vigentes o previstas para la zona elegida (el ciclo de GitHub manda la misma bienvenida y la reemplaza sin repetir el sonido) */
