@@ -150,7 +150,8 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-09T20:41-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": "2026-12-09T21:00-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-09T21:00-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": "2026-12-09T21:00-03:00"
+  "fin|smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": "2026-12-09T21:00-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-08T20|2026-12-09T23": "2026-12-09T23:59-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -171,7 +172,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "09/12/2026, 23:52 h",
+ "actualizado": "09/12/2026, 23:59 h",
  "conocidas": [
   "1184eabd769fdaa1",
   "1e1a09d658ac3098",
@@ -214,36 +215,12 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "COE",
    "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-08T20|2026-12-09T23": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-08T20:00:00-03:00",
-   "hasta": "2026-12-09T23:55:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "09/12/2026, 21:00 h",
+  "fecha": "09/12/2026, 23:59 h",
   "detalle": [
-   "✅ Terminó: alerta naranja por tormentas: 19 dispositivos",
-   "✅ Terminó: alerta amarilla por tormentas: 26 dispositivos"
+   "✅ Terminó: alerta amarilla por tormentas: 19 dispositivos"
   ]
  },
  "pron": {
@@ -263,7 +240,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-09",
  "diario": "2026-12-09",
- "subs_ok": "2026-12-09T23:52-03:00",
+ "subs_ok": "2026-12-09T23:59-03:00",
  "subs_n": 19,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -425,6 +402,10 @@
   },
   "202612092100|a": {
    "hora": "2026-12-09T21:00-03:00",
+   "dispositivos": 19
+  },
+  "202612092359|a": {
+   "hora": "2026-12-09T23:59-03:00",
    "dispositivos": 19
   }
  },
