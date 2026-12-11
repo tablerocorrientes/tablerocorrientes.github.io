@@ -320,6 +320,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
             if(deps.indexOf('todos')<0&&!(a.deps||[]).some(function(d){return deps.indexOf(d)>=0;})){vistos.push(a.id);return;}
             var llego=L.some(function(x){return x.titulo===a.titulo&&Math.abs(x.t-Date.parse(a.t))<6*36e5;});
             vistos.push(a.id);if(llego)return;
+            if(Date.now()-Date.parse(a.t)>20*6e4){var fx=lsG('tc-fallas')||[];fx.push(Date.now());lsS('tc-fallas',fx.slice(-10));}
             nuevos++;navigator.serviceWorker.ready.then(function(reg){(reg.active||navigator.serviceWorker.controller).postMessage({tipo:'aviso',d:{titulo:a.titulo,cuerpo:a.cuerpo,url:a.url,tag:a.tag,grave:a.grave,imagen:a.imagen,envio:'feed|'+a.id.slice(0,30)}});});
           });
           lsS('tc-feed-vistos',vistos.slice(-200));
@@ -502,7 +503,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
       /* invitación automática: en el tablero instalado a los 5 s; en el navegador desde la segunda visita, a los 20 s; con alerta, cada 6 h */
       if(Notification.permission==='default'&&(!pq||Date.now()-pq>cada)&&(instalada||vis>=2||hayAl))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT=instalada?'pregunta automática al usar el tablero instalado':'pregunta automática en el navegador';abrirP(true);}},instalada?5000:20000);
       /* franja fija arriba, siempre visible hasta activar (se puede ocultar unas horas) */
-      (function(){var oc=+lsG('tc-banda-oc')||0;if(Date.now()-oc<(hayAl?3:12)*36e5||document.getElementById('tc-banda-al'))return;
+      (function(){var oc=+lsG('tc-banda-oc')||0;if(/FBAN|FBAV|Instagram|FB_IAB|Line\//i.test(navigator.userAgent)||Date.now()-oc<(hayAl?3:12)*36e5||document.getElementById('tc-banda-al'))return;
         var den=Notification.permission==='denied',b=document.createElement('div');b.id='tc-banda-al';
         b.style.cssText='position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 14px;background:'+(hayAl?'#ef7d12':'#1f6f8b')+';color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.25)';
         b.innerHTML='<span style="font-size:1.3rem">'+(hayAl?'⚠️':'🔔')+'</span><span style="flex:1;line-height:1.25">'+(den?'Las notificaciones están bloqueadas en este navegador. Tocá para ver cómo habilitarlas y recibir las alertas oficiales.':(hayAl?'Hay alertas vigentes o previstas. Activá las alertas y te avisamos al celular antes de la tormenta.':'Activá las alertas: te avisamos al celular antes de la tormenta, con fuente oficial (SMN y COE).'))+'</span><button type="button" style="flex:none;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:'+(hayAl?'#b4530a':'#1f6f8b')+';font-weight:900;font-size:.92rem">Activar</button><button type="button" aria-label="Ocultar" style="flex:none;border:0;background:none;color:#fff;font-size:1.3rem;line-height:1;padding:0 2px">×</button>';
@@ -1200,3 +1201,27 @@ window.tcEstadoAlerta=function(P,loc){
     var b=document.createElement('button');b.type='button';b.className='tc-wa-graf';b.style.cssText='display:inline-flex;align-items:center;gap:8px;margin:10px 0 2px;padding:10px 16px;border-radius:999px;background:#25d366;color:#fff;font-weight:800;border:0;font-size:.98rem;cursor:pointer';
     b.textContent='💬 Compartir el gráfico por WhatsApp';b.onclick=function(){compartir(b,box);};box.appendChild(b);});},1500);
 })();
+/* Dentro de Facebook o Instagram no hay notificaciones: franja para abrir el tablero en Chrome con un toque (Android) o en Safari (iPhone) */
+(function(){
+  var ua=navigator.userAgent||'',inApp=/FBAN|FBAV|Instagram|FB_IAB|Line\//i.test(ua);if(!inApp)return;
+  var and=/Android/i.test(ua),ig=/Instagram/i.test(ua),app=ig?'Instagram':'Facebook';
+  function poner(){if(document.getElementById('tc-banda-app'))return;var b=document.createElement('div');b.id='tc-banda-app';
+    b.style.cssText='position:sticky;top:0;z-index:950;display:flex;align-items:center;gap:10px;padding:11px 14px;background:#c0392b;color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.3)';
+    var dest=location.href.replace(/^https?:\/\//,'');
+    b.innerHTML='<span style="font-size:1.3rem">🔔</span><span style="flex:1;line-height:1.25">Dentro de '+app+' no llegan las alertas. '+(and?'Abrí el tablero en Chrome para activarlas.':'Tocá ⋯ arriba y elegí "Abrir en el navegador" (Safari) para activarlas.')+'</span>'+(and?'<a href="intent://'+dest+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end" style="flex:none;border-radius:999px;padding:8px 14px;background:#fff;color:#c0392b;font-weight:900;text-decoration:none">Abrir en Chrome</a>':'');
+    document.body.insertBefore(b,document.body.firstChild);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();
+})();
+
+/* Si este celular no recibió avisos por notificación (los mostró el canal de respaldo), se avisa y se ofrece la guía para que no vuelva a pasar */
+(function(){
+  setTimeout(function(){try{var fx=JSON.parse(localStorage.getItem('tc-fallas')||'[]').filter(function(t){return Date.now()-t<3*864e5;}),vis=+localStorage.getItem('tc-fallas-vis')||0;
+    if(!fx.length||Date.now()-vis<864e5||document.getElementById('tc-banda-falla'))return;
+    var b=document.createElement('div');b.id='tc-banda-falla';b.style.cssText='margin:10px 12px;padding:12px 14px;border-radius:14px;background:#fff4e5;border:2px solid #ef7d12;color:#13262d;font-size:.95rem';
+    b.innerHTML='<b>⚠️ '+(fx.length===1?'Un aviso no llegó':fx.length+' avisos no llegaron')+' a este celular por notificación</b> en los últimos días. Suele pasar por el ahorro de batería. <a href="#" id="tc-falla-guia" style="font-weight:800">Ver cómo solucionarlo</a> <button type="button" style="float:right;border:0;background:none;font-size:1.2rem">×</button>';
+    var t=document.querySelector('#temas')||document.body.firstChild;t.parentNode.insertBefore(b,t);
+    b.querySelector('button').onclick=function(){localStorage.setItem('tc-fallas-vis',String(Date.now()));b.remove();};
+    b.querySelector('#tc-falla-guia').onclick=function(e){e.preventDefault();localStorage.setItem('tc-fallas-vis',String(Date.now()));var bt=document.querySelector('.tc-push-btn,[data-a="cfg"]');if(bt)bt.click();setTimeout(function(){var d=[].filter.call(document.querySelectorAll('details summary'),function(x){return /reposo/.test(x.textContent);})[0];if(d){d.parentNode.open=true;d.scrollIntoView({block:'center'});}},700);};
+  }catch(e){}},4000);
+})();
+
