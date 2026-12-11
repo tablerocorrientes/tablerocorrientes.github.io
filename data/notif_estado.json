@@ -188,7 +188,7 @@
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": "2026-12-11T12:11-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-14T08": "2026-12-11T12:11-03:00",
   "riesgo|Capital|2026121114|3111": "2026-12-11T12:11-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-11T09|2026-12-11T14": "2026-12-11T12:17-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-11T09|2026-12-11T14": "2026-12-11T12:50-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -209,7 +209,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 12:44 h",
+ "actualizado": "11/12/2026, 12:50 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -385,13 +385,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "11/12/2026, 12:11 h",
+  "fecha": "11/12/2026, 12:50 h",
   "detalle": [
-   "⚠️ Alerta amarilla por tormentas: 42 dispositivos",
-   "⛈️ Aviso a muy corto plazo por tormentas: 84 dispositivos",
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 14 a 15 h: 15 dispositivos",
-   "🏘️ Pirayui: Agua en la calle, de 14 a 15 h: 2 dispositivos",
-   "🏘️ Luz y Fuerza: Agua en la calle, de 14 a 15 h: 1 dispositivos"
+   "✅ Se levantó: alerta amarilla por tormentas: 21 dispositivos"
   ]
  },
  "pron": {
@@ -411,7 +407,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T12:44-03:00",
+ "subs_ok": "2026-12-11T12:50-03:00",
  "subs_n": 21,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -419,10 +415,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612080007|a": {
-   "hora": "2026-12-08T00:07-03:00",
-   "dispositivos": 19
-  },
   "202612080704|a": {
    "hora": "2026-12-08T07:04-03:00",
    "dispositivos": 7
@@ -658,6 +650,10 @@
   "202612111211|a": {
    "hora": "2026-12-11T12:11-03:00",
    "dispositivos": 39
+  },
+  "202612111250|a": {
+   "hora": "2026-12-11T12:50-03:00",
+   "dispositivos": 21
   }
  },
  "pend": {
@@ -796,30 +792,5 @@
   "Ituzaingó|naranja|2026-12-11T00|2026-12-11T07": 16.5
  },
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-11T09|2026-12-11T14",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "✅ Se levantó: alerta amarilla por tormentas",
-   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 14 h hasta las 14 h; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-11T09",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-11T12:17-03:00"
-  }
- ]
+ "cola_menor": []
 }
