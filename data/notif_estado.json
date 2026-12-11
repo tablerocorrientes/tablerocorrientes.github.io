@@ -188,7 +188,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": "2026-12-11T12:11-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-14T08": "2026-12-11T12:11-03:00",
   "riesgo|Capital|2026121114|3111": "2026-12-11T12:11-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-11T09|2026-12-11T14": "2026-12-11T12:50-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-11T09|2026-12-11T14": "2026-12-11T12:50-03:00",
+  "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14": "2026-12-11T13:14-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -209,7 +210,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 13:12 h",
+ "actualizado": "11/12/2026, 13:14 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -407,7 +408,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T13:12-03:00",
+ "subs_ok": "2026-12-11T13:14-03:00",
  "subs_n": 21,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -684,5 +685,56 @@
  "diario_noche": "2026-12-10",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 14:14 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-11T14",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-11T13:14-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 14:14 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-11T14",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-11T13:14-03:00"
+  }
+ ]
 }
