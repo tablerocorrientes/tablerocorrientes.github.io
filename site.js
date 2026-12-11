@@ -455,7 +455,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         enviarAv(d);
       }).catch(basico);
     }
-    function pintarEstado(activa){
+    function pintarEstado(activa){if(activa){var bz=document.getElementById("tc-banda-al");if(bz)bz.remove();}
       var e=document.getElementById('tc-aler-est');
       if(!e){e=document.createElement('div');e.id='tc-aler-est';var ref=document.getElementById('tc-inst')||document.getElementById('tc-nav');if(!ref)return;ref.parentNode.insertBefore(e,ref.nextSibling);
         e.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button');if(!b)return;if(b.dataset.a==='av')abrirAvisos(false);else abrirP();});}
@@ -498,8 +498,17 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         return;}
       pintarEstado(false);
       /* al usar el tablero instalado sin alertas: invitación a activarlas, como máximo una vez por día */
-      var pq=lsG('tc-push-preg');
-      if(instalada&&Notification.permission==='default'&&(!pq||Date.now()-pq>864e5))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='pregunta automática al usar el tablero instalado';abrirP(true);}},5000);
+      var pq=lsG('tc-push-preg'),hayAl=!!document.querySelector('#inicioTop > .ag'),cada=hayAl?6*36e5:864e5,vis=(+lsG('tc-visitas')||0)+1;lsS('tc-visitas',vis);
+      /* invitación automática: en el tablero instalado a los 5 s; en el navegador desde la segunda visita, a los 20 s; con alerta, cada 6 h */
+      if(Notification.permission==='default'&&(!pq||Date.now()-pq>cada)&&(instalada||vis>=2||hayAl))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT=instalada?'pregunta automática al usar el tablero instalado':'pregunta automática en el navegador';abrirP(true);}},instalada?5000:20000);
+      /* franja fija arriba, siempre visible hasta activar (se puede ocultar unas horas) */
+      (function(){var oc=+lsG('tc-banda-oc')||0;if(Date.now()-oc<(hayAl?3:12)*36e5||document.getElementById('tc-banda-al'))return;
+        var den=Notification.permission==='denied',b=document.createElement('div');b.id='tc-banda-al';
+        b.style.cssText='position:sticky;top:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 14px;background:'+(hayAl?'#ef7d12':'#1f6f8b')+';color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.25)';
+        b.innerHTML='<span style="font-size:1.3rem">'+(hayAl?'⚠️':'🔔')+'</span><span style="flex:1;line-height:1.25">'+(den?'Las notificaciones están bloqueadas en este navegador. Tocá para ver cómo habilitarlas y recibir las alertas oficiales.':(hayAl?'Hay alertas vigentes o previstas. Activá las alertas y te avisamos al celular antes de la tormenta.':'Activá las alertas: te avisamos al celular antes de la tormenta, con fuente oficial (SMN y COE).'))+'</span><button type="button" style="flex:none;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:'+(hayAl?'#b4530a':'#1f6f8b')+';font-weight:900;font-size:.92rem">Activar</button><button type="button" aria-label="Ocultar" style="flex:none;border:0;background:none;color:#fff;font-size:1.3rem;line-height:1;padding:0 2px">×</button>';
+        var bt=b.querySelectorAll('button');bt[0].onclick=function(){ORIGEN_ACT='franja superior';abrirP(false);};b.querySelector('span:nth-child(2)').onclick=bt[0].onclick;
+        bt[1].onclick=function(){lsS('tc-banda-oc',Date.now());b.remove();};
+        document.body.insertBefore(b,document.body.firstChild);})();
     }).catch(function(){});
   }
   var COORDL=null;fetch('/data/coordenadas_lugares.json').then(function(r){return r.ok?r.json():null;}).then(function(j){COORDL=j;}).catch(function(){});
