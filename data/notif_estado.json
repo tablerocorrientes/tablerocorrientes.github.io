@@ -181,7 +181,10 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-11T09|2026-12-11T14": "2026-12-11T10:26-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-13T20": "2026-12-11T10:26-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-11T10:26-03:00",
-  "riesgo|Capital|2026121109|3110": "2026-12-11T10:26-03:00"
+  "riesgo|Capital|2026121109|3110": "2026-12-11T10:26-03:00",
+  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14": "2026-12-11T12:09-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": "2026-12-11T12:09-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20": "2026-12-11T12:09-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -202,7 +205,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 12:01 h",
+ "actualizado": "11/12/2026, 12:09 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -252,6 +255,90 @@
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
+   "faltas": 1,
+   "falta_en": "2026-12-11T12:08:39-03:00"
+  },
+  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": true,
+   "desde": "2026-12-11T14:35:44-03:00",
+   "hasta": "2026-12-11T14:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T09:00:00-03:00",
+   "hasta": "2026-12-14T14:59:59-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T09:00:00-03:00",
+   "hasta": "2026-12-14T20:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T09:00:00-03:00",
+   "hasta": "2026-12-14T08:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
    "faltas": 0
   },
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-13T20": {
@@ -285,6 +372,19 @@
     "San Roque",
     "Santo Tomé",
     "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-14T08": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T15:00:00-03:00",
+   "hasta": "2026-12-14T08:59:59-03:00",
+   "deps": [
+    "Monte Caseros"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -331,7 +431,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T12:01-03:00",
+ "subs_ok": "2026-12-11T12:09-03:00",
  "subs_n": 21,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -611,5 +711,290 @@
   "Ituzaingó|naranja|2026-12-11T00|2026-12-11T07": 16.5
  },
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:14 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-11",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": true,
+    "desde": "2026-12-11T14:14:40-03:00",
+    "hasta": "2026-12-11T14:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Miguel"
+    ],
+    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-11T12:09-03:00"
+  },
+  {
+   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:14 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-11",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": true,
+    "desde": "2026-12-11T14:14:41-03:00",
+    "hasta": "2026-12-11T14:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Miguel"
+    ],
+    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-11T12:09-03:00"
+  },
+  {
+   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:35 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-11",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": true,
+    "desde": "2026-12-11T14:35:43-03:00",
+    "hasta": "2026-12-11T14:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Miguel"
+    ],
+    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-11T12:09-03:00"
+  },
+  {
+   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:35 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-11",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": true,
+    "desde": "2026-12-11T14:35:44-03:00",
+    "hasta": "2026-12-11T14:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Miguel"
+    ],
+    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-11T12:09-03:00"
+  },
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde domingo 13/12, 09:00 h hasta lunes 14/12, 14:59 h. Departamentos: Concepción, Curuzú Cuatiá, Mercedes, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-13",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-13T09:00:00-03:00",
+    "hasta": "2026-12-14T14:59:59-03:00",
+    "deps": [
+     "Concepción",
+     "Curuzú Cuatiá",
+     "Mercedes",
+     "San Roque",
+     "Sauce"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-11T12:09-03:00"
+  },
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde domingo 13/12, 09:00 h hasta lunes 14/12, 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-13",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-13T09:00:00-03:00",
+    "hasta": "2026-12-14T20:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Alvear",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Paso de los Libres",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Martín",
+     "San Miguel",
+     "Santo Tomé"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-11T12:09-03:00"
+  }
+ ]
 }
