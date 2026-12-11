@@ -1,6 +1,6 @@
 {
- "consultado": "10/12/2026, 20:59 h",
- "consultado_iso": "2026-12-10T20:59-03:00",
+ "consultado": "10/12/2026, 21:09 h",
+ "consultado_iso": "2026-12-10T21:09-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -30,7 +30,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0035-NT"
    ],
    "estado": 200,
-   "caracteres": 4094,
+   "caracteres": 4084,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -53,7 +53,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8276,
+   "caracteres": 8315,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -144,6 +144,18 @@
    "archivo": "data/fuentes/coe_a_2026_0116_AT.txt"
   }
  },
+ "pedidas": {
+  "https://coe.corrientes.gob.ar/a/2026-0118-AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0118-AT",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://coe.corrientes.gob.ar/a/2026-0119-AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0119-AT",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -176,23 +188,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://coe.corrientes.gob.ar/a/2026-0111-AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0111-AT",
-   "estado": 200,
-   "caracteres": 1802,
-   "archivo": "data/fuentes/web/coe_corrientes_gob_ar_a_2026_0111_AT.txt"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0112-AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0112-AT",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0113-AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0113-AT",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "pedidas_consultado": "09/12/2026, 12:09 h"
+ "pedidas_consultado": "10/12/2026, 21:09 h"
 }
