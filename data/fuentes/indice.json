@@ -1,6 +1,6 @@
 {
- "consultado": "11/12/2026, 02:26 h",
- "consultado_iso": "2026-12-11T02:26-03:00",
+ "consultado": "11/12/2026, 02:57 h",
+ "consultado_iso": "2026-12-11T02:57-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -52,7 +52,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8254,
+   "caracteres": 8186,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -78,21 +78,18 @@
   },
   "smn_datos_horarios_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261210.txt",
-   "estado": 200,
-   "caracteres": 58,
-   "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261211.txt",
-   "estado": 200,
-   "caracteres": 44,
-   "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_pronostico_5_dias_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261210.txt",
-   "estado": 200,
-   "caracteres": 17711,
-   "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 503: Service Unavailable"
   },
   "coe_2026_0116_AT": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0116-AT",
