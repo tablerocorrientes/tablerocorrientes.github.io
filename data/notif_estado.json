@@ -175,7 +175,8 @@
   "peor-todos|2026121105": "2026-12-11T05:54-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-11T00|2026-12-11T07": "2026-12-11T07:03-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:12-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:12-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:12-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11": "2026-12-11T07:32-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -196,7 +197,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 07:25 h",
+ "actualizado": "11/12/2026, 07:32 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -225,32 +226,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-11T04:00:00-03:00",
-   "hasta": "2026-12-11T11:00:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 1,
-   "falta_en": "2026-12-11T07:10:25-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -298,7 +273,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-10",
  "diario": "2026-12-10",
- "subs_ok": "2026-12-11T07:25-03:00",
+ "subs_ok": "2026-12-11T07:32-03:00",
  "subs_n": 21,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -639,6 +614,32 @@
    "ttl": 7200,
    "imagen": null,
    "_t": "2026-12-11T07:12-03:00"
+  },
+  {
+   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé y otros. Siguen vigentes o previstas: en Capital sigue la alerta amarilla hasta las 12 h; alerta amarilla en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-11T04",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-11T07:32-03:00"
   }
  ]
 }
