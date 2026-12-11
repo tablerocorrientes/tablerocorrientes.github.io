@@ -212,7 +212,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 17:03 h",
+ "actualizado": "11/12/2026, 17:10 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -255,6 +255,23 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T09:00:00-03:00",
+   "hasta": "2026-12-14T14:59:59-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -277,23 +294,6 @@
     "San Martín",
     "San Miguel",
     "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-13T09:00:00-03:00",
-   "hasta": "2026-12-14T14:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "San Roque",
-    "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -401,7 +401,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T17:03-03:00",
+ "subs_ok": "2026-12-11T17:10-03:00",
  "subs_n": 22,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -665,7 +665,9 @@
       "envio": "202612111650|a",
       "dev": "0d535c099192e786"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T17:10-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -677,7 +679,9 @@
       "envio": "202612111650|a",
       "dev": "3918cf82abb1fe91"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T17:10-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -689,7 +693,9 @@
       "envio": "202612111650|a",
       "dev": "be42062553499c7e"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T17:10-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -701,7 +707,9 @@
       "envio": "202612111650|a",
       "dev": "f566ba44fca9e563"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T17:10-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -713,19 +721,9 @@
       "envio": "202612111650|a",
       "dev": "faaba79ae3e53270"
      },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-      "cuerpo": "Posible granizo. Desde hoy 11/12, 19:42 h hasta 20:42 h. Departamento: Empedrado. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-11",
-      "grave": false,
-      "envio": "202612111650|a",
-      "dev": "0d8e6faf53b4a467"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T17:10-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -737,7 +735,9 @@
       "envio": "202612111650|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T17:10-03:00"
     }
    }
   }
