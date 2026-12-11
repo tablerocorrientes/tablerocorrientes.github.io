@@ -194,7 +194,8 @@
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-11T19|2026-12-11T20": "2026-12-11T16:50-03:00",
   "smn|alerta|roja|tormentas|2026-12-11T16|2026-12-11T17": "2026-12-11T17:18-03:00",
   "inicio|smn|alerta|roja|tormentas|2026-12-11T16|2026-12-11T17": "2026-12-11T17:18-03:00",
-  "fin|smn|alerta|roja|tormentas|2026-12-11T16|2026-12-11T17": "2026-12-11T17:43-03:00"
+  "fin|smn|alerta|roja|tormentas|2026-12-11T16|2026-12-11T17": "2026-12-11T17:43-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-11T19|2026-12-11T20": "2026-12-11T17:58-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -215,7 +216,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 17:52 h",
+ "actualizado": "11/12/2026, 17:58 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -245,20 +246,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-11T19|2026-12-11T20": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-11T19:42:00-03:00",
-   "hasta": "2026-12-11T20:42:00-03:00",
-   "deps": [
-    "Empedrado"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-11T17:50:08-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -405,7 +392,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T17:52-03:00",
+ "subs_ok": "2026-12-11T17:58-03:00",
  "subs_n": 22,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -749,5 +736,20 @@
  "diario_noche": "2026-12-10",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-11T19|2026-12-11T20",
+   "tipo": "alertas",
+   "deps": [
+    "Empedrado"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Empedrado. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 9 h del dom 13/12 hasta las 20 h del lun 14/12; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-11T19",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-11T17:58-03:00"
+  }
+ ]
 }
