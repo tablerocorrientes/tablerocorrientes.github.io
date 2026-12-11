@@ -1323,6 +1323,35 @@ def main():
                 enviados[e['clave']] = AHORA.isoformat(timespec='minutes')
         nuevos = [e for e in nuevos if e['tipo'] == 'alertas']
     nuevos = nuevos[:MAX_AVISOS]
+    # cambios menores de alerta (alertas amarillas nuevas, horarios, alertas que terminan en otras zonas) se agrupan
+    # hasta 30 minutos en un solo aviso; lo importante sale siempre al instante: naranja o roja, subas de nivel,
+    # comienzo de naranja o roja, lo peor de la tormenta, lluvia medida, río y anegamientos.
+    def _inmediato(e):
+        if e.get('tipo') != 'alertas' or e.get('grave') or str(e.get('clave', '')).startswith('peor'):
+            return True
+        if ((e.get('meta') or {}).get('nivel')) in ('naranja', 'roja'):
+            return True
+        t = e.get('titulo') or ''
+        return any(x in t for x in ('⬆️', '🚨', 'alerta naranja', 'alerta roja', 'Alerta naranja', 'Alerta roja'))
+    cola = estado.setdefault('cola_menor', [])
+    ahora_iso = AHORA.isoformat(timespec='minutes')
+    inm = [e for e in nuevos if _inmediato(e)]
+    for e in nuevos:
+        if not _inmediato(e):
+            cola.append(dict(e, _t=ahora_iso))
+            enviados[e['clave']] = ahora_iso
+    try:
+        vieja = cola and (AHORA - datetime.fromisoformat(min(x['_t'] for x in cola))).total_seconds() >= 30 * 60
+    except Exception:
+        vieja = True
+    if cola and (inm or vieja):
+        nuevos = inm + [{k: v for k, v in x.items() if k != '_t'} for x in cola]
+        estado['cola_menor'] = []
+        print('Avisos agrupados: %d cambios menores de alerta en un solo envío' % len(cola))
+    else:
+        nuevos = inm
+        if cola:
+            print('En espera para agrupar: %d cambios menores de alerta' % len(cola))
     resumen = []
     if True:
         from pywebpush import webpush, WebPushException

@@ -541,8 +541,34 @@ function informe_(d) {
                       : '<tr><td ' + TD + ' colspan="' + cab.length + '">(sin datos)</td></tr>') + '</table>';
     };
     var conteo = function (o) { return Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).map(function (k) { return [k, o[k]]; }); };
-    var html = '<div style="font-family:Arial,sans-serif;color:#13262d"><h2 style="color:#0c3f52;margin:0 0 4px">Tablero Ciudadano, informe diario de usuarios</h2><p style="margin:0 0 8px;color:#555">' + esc(res.generado) + '</p>' +
-      tabla('Resumen', ['Indicador', 'Cantidad'], [
+    /* indicadores del día y variación respecto del informe anterior */
+    var dia = 864e5, nuevos = 0, act24 = 0;
+    for (var i2 = 1; i2 < iv.length; i2++) { if (!iv[i2][1]) continue; if (iv[i2][0] instanceof Date && ahora - iv[i2][0].getTime() < dia) nuevos++; if (iv[i2][3] instanceof Date && ahora - iv[i2][3].getTime() < dia) act24++; }
+    var altas = 0; for (var j2 = 1; j2 < sv.length; j2++) if (sv[j2][1] && sv[j2][0] instanceof Date && ahora - sv[j2][0].getTime() < dia) altas++;
+    var av = acuses_().getDataRange().getValues(), conf = 0, devs = {}, porEnv = {};
+    for (var k2 = 1; k2 < av.length; k2++) if (av[k2][0] instanceof Date && ahora - av[k2][0].getTime() < dia) { conf++; if (av[k2][3]) devs[av[k2][3]] = 1; porEnv[av[k2][1]] = (porEnv[av[k2][1]] || 0) + 1; }
+    var envios = 0, entregas = 0, detEnv = [];
+    try {
+      var ne = JSON.parse(UrlFetchApp.fetch('https://tablerocorrientes.github.io/data/notif_estado.json?t=' + ahora, {muteHttpExceptions: true}).getContentText());
+      Object.keys(ne.envios || {}).forEach(function (k) { var e = ne.envios[k], t = Date.parse(e.hora); if (t && ahora - t < dia) { envios++; entregas += Number(e.dispositivos) || 0; detEnv.push([Utilities.formatDate(new Date(t), 'GMT-3', 'dd/MM HH:mm'), /\|d$/.test(k) ? 'Aviso diario' : 'Alerta', Number(e.dispositivos) || 0, porEnv[k] || 0]); } });
+    } catch (eNe) {}
+    var aportes = Math.max(0, hoja_().getLastRow() - 1);
+    var hoyV = {total: I.total, nuevos: nuevos, act24: act24, act7: I.activas_7_dias, inst: I.instalados, redes: I.dentro_de_redes, alertas: S.total, altas: altas, envios: envios, entregas: entregas, conf: conf, devs: Object.keys(devs).length, aportes: aportes, aperturas: I.aperturas_totales};
+    var pp = PropertiesService.getScriptProperties(), prev = JSON.parse(pp.getProperty('INF_PREV') || 'null');
+    var bajas = prev ? Math.max(0, prev.alertas + altas - S.total) : 0;
+    var vr = function (k) { if (!prev || prev[k] == null) return '(primer informe)'; var d0 = hoyV[k] - prev[k]; return d0 > 0 ? '▲ +' + d0 : d0 < 0 ? '▼ ' + d0 : '= sin cambio'; };
+    pp.setProperty('INF_PREV', JSON.stringify(hoyV));
+    var html = '<div style="font-family:Arial,sans-serif;color:#13262d"><h2 style="color:#0c3f52;margin:0 0 4px">Tablero Ciudadano, informe diario de usuarios</h2><p style="margin:0 0 8px;color:#555">' + esc(res.generado) + (prev ? '' : ' (desde mañana se muestra la variación de cada indicador)') + '</p>' +
+      tabla('Lo más importante del día', ['Indicador', 'Hoy', 'Variación desde el informe anterior'], [
+        ['Dispositivos con ALERTAS ACTIVADAS', S.total, vr('alertas')], ['Altas de alertas en las últimas 24 h', altas, ''], ['Bajas de alertas en las últimas 24 h', prev ? bajas : '(primer informe)', ''],
+        ['Avisos enviados en las últimas 24 h', envios, vr('envios')], ['Entregas a dispositivos (aviso × dispositivo)', entregas, vr('entregas')],
+        ['Confirmaciones de recepción en 24 h', conf, vr('conf')], ['Dispositivos distintos que confirmaron', Object.keys(devs).length, vr('devs')],
+        ['Dispositivos que abrieron el tablero (total)', I.total, vr('total')], ['Nuevos en las últimas 24 h', nuevos, vr('nuevos')],
+        ['Abrieron el tablero en las últimas 24 h', act24, vr('act24')], ['Abrieron el tablero en los últimos 7 días', I.activas_7_dias, vr('act7')],
+        ['Con el tablero instalado como aplicación', I.instalados, vr('inst')], ['Abrieron desde Facebook o Instagram (sin alertas posibles allí)', I.dentro_de_redes, vr('redes')],
+        ['Aportes y consultas de vecinos (total)', aportes, vr('aportes')]]) +
+      tabla('Avisos de las últimas 24 h y confirmaciones', ['Hora', 'Tipo', 'Dispositivos', 'Confirmaron'], detEnv) +
+      tabla('Detalle', ['Indicador', 'Cantidad'], [
         ['Dispositivos que usan el tablero', I.total], ['Con el tablero instalado', I.instalados], ['Solo desde el navegador', I.solo_navegador],
         ['De ellos, dentro de Facebook o Instagram', I.dentro_de_redes], ['Veces que se abrió el tablero (total)', I.aperturas_totales],
         ['Abrieron el tablero en los últimos 7 días', I.activas_7_dias], ['Con alertas activadas', I.con_alertas], ['Sin alertas', I.sin_alertas],
@@ -560,6 +586,10 @@ function informe_(d) {
   }
   return json_(res);
 }
+
+/* Ejecutar una vez desde el editor después de instalar la versión: autoriza la lectura del estado de los avisos
+   y envía un informe de prueba (fija la base para la variación del informe de mañana). */
+function probarInforme() { informe_({clave: CLAVE_PUSH, correo: true}); }
 
 function ubicSusc_(u) {
   u = u || {}; var la = Number(u.lat), lo = Number(u.lon);
