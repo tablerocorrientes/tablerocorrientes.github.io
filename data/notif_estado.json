@@ -169,7 +169,8 @@
   "pron|Gobernador Virasoro|20261211|1": "2026-12-11T00:13-03:00",
   "pron|Ituzaingó|20261211|1": "2026-12-11T00:13-03:00",
   "peor|Corrientes Capital|2026121102": "2026-12-11T00:36-03:00",
-  "peor-todos|2026121102": "2026-12-11T02:49-03:00"
+  "peor-todos|2026121102": "2026-12-11T02:49-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11": "2026-12-11T03:06-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -190,7 +191,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 02:58 h",
+ "actualizado": "11/12/2026, 03:06 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -291,7 +292,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-10",
  "diario": "2026-12-10",
- "subs_ok": "2026-12-11T02:58-03:00",
+ "subs_ok": "2026-12-11T03:06-03:00",
  "subs_n": 21,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -532,7 +533,9 @@
       "dev": "f566ba44fca9e563",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T03:06-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -545,7 +548,9 @@
       "dev": "faaba79ae3e53270",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T03:06-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -558,7 +563,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-11T03:06-03:00"
     }
    }
   }
@@ -591,5 +598,33 @@
   "Corrientes Capital|naranja|2026-12-11T00|2026-12-11T07": 5.5
  },
  "peor_todos": "2026-12-11T02:49-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 04:00 h hasta las 11:00 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé y otros. Fuente oficial: COE de la Provincia de Corrientes.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-11T04",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-11T03:06-03:00"
+  }
+ ]
 }
