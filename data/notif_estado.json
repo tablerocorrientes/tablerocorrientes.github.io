@@ -182,9 +182,12 @@
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-13T20": "2026-12-11T10:26-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-11T10:26-03:00",
   "riesgo|Capital|2026121109|3110": "2026-12-11T10:26-03:00",
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14": "2026-12-11T12:09-03:00",
-  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": "2026-12-11T12:09-03:00",
-  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20": "2026-12-11T12:09-03:00"
+  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14": "2026-12-11T12:11-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": "2026-12-11T12:11-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20": "2026-12-11T12:11-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": "2026-12-11T12:11-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-14T08": "2026-12-11T12:11-03:00",
+  "riesgo|Capital|2026121114|3111": "2026-12-11T12:11-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -205,7 +208,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 12:09 h",
+ "actualizado": "11/12/2026, 12:11 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -405,13 +408,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "11/12/2026, 10:26 h",
+  "fecha": "11/12/2026, 12:11 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 21 dispositivos",
-   "⚠️ Alerta amarilla por tormentas: 28 dispositivos",
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h: 15 dispositivos",
-   "🏘️ Pirayui: atención a la tormenta, de 09 a 15 h: 2 dispositivos",
-   "🏘️ Luz y Fuerza: Agua en la calle, de 09 a 15 h: 1 dispositivos"
+   "⚠️ Alerta amarilla por tormentas: 42 dispositivos",
+   "⛈️ Aviso a muy corto plazo por tormentas: 84 dispositivos",
+   "🚨 Riesgo de anegamiento en Corrientes Capital, de 14 a 15 h: 15 dispositivos",
+   "🏘️ Pirayui: Agua en la calle, de 14 a 15 h: 2 dispositivos",
+   "🏘️ Luz y Fuerza: Agua en la calle, de 14 a 15 h: 1 dispositivos"
   ]
  },
  "pron": {
@@ -431,7 +434,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T12:09-03:00",
+ "subs_ok": "2026-12-11T12:11-03:00",
  "subs_n": 21,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -439,10 +442,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612071937|a": {
-   "hora": "2026-12-07T19:37-03:00",
-   "dispositivos": 20
-  },
   "202612080007|a": {
    "hora": "2026-12-08T00:07-03:00",
    "dispositivos": 19
@@ -678,9 +677,272 @@
   "202612111026|a": {
    "hora": "2026-12-11T10:26-03:00",
    "dispositivos": 39
+  },
+  "202612111211|a": {
+   "hora": "2026-12-11T12:11-03:00",
+   "dispositivos": 39
   }
  },
- "pend": {},
+ "pend": {
+  "202612111211|a": {
+   "hora": "2026-12-11T12:11-03:00",
+   "vence": "2026-12-11T18:11-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 1
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 8 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Alerta amari Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "2b32012da53600f2": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "2b32012da53600f2"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ 5 alertas del SMN para su zona",
+      "cuerpo": "Alerta amarilla por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible grani Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612111211|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "0123456789abcdef",
   "05b2892bf12f10f1",
@@ -711,290 +973,5 @@
   "Ituzaingó|naranja|2026-12-11T00|2026-12-11T07": 16.5
  },
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": [
-  {
-   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:14 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "grave": false,
-   "imagen": null,
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-2026-12-11",
-   "urgente": true,
-   "ttl": 21600,
-   "meta": {
-    "nivel": "amarilla",
-    "fen": "tormentas",
-    "corto": true,
-    "desde": "2026-12-11T14:14:40-03:00",
-    "hasta": "2026-12-11T14:59:59-03:00",
-    "deps": [
-     "Berón de Astrada",
-     "Capital",
-     "Empedrado",
-     "General Paz",
-     "Itatí",
-     "Ituzaingó",
-     "Mburucuyá",
-     "Saladas",
-     "San Cosme",
-     "San Luis del Palmar",
-     "San Miguel"
-    ],
-    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-    "origen": "SMN"
-   },
-   "_t": "2026-12-11T12:09-03:00"
-  },
-  {
-   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:14 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "grave": false,
-   "imagen": null,
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-2026-12-11",
-   "urgente": true,
-   "ttl": 21600,
-   "meta": {
-    "nivel": "amarilla",
-    "fen": "tormentas",
-    "corto": true,
-    "desde": "2026-12-11T14:14:41-03:00",
-    "hasta": "2026-12-11T14:59:59-03:00",
-    "deps": [
-     "Berón de Astrada",
-     "Capital",
-     "Empedrado",
-     "General Paz",
-     "Itatí",
-     "Ituzaingó",
-     "Mburucuyá",
-     "Saladas",
-     "San Cosme",
-     "San Luis del Palmar",
-     "San Miguel"
-    ],
-    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-    "origen": "SMN"
-   },
-   "_t": "2026-12-11T12:09-03:00"
-  },
-  {
-   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:35 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "grave": false,
-   "imagen": null,
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-2026-12-11",
-   "urgente": true,
-   "ttl": 21600,
-   "meta": {
-    "nivel": "amarilla",
-    "fen": "tormentas",
-    "corto": true,
-    "desde": "2026-12-11T14:35:43-03:00",
-    "hasta": "2026-12-11T14:59:59-03:00",
-    "deps": [
-     "Berón de Astrada",
-     "Capital",
-     "Empedrado",
-     "General Paz",
-     "Itatí",
-     "Ituzaingó",
-     "Mburucuyá",
-     "Saladas",
-     "San Cosme",
-     "San Luis del Palmar",
-     "San Miguel"
-    ],
-    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-    "origen": "SMN"
-   },
-   "_t": "2026-12-11T12:09-03:00"
-  },
-  {
-   "clave": "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-11T14|2026-12-11T14",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde hoy 11/12, 14:35 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "grave": false,
-   "imagen": null,
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-2026-12-11",
-   "urgente": true,
-   "ttl": 21600,
-   "meta": {
-    "nivel": "amarilla",
-    "fen": "tormentas",
-    "corto": true,
-    "desde": "2026-12-11T14:35:44-03:00",
-    "hasta": "2026-12-11T14:59:59-03:00",
-    "deps": [
-     "Berón de Astrada",
-     "Capital",
-     "Empedrado",
-     "General Paz",
-     "Itatí",
-     "Ituzaingó",
-     "Mburucuyá",
-     "Saladas",
-     "San Cosme",
-     "San Luis del Palmar",
-     "San Miguel"
-    ],
-    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-    "origen": "SMN"
-   },
-   "_t": "2026-12-11T12:09-03:00"
-  },
-  {
-   "clave": "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14",
-   "tipo": "alertas",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde domingo 13/12, 09:00 h hasta lunes 14/12, 14:59 h. Departamentos: Concepción, Curuzú Cuatiá, Mercedes, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "grave": false,
-   "imagen": null,
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-2026-12-13",
-   "urgente": true,
-   "ttl": 21600,
-   "meta": {
-    "nivel": "amarilla",
-    "fen": "tormentas",
-    "corto": false,
-    "desde": "2026-12-13T09:00:00-03:00",
-    "hasta": "2026-12-14T14:59:59-03:00",
-    "deps": [
-     "Concepción",
-     "Curuzú Cuatiá",
-     "Mercedes",
-     "San Roque",
-     "Sauce"
-    ],
-    "titulo": "⚠️ Alerta amarilla por tormentas",
-    "origen": "SMN"
-   },
-   "_t": "2026-12-11T12:09-03:00"
-  },
-  {
-   "clave": "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Alvear",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
-    "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "cuerpo": "Ráfagas de hasta 90 km/h, 30 a 70 mm de lluvia, posible granizo. Desde domingo 13/12, 09:00 h hasta lunes 14/12, 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "grave": false,
-   "imagen": null,
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-2026-12-13",
-   "urgente": true,
-   "ttl": 21600,
-   "meta": {
-    "nivel": "amarilla",
-    "fen": "tormentas",
-    "corto": false,
-    "desde": "2026-12-13T09:00:00-03:00",
-    "hasta": "2026-12-14T20:59:59-03:00",
-    "deps": [
-     "Berón de Astrada",
-     "Capital",
-     "Empedrado",
-     "General Alvear",
-     "General Paz",
-     "Itatí",
-     "Ituzaingó",
-     "Mburucuyá",
-     "Paso de los Libres",
-     "Saladas",
-     "San Cosme",
-     "San Luis del Palmar",
-     "San Martín",
-     "San Miguel",
-     "Santo Tomé"
-    ],
-    "titulo": "⚠️ Alerta amarilla por tormentas",
-    "origen": "SMN"
-   },
-   "_t": "2026-12-11T12:09-03:00"
-  }
- ]
+ "cola_menor": []
 }
