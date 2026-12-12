@@ -21,8 +21,8 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <section class="hero"><h1>📣 Publicar el resumen del día</h1><p>Texto e imagen listos para Facebook e Instagram, armados con los datos del tablero de este momento.</p></section>
 
 <section class="card"><h2>1. La imagen</h2><canvas id="cv" width="1080" height="1350"></canvas>
-<div class="row"><button class="btn o" id="botro">🎲 Otra imagen</button><button class="btn" id="bimg">⬇️ Descargar imagen</button><a class="btn o" href="/#satTop">🎬 Video del satélite (en el tablero)</a></div>
-<p class="s">Para el video: en el tablero, abrí la foto grande del satélite y usá el botón de video para Facebook e Instagram.</p></section>
+<div class="row"><button class="btn o" id="botro">🎲 Otra imagen</button><button class="btn" id="bimg">⬇️ Descargar imagen</button><button class="btn o" id="bvid">🎬 Micro video del satélite</button></div>
+<p class="s">El micro video dura unos 8 segundos y muestra las últimas dos horas del satélite, hasta la imagen más reciente.</p></section>
 
 <section class="card"><h2>2. El texto</h2>
 <div class="tabs"><button class="on" data-r="fb">Facebook</button><button data-r="ig">Instagram</button></div>
@@ -49,29 +49,22 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function textoAlerta(a){var niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja');return 'Alerta '+niv+' por '+(a.fenomeno||'tormentas')+' ('+(/toda la provincia/i.test(a.zonas||'')?'toda la provincia':(a.zonas||'').split(',').length<=6?a.zonas:'incluye '+((a.zonas||'').indexOf('Capital')>=0?'la Capital':'parte de la provincia'))+'), hasta el '+String(a.hasta||'').replace(/\/\d{4},/,',');}
   function corta(a){var niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja'),z=a.zonas||'',n=z.split(',').length;
     return 'Alerta '+niv+' por '+(a.fenomeno||'tormentas')+', '+(/toda la provincia/i.test(z)?'toda la provincia':z.indexOf('Capital')>=0?'incluye la Capital':n+' departamento'+(n>1?'s':''));}
-  function texto(){var x=datos(),L=[];
-    L.push('👉 '+SITIO);L.push('');
-    L.push('🌤️ El tiempo hoy en Corrientes, '+x.fecha);
-    var t=[];if(x.act.temp!=null)t.push('Ahora '+x.act.temp+' °C');if(x.hoy.tmax!=null)t.push('máxima '+x.hoy.tmax+' °C, mínima '+x.hoy.tmin+' °C');
-    L.push((x.hoy.resumen||'Pronóstico en el tablero')+'. '+t.join(', ')+'.'+(x.hoy.prob!=null?' Probabilidad de lluvia: '+x.hoy.prob+' %'+(x.hoy.mm>=1?' (unos '+Math.round(x.hoy.mm)+' mm)':'')+'.':''));
-    if(x.al.length)L.push('⚠️ '+x.al.map(textoAlerta).join('. ')+'.');
-    if(x.man)L.push('📅 Mañana: '+(x.man.resumen||'')+(x.man.tmax!=null?', máxima '+x.man.tmax+' °C':'')+'.');
-    if(x.pu)L.push('🌊 Río Paraná en Corrientes: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?', sube ':', baja ')+Math.abs(Math.round(x.pu.variacion*100))+' cm':'')+' (alerta: '+num(x.pu.alerta)+' m).');
-    L.push('🛰️ Así se ven las nubes desde el satélite.');L.push('');
-    L.push('📲 Instalá gratis el Tablero Ciudadano en tu celular y activá las alertas: te avisamos al instante cuando hay alerta del SMN, lluvia fuerte o crecida en tu zona.');
-    L.push('🔔 Las alertas que recibís son de fuente oficial (SMN y COE de Corrientes); el tablero es el medio que las difunde por notificación, como corresponde en el siglo XXI. La información oficial tiene que llegar al ciudadano, no que el ciudadano tenga que salir a buscarla en una página o en las redes.');
+  function texto(){var x=datos(),L=[],ig=RED==='ig',lk=ig?'🔗 Link en mi bio':'👉 '+SITIO;
+    var hora=(((D.S||{}).captura||'').split(', ')[1]||'').replace(' h','');
+    if(!ig){L.push(lk);L.push('');}
+    if(x.al.length){var a=x.al[0],niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase();
+      L.push('⚠️ ALERTA '+niv+' POR '+String(a.fenomeno||'tormentas').toUpperCase()+' EN CORRIENTES');
+      L.push('Hasta el '+String(a.hasta||'').replace(/\/\d{4},/,',')+', fuente SMN.');}
+    else L.push('🌤️ CORRIENTES HOY, '+x.fecha.toUpperCase());
+    var t=[];if(x.hoy.tmax!=null)t.push('máxima '+x.hoy.tmax+' °C');if(x.hoy.tmin!=null)t.push('mínima '+x.hoy.tmin+' °C');if(x.hoy.prob!=null)t.push('lluvia '+x.hoy.prob+' %');
+    if(t.length)L.push('🌡️ '+t.join(', ').replace(/^./,function(c){return c.toUpperCase();})+'.');
+    if(x.pu)L.push('🌊 Paraná: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?', sube ':', baja ')+Math.abs(Math.round(x.pu.variacion*100))+' cm':'')+'.');
+    if(hora)L.push('🛰️ Satélite en vivo, '+hora+' h.');
     L.push('');
-    L.push('🏘️ NUEVO: Registro Vecinal. Contanos qué pasa en tu barrio de dos formas:');
-    L.push('• Sin asistencia: dejás tu aporte (calle anegada, bache, basural, luminaria, obra sin cartel) y queda registrado como evidencia ciudadana.');
-    L.push('• Con asistencia: hacés tu consulta y te asesoramos sin costo sobre cómo y dónde reclamar, con hasta tres consultas por caso.');
-    L.push('Puede ser anónimo y seguís tu caso con el número que te damos. Cuantos más vecinos registren, más fuerza tiene el reclamo.');
-    var U=((D.U||{}).publicaciones||[]).slice(0,3);
-    if(U.length){L.push('');L.push('📰 Bitácora de publicaciones del autor: análisis y seguimiento de la gestión pública en Corrientes. Las últimas:');
-      U.forEach(function(u){L.push('• '+u.titulo);});
-      L.push('Todavía estamos cargando las publicaciones anteriores, pero ya podés consultar la bitácora como fuente de información, buscar por tema y leer cada una en el tablero.');}
-    L.push('');
-    if(RED==='ig')L.push('🔗 Link en mi bio: '+SITIO.replace('https://',''));else L.push('🔗 '+SITIO);
-    L.push('');L.push('#Corrientes #Clima #Tormentas #RíoParaná #TableroCiudadano #RegistroVecinal');
+    L.push('🔔 Recibí las alertas oficiales en tu celular, gratis y al instante. La información oficial tiene que llegarte a vos, no al revés.');
+    L.push('🏘️ ¿Problemas en tu barrio? Registralo en el tablero, puede ser anónimo.');
+    L.push('');L.push(ig?lk+': '+SITIO.replace('https://',''):lk);
+    L.push('');L.push('#Corrientes #Clima #Alertas #TableroCiudadano');
     return L.join('\n');}
   function wrap(g,t,x,y,w,lh){var p=t.split(' '),l='';for(var i=0;i<p.length;i++){var z=l?l+' '+p[i]:p[i];if(g.measureText(z).width>w&&l){g.fillText(l,x,y);y+=lh;l=p[i];}else l=z;}if(l){g.fillText(l,x,y);y+=lh;}return y;}
   var TEMAS=[
@@ -128,6 +121,40 @@ ol.s{padding-left:18px;margin:6px 0 0}
     im.onerror=function(){y+=20;resto();};im.src=((D.S||{}).url||'/assets/sat.jpg')+'?v='+encodeURIComponent((D.S||{}).captura_utc||'');}
   function nombre(){var d=new Date();return 'tablero_corrientes_'+d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'.png';}
   function blob(){return new Promise(function(ok){$('cv').toBlob(ok,'image/png');});}
+
+  /* micro video: últimas imágenes del satélite, formato 4:5, unos 8 segundos */
+  function cargarImg(u){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=u;});}
+  function cargarMuxer(){if(window.Mp4Muxer)return Promise.resolve();return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='/assets/vendor/mp4-muxer.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
+  function microVideo(){var btn=$('bvid'),t0=btn.textContent;btn.disabled=true;btn.textContent='⏳ Armando el video…';
+    j('/data/sat.json').then(function(S){D.S=S;var C=(S.cuadros||[]).slice(-12);if(!C.length)throw 0;
+      var W=1080,H=1350,FPS=10,PASO=4,FIN=20,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),x=datos(),F='Archivo,Arial,sans-serif';
+      var al=x.al[0],tit=al?'⚠️ ALERTA '+(al.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase():'🛰️ CORRIENTES EN VIVO',col=al?(/roj/.test(al.nivel)?'#c62828':/naranj/.test(al.nivel)?'#ef6c00':'#f9a825'):'#0c3f52';
+      function cuadro(im,c,k){g.fillStyle='#061015';g.fillRect(0,0,W,H);g.fillStyle=col;g.fillRect(0,0,W,230);
+        g.fillStyle='#fff';g.font='900 70px '+F;g.fillText(tit,56,110);g.font='700 40px '+F;g.fillText(al?'por '+(al.fenomeno||'tormentas')+', fuente SMN':'Así se mueven las nubes ahora',56,180);
+        var ih=Math.round(W*im.naturalHeight/im.naturalWidth),iy=250;g.drawImage(im,0,iy,W,ih);
+        g.fillStyle='rgba(0,0,0,.7)';g.fillRect(W-320,iy+20,290,100);g.fillStyle='#fff';g.font='900 76px '+F;g.textAlign='right';g.fillText(c.hora+' h',W-50,iy+98);g.textAlign='left';
+        var by=iy+ih+30;g.fillStyle='#223640';g.fillRect(56,by,W-112,14);g.fillStyle='#f0a020';g.fillRect(56,by,(W-112)*(k+1)/C.length,14);
+        g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Rojo y amarillo: tormenta fuerte.',56,by+80);
+        g.fillStyle='#1f6f8b';g.fillRect(0,H-170,W,170);g.fillStyle='#fff';g.font='900 46px '+F;g.fillText('🔔 Alertas oficiales en tu celular',56,H-100);
+        g.fillStyle='#ffd27a';g.font='900 48px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);}
+      var hoy=new Date(),nom='satelite_corrientes_'+hoy.getFullYear()+('0'+(hoy.getMonth()+1)).slice(-2)+('0'+hoy.getDate()).slice(-2)+'_'+C[C.length-1].hora.replace(':','');
+      function listo(b,ext){var f=null;try{f=new File([b],nom+'.'+ext,{type:b.type});}catch(e){}
+        var bajar=function(){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom+'.'+ext;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);};
+        if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(bajar);else bajar();
+        btn.disabled=false;btn.textContent='✅ Video listo';setTimeout(function(){btn.textContent=t0;},5000);}
+      return Promise.all(C.map(function(c){return cargarImg(c.url+'?v='+encodeURIComponent(c.utc||''));})).then(function(IM){
+        if(window.VideoEncoder&&window.VideoFrame)return cargarMuxer().then(function(){var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
+          return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
+            var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
+            var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:4e6,framerate:FPS});
+            var n=0;for(var k=0;k<C.length;k++){cuadro(IM[k],C[k],k);var rep=k===C.length-1?PASO+FIN:PASO;for(var r=0;r<rep;r++){var fr=new VideoFrame(cv,{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(fr,{keyFrame:r===0});fr.close();n++;}}
+            return enc.flush().then(function(){mux.finalize();listo(new Blob([mux.target.buffer],{type:'video/mp4'}),'mp4');});});});
+        var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t);})[0];
+        var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:4e6}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
+        rec.onstop=function(){var t=rec.mimeType||'video/webm';listo(new Blob(P,{type:t}),/mp4/.test(t)?'mp4':'webm');};rec.start();var k=0;
+        (function sig(){if(k>=C.length){setTimeout(function(){rec.stop();},FIN*100);return;}cuadro(IM[k],C[k],k);k++;setTimeout(sig,PASO*100);})();});
+    }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
+  $('bvid').onclick=microVideo;
   $('botro').onclick=function(){nuevoEstilo();imagen();};
   $('bimg').onclick=function(){blob().then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);aviso('Imagen descargada');});};
   function copiar(){var t=$('tx').value;return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){$('tx').select();document.execCommand('copy');});}
@@ -135,7 +162,8 @@ ol.s{padding-left:18px;margin:6px 0 0}
   $('bsha').onclick=function(){copiar().then(function(){return blob();}).then(function(b){var f=new File([b],nombre(),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else aviso('Tu navegador no comparte archivos: descargá la imagen y pegá el texto.');});};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
-  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/publicaciones.json'),j('/data/capturas/capturas.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],U:r[3]};CAPS=(r[4]||{}).capturas||[];CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();
+  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),Promise.resolve({}),j('/data/capturas/capturas.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],U:r[3]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
+  var cargado=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-cargado>5*6e4)location.reload();});
 })();
 </script></body></html>
