@@ -1,6 +1,6 @@
 {
- "consultado": "12/12/2026, 16:13 h",
- "consultado_iso": "2026-12-12T16:13-03:00",
+ "consultado": "12/12/2026, 16:30 h",
+ "consultado_iso": "2026-12-12T16:30-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0190-CP",
     "https://coe.corrientes.gob.ar/a/2026-0189-CP",
     "https://coe.corrientes.gob.ar/a/2026-0187-CP",
     "https://coe.corrientes.gob.ar/a/2026-0186-CP",
@@ -30,7 +31,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0035-NT"
    ],
    "estado": 200,
-   "caracteres": 4205,
+   "caracteres": 4454,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -53,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8148,
+   "caracteres": 8161,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -95,6 +96,12 @@
    "caracteres": 44,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0190_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0190-CP",
+   "estado": 200,
+   "caracteres": 2198,
+   "archivo": "data/fuentes/coe_a_2026_0190_CP.txt"
+  },
   "coe_a_2026_0189_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0189-CP",
    "estado": 200,
@@ -124,12 +131,6 @@
    "estado": 200,
    "caracteres": 1774,
    "archivo": "data/fuentes/coe_a_2026_0122_AT.txt"
-  },
-  "coe_a_2026_0121_AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0121-AT",
-   "estado": 200,
-   "caracteres": 1774,
-   "archivo": "data/fuentes/coe_a_2026_0121_AT.txt"
   }
  },
  "portales": {
@@ -160,7 +161,7 @@
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
    "estado": "error",
-   "detalle": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+   "detalle": "HTTP Error 403: Site Disabled"
   }
  },
  "pedidas": {
