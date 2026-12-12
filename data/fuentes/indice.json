@@ -1,6 +1,6 @@
 {
- "consultado": "12/12/2026, 17:40 h",
- "consultado_iso": "2026-12-12T17:40-03:00",
+ "consultado": "12/12/2026, 18:09 h",
+ "consultado_iso": "2026-12-12T18:09-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0191-CP",
     "https://coe.corrientes.gob.ar/a/2026-0190-CP",
     "https://coe.corrientes.gob.ar/a/2026-0189-CP",
     "https://coe.corrientes.gob.ar/a/2026-0187-CP",
@@ -27,11 +28,10 @@
     "https://coe.corrientes.gob.ar/a/2026-0118-AT",
     "https://coe.corrientes.gob.ar/a/2026-0116-AT",
     "https://coe.corrientes.gob.ar/a/2026-0112-AT",
-    "https://coe.corrientes.gob.ar/a/2026-0111-AT",
-    "https://coe.corrientes.gob.ar/a/2026-0035-NT"
+    "https://coe.corrientes.gob.ar/a/2026-0111-AT"
    ],
    "estado": 200,
-   "caracteres": 4454,
+   "caracteres": 4330,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -54,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8150,
+   "caracteres": 8159,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -96,10 +96,16 @@
    "caracteres": 44,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0191_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0191-CP",
+   "estado": 200,
+   "caracteres": 2281,
+   "archivo": "data/fuentes/coe_a_2026_0191_CP.txt"
+  },
   "coe_a_2026_0190_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0190-CP",
    "estado": 200,
-   "caracteres": 2198,
+   "caracteres": 2194,
    "archivo": "data/fuentes/coe_a_2026_0190_CP.txt"
   },
   "coe_a_2026_0189_CP": {
@@ -125,12 +131,20 @@
    "estado": 200,
    "caracteres": 2267,
    "archivo": "data/fuentes/coe_a_2026_0185_CP.txt"
-  },
-  "coe_a_2026_0122_AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0122-AT",
+  }
+ },
+ "pedidas": {
+  "https://ssl.smn.gob.ar/feeds/CAP/avisocortoplazo/2026_12_12_1856_cap_es.xml": {
+   "url": "https://ssl.smn.gob.ar/feeds/CAP/avisocortoplazo/2026_12_12_1856_cap_es.xml",
    "estado": 200,
-   "caracteres": 1774,
-   "archivo": "data/fuentes/coe_a_2026_0122_AT.txt"
+   "caracteres": 1527,
+   "archivo": "data/fuentes/web/ssl_smn_gob_ar_feeds_CAP_avisocortoplazo_2026_12_12_1856_cap_es_xml.txt"
+  },
+  "https://www.examedia.com.ar/portada/post/88412558": {
+   "url": "https://www.examedia.com.ar/portada/post/88412558",
+   "estado": 200,
+   "caracteres": 8124,
+   "archivo": "data/fuentes/web/examedia_com_ar_portada_post_88412558.txt"
   }
  },
  "portales": {
@@ -164,33 +178,5 @@
    "detalle": "HTTP Error 403: Site Disabled"
   }
  },
- "pedidas": {
-  "https://coe.corrientes.gob.ar/a/2026-0189-CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0189-CP",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0190-CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0190-CP",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0191-CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0191-CP",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0118-CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0118-CP",
-   "estado": 200,
-   "caracteres": 2191,
-   "archivo": "data/fuentes/web/coe_corrientes_gob_ar_a_2026_0118_CP.txt"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0188-AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0188-AT",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "pedidas_consultado": "10/12/2026, 21:11 h"
+ "pedidas_consultado": "12/12/2026, 18:09 h"
 }
