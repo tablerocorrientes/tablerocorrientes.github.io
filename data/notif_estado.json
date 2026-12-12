@@ -201,7 +201,8 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23": "2026-12-11T20:40-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23": "2026-12-12T00:06-03:00",
   "pron|Gobernador Virasoro|20261212|1": "2026-12-12T00:06-03:00",
-  "pron|Ituzaingó|20261212|1": "2026-12-12T00:06-03:00"
+  "pron|Ituzaingó|20261212|1": "2026-12-12T00:06-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-12T06|2026-12-12T22": "2026-12-12T05:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -222,7 +223,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 04:56 h",
+ "actualizado": "12/12/2026, 05:05 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -255,6 +256,23 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T09:00:00-03:00",
+   "hasta": "2026-12-14T14:59:59-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -277,23 +295,6 @@
     "San Martín",
     "San Miguel",
     "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T14": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-13T09:00:00-03:00",
-   "hasta": "2026-12-14T14:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "San Roque",
-    "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -437,7 +438,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-12T04:56-03:00",
+ "subs_ok": "2026-12-12T05:05-03:00",
  "subs_n": 24,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -715,5 +716,44 @@
  "diario_noche": "2026-12-11",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-12T06|2026-12-12T22",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 06:00 h hasta las 22:00 h. Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-12T06",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-12T05:05-03:00"
+  }
+ ]
 }
