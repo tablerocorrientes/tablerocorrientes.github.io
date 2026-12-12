@@ -238,7 +238,9 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T18|2026-12-12T20": "2026-12-12T17:56-03:00",
   "fin|smn|alerta|roja|tormentas|2026-12-12T15|2026-12-12T17": "2026-12-12T17:56-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T18|2026-12-12T20": "2026-12-12T18:12-03:00",
-  "ll|Caá Catí|20261212|3": "2026-12-12T18:12-03:00"
+  "ll|Caá Catí|20261212|3": "2026-12-12T18:12-03:00",
+  "smn|alerta|roja|granizo · lluvias intensas · tormentas|2026-12-12T17|2026-12-12T19": "2026-12-12T18:16-03:00",
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · tormentas|2026-12-12T17|2026-12-12T19": "2026-12-12T18:16-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -259,7 +261,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 18:12 h",
+ "actualizado": "12/12/2026, 18:16 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -450,13 +452,36 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|roja|granizo · lluvias intensas · tormentas|2026-12-12T17|2026-12-12T19": {
+   "nivel": "roja",
+   "fen": "granizo · lluvias intensas · tormentas",
+   "corto": false,
+   "desde": "2026-12-12T17:33:00-03:00",
+   "hasta": "2026-12-12T19:33:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "General Alvear",
+    "Ituzaingó",
+    "Lavalle",
+    "Mercedes",
+    "Saladas",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé"
+   ],
+   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "12/12/2026, 18:12 h",
+  "fecha": "12/12/2026, 18:16 h",
   "detalle": [
-   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: 29 dispositivos",
-   "🌧️ Lluvia intensa en Caá Catí: 11 dispositivos"
+   "🚨 Alerta roja por granizo · lluvias intensas · tormentas: 12 dispositivos",
+   "⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: 12 dispositivos"
   ]
  },
  "pron": {
@@ -476,7 +501,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-12T18:12-03:00",
+ "subs_ok": "2026-12-12T18:16-03:00",
  "subs_n": 29,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -484,10 +509,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612091526|a": {
-   "hora": "2026-12-09T15:26-03:00",
-   "dispositivos": 7
-  },
   "202612091533|a": {
    "hora": "2026-12-09T15:33-03:00",
    "dispositivos": 7
@@ -723,6 +744,10 @@
   "202612121812|a": {
    "hora": "2026-12-12T18:12-03:00",
    "dispositivos": 40
+  },
+  "202612121816|a": {
+   "hora": "2026-12-12T18:16-03:00",
+   "dispositivos": 12
   }
  },
  "pend": {
@@ -912,20 +937,6 @@
      "n": 2,
      "ult": "2026-12-12T18:12-03:00"
     },
-    "117c6fb2f8e2ee30": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza el aviso por tormentas: Rige desde las 18:37 h hasta las 20:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 18:37 h hasta las 20:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612121740|a",
-      "dev": "117c6fb2f8e2ee30"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T18:12-03:00"
-    },
     "1e6179e25b1ea219": {
      "d": {
       "titulo": "⚠️ 3 alertas del SMN para su zona",
@@ -955,20 +966,6 @@
       "grave": false,
       "envio": "202612121756|a",
       "dev": "0d535c099192e786"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-12T18:12-03:00"
-    },
-    "77a425e2f2c44bc3": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612121756|a",
-      "dev": "77a425e2f2c44bc3"
      },
      "max": 3,
      "n": 1,
@@ -1072,20 +1069,6 @@
      "n": 1,
      "ult": "2026-12-12T18:12-03:00"
     },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612121756|a",
-      "dev": "b11183d09b222852"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-12T18:12-03:00"
-    },
     "4fed04d8501ad783": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1156,20 +1139,6 @@
      "n": 1,
      "ult": "2026-12-12T18:12-03:00"
     },
-    "117c6fb2f8e2ee30": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612121756|a",
-      "dev": "117c6fb2f8e2ee30"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-12T18:12-03:00"
-    },
     "1e6179e25b1ea219": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1199,18 +1168,6 @@
       "grave": false,
       "envio": "202612121812|a",
       "dev": "0d535c099192e786"
-     },
-     "max": 3
-    },
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Caá Catí",
-      "cuerpo": "10,60 mm en la hora de las 18 h y 28 mm en las últimas tres horas, según la estación Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï (SNIH).",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Caá Catí",
-      "grave": false,
-      "envio": "202612121812|a",
-      "dev": "3918cf82abb1fe91"
      },
      "max": 3
     },
@@ -1274,18 +1231,6 @@
      },
      "max": 3
     },
-    "4ed1a9617226f2a2": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Caá Catí",
-      "cuerpo": "10,60 mm en la hora de las 18 h y 28 mm en las últimas tres horas, según la estación Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï (SNIH).",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Caá Catí",
-      "grave": false,
-      "envio": "202612121812|a",
-      "dev": "4ed1a9617226f2a2"
-     },
-     "max": 3
-    },
     "1e6179e25b1ea219": {
      "d": {
       "titulo": "🌧️ Lluvia intensa en Caá Catí",
@@ -1297,30 +1242,168 @@
       "dev": "1e6179e25b1ea219"
      },
      "max": 3
+    }
+   }
+  },
+  "202612121816|a": {
+   "hora": "2026-12-12T18:16-03:00",
+   "vence": "2026-12-13T00:16-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "00dfc7434674c3f0": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "00dfc7434674c3f0",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "4ed1a9617226f2a2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
     },
     "46df3a631943fdbf": {
      "d": {
-      "titulo": "🌧️ Lluvia intensa en Caá Catí",
-      "cuerpo": "10,60 mm en la hora de las 18 h y 28 mm en las últimas tres horas, según la estación Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï (SNIH).",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Caá Catí",
-      "grave": false,
-      "envio": "202612121812|a",
-      "dev": "46df3a631943fdbf"
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3
     },
     "3414c409342b283c": {
      "d": {
-      "titulo": "🌧️ Lluvia intensa en Caá Catí",
-      "cuerpo": "10,60 mm en la hora de las 18 h y 28 mm en las últimas tres horas, según la estación Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï (SNIH).",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Caá Catí",
-      "grave": false,
-      "envio": "202612121812|a",
-      "dev": "3414c409342b283c"
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · tormentas: Desde hoy 12/12, 17:33 h hasta 19:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · tormentas: Rige desde las 17:33 h (ya comenzó) hasta las 19:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612121816|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 1
+     "max": 3
     }
    }
   }
@@ -1336,6 +1419,7 @@
   "11dddce8f477af37",
   "1e6179e25b1ea219",
   "2b32012da53600f2",
+  "3414c409342b283c",
   "3918cf82abb1fe91",
   "39b296240dd09872",
   "3a8299fa0c9120d2",
