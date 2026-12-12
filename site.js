@@ -116,8 +116,8 @@
       if(navigator.share){navigator.share({title:'Tablero Ciudadano de Corrientes',url:SITIO}).catch(function(){});}
       m.innerHTML='En el menú que se abre, deslizá hacia abajo, elegí <b>"Agregar a inicio"</b> y luego <b>"Agregar"</b>.';return;}
     if(k==='fb'){
-      if(esIOS)location.href='x-safari-'+SITIO;
-      else if(esAnd)location.href='intent://tablerocorrientes.github.io/#Intent;scheme=https;end';
+      if(esIOS)location.href='x-safari-'+SITIO+'?alertas=1';
+      else if(esAnd)location.href='intent://tablerocorrientes.github.io/?alertas=1#Intent;scheme=https;package=com.android.chrome;end';
       m.innerHTML='Si no se abrió, tocá los <b>tres puntos</b> y elegí <b>"Abrir en el navegador"</b>.';}
   }
   function aviso(forzar){
@@ -393,6 +393,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
             return Promise.all([infoDisp(),ubiP]).then(function(z){var di=z[0];if(z[1])di.ubicacion=z[1];return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:barrio,tipos:tipos,plataforma:plataforma(),disp:di});}).then(function(){
               lsS('tc-push',{deptos:dep,barrio:barrio,tipos:tipos,ubi:!!quiereUbi,zonaUbi:quiereUbi&&POS&&POS.zona||'',t:Date.now()});if(instalada)setTimeout(function(){regInst(true);},1500);lsS('tc-push-preg',Date.now());
               alertasAlActivar(x[0],dep,barrio);
+              try{if(sessionStorage.getItem('tc-desde-fb')&&!instalada){sessionStorage.removeItem('tc-desde-fb');setTimeout(function(){cerrarP();aviso(true);var g=document.getElementById('tc-inst');if(g)g.scrollIntoView({behavior:'smooth',block:'center'});},3500);}}catch(e){}
               msg.textContent='✅ Listo: las alertas quedaron activadas en este dispositivo.';si.textContent='Guardar cambios';baja.hidden=false;si.disabled=false;
               suscripto=true;pintarEstado(true);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Mis avisos';var t=document.createElement('div');t.id='tc-toast';t.setAttribute('role','alert');t.textContent='🔔 Alertas activadas en este dispositivo';var vj=document.getElementById('tc-toast');if(vj)vj.remove();document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove();},500);},4000);setTimeout(cerrarP,1800);
             });
@@ -498,6 +499,9 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         setInterval(function(){suscActual().then(revisarSusc).catch(function(){});},3*36e5);
         return;}
       pintarEstado(false);
+      /* llegó desde el botón "Activar alertas" de Facebook o Instagram: se abre la activación enseguida */
+      if(/[?&]alertas=1/.test(location.search)){try{sessionStorage.setItem('tc-desde-fb','1');history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+        if(Notification.permission!=='denied')setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='botón Activar alertas desde Facebook o Instagram';abrirP(false);}},700);}
       /* al usar el tablero instalado sin alertas: invitación a activarlas, como máximo una vez por día */
       var pq=lsG('tc-push-preg'),hayAl=!!document.querySelector('#inicioTop > .ag'),cada=hayAl?6*36e5:864e5,vis=(+lsG('tc-visitas')||0)+1;lsS('tc-visitas',vis);
       /* invitación automática: en el tablero instalado a los 5 s; en el navegador desde la segunda visita, a los 20 s; con alerta, cada 6 h */
@@ -1207,9 +1211,14 @@ window.tcEstadoAlerta=function(P,loc){
   var and=/Android/i.test(ua),ig=/Instagram/i.test(ua),app=ig?'Instagram':'Facebook';
   function poner(){if(document.getElementById('tc-banda-app'))return;var b=document.createElement('div');b.id='tc-banda-app';
     b.style.cssText='position:sticky;top:0;z-index:950;display:flex;align-items:center;gap:10px;padding:11px 14px;background:#c0392b;color:#fff;font-weight:700;font-size:.95rem;box-shadow:0 2px 10px rgba(0,0,0,.3)';
-    var dest=location.href.replace(/^https?:\/\//,'');
-    b.innerHTML='<span style="font-size:1.3rem">🔔</span><span style="flex:1;line-height:1.25">Dentro de '+app+' no llegan las alertas. '+(and?'Abrí el tablero en Chrome para activarlas.':'Tocá ⋯ arriba y elegí "Abrir en el navegador" (Safari) para activarlas.')+'</span>'+(and?'<a href="intent://'+dest+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end" style="flex:none;border-radius:999px;padding:8px 14px;background:#fff;color:#c0392b;font-weight:900;text-decoration:none">Abrir en Chrome</a>':'');
-    document.body.insertBefore(b,document.body.firstChild);}
+    var dest=location.host+location.pathname+'?alertas=1'+location.hash;
+    b.innerHTML='<span style="font-size:1.3rem">🔔</span><span style="flex:1;line-height:1.25">'+(and?'Activá las alertas oficiales en tu celular: se abre Chrome y es un toque más.':'Dentro de '+app+' no llegan las alertas. Tocá <b>⋯</b> arriba a la derecha y elegí <b>"Abrir en el navegador"</b>.')+'</span>'+(and?'<a href="intent://'+dest+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(location.href)+';end" style="flex:none;border-radius:999px;padding:8px 14px;background:#fff;color:#c0392b;font-weight:900;text-decoration:none">🔔 Activar alertas</a>':'');
+    document.body.insertBefore(b,document.body.firstChild);
+    if(!and){b.style.paddingRight='70px';var f=document.createElement('div');f.id='tc-flecha-ios';f.innerHTML='⬆️<span>Tocá ⋯ y elegí<br><b>Abrir en el navegador</b></span>';
+      f.style.cssText='position:fixed;top:6px;right:10px;z-index:960;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:2rem;pointer-events:none;animation:tcSalto 1s ease-in-out infinite';
+      f.querySelector('span').style.cssText='font-size:.85rem;background:#13262d;color:#fff;padding:6px 10px;border-radius:10px;text-align:right;line-height:1.25;box-shadow:0 2px 8px rgba(0,0,0,.35)';
+      var st=document.createElement('style');st.textContent='@keyframes tcSalto{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}';document.head.appendChild(st);document.body.appendChild(f);
+      setTimeout(function(){f.style.transition='opacity .6s';f.style.opacity='0';setTimeout(function(){f.remove();},700);},20000);}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();
 })();
 
