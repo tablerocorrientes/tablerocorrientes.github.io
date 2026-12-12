@@ -1,6 +1,6 @@
 {
- "consultado": "12/12/2026, 18:13 h",
- "consultado_iso": "2026-12-12T18:13-03:00",
+ "consultado": "12/12/2026, 18:41 h",
+ "consultado_iso": "2026-12-12T18:41-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,8 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0193-CP",
+    "https://coe.corrientes.gob.ar/a/2026-0192-CP",
     "https://coe.corrientes.gob.ar/a/2026-0191-CP",
     "https://coe.corrientes.gob.ar/a/2026-0190-CP",
     "https://coe.corrientes.gob.ar/a/2026-0189-CP",
@@ -31,7 +33,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0111-AT"
    ],
    "estado": 200,
-   "caracteres": 4330,
+   "caracteres": 4611,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -54,7 +56,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8168,
+   "caracteres": 8175,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -96,6 +98,18 @@
    "caracteres": 44,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0193_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0193-CP",
+   "estado": 200,
+   "caracteres": 2169,
+   "archivo": "data/fuentes/coe_a_2026_0193_CP.txt"
+  },
+  "coe_a_2026_0192_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0192-CP",
+   "estado": 200,
+   "caracteres": 2208,
+   "archivo": "data/fuentes/coe_a_2026_0192_CP.txt"
+  },
   "coe_a_2026_0191_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0191-CP",
    "estado": 200,
@@ -119,18 +133,6 @@
    "estado": 200,
    "caracteres": 2260,
    "archivo": "data/fuentes/coe_a_2026_0187_CP.txt"
-  },
-  "coe_a_2026_0186_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0186-CP",
-   "estado": 200,
-   "caracteres": 2259,
-   "archivo": "data/fuentes/coe_a_2026_0186_CP.txt"
-  },
-  "coe_a_2026_0185_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0185-CP",
-   "estado": 200,
-   "caracteres": 2267,
-   "archivo": "data/fuentes/coe_a_2026_0185_CP.txt"
   }
  },
  "portales": {
@@ -163,6 +165,5 @@
    "estado": "error",
    "detalle": "HTTP Error 403: Site Disabled"
   }
- },
- "pedidas_consultado": "12/12/2026, 18:09 h"
+ }
 }
