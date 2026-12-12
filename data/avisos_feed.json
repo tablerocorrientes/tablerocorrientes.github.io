@@ -1,6 +1,61 @@
 {
- "actualizado": "2026-12-12T08:44-03:00",
+ "actualizado": "2026-12-12T08:52-03:00",
  "avisos": [
+  {
+   "id": "fin|smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20",
+   "t": "2026-12-12T08:52-03:00",
+   "titulo": "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Monte Caseros. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 9 h hasta las 20 h; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-13T15",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-12T11:52-03:00"
+  },
+  {
+   "id": "fin|smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08",
+   "t": "2026-12-12T08:52-03:00",
+   "titulo": "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Bella Vista, Esquina, Goya, Lavalle. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 9 h hasta las 20 h; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-13T09",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-12T11:52-03:00"
+  },
+  {
+   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20",
+   "t": "2026-12-12T08:52-03:00",
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-12T09",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-12T10:52-03:00"
+  },
   {
    "id": "smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T20",
    "t": "2026-12-12T07:57-03:00",
@@ -811,66 +866,6 @@
    "grave": false,
    "imagen": null,
    "vence": "2026-12-11T03:01-03:00"
-  },
-  {
-   "id": "peor-todos|2026121023",
-   "t": "2026-12-10T23:03-03:00",
-   "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital",
-   "cuerpo": "Lo más intenso se espera cerca de las 2 h en Corrientes Capital. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "peor-todos",
-   "deps": [],
-   "grave": true,
-   "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
-   "vence": "2026-12-11T02:03-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|naranja|tormentas|2026-12-11T00|2026-12-11T07",
-   "t": "2026-12-10T23:03-03:00",
-   "titulo": "⏰ Comienza la alerta naranja por tormentas",
-   "cuerpo": "Rige desde las 00:00 h hasta las 07:00 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-2026-12-11T00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "grave": false,
-   "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
-   "vence": "2026-12-11T01:03-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-10T21|2026-12-11T00",
-   "t": "2026-12-10T20:03-03:00",
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 21:00 h hasta mañana 11/12, 00:00 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-2026-12-10T21",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-10T22:03-03:00"
   }
  ]
 }

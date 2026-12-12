@@ -211,7 +211,9 @@
   "smn|alerta|amarilla|tormentas|2026-12-12T15|2026-12-12T20": "2026-12-12T07:57-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T20": "2026-12-12T07:57-03:00",
   "riesgo|Capital|2026121209|3110": "2026-12-12T07:57-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": "2026-12-12T08:16-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": "2026-12-12T08:52-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": "2026-12-12T08:52-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-12T08:52-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -232,7 +234,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 08:44 h",
+ "actualizado": "12/12/2026, 08:52 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -265,37 +267,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-13T09:00:00-03:00",
-   "hasta": "2026-12-14T08:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-12T07:56:18-03:00"
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-13T15:00:00-03:00",
-   "hasta": "2026-12-13T20:59:59-03:00",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-12T07:56:18-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -436,13 +407,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "12/12/2026, 07:57 h",
+  "fecha": "12/12/2026, 08:52 h",
   "detalle": [
-   "⚠️ Alerta amarilla por tormentas: 19 dispositivos",
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 21 h: 16 dispositivos",
-   "🏘️ Pirayui: atención a la tormenta, de 09 a 21 h: 2 dispositivos",
-   "🏘️ Luz y Fuerza: Agua en la calle, de 09 a 21 h: 1 dispositivos",
-   "🏘️ Anahi: Agua en la calle, de 09 a 21 h: 1 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 23 dispositivos",
+   "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): 19 dispositivos"
   ]
  },
  "pron": {
@@ -462,7 +430,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-12T08:44-03:00",
+ "subs_ok": "2026-12-12T08:52-03:00",
  "subs_n": 24,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -470,10 +438,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612090603|a": {
-   "hora": "2026-12-09T06:03-03:00",
-   "dispositivos": 20
-  },
   "202612090640|a": {
    "hora": "2026-12-09T06:40-03:00",
    "dispositivos": 20
@@ -709,6 +673,10 @@
   "202612120757|a": {
    "hora": "2026-12-12T07:57-03:00",
    "dispositivos": 30
+  },
+  "202612120852|a": {
+   "hora": "2026-12-12T08:52-03:00",
+   "dispositivos": 24
   }
  },
  "pend": {
@@ -727,8 +695,8 @@
       "dev": "bee6c500fb590a20"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -741,8 +709,8 @@
       "dev": "503baf9c81fc0e3a"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
     },
     "3a8299fa0c9120d2": {
      "d": {
@@ -755,8 +723,8 @@
       "dev": "3a8299fa0c9120d2"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -769,8 +737,8 @@
       "dev": "05b2892bf12f10f1"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -783,8 +751,8 @@
       "dev": "4f8086a8180362a7"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -797,8 +765,8 @@
       "dev": "f566ba44fca9e563"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -811,8 +779,290 @@
       "dev": "d1e71c2db5bd16ac"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T08:36-03:00"
+     "n": 3,
+     "ult": "2026-12-12T08:52-03:00"
+    }
+   }
+  },
+  "202612120852|a": {
+   "hora": "2026-12-12T08:52-03:00",
+   "vence": "2026-12-12T10:52-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 1
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "2b32012da53600f2": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "2b32012da53600f2"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-12T09",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:11 h hasta las 20:59 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612120852|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 1
     }
    }
   }
@@ -846,31 +1096,5 @@
  "diario_noche": "2026-12-11",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": [
-  {
-   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 09:11 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-2026-12-12T09",
-   "urgente": true,
-   "ttl": 7200,
-   "imagen": null,
-   "_t": "2026-12-12T08:16-03:00"
-  }
- ]
+ "cola_menor": []
 }
