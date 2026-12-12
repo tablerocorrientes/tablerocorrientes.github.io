@@ -199,7 +199,9 @@
   "smn|alerta|amarilla|tormentas|2026-12-12T06|2026-12-12T22": "2026-12-11T20:40-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23": "2026-12-11T20:40-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23": "2026-12-11T20:40-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23": "2026-12-11T23:55-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23": "2026-12-12T00:06-03:00",
+  "pron|Gobernador Virasoro|20261212|1": "2026-12-12T00:06-03:00",
+  "pron|Ituzaingó|20261212|1": "2026-12-12T00:06-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -220,7 +222,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "11/12/2026, 23:57 h",
+ "actualizado": "12/12/2026, 00:06 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -412,30 +414,31 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "11/12/2026, 20:40 h",
+  "fecha": "12/12/2026, 00:06 h",
   "detalle": [
-   "⚠️ Alerta amarilla por tormentas: 45 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 22 dispositivos"
+   "✅ Terminó: alerta amarilla por tormentas: 22 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Gobernador Virasoro: 8 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Ituzaingó: 8 dispositivos"
   ]
  },
  "pron": {
-  "Corrientes Capital|20261211": 0,
-  "Goya|20261211": 0,
-  "Esquina|20261211": 0,
-  "Bella Vista|20261211": 0,
-  "Mercedes|20261211": 0,
-  "Curuzú Cuatiá|20261211": 0,
-  "Paso de los Libres|20261211": 0,
-  "Santo Tomé|20261211": 1,
-  "Gobernador Virasoro|20261211": 1,
-  "Ituzaingó|20261211": 1,
-  "Monte Caseros|20261211": 0,
-  "Saladas|20261211": 0
+  "Corrientes Capital|20261212": 0,
+  "Goya|20261212": 0,
+  "Esquina|20261212": 0,
+  "Bella Vista|20261212": 0,
+  "Mercedes|20261212": 0,
+  "Curuzú Cuatiá|20261212": 0,
+  "Paso de los Libres|20261212": 0,
+  "Santo Tomé|20261212": 0,
+  "Gobernador Virasoro|20261212": 1,
+  "Ituzaingó|20261212": 1,
+  "Monte Caseros|20261212": 0,
+  "Saladas|20261212": 0
  },
  "planilla": {},
  "informe_usuarios": "2026-12-11",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-11T23:57-03:00",
+ "subs_ok": "2026-12-12T00:06-03:00",
  "subs_n": 23,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -443,10 +446,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612082126|a": {
-   "hora": "2026-12-08T21:26-03:00",
-   "dispositivos": 7
-  },
   "202612090004|a": {
    "hora": "2026-12-09T00:04-03:00",
    "dispositivos": 35
@@ -682,6 +681,10 @@
   "202612112040|a": {
    "hora": "2026-12-11T20:40-03:00",
    "dispositivos": 23
+  },
+  "202612120006|a": {
+   "hora": "2026-12-12T00:06-03:00",
+   "dispositivos": 38
   }
  },
  "pend": {},
@@ -713,30 +716,5 @@
  "diario_noche": "2026-12-11",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-11T21|2026-12-11T23",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "✅ Terminó: alerta amarilla por tormentas",
-   "cuerpo": "Finalizó a las 23:50 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 9 h del dom 13/12 hasta las 20 h del lun 14/12; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-11T21",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-11T23:55-03:00"
-  }
- ]
+ "cola_menor": []
 }
