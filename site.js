@@ -403,7 +403,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
       };
       baja.onclick=function(){baja.disabled=true;msg.textContent='Desactivando…';
         suscActual().then(function(x){if(!x[1])return;var ep=x[1].toJSON();return x[1].unsubscribe().then(function(){return enviar({accion:'desuscribir',sub:ep}).catch(function(){});});})
-        .then(function(){try{localStorage.removeItem('tc-push');}catch(e){}msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';suscripto=false;pintarEstado(false);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';setTimeout(cerrarP,1800);})
+        .then(function(){try{localStorage.removeItem('tc-push');localStorage.setItem('tc-baja',String(Date.now()));localStorage.removeItem('tc-rev-n');}catch(e){}setTimeout(function(){reactivar(true);},2200);msg.textContent='Las alertas quedaron desactivadas en este dispositivo.';baja.hidden=true;baja.disabled=false;si.textContent='Activar alertas';suscripto=false;pintarEstado(false);var b=document.getElementById('tc-push-btn');if(b)b.textContent='🔔 Alertas';setTimeout(cerrarP,1800);})
         .catch(function(){baja.disabled=false;msg.textContent='No se pudo desactivar. Intentá de nuevo.';});};
     }
     function irA(h){
@@ -457,6 +457,17 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         enviarAv(d);
       }).catch(basico);
     }
+    function reactivar(recien){try{localStorage.setItem('tc-rev-vis',String(Date.now()));localStorage.setItem('tc-rev-n',String((+localStorage.getItem('tc-rev-n')||0)+1));}catch(e){}
+      var m=document.createElement('div');m.id='tc-rev';m.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(5,20,28,.6);display:flex;align-items:center;justify-content:center;padding:18px';
+      m.innerHTML='<div style="background:#fff;color:#13262d;max-width:400px;width:100%;border-radius:18px;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.4);text-align:center;font-family:inherit">'+
+        '<div style="font-size:2.4rem">🔔</div><h3 style="margin:6px 0 8px;font-size:1.25rem">'+(recien?'Desactivaste las alertas':'Te extrañamos en las alertas')+'</h3>'+
+        '<p style="margin:0 0 16px;line-height:1.45">Las alertas oficiales del SMN y del COE te llegan al instante cuando hay tormenta, crecida o anegamientos en tu zona. Podés elegir solo tu zona y solo los avisos que te importan.</p>'+
+        '<button type="button" data-r="si" style="width:100%;padding:13px;border:0;border-radius:12px;background:#e65100;color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:8px">🔔 Volver a activar las alertas</button>'+
+        '<button type="button" data-r="sug" style="width:100%;padding:12px;border:2px solid #0c3f52;border-radius:12px;background:#fff;color:#0c3f52;font-weight:800;font-size:1rem;margin-bottom:8px">💬 ¿Algo no te gustó? Contanos, es anónimo</button>'+
+        '<button type="button" data-r="no" style="background:none;border:0;color:#5b6d74;text-decoration:underline;padding:6px">Ahora no</button></div>';
+      m.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b&&e.target!==m)return;m.remove();if(!b)return;
+        if(b.dataset.r==='si'){ORIGEN_ACT='invitación a reactivar las alertas';abrirP(false);}else if(b.dataset.r==='sug'&&window.tcSugerencias)window.tcSugerencias('Sobre las alertas');});
+      document.body.appendChild(m);}
     function pintarEstado(activa){if(activa){var bz=document.getElementById("tc-banda-al");if(bz)bz.remove();}
       var e=document.getElementById('tc-aler-est');
       if(!e){e=document.createElement('div');e.id='tc-aler-est';var ref=document.getElementById('tc-inst')||document.getElementById('tc-nav');if(!ref)return;ref.parentNode.insertBefore(e,ref.nextSibling);
@@ -499,6 +510,11 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         setInterval(function(){suscActual().then(revisarSusc).catch(function(){});},3*36e5);
         return;}
       pintarEstado(false);
+      /* quien tuvo alertas y las desactivó: invitación a volver a activarlas, o a contarnos qué no le gustó */
+      setTimeout(function(){if(document.getElementById('tc-push')||document.getElementById('tc-rev'))return;
+        var vis=+localStorage.getItem('tc-rev-vis')||0,veces=+localStorage.getItem('tc-rev-n')||0;if(veces>=3||Date.now()-vis<3*864e5)return;
+        var tuvo=localStorage.getItem('tc-baja')?Promise.resolve(true):(window.caches?caches.open('tc-avisos').then(function(c){return c.match('/avisos.json');}).then(function(r){return r?r.json():[];}).then(function(l){return l&&l.length>0;}).catch(function(){return false;}):Promise.resolve(false));
+        tuvo.then(function(t){if(t&&!suscripto&&!document.getElementById('tc-push'))reactivar(false);});},6000);
       /* llegó desde el botón "Activar alertas" de Facebook o Instagram: se abre la activación enseguida */
       if(/[?&]alertas=1/.test(location.search)){try{sessionStorage.setItem('tc-desde-fb','1');history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
         if(Notification.permission!=='denied')setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='botón Activar alertas desde Facebook o Instagram';abrirP(false);}},700);}
@@ -1243,3 +1259,49 @@ window.tcEstadoAlerta=function(P,loc){
   }catch(e){}},4000);
 })();
 
+
+/* Buzón de sugerencias: anónimo, no es un reclamo. Llega al correo del tablero. */
+(function(){
+  var URL='https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec';
+  var TEMAS=['Sobre las alertas','Sobre el tablero','Propuesta: algo que me gustaría ver','Algo no funciona','Otro'];
+  function plat(){var u=navigator.userAgent;return (/Android/.test(u)?'Android':/iPhone|iPad/.test(u)?'iPhone/iPad':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'otro')+((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?', instalada':', navegador')+(/FBAN|FBAV|FB_IAB/.test(u)?', dentro de Facebook':/Instagram/.test(u)?', dentro de Instagram':'');}
+  function estadoAl(){try{return localStorage.getItem('tc-push')?'activadas':localStorage.getItem('tc-baja')?'desactivadas por el usuario':'no activadas';}catch(e){return '';}}
+  function mandar(o){return fetch(URL,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||'error');return j;});}
+  function pend(){var l=[];try{l=JSON.parse(localStorage.getItem('tc-sug-pend')||'[]');}catch(e){}return l;}
+  function guardarPend(l){try{if(l.length)localStorage.setItem('tc-sug-pend',JSON.stringify(l.slice(-10)));else localStorage.removeItem('tc-sug-pend');}catch(e){}}
+  function reintentar(){var l=pend();if(!l.length)return;var o=l[0];mandar(o).then(function(){l.shift();guardarPend(l);if(l.length)setTimeout(reintentar,2000);}).catch(function(){});}
+  window.tcSugerencias=function(tema){if(document.getElementById('tc-sug'))return;
+    var m=document.createElement('div');m.id='tc-sug';m.style.cssText='position:fixed;inset:0;z-index:1001;background:rgba(5,20,28,.6);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto';
+    var est='width:100%;box-sizing:border-box;padding:11px;border:1.5px solid #b9cdd4;border-radius:10px;font:inherit;font-size:1rem;margin:4px 0 12px';
+    m.innerHTML='<form style="background:#fff;color:#13262d;max-width:440px;width:100%;border-radius:18px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.4);font-family:inherit">'+
+      '<div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.8rem">💡</span><h3 style="margin:0;font-size:1.25rem;flex:1">Buzón de sugerencias</h3><button type="button" data-x style="border:0;background:none;font-size:1.5rem;color:#5b6d74">×</button></div>'+
+      '<p style="margin:8px 0 14px;line-height:1.45">Con todo gusto recibimos tu opinión: sobre las alertas, sobre el tablero, algo que te gustaría ver o algo que no funciona. <b>Es anónimo</b>, no pedimos nombre ni datos.</p>'+
+      '<label style="font-weight:700">Tema</label><select name="tema" style="'+est+'">'+TEMAS.map(function(t){return '<option'+(t===tema?' selected':'')+'>'+t+'</option>';}).join('')+'</select>'+
+      '<label style="font-weight:700">Tu sugerencia</label><textarea name="texto" rows="5" maxlength="3000" required placeholder="Escribí lo que quieras contarnos" style="'+est+'"></textarea>'+
+      '<label style="font-weight:700">Contacto <span style="font-weight:400;color:#5b6d74">(opcional, solo si querés una respuesta)</span></label><input name="contacto" maxlength="120" placeholder="Correo o teléfono" style="'+est+'">'+
+      '<input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">'+
+      '<button type="submit" style="width:100%;padding:13px;border:0;border-radius:12px;background:#0c3f52;color:#fff;font-weight:800;font-size:1.05rem">📨 Enviar sugerencia</button><p data-m style="margin:10px 0 0;text-align:center"></p></form>';
+    var f=m.querySelector('form'),msg=m.querySelector('[data-m]');
+    function cerrar(){m.remove();}
+    m.addEventListener('click',function(e){if(e.target===m||e.target.hasAttribute('data-x'))cerrar();});
+    f.onsubmit=function(e){e.preventDefault();var t=f.texto.value.trim();if(t.length<3){msg.textContent='Escribí tu sugerencia, por favor.';return;}
+      var o={accion:'sugerencia',tema:f.tema.value,texto:t,contacto:f.contacto.value.trim(),web:f.web.value,pagina:location.pathname+location.hash,plataforma:plat(),alertas:estadoAl()};
+      var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Enviando…';
+      var ok=function(){f.innerHTML='<div style="text-align:center;padding:16px 4px"><div style="font-size:2.6rem">🙌</div><h3 style="margin:8px 0">¡Muchas gracias!</h3><p style="line-height:1.45;margin:0 0 16px">Recibimos tu sugerencia. Cada aporte nos ayuda a mejorar el tablero para todos.</p><button type="button" data-x style="padding:11px 22px;border:0;border-radius:12px;background:#0c3f52;color:#fff;font-weight:800">Cerrar</button></div>';};
+      mandar(o).then(ok).catch(function(err){if(/demasiados/.test(err.message)){b.disabled=false;b.textContent='📨 Enviar sugerencia';msg.textContent='Hay muchos envíos en este momento, probá en unos minutos.';return;}
+        var l=pend();l.push(o);guardarPend(l);ok();});};
+    document.body.appendChild(m);setTimeout(function(){f.texto.focus();},50);};
+  /* acceso bien visible, como novedad */
+  function poner(){if(document.getElementById('tc-sug-btn'))return;var ref=document.getElementById('tc-redes');if(!ref)return;
+    var b=document.createElement('button');b.type='button';b.id='tc-sug-btn';
+    b.style.cssText='display:flex;align-items:center;gap:10px;width:100%;margin:0 0 14px;padding:13px 14px;border:2px dashed #f0a020;border-radius:14px;background:#fff8e6;color:#13262d;text-align:left;font:inherit;cursor:pointer';
+    b.innerHTML='<span style="font-size:1.7rem">💡</span><span style="flex:1;line-height:1.3"><span style="background:#e65100;color:#fff;font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.04em">NUEVO</span> <b>Buzón de sugerencias</b><br><small style="color:#46606a">Contanos qué mejorar, qué te gustaría ver o qué no funciona. Anónimo, con todo gusto lo recibimos.</small></span><span style="font-size:1.3rem;color:#e65100">›</span>';
+    b.onclick=function(){window.tcSugerencias();};ref.parentNode.insertBefore(b,ref.nextSibling);}
+  function ponerArriba(){if(document.getElementById('tc-sug-top'))return;var ref=document.getElementById('tc-aler-est');if(!ref)return;
+    var b=document.createElement('button');b.type='button';b.id='tc-sug-top';
+    b.style.cssText='display:flex;align-items:center;gap:8px;width:100%;margin:8px 0;padding:9px 12px;border:1.5px dashed #f0a020;border-radius:12px;background:#fff8e6;color:#13262d;font:inherit;font-size:.92rem;cursor:pointer;text-align:left';
+    b.innerHTML='<span style="background:#e65100;color:#fff;font-size:.68rem;font-weight:800;padding:2px 7px;border-radius:6px">NUEVO</span><span style="flex:1">💡 <b>Buzón de sugerencias</b>, anónimo</span><span style="color:#e65100">›</span>';
+    b.onclick=function(){window.tcSugerencias();};ref.parentNode.insertBefore(b,ref.nextSibling);}
+  new MutationObserver(function(){poner();ponerArriba();}).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){poner();setTimeout(reintentar,4000);});else{poner();setTimeout(reintentar,4000);}
+})();

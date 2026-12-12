@@ -41,6 +41,7 @@ function doPost(e) {
     if (d.accion === 'opinion') return opinion_(d);
     if (d.accion === 'acuse') return acuse_(d);
     if (d.accion === 'publicacion') return publicacionTarea_(d);
+    if (d.accion === 'sugerencia') return sugerencia_(d);
     var lugar = txt_(d.lugar, 120), tipo = txt_(d.tipo, 120), desc = txt_(d.descripcion, 800);
     if (!lugar || !tipo || !desc) return json_({ok: false, error: 'faltan datos'});
     var cache = CacheService.getScriptCache(), k = 'n' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH');
@@ -590,6 +591,26 @@ function informe_(d) {
 /* Ejecutar una vez desde el editor después de instalar la versión: autoriza la lectura del estado de los avisos
    y envía un informe de prueba (fija la base para la variación del informe de mañana). */
 function probarInforme() { informe_({clave: CLAVE_PUSH, correo: true}); }
+
+/* Buzón de sugerencias del tablero: anónimo, no es un reclamo. Se guarda en la pestaña Sugerencias y llega por correo. */
+function sugerencia_(d) {
+  var tema = txt_(d.tema, 80) || 'Otro', texto = String(d.texto == null ? '' : d.texto).trim().slice(0, 3000), contacto = txt_(d.contacto, 120);
+  if (texto.length < 3) return json_({ok: false, error: 'falta el texto'});
+  var cache = CacheService.getScriptCache(), k = 'sg' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyyMMddHH'), n0 = Number(cache.get(k) || 0);
+  if (n0 >= MAX_POR_HORA) return json_({ok: false, error: 'demasiados envíos, intente más tarde'});
+  cache.put(k, String(n0 + 1), 3700);
+  var ss = hoja_().getParent(), h = ss.getSheetByName('Sugerencias');
+  if (!h) { h = ss.insertSheet('Sugerencias'); h.appendRow(['Recibida', 'Tema', 'Sugerencia', 'Contacto (opcional)', 'Desde', 'Dispositivo', 'Alertas en ese dispositivo', 'Estado']); h.setFrozenRows(1); }
+  var ahora = new Date();
+  h.appendRow([ahora, tema, texto, contacto, txt_(d.pagina, 80), txt_(d.plataforma, 80), txt_(d.alertas, 40), 'nueva']);
+  try {
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Tablero Ciudadano: nueva sugerencia (' + tema + ')',
+      'Tema: ' + tema + '\n\n' + texto + '\n\n' + (contacto ? 'Contacto que dejó: ' + contacto + '\n' : 'Sin contacto (anónima).\n') +
+      'Desde: ' + txt_(d.pagina, 80) + ', ' + txt_(d.plataforma, 80) + ', alertas: ' + (txt_(d.alertas, 40) || 'sin dato') + '\nRecibida: ' + Utilities.formatDate(ahora, 'GMT-3', 'dd/MM/yyyy HH:mm') + ' h',
+      {name: 'Buzón de sugerencias, Tablero Ciudadano'});
+  } catch (e) {}
+  return json_({ok: true});
+}
 
 function ubicSusc_(u) {
   u = u || {}; var la = Number(u.lat), lo = Number(u.lon);
