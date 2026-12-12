@@ -216,7 +216,8 @@
   "fin|smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-12T08:52-03:00",
   "riesgo|Goya|2026121215": "2026-12-12T09:06-03:00",
   "riesgo|Santo Tomé|2026121215": "2026-12-12T09:06-03:00",
-  "riesgo|Capital|2026121215|3110": "2026-12-12T10:08-03:00"
+  "riesgo|Capital|2026121215|3110": "2026-12-12T10:08-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": "2026-12-12T10:16-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -237,7 +238,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 10:08 h",
+ "actualizado": "12/12/2026, 10:16 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -270,30 +271,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-12T09:11:54-03:00",
-   "hasta": "2026-12-12T20:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-12T10:06:29-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-12T15|2026-12-12T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -447,7 +424,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-12T10:08-03:00",
+ "subs_ok": "2026-12-12T10:16-03:00",
  "subs_n": 24,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -821,18 +798,6 @@
      },
      "max": 3
     },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap",
-      "grave": true,
-      "envio": "202612121008|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
     "0d8e6faf53b4a467": {
      "d": {
       "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
@@ -913,5 +878,30 @@
  "diario_noche": "2026-12-11",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "✅ Se levantó: alerta amarilla por tormentas",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 15 h hasta las 20 h; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-12T09",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-12T10:16-03:00"
+  }
+ ]
 }
