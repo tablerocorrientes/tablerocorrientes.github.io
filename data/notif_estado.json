@@ -213,7 +213,9 @@
   "riesgo|Capital|2026121209|3110": "2026-12-12T07:57-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": "2026-12-12T08:52-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-13T09|2026-12-14T08": "2026-12-12T08:52-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-12T08:52-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-12T08:52-03:00",
+  "riesgo|Goya|2026121215": "2026-12-12T09:06-03:00",
+  "riesgo|Santo Tomé|2026121215": "2026-12-12T09:06-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -234,7 +236,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 08:59 h",
+ "actualizado": "12/12/2026, 09:06 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "1184eabd769fdaa1",
@@ -407,10 +409,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "12/12/2026, 08:52 h",
+  "fecha": "12/12/2026, 09:06 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 23 dispositivos",
-   "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): 19 dispositivos"
+   "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h: 9 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 15 a 21 h: 9 dispositivos"
   ]
  },
  "pron": {
@@ -430,7 +432,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-11",
- "subs_ok": "2026-12-12T08:59-03:00",
+ "subs_ok": "2026-12-12T09:06-03:00",
  "subs_n": 24,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -438,10 +440,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612090640|a": {
-   "hora": "2026-12-09T06:40-03:00",
-   "dispositivos": 20
-  },
   "202612090731|a": {
    "hora": "2026-12-09T07:31-03:00",
    "dispositivos": 19
@@ -677,6 +675,10 @@
   "202612120852|a": {
    "hora": "2026-12-12T08:52-03:00",
    "dispositivos": 24
+  },
+  "202612120906|a": {
+   "hora": "2026-12-12T09:06-03:00",
+   "dispositivos": 18
   }
  },
  "pend": {
@@ -860,6 +862,120 @@
       "tag": "smn-grupo",
       "grave": false,
       "envio": "202612120852|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 1
+    }
+   }
+  },
+  "202612120906|a": {
+   "hora": "2026-12-12T09:06-03:00",
+   "vence": "2026-12-12T17:06-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612120906|a",
       "dev": "ccf627fb134d9884"
      },
      "max": 1
