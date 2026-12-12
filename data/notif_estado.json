@@ -234,7 +234,9 @@
   "inicio|smn|alerta|roja|tormentas|2026-12-12T15|2026-12-12T17": "2026-12-12T16:33-03:00",
   "ll|Caá Catí|20261212|2": "2026-12-12T17:16-03:00",
   "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T18|2026-12-12T20": "2026-12-12T17:40-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T20|2026-12-12T22": "2026-12-12T17:40-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T20|2026-12-12T22": "2026-12-12T17:40-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T18|2026-12-12T20": "2026-12-12T17:56-03:00",
+  "fin|smn|alerta|roja|tormentas|2026-12-12T15|2026-12-12T17": "2026-12-12T17:56-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -255,7 +257,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 17:49 h",
+ "actualizado": "12/12/2026, 17:56 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -470,38 +472,13 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|roja|tormentas|2026-12-12T15|2026-12-12T17": {
-   "nivel": "roja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-12T15:56:00-03:00",
-   "hasta": "2026-12-12T17:56:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "🚨 Alerta roja por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "12/12/2026, 17:40 h",
+  "fecha": "12/12/2026, 17:56 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 11 dispositivos",
-   "⏰ Comienza el aviso por tormentas: 56 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por tormentas: 28 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 28 dispositivos"
   ]
  },
  "pron": {
@@ -521,7 +498,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-12T17:49-03:00",
+ "subs_ok": "2026-12-12T17:56-03:00",
  "subs_n": 28,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -529,10 +506,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612091433|a": {
-   "hora": "2026-12-09T14:33-03:00",
-   "dispositivos": 7
-  },
   "202612091504|a": {
    "hora": "2026-12-09T15:04-03:00",
    "dispositivos": 7
@@ -768,6 +741,10 @@
   "202612121740|a": {
    "hora": "2026-12-12T17:40-03:00",
    "dispositivos": 28
+  },
+  "202612121756|a": {
+   "hora": "2026-12-12T17:56-03:00",
+   "dispositivos": 28
   }
  },
  "pend": {
@@ -798,20 +775,6 @@
       "grave": false,
       "envio": "202612121716|a",
       "dev": "3918cf82abb1fe91"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T17:49-03:00"
-    },
-    "be42062553499c7e": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Caá Catí",
-      "cuerpo": "17,40 mm en la hora de las 17 h y 17,40 mm en las últimas tres horas, según la estación Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï (SNIH).",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Caá Catí",
-      "grave": false,
-      "envio": "202612121716|a",
-      "dev": "be42062553499c7e"
      },
      "max": 3,
      "n": 2,
@@ -875,7 +838,9 @@
       "envio": "202612121740|a",
       "dev": "0d535c099192e786"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "77a425e2f2c44bc3": {
      "d": {
@@ -887,7 +852,9 @@
       "envio": "202612121740|a",
       "dev": "77a425e2f2c44bc3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -899,7 +866,9 @@
       "envio": "202612121740|a",
       "dev": "bee6c500fb590a20"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -911,7 +880,9 @@
       "envio": "202612121740|a",
       "dev": "f71956aadaa5f73b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -923,7 +894,9 @@
       "envio": "202612121740|a",
       "dev": "3918cf82abb1fe91"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "3a8299fa0c9120d2": {
      "d": {
@@ -935,7 +908,9 @@
       "envio": "202612121740|a",
       "dev": "3a8299fa0c9120d2"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -947,7 +922,9 @@
       "envio": "202612121740|a",
       "dev": "05b2892bf12f10f1"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -959,7 +936,9 @@
       "envio": "202612121740|a",
       "dev": "be42062553499c7e"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -971,7 +950,9 @@
       "envio": "202612121740|a",
       "dev": "4f8086a8180362a7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -983,7 +964,9 @@
       "envio": "202612121740|a",
       "dev": "f566ba44fca9e563"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -995,7 +978,9 @@
       "envio": "202612121740|a",
       "dev": "4fed04d8501ad783"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "0d8e6faf53b4a467": {
      "d": {
@@ -1007,7 +992,9 @@
       "envio": "202612121740|a",
       "dev": "0d8e6faf53b4a467"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1019,7 +1006,9 @@
       "envio": "202612121740|a",
       "dev": "fe3e16abd0c12495"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1031,7 +1020,9 @@
       "envio": "202612121740|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1043,7 +1034,9 @@
       "envio": "202612121740|a",
       "dev": "d1e71c2db5bd16ac"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1055,7 +1048,9 @@
       "envio": "202612121740|a",
       "dev": "51d8e10d4ee3cb93"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -1067,7 +1062,9 @@
       "envio": "202612121740|a",
       "dev": "ccf627fb134d9884"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1079,7 +1076,9 @@
       "envio": "202612121740|a",
       "dev": "117c6fb2f8e2ee30"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1090,6 +1089,350 @@
       "grave": false,
       "envio": "202612121740|a",
       "dev": "1e6179e25b1ea219"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-12T17:56-03:00"
+    }
+   }
+  },
+  "202612121756|a": {
+   "hora": "2026-12-12T17:56-03:00",
+   "vence": "2026-12-12T23:56-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "00dfc7434674c3f0": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "00dfc7434674c3f0"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "117c6fb2f8e2ee30"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "1e6179e25b1ea219"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "a4e2e2d725e60784"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por tormentas: Finalizó a las 17:56 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:56 h hasta las 20:56 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612121756|a",
+      "dev": "46df3a631943fdbf"
      },
      "max": 3
     }
