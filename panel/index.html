@@ -9,11 +9,13 @@ a.b{display:block;margin:14px 0;padding:15px;border-radius:14px;font-weight:800;
 <p>El panel se abre solo con la cuenta <b>tablerocorrientes@gmail.com</b>.</p>
 <a class="b p" id="b2" href="#">Entrar al panel (elegir la cuenta del tablero)</a>
 <a class="b s" id="b1" href="#">Ya agregué la cuenta: entrar directo</a>
-<small>La primera vez, usá el botón naranja: Google te muestra tus cuentas para elegir <b>tablerocorrientes@gmail.com</b> o agregarla con su contraseña. Una vez agregada, podés usar el botón blanco.<br>Si Google muestra "No se pudo abrir el archivo", es porque esa cuenta todavía no está agregada en este navegador: volvé y usá el botón naranja.<br>Desde ahora, en este dispositivo el tablero muestra el botón de acceso directo al panel.</small></div>
+<a class="b s" id="b3" href="#">📋 Copiar el enlace del panel (para abrirlo en incógnito)</a>
+<small><b>La forma más segura en el celular:</b> copiá el enlace con el tercer botón, abrí en Chrome una <b>pestaña de incógnito</b> (⋮, "Nueva pestaña de incógnito"), pegalo e ingresá con tablerocorrientes@gmail.com.<br><br>La primera vez, usá el botón naranja: Google te muestra tus cuentas para elegir <b>tablerocorrientes@gmail.com</b> o agregarla con su contraseña. Una vez agregada, podés usar el botón blanco.<br>Si Google muestra "No se pudo abrir el archivo", es porque esa cuenta todavía no está agregada en este navegador: volvé y usá el botón naranja.<br>Desde ahora, en este dispositivo el tablero muestra el botón de acceso directo al panel.</small></div>
 <script>
 try{localStorage.setItem("tc-admin","1");}catch(e){}
 var CTA="tablerocorrientes@gmail.com",URL="https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec?panel=1";
 var directo=URL+"&authuser="+encodeURIComponent(CTA);
 document.getElementById("b1").href=directo;
+document.getElementById("b3").onclick=function(e){e.preventDefault();var t=this;(navigator.clipboard?navigator.clipboard.writeText(URL):Promise.reject()).then(function(){t.textContent="✅ Enlace copiado: abrí una pestaña de incógnito y pegalo";}).catch(function(){prompt("Copiá este enlace",URL);});};
 document.getElementById("b2").href="https://accounts.google.com/AccountChooser?Email="+encodeURIComponent(CTA)+"&continue="+encodeURIComponent(directo);
 </script></body></html>
