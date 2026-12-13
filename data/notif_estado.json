@@ -432,7 +432,17 @@
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T21": "2026-12-13T20:24-03:00",
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": "2026-12-13T20:24-03:00",
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": "2026-12-13T20:24-03:00",
-  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T18|2026-12-13T20": "2026-12-13T20:24-03:00"
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T18|2026-12-13T20": "2026-12-13T20:24-03:00",
+  "smn|alerta|naranja|tormentas|2026-12-13T22|2026-12-14T08": "2026-12-13T20:35-03:00",
+  "smn|alerta|naranja|tormentas|2026-12-13T22|2026-12-14T14": "2026-12-13T20:35-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-13T22|2026-12-14T02": "2026-12-13T20:35-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T22|2026-12-14T00": "2026-12-13T20:35-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T23|2026-12-14T02": "2026-12-13T20:35-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T20|2026-12-13T22": "2026-12-13T20:35-03:00",
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": "2026-12-13T20:35-03:00",
+  "riesgo|Goya|2026121322": "2026-12-13T20:35-03:00",
+  "riesgo|Capital|2026121322|3221": "2026-12-13T20:35-03:00",
+  "riesgo|Santo Tomé|2026121322": "2026-12-13T20:35-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -453,7 +463,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 20:24 h",
+ "actualizado": "13/12/2026, 20:35 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -499,6 +509,7 @@
   "d68d52599f394dba",
   "d7e0c5caccccf7f1",
   "d7e8b4b59f413aa2",
+  "e0e042febe3f14d0",
   "e1381cf6ae09d6b7",
   "ec7366c62518ce74",
   "ee853898e6ec68ec",
@@ -509,27 +520,11 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T20|2026-12-13T22": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-13T20:24:00-03:00",
-   "hasta": "2026-12-13T22:24:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Empedrado",
-    "Saladas"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-13T19:34:39-03:00"
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-13T21|2026-12-14T02": {
+  "smn|alerta|amarilla|tormentas|2026-12-13T22|2026-12-14T02": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-13T21:00:00-03:00",
+   "desde": "2026-12-13T22:11:56-03:00",
    "hasta": "2026-12-14T02:59:59-03:00",
    "deps": [
     "Ituzaingó",
@@ -539,11 +534,11 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|naranja|tormentas|2026-12-13T21|2026-12-14T08": {
+  "smn|alerta|naranja|tormentas|2026-12-13T22|2026-12-14T08": {
    "nivel": "naranja",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-13T21:00:00-03:00",
+   "desde": "2026-12-13T22:11:56-03:00",
    "hasta": "2026-12-14T08:59:59-03:00",
    "deps": [
     "Bella Vista",
@@ -561,11 +556,11 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|naranja|tormentas|2026-12-13T21|2026-12-14T14": {
+  "smn|alerta|naranja|tormentas|2026-12-13T22|2026-12-14T14": {
    "nivel": "naranja",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-13T21:00:00-03:00",
+   "desde": "2026-12-13T22:11:56-03:00",
    "hasta": "2026-12-14T14:59:59-03:00",
    "deps": [
     "Berón de Astrada",
@@ -586,52 +581,55 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T21|2026-12-13T23": {
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T22|2026-12-14T00": {
    "nivel": "naranja",
    "fen": "tormentas fuertes",
    "corto": true,
-   "desde": "2026-12-13T21:10:00-03:00",
-   "hasta": "2026-12-13T23:10:00-03:00",
+   "desde": "2026-12-13T22:33:00-03:00",
+   "hasta": "2026-12-14T00:33:00-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Concepción",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T23|2026-12-14T02": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-13T23:08:00-03:00",
+   "hasta": "2026-12-14T02:08:00-03:00",
    "deps": [
     "Bella Vista",
-    "Capital",
     "Concepción",
     "Curuzú Cuatiá",
     "Empedrado",
     "General Alvear",
+    "General Paz",
     "Goya",
     "Ituzaingó",
     "Lavalle",
     "Mburucuyá",
     "Mercedes",
+    "Monte Caseros",
     "Paso de los Libres",
     "Saladas",
     "San Luis del Palmar",
     "San Martín",
     "San Miguel",
     "San Roque"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T22|2026-12-13T23": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-13T22:27:00-03:00",
-   "hasta": "2026-12-13T23:27:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Roque",
-    "Sauce"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
@@ -723,28 +721,6 @@
    "origen": "COE",
    "faltas": 0
   },
-  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": {
-   "nivel": "roja",
-   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
-   "corto": false,
-   "desde": "2026-12-13T19:27:00-03:00",
-   "hasta": "2026-12-13T20:27:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-13T06|2026-12-13T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -796,12 +772,21 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 20:24 h",
+  "fecha": "13/12/2026, 20:35 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: 37 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 37 dispositivos",
-   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 23 dispositivos",
-   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 23 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h: 24 dispositivos",
+   "🏘️ Pirayui: Agua en la calle, de 22 a 15 h: 2 dispositivos",
+   "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): 11 dispositivos",
+   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): 9 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 22 a 09 h: 10 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 22 a 15 h: 9 dispositivos",
+   "🚨 Luz y Fuerza: Calle anegada, de 22 a 15 h: 1 dispositivos",
+   "🚨 Anahi: Calle anegada, de 22 a 15 h: 1 dispositivos",
+   "🚨 Sol de Mayo: Calle anegada, de 22 a 15 h: 1 dispositivos",
+   "🏘️ 9 de Julio: Agua en la calle, de 22 a 15 h: 1 dispositivos",
+   "🚨 Santa Teresita: Calle anegada, de 22 a 15 h: 1 dispositivos",
+   "suscripciones vencidas borradas: 1"
   ]
  },
  "pron": {
@@ -821,18 +806,14 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-13T20:24-03:00",
- "subs_n": 38,
+ "subs_ok": "2026-12-13T20:35-03:00",
+ "subs_n": 39,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
   "4f8086a8180362a7": 1796654645106,
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612121923|a": {
-   "hora": "2026-12-12T19:23-03:00",
-   "dispositivos": 76
-  },
   "202612121930|a": {
    "hora": "2026-12-12T19:30-03:00",
    "dispositivos": 28
@@ -1068,6 +1049,10 @@
   "202612132024|a": {
    "hora": "2026-12-13T20:24-03:00",
    "dispositivos": 38
+  },
+  "202612132035|a": {
+   "hora": "2026-12-13T20:35-03:00",
+   "dispositivos": 61
   }
  },
  "pend": {
@@ -2095,6 +2080,396 @@
       "tag": "smn-grupo",
       "grave": false,
       "envio": "202612132024|a",
+      "dev": "913121e2c3f59b50"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612132035|a": {
+   "hora": "2026-12-13T20:35-03:00",
+   "vence": "2026-12-14T02:35-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🏘️ Pirayui: Agua en la calle, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona sur): agua en la calle. Nombrado como prioritario en la Ordenanza 7707 de Emergencia Hídrica y Climática. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 Luz y Fuerza: Calle anegada, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona ribereña): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🚨 Anahi: Calle anegada, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona norte): calle anegada. El Zanjón del barrio Anahí figura entre los cuerpos de agua vinculados a anegamientos. Acá funciona el centro de evacuación de la zona norte. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🏘️ Pirayui: Agua en la calle, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona sur): agua en la calle. Nombrado como prioritario en la Ordenanza 7707 de Emergencia Hídrica y Climática. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 Sol de Mayo: Calle anegada, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona norte): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "🏘️ 9 de Julio: Agua en la calle, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona sur): agua en la calle. Nombrado como prioritario en la Ordenanza 7707. Integra el sector de la antigua Laguna Seca. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "117c6fb2f8e2ee30"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "1e6179e25b1ea219"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "a4e2e2d725e60784"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 20:27 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132035|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "3c0048533f4fc20f": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "3c0048533f4fc20f"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 Santa Teresita: Calle anegada, de 22 a 15 h",
+      "cuerpo": "Según el simulador, si caen los 150 mm de la alerta, en tu barrio (zona norte): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "f31523ceaadc8b79": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 22 a 09 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612132035|a",
+      "dev": "f31523ceaadc8b79"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 22 a 15 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 150 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: calle anegada; zona sur: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612132035|a",
       "dev": "913121e2c3f59b50"
      },
      "max": 3
