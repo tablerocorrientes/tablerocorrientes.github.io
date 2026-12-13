@@ -315,7 +315,8 @@
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T05|2026-12-13T07": "2026-12-13T07:12-03:00",
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T05|2026-12-13T07": "2026-12-13T07:12-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T08|2026-12-13T10": "2026-12-13T07:57-03:00",
-  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T05|2026-12-13T07": "2026-12-13T07:57-03:00"
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T05|2026-12-13T07": "2026-12-13T07:57-03:00",
+  "peor-todos|2026121308": "2026-12-13T08:03-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -336,7 +337,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 07:57 h",
+ "actualizado": "13/12/2026, 08:03 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -539,10 +540,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 07:57 h",
+  "fecha": "13/12/2026, 08:03 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): 11 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 11 dispositivos"
+   "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades: 10 dispositivos"
   ]
  },
  "pron": {
@@ -562,7 +562,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-13T07:57-03:00",
+ "subs_ok": "2026-12-13T08:03-03:00",
  "subs_n": 30,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -570,10 +570,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612110249|a": {
-   "hora": "2026-12-11T02:49-03:00",
-   "dispositivos": 7
-  },
   "202612110336|a": {
    "hora": "2026-12-11T03:36-03:00",
    "dispositivos": 7
@@ -809,6 +805,10 @@
   "202612130757|a": {
    "hora": "2026-12-13T07:57-03:00",
    "dispositivos": 11
+  },
+  "202612130803|a": {
+   "hora": "2026-12-13T08:03-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -828,8 +828,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T07:48-03:00"
+     "n": 3,
+     "ult": "2026-12-13T08:03-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -843,8 +843,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T07:48-03:00"
+     "n": 3,
+     "ult": "2026-12-13T08:03-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -858,8 +858,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T07:48-03:00"
+     "n": 3,
+     "ult": "2026-12-13T08:03-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -873,8 +873,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T07:48-03:00"
+     "n": 3,
+     "ult": "2026-12-13T08:03-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -888,8 +888,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T07:48-03:00"
+     "n": 3,
+     "ult": "2026-12-13T08:03-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -903,8 +903,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T07:48-03:00"
+     "n": 3,
+     "ult": "2026-12-13T08:03-03:00"
     }
    }
   },
@@ -912,18 +912,6 @@
    "hora": "2026-12-13T07:57-03:00",
    "vence": "2026-12-13T13:57-03:00",
    "items": {
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 07:57 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:47 h hasta las 10:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130757|a",
-      "dev": "3918cf82abb1fe91"
-     },
-     "max": 3
-    },
     "be42062553499c7e": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -960,54 +948,6 @@
      },
      "max": 3
     },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 07:57 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:47 h hasta las 10:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130757|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 07:57 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:47 h hasta las 10:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130757|a",
-      "dev": "0d8e6faf53b4a467"
-     },
-     "max": 3
-    },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 07:57 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:47 h hasta las 10:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130757|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3
-    },
-    "4ed1a9617226f2a2": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 07:57 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:47 h hasta las 10:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130757|a",
-      "dev": "4ed1a9617226f2a2"
-     },
-     "max": 3
-    },
     "1e6179e25b1ea219": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1031,16 +971,140 @@
       "dev": "46df3a631943fdbf"
      },
      "max": 3
+    }
+   }
+  },
+  "202612130803|a": {
+   "hora": "2026-12-13T08:03-03:00",
+   "vence": "2026-12-13T11:03-03:00",
+   "items": {
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "4ed1a9617226f2a2",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     },
     "3414c409342b283c": {
      "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 07:57 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:47 h hasta las 10:47 h. Fuente oficial: SMN.",
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera cerca de las 11 h en Goya, Mercedes y Santo Tomé. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130757|a",
-      "dev": "3414c409342b283c"
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612130803|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -1085,6 +1149,6 @@
  ],
  "diario_noche": "2026-12-12",
  "peor_hechos": {},
- "peor_todos": "2026-12-11T05:54-03:00",
+ "peor_todos": "2026-12-13T08:03-03:00",
  "cola_menor": []
 }
