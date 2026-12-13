@@ -1,6 +1,6 @@
 {
- "consultado": "12/12/2026, 23:35 h",
- "consultado_iso": "2026-12-12T23:35-03:00",
+ "consultado": "13/12/2026, 00:09 h",
+ "consultado_iso": "2026-12-13T00:09-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -21,7 +21,6 @@
     "https://coe.corrientes.gob.ar/a/2026-0192-CP",
     "https://coe.corrientes.gob.ar/a/2026-0191-CP",
     "https://coe.corrientes.gob.ar/a/2026-0190-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0189-CP",
     "https://coe.corrientes.gob.ar/a/2026-0124-AT",
     "https://coe.corrientes.gob.ar/a/2026-0123-AT",
     "https://coe.corrientes.gob.ar/a/2026-0122-AT",
@@ -30,7 +29,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0119-AT"
    ],
    "estado": 200,
-   "caracteres": 3820,
+   "caracteres": 3690,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -53,7 +52,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8251,
+   "caracteres": 8289,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -78,21 +77,21 @@
    "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_horarios_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261211.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261212.txt",
    "estado": 200,
-   "caracteres": 10301,
+   "caracteres": 58,
    "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
   },
   "smn_pronostico_5_dias": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261212.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261213.txt",
    "estado": 200,
-   "caracteres": 17711,
+   "caracteres": 44,
    "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261211.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261212.txt",
    "estado": 200,
-   "caracteres": 44,
+   "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
   "coe_a_2026_0195_CP": {
@@ -160,7 +159,7 @@
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
    "estado": "error",
-   "detalle": "HTTP Error 403: Site Disabled"
+   "detalle": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
   }
  }
 }
