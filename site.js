@@ -1334,6 +1334,25 @@ window.tcEstadoAlerta=function(P,loc){
       f.querySelector('span').style.cssText='font-size:.85rem;background:#13262d;color:#fff;padding:6px 10px;border-radius:10px;text-align:right;line-height:1.25;box-shadow:0 2px 8px rgba(0,0,0,.35)';
       var st=document.createElement('style');st.textContent='@keyframes tcSalto{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}';document.head.appendChild(st);document.body.appendChild(f);
       setTimeout(function(){f.style.transition='opacity .6s';f.style.opacity='0';setTimeout(function(){f.remove();},700);},20000);}}
+
+  /* con una alerta vigente: aviso a pantalla completa para activar las alertas con un toque (una vez cada 6 horas) */
+  function pantallaAlerta(){try{var u=+localStorage.getItem('tc-fb-full')||0;if(Date.now()-u<6*36e5)return;}catch(e){}
+    fetch('/data/pron.json?t='+Date.now()).then(function(r){return r.json();}).then(function(P){var now=Date.now(),O={rojo:3,naranja:2,amarillo:1};
+      var A=(P.smn||[]).filter(function(a){if(a.incluye_corrientes===false)return false;var h=Date.parse(a.hasta_iso||'');return isNaN(h)||h>now;});if(!A.length||document.getElementById('tc-fb-full'))return;
+      A.sort(function(x,y){return (O[y.nivel]||0)-(O[x.nivel]||0);});var a=A[0],cap=A.some(function(x){return x.incluye_capital;}),C={rojo:'#c0392b',naranja:'#e8710a',amarillo:'#e0a800'}[a.nivel]||'#e0a800';
+      var niv={rojo:'ROJA',naranja:'NARANJA',amarillo:'AMARILLA'}[a.nivel]||'';
+      try{localStorage.setItem('tc-fb-full',String(Date.now()));}catch(e){}
+      var dest=location.host+location.pathname+'?alertas=1'+location.hash,m=document.createElement('div');m.id='tc-fb-full';
+      m.style.cssText='position:fixed;inset:0;z-index:2000;background:rgba(6,16,22,.82);display:flex;align-items:center;justify-content:center;padding:18px';
+      m.innerHTML='<div style="background:#fff;color:#13262d;max-width:410px;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.5);text-align:center;font-family:inherit">'+
+        '<div style="background:'+C+';color:#fff;padding:18px 16px"><div style="font-size:2.6rem;line-height:1">⚠️</div><div style="font-size:1.3rem;font-weight:900;margin-top:6px">ALERTA '+niv+' POR '+String(a.fenomeno||'tormentas').toUpperCase()+'</div><div style="font-weight:700;margin-top:4px">'+(a.incluye_capital?'Incluye Corrientes Capital':(function(){var ac=A.filter(function(x){return x.incluye_capital;})[0];return ac?'En otras zonas de la provincia. En Capital rige alerta '+({rojo:'roja',naranja:'naranja',amarillo:'amarilla'}[ac.nivel]||''):'En la provincia de Corrientes';})())+(A.length>1?' ('+A.length+' alertas vigentes)':'')+'</div></div>'+
+        '<div style="padding:18px 18px 16px"><p style="margin:0 0 6px;font-size:1.12rem;font-weight:900">Recibila al instante en tu celular</p><p style="margin:0 0 16px;line-height:1.4">Te avisamos cuando empieza, cuándo llueve más fuerte y cuándo termina. Gratis, con la información oficial del SMN.</p>'+
+        (and?'<a href="intent://'+dest+'#Intent;scheme=https;package=com.android.chrome;end" data-f="si" style="display:block;padding:15px;border-radius:14px;background:#e65100;color:#fff;font-weight:900;font-size:1.15rem;text-decoration:none">🔔 Activar alertas (1 toque)</a>':
+         '<div style="padding:12px;border-radius:12px;background:#fff3e0;font-weight:800;line-height:1.4">Tocá <b>⋯</b> arriba a la derecha y elegí <b>"Abrir en el navegador"</b>. Ahí activás las alertas con un toque.</div>')+
+        '<button type="button" data-f="no" style="margin-top:12px;background:none;border:0;color:#5b6d74;text-decoration:underline;font-size:.95rem;padding:6px">Ahora no, seguir mirando</button></div></div>';
+      m.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-f]');if(t&&t.getAttribute('data-f')==='si'){setTimeout(function(){m.remove();},800);return;}if(t||e.target===m)m.remove();});
+      document.body.appendChild(m);}).catch(function(){});}
+  setTimeout(pantallaAlerta,2500);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();
 })();
 
