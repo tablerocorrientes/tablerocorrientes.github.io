@@ -1,16 +1,39 @@
 {
- "actualizado": "13/12/2026, 20:04 h",
+ "actualizado": "13/12/2026, 20:35 h",
  "fuente": "Partes METAR oficiales de los aeropuertos (SMN), difundidos por aviationweather.gov (NOAA)",
  "aeropuertos": {
-  "SARP": {
-   "texto_original": "07006KT 030V100 CAVOK 25/23 Q1002",
-   "viento_kmh": 11,
-   "estado": "sin precipitación",
+  "SARC": {
+   "texto_original": "11007KT 9999 TS BKN018 OVC045 FEW050CB 27/27 Q0999",
+   "viento_kmh": 13,
    "lloviendo": false,
+   "tormenta": true,
+   "estado": "tormenta",
+   "lugar": "Corrientes Capital",
+   "aeropuerto": "SARC",
+   "hora": "20:30",
+   "hora_iso": "2026-12-13T20:30-03:00"
+  },
+  "SARE": {
+   "texto_original": "18007KT 9999 TS SCT040 FEW050CB BKN060 28/25 Q0999",
+   "viento_kmh": 13,
+   "lloviendo": false,
+   "tormenta": true,
+   "estado": "tormenta",
+   "lugar": "Resistencia (frente a la Capital)",
+   "aeropuerto": "SARE",
+   "hora": "20:15",
+   "hora_iso": "2026-12-13T20:15-03:00"
+  },
+  "SARP": {
+   "texto_original": "07008KT 030V110 9999 -TSRA FEW045CB BKN050 BKN200 25/23 Q1002",
+   "viento_kmh": 15,
+   "lloviendo": true,
+   "tormenta": true,
+   "estado": "tormenta con lluvia débil",
    "lugar": "Posadas (frente a Ituzaingó)",
    "aeropuerto": "SARP",
-   "hora": "20:00",
-   "hora_iso": "2026-12-13T20:00-03:00"
+   "hora": "20:15",
+   "hora_iso": "2026-12-13T20:15-03:00"
   },
   "SARL": {
    "texto_original": "09015KT 4000 -TSRA BR SCT006 SCT035 FEW050CB 21/20 Q1005",
@@ -22,27 +45,6 @@
    "aeropuerto": "SARL",
    "hora": "20:00",
    "hora_iso": "2026-12-13T20:00-03:00"
-  },
-  "SARC": {
-   "texto_original": "COR 16008KT 8000 -RA BKN018 OVC045 27/27 Q0999RETS",
-   "viento_kmh": 15,
-   "lloviendo": true,
-   "tormenta": false,
-   "estado": "lluvia débil",
-   "lugar": "Corrientes Capital",
-   "aeropuerto": "SARC",
-   "hora": "20:00",
-   "hora_iso": "2026-12-13T20:00-03:00"
-  },
-  "SARE": {
-   "texto_original": "32006KT 290V360 CAVOK 31/24 Q0998",
-   "viento_kmh": 11,
-   "estado": "sin precipitación",
-   "lloviendo": false,
-   "lugar": "Resistencia (frente a la Capital)",
-   "aeropuerto": "SARE",
-   "hora": "19:00",
-   "hora_iso": "2026-12-13T19:00-03:00"
   }
  }
 }
