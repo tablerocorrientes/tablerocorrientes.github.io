@@ -276,7 +276,8 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": "2026-12-12T21:25-03:00",
   "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T19|2026-12-12T21": "2026-12-12T21:25-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": "2026-12-12T22:36-03:00",
-  "ll|Curuzú Cuatiá|20261212|3": "2026-12-12T22:36-03:00"
+  "ll|Curuzú Cuatiá|20261212|3": "2026-12-12T22:36-03:00",
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T20|2026-12-12T22": "2026-12-12T22:58-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -297,7 +298,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 22:52 h",
+ "actualizado": "12/12/2026, 22:58 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -340,6 +341,24 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-12T23|2026-12-13T01": {
+   "nivel": "naranja",
+   "fen": "tormentas severas",
+   "corto": true,
+   "desde": "2026-12-12T23:54:00-03:00",
+   "hasta": "2026-12-13T01:54:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
+   "origen": "SMN",
+   "faltas": 1,
+   "falta_en": "2026-12-12T22:58:33-03:00"
+  },
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -400,47 +419,12 @@
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-12T23|2026-12-13T01": {
-   "nivel": "naranja",
-   "fen": "tormentas severas",
-   "corto": true,
-   "desde": "2026-12-12T23:54:00-03:00",
-   "hasta": "2026-12-13T01:54:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T20|2026-12-12T22": {
-   "nivel": "roja",
-   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
-   "corto": false,
-   "desde": "2026-12-12T20:54:00-03:00",
-   "hasta": "2026-12-12T22:54:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín"
-   ],
-   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "12/12/2026, 22:36 h",
+  "fecha": "12/12/2026, 22:58 h",
   "detalle": [
-   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): 11 dispositivos",
-   "🌧️ Lluvia intensa en Curuzú Cuatiá: 11 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): 11 dispositivos"
   ]
  },
  "pron": {
@@ -460,7 +444,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-12T22:52-03:00",
+ "subs_ok": "2026-12-12T22:58-03:00",
  "subs_n": 28,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -468,10 +452,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612100649|a": {
-   "hora": "2026-12-10T06:49-03:00",
-   "dispositivos": 19
-  },
   "202612100701|a": {
    "hora": "2026-12-10T07:01-03:00",
    "dispositivos": 7
@@ -707,6 +687,10 @@
   "202612122236|a": {
    "hora": "2026-12-12T22:36-03:00",
    "dispositivos": 22
+  },
+  "202612122258|a": {
+   "hora": "2026-12-12T22:58-03:00",
+   "dispositivos": 11
   }
  },
  "pend": {
