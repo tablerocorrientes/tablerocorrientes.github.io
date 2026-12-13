@@ -421,7 +421,9 @@
   "inicio|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T18|2026-12-13T20": "2026-12-13T18:29-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-13T21|2026-12-14T08": "2026-12-13T19:24-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T20|2026-12-13T22": "2026-12-13T19:24-03:00",
-  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T17|2026-12-13T19": "2026-12-13T19:24-03:00"
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T17|2026-12-13T19": "2026-12-13T19:24-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T22|2026-12-13T23": "2026-12-13T19:34-03:00",
+  "smn|alerta|naranja|tormentas|2026-12-13T06|2026-12-13T20": "2026-12-13T19:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -442,7 +444,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 19:24 h",
+ "actualizado": "13/12/2026, 19:34 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -472,6 +474,7 @@
   "86ce45b50442f16e",
   "8d2bfd4c5a42ae5b",
   "90768270c1b840ee",
+  "93ec0e609137f96a",
   "95b25fdf8af4af8d",
   "a2b516ea7f24492d",
   "a3cee1eef73b49e2",
@@ -510,7 +513,8 @@
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-13T19:34:39-03:00"
   },
   "smn|alerta|amarilla|tormentas|2026-12-13T21|2026-12-14T02": {
    "nivel": "amarilla",
@@ -597,6 +601,28 @@
     "San Martín",
     "San Miguel",
     "San Roque"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T22|2026-12-13T23": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-13T22:27:00-03:00",
+   "hasta": "2026-12-13T23:27:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Roque",
+    "Sauce"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
@@ -705,15 +731,50 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "COE",
    "faltas": 0
+  },
+  "smn|alerta|naranja|tormentas|2026-12-13T06|2026-12-13T20": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-13T06:32:00-03:00",
+   "hasta": "2026-12-13T20:59:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 19:24 h",
+  "fecha": "13/12/2026, 19:34 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas (no incluye Capital): 12 dispositivos",
-   "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): 10 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 22 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "bienvenida: 1 dispositivos",
+   "⚠️ Alerta naranja por tormentas: 38 dispositivos",
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 12 dispositivos"
   ]
  },
  "pron": {
@@ -733,18 +794,14 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-13T19:24-03:00",
- "subs_n": 37,
+ "subs_ok": "2026-12-13T19:34-03:00",
+ "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
   "4f8086a8180362a7": 1796654645106,
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612121841|a": {
-   "hora": "2026-12-12T18:41-03:00",
-   "dispositivos": 11
-  },
   "202612121843|a": {
    "hora": "2026-12-12T18:43-03:00",
    "dispositivos": 11
@@ -980,6 +1037,10 @@
   "202612131924|a": {
    "hora": "2026-12-13T19:24-03:00",
    "dispositivos": 12
+  },
+  "202612131934|a": {
+   "hora": "2026-12-13T19:34-03:00",
+   "dispositivos": 38
   }
  },
  "pend": {
@@ -999,8 +1060,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "77a425e2f2c44bc3": {
      "d": {
@@ -1014,8 +1075,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1029,8 +1090,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1044,8 +1105,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1059,8 +1120,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1074,8 +1135,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1089,8 +1150,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1104,8 +1165,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1119,8 +1180,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1134,8 +1195,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1149,8 +1210,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1164,8 +1225,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-13T19:13-03:00"
+     "n": 3,
+     "ult": "2026-12-13T19:34-03:00"
     }
    }
   },
@@ -1194,18 +1255,6 @@
       "grave": false,
       "envio": "202612131924|a",
       "dev": "f566ba44fca9e563"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "⚠️ 4 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas (no incluye Capital): Finalizó a las 19:18 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 20:18 h hasta las 22 Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612131924|a",
-      "dev": "faaba79ae3e53270"
      },
      "max": 3
     },
@@ -1266,6 +1315,506 @@
       "grave": false,
       "envio": "202612131924|a",
       "dev": "e0f72880910e4ab9"
+     },
+     "max": 1
+    }
+   }
+  },
+  "202612131934|a": {
+   "hora": "2026-12-13T19:34-03:00",
+   "vence": "2026-12-14T01:34-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "4ed1a9617226f2a2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3c0048533f4fc20f": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "3c0048533f4fc20f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "2244664d3f7ba2c8": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "2244664d3f7ba2c8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "e0f72880910e4ab9": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "e0f72880910e4ab9",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 1
+    },
+    "f31523ceaadc8b79": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "f31523ceaadc8b79",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⚠️ Alerta naranja por tormentas",
+      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612131934|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 1
     }
