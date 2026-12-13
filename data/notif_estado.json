@@ -330,7 +330,10 @@
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-13T11|2026-12-14T20": "2026-12-13T09:07-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T09|2026-12-13T11": "2026-12-13T09:07-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T11|2026-12-13T14": "2026-12-13T09:07-03:00",
-  "fin|smn|alerta|roja|lluvias intensas · ráfagas · tormentas|2026-12-13T08|2026-12-13T09": "2026-12-13T09:07-03:00"
+  "fin|smn|alerta|roja|lluvias intensas · ráfagas · tormentas|2026-12-13T08|2026-12-13T09": "2026-12-13T09:07-03:00",
+  "riesgo|Goya|2026121311": "2026-12-13T09:07-03:00",
+  "riesgo|Santo Tomé|2026121311": "2026-12-13T09:07-03:00",
+  "riesgo|Capital|2026121311|3110": "2026-12-13T09:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -565,9 +568,14 @@
  "ultimo_envio": {
   "fecha": "13/12/2026, 09:07 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas: 80 dispositivos",
-   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · ráfagas · tormentas (no incluye Capital): 10 dispositivos",
-   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): 10 dispositivos"
+   "🚨 Riesgo de anegamiento en Corrientes Capital, de 11 a 21 h: 22 dispositivos",
+   "🏘️ Pirayui: atención a la tormenta, de 11 a 21 h: 2 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 11 a 15 h: 10 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 11 a 15 h: 10 dispositivos",
+   "🏘️ Luz y Fuerza: Agua en la calle, de 11 a 21 h: 1 dispositivos",
+   "🏘️ Anahi: Agua en la calle, de 11 a 21 h: 1 dispositivos",
+   "🏘️ Sol de Mayo: Agua en la calle, de 11 a 21 h: 1 dispositivos",
+   "🏘️ 9 de Julio: atención a la tormenta, de 11 a 21 h: 1 dispositivos"
   ]
  },
  "pron": {
@@ -833,7 +841,7 @@
   },
   "202612130907|a": {
    "hora": "2026-12-13T09:07-03:00",
-   "dispositivos": 30
+   "dispositivos": 48
   }
  },
  "pend": {
@@ -1195,20 +1203,6 @@
      "n": 1,
      "ult": "2026-12-13T09:07-03:00"
     },
-    "4ed1a9617226f2a2": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 08:47 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ⏰ Comienza el aviso por tormentas fuertes: Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130851|a",
-      "dev": "4ed1a9617226f2a2"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T09:07-03:00"
-    },
     "46df3a631943fdbf": {
      "d": {
       "titulo": "⚠️ 3 alertas del SMN para su zona",
@@ -1255,18 +1249,6 @@
      },
      "max": 3
     },
-    "77a425e2f2c44bc3": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "77a425e2f2c44bc3"
-     },
-     "max": 3
-    },
     "bee6c500fb590a20": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1279,18 +1261,6 @@
      },
      "max": 3
     },
-    "f71956aadaa5f73b": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "f71956aadaa5f73b"
-     },
-     "max": 3
-    },
     "503baf9c81fc0e3a": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1300,18 +1270,6 @@
       "grave": false,
       "envio": "202612130907|a",
       "dev": "503baf9c81fc0e3a"
-     },
-     "max": 3
-    },
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 09:01 h. Aviso a muy corto plazo por tormentas: 60 a 120 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 120 mm de lluvia, posible granizo. Aviso a muy corto plazo por  Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "3918cf82abb1fe91"
      },
      "max": 3
     },
@@ -1375,18 +1333,6 @@
      },
      "max": 3
     },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "b11183d09b222852"
-     },
-     "max": 3
-    },
     "4fed04d8501ad783": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1399,18 +1345,6 @@
      },
      "max": 3
     },
-    "39b296240dd09872": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "39b296240dd09872"
-     },
-     "max": 3
-    },
     "faaba79ae3e53270": {
      "d": {
       "titulo": "⚠️ 6 alertas del SMN para su zona",
@@ -1420,18 +1354,6 @@
       "grave": false,
       "envio": "202612130907|a",
       "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 09:01 h. Aviso a muy corto plazo por tormentas: 60 a 120 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 120 mm de lluvia, posible granizo. Aviso a muy corto plazo por  Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "0d8e6faf53b4a467"
      },
      "max": 3
     },
@@ -1480,18 +1402,6 @@
       "grave": false,
       "envio": "202612130907|a",
       "dev": "51d8e10d4ee3cb93"
-     },
-     "max": 3
-    },
-    "4ed1a9617226f2a2": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 09:01 h. Aviso a muy corto plazo por tormentas: 60 a 120 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 120 mm de lluvia, posible granizo. Aviso a muy corto plazo por  Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130907|a",
-      "dev": "4ed1a9617226f2a2"
      },
      "max": 3
     },
@@ -1591,13 +1501,85 @@
      },
      "max": 1
     },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 11 a 21 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
+      "envio": "202612130907|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🏘️ Pirayui: atención a la tormenta, de 11 a 21 h",
+      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona sur): sin anegamiento generalizado, aunque en una tormenta muy concentrada pueden anegarse las partes bajas. Nombrado como prioritario en la Ordenanza 7707 de Emergencia Hídrica y Climática. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": false,
+      "envio": "202612130907|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 11 a 15 h",
+      "cuerpo": "Con hasta 120 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612130907|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🏘️ Anahi: Agua en la calle, de 11 a 21 h",
+      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona norte): agua en la calle. El Zanjón del barrio Anahí figura entre los cuerpos de agua vinculados a anegamientos. Acá funciona el centro de evacuación de la zona norte. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": false,
+      "envio": "202612130907|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 11 a 15 h",
+      "cuerpo": "Con hasta 120 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612130907|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 11 a 15 h",
+      "cuerpo": "Con hasta 120 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya",
+      "grave": true,
+      "envio": "202612130907|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
     "74456c2490de87eb": {
      "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
+      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 11 a 21 h",
+      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
+      "url": "https://tablerocorrientes.github.io/barrio/",
+      "tag": "riesgo-cap",
+      "grave": true,
       "envio": "202612130907|a",
       "dev": "74456c2490de87eb"
      },
@@ -1616,6 +1598,7 @@
   "117c6fb2f8e2ee30",
   "11dddce8f477af37",
   "1e6179e25b1ea219",
+  "222c33b6d6adc22c",
   "2b32012da53600f2",
   "2bffc2bb1df84034",
   "3414c409342b283c",
