@@ -1326,3 +1326,14 @@ window.tcEstadoAlerta=function(P,loc){
   new MutationObserver(function(){poner();ponerArriba();}).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){poner();setTimeout(reintentar,4000);});else{poner();setTimeout(reintentar,4000);}
 })();
+
+/* alarma sonora cuando llega una alerta naranja, roja o urgente con el tablero abierto */
+(function(){if(!('serviceWorker' in navigator))return;var ctx=null;
+  function tono(f,ini,dur,vol){var o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f,ctx.currentTime+ini);g.gain.setValueAtTime(0,ctx.currentTime+ini);g.gain.linearRampToValueAtTime(vol,ctx.currentTime+ini+.02);g.gain.setValueAtTime(vol,ctx.currentTime+ini+dur-.03);g.gain.linearRampToValueAtTime(0,ctx.currentTime+ini+dur);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+ini);o.stop(ctx.currentTime+ini+dur+.05);}
+  function sonar(nv){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+    if(nv==='roja'||nv==='urgente'){for(var i=0;i<6;i++){tono(960,i*.5,.25,.35);tono(640,i*.5+.25,.25,.35);}}
+    else{for(var j=0;j<3;j++){tono(880,j*.6,.3,.25);}}
+    if(navigator.vibrate)navigator.vibrate(nv==='naranja'?[700,250,700,250,700]:[1000,300,1000,300,1000,300,2000]);}catch(e){}}
+  ['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();}catch(e){}},{once:true,passive:true});});
+  navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.tipo==='tc-sonar')sonar(e.data.nivel);});
+})();
