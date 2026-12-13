@@ -321,7 +321,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 05:54 h",
+ "actualizado": "13/12/2026, 06:00 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -366,6 +366,21 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T06|2026-12-13T08": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-13T06:54:00-03:00",
+   "hasta": "2026-12-13T08:54:00-03:00",
+   "deps": [
+    "Ituzaingó",
+    "Santo Tomé"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 1,
+   "falta_en": "2026-12-13T06:00:18-03:00"
+  },
   "smn|alerta|amarilla|tormentas|2026-12-13T03|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -427,20 +442,6 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T06|2026-12-13T08": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-13T06:54:00-03:00",
-   "hasta": "2026-12-13T08:54:00-03:00",
-   "deps": [
-    "Ituzaingó",
-    "Santo Tomé"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T08|2026-12-13T10": {
    "nivel": "naranja",
    "fen": "tormentas fuertes",
@@ -492,7 +493,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-13T05:54-03:00",
+ "subs_ok": "2026-12-13T06:00-03:00",
  "subs_n": 29,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -803,18 +804,6 @@
       "grave": false,
       "envio": "202612130554|a",
       "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Posible granizo. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:54 h hasta las 08:54 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130554|a",
-      "dev": "0d8e6faf53b4a467"
      },
      "max": 3
     },
