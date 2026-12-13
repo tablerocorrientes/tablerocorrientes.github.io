@@ -302,7 +302,8 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T06|2026-12-13T08": "2026-12-13T05:54-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T08|2026-12-13T10": "2026-12-13T05:54-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T06|2026-12-13T08": "2026-12-13T06:09-03:00",
-  "ll|Itá Ibaté|20261213|1": "2026-12-13T06:09-03:00"
+  "ll|Itá Ibaté|20261213|1": "2026-12-13T06:09-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T09|2026-12-13T11": "2026-12-13T06:56-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -323,7 +324,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 06:49 h",
+ "actualizado": "13/12/2026, 06:56 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -454,13 +455,28 @@
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T09|2026-12-13T11": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-13T09:47:00-03:00",
+   "hasta": "2026-12-13T11:47:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Goya",
+    "Lavalle",
+    "San Roque"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 06:09 h",
+  "fecha": "13/12/2026, 06:56 h",
   "detalle": [
-   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): 10 dispositivos",
-   "🌧️ Lluvia intensa en Itá Ibaté: 10 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 10 dispositivos"
   ]
  },
  "pron": {
@@ -480,7 +496,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-13T06:49-03:00",
+ "subs_ok": "2026-12-13T06:56-03:00",
  "subs_n": 29,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -488,10 +504,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612102303|a": {
-   "hora": "2026-12-10T23:03-03:00",
-   "dispositivos": 20
-  },
   "202612110001|a": {
    "hora": "2026-12-11T00:01-03:00",
    "dispositivos": 20
@@ -727,6 +739,10 @@
   "202612130609|a": {
    "hora": "2026-12-13T06:09-03:00",
    "dispositivos": 20
+  },
+  "202612130656|a": {
+   "hora": "2026-12-13T06:56-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -831,6 +847,132 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-13T06:43-03:00"
+    }
+   }
+  },
+  "202612130656|a": {
+   "hora": "2026-12-13T06:56-03:00",
+   "vence": "2026-12-13T12:56-03:00",
+   "items": {
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "1e6179e25b1ea219"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Posible granizo. Desde hoy 13/12, 09:47 h hasta 11:47 h. Departamentos: Bella Vista, Goya, Lavalle, San Roque. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-13",
+      "grave": false,
+      "envio": "202612130656|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
     }
    }
   }
