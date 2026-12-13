@@ -21,13 +21,14 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <section class="hero"><h1>📣 Publicar el resumen del día</h1><p>Texto e imagen listos para Facebook e Instagram, armados con los datos del tablero de este momento.</p></section>
 
 <section class="card"><h2>1. La imagen</h2><canvas id="cv" width="1080" height="1350"></canvas>
-<div class="row"><button class="btn o" id="botro">🎲 Otra imagen</button><button class="btn" id="bimg">⬇️ Descargar imagen</button><button class="btn o" id="bvid">🎬 Micro video del satélite</button></div>
+<div class="row"><button class="btn o" id="botro">🎲 Otra imagen</button><button class="btn" id="bimg">⬇️ Descargar imagen</button></div>
 <p class="s">El micro video dura unos 8 segundos y muestra las últimas dos horas del satélite, hasta la imagen más reciente.</p></section>
 
 <section class="card"><h2>2. El texto</h2>
 <div class="tabs"><button class="on" data-r="fb">Facebook</button><button data-r="ig">Instagram</button></div>
 <textarea id="tx"></textarea>
-<div class="row"><button class="btn" id="bcop">📋 Copiar texto</button><button class="btn o" id="bsha">📤 Compartir imagen y texto</button><a class="btn fb" id="bfb" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a></div>
+<button class="btn" id="bvid" style="width:100%;padding:16px;font-size:1.1rem;background:#e65100;color:#fff;border:0;margin:0 0 10px">🎬 Publicar con micro video del satélite (se arma en este momento)</button>
+<div class="row"><button class="btn" id="bcop">📋 Copiar texto</button><button class="btn o" id="bsha">📤 Compartir con imagen</button><a class="btn fb" id="bfb" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a></div>
 <ol class="s"><li>Descargá la imagen y copiá el texto.</li><li>En Facebook o Instagram, creá la publicación, pegá el texto y adjuntá la imagen (o el video).</li></ol>
 <p class="s">El texto se puede editar antes de copiarlo. Datos de: <span id="fu">cargando…</span></p></section>
 </main><div id="msg"></div>
@@ -135,7 +136,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function cargarImg(u){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=u;});}
   function cargarMuxer(){if(window.Mp4Muxer)return Promise.resolve();return new Promise(function(ok,no){var sc=document.createElement('script');sc.src='/assets/vendor/mp4-muxer.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
   function microVideo(){var btn=$('bvid'),t0=btn.textContent;btn.disabled=true;btn.textContent='⏳ Armando el video…';
-    j('/data/sat.json').then(function(S){D.S=S;var C=(S.cuadros||[]).slice(-12);if(!C.length)throw 0;
+    Promise.all([j('/data/sat.json'),j('/data/pron.json')]).then(function(R){var S=R[0];D.S=S;if(R[1])D.P=R[1];try{$('tx').value=texto();}catch(e){}var C=(S.cuadros||[]).slice(-12);if(!C.length)throw 0;
       var W=1080,H=1350,FPS=10,PASO=4,FIN=20,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),x=datos(),F='Archivo,Arial,sans-serif';
       var al=x.al.filter(function(a){return a.incluye_capital;})[0]||x.al[0],fr=franja(0),tit=al?'⚠️ ALERTA '+(al.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase():'🛰️ CORRIENTES EN VIVO',col=al?(/roj/.test(al.nivel)?'#c62828':/naranj/.test(al.nivel)?'#ef6c00':'#f9a825'):'#0c3f52';
       function cuadro(im,c,k){g.fillStyle='#061015';g.fillRect(0,0,W,H);g.fillStyle=col;g.fillRect(0,0,W,230);
@@ -149,8 +150,9 @@ ol.s{padding-left:18px;margin:6px 0 0}
       var hoy=new Date(),nom='satelite_corrientes_'+hoy.getFullYear()+('0'+(hoy.getMonth()+1)).slice(-2)+('0'+hoy.getDate()).slice(-2)+'_'+C[C.length-1].hora.replace(':','');
       function listo(b,ext){var f=null;try{f=new File([b],nom+'.'+ext,{type:b.type});}catch(e){}
         var bajar=function(){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom+'.'+ext;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);};
-        if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(bajar);else bajar();
-        btn.disabled=false;btn.textContent='✅ Video listo';setTimeout(function(){btn.textContent=t0;},5000);}
+        btn.disabled=false;btn.textContent='📤 Video listo ('+C[C.length-1].hora+' h): tocá para publicar';
+        btn.onclick=function(){copiar();if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(e){if(e&&e.name!=='AbortError')bajar();});else{bajar();aviso('Video descargado y texto copiado: pegalo en la publicación');}
+          setTimeout(function(){btn.textContent=t0;btn.onclick=microVideo;},4000);};}
       return Promise.all(C.map(function(c){return cargarImg(c.url+'?v='+encodeURIComponent(c.utc||''));})).then(function(IM){
         if(window.VideoEncoder&&window.VideoFrame)return cargarMuxer().then(function(){var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
           return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
