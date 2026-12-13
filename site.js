@@ -460,14 +460,14 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
     /* al cambiar la zona desde la tarjeta de alertas, también cambian los avisos que llegan al celular */
     var DEP_CIU={'Toda la provincia':'todos','Corrientes Capital':'Capital','Gobernador Virasoro':'Santo Tomé'};
     document.addEventListener('tc-zona-avisos',function(ev){var loc=ev.detail,pr=lsG('tc-push');if(!pr||!window.Notification||Notification.permission!=='granted'||!('serviceWorker' in navigator))return;
-      var dep=DEP_CIU[loc]||loc;if(pr.deptos===dep)return;
+      var dep=DEP_CIU[loc]||loc;if(pr.deptos===dep)return;var prev=JSON.stringify(pr);pr.deptos=dep;if(dep!=='Capital')pr.barrio='';lsS('tc-push',pr);pintarEstado(true);try{document.dispatchEvent(new CustomEvent('tc-zona',{detail:window.tcZonaAlertas()}));}catch(e){}
       navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(sub){if(!sub)return;
         return enviar({accion:'suscribir',sub:sub.toJSON(),deptos:dep,barrio:dep==='Capital'?(pr.barrio||''):'',tipos:pr.tipos||'alertas,rio,lluvia,aneg',plataforma:plataforma(),disp:{}}).then(function(){
           pr.deptos=dep;if(dep!=='Capital')pr.barrio='';pr.t=Date.now();lsS('tc-push',pr);
           try{caches.open('tc-avisos').then(function(c){return c.match('/prefs.json').then(function(r0){return r0?r0.json():{};}).then(function(o){o.deptos=dep;o.barrio=pr.barrio||'';return c.put('/prefs.json',new Response(JSON.stringify(o)));});});}catch(e){}
           var t=document.createElement('div');t.textContent='🔔 Listo: los avisos a tu celular ahora son de '+(dep==='todos'?'toda la provincia':loc)+'.';
           t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1002;background:#13262d;color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:90vw;text-align:center';
-          document.body.appendChild(t);setTimeout(function(){t.remove();},5000);});}).catch(function(){});});
+          document.body.appendChild(t);setTimeout(function(){t.remove();},5000);});}).catch(function(){try{lsS('tc-push',JSON.parse(prev));pintarEstado(true);document.dispatchEvent(new CustomEvent('tc-zona',{detail:window.tcZonaAlertas()}));}catch(e){}});});
     function reactivar(recien){try{localStorage.setItem('tc-rev-vis',String(Date.now()));localStorage.setItem('tc-rev-n',String((+localStorage.getItem('tc-rev-n')||0)+1));}catch(e){}
       var m=document.createElement('div');m.id='tc-rev';m.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(5,20,28,.6);display:flex;align-items:center;justify-content:center;padding:18px';
       m.innerHTML='<div style="background:#fff;color:#13262d;max-width:400px;width:100%;border-radius:18px;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.4);text-align:center;font-family:inherit">'+
@@ -740,7 +740,7 @@ var L=o[st]||[];if(!L.length){el.remove();return;}
       html+='<label class="agc-cz"><span>🔁 ¿Querés cambiar tu zona?<small style="display:block;font-weight:600;opacity:.85">Cambia lo que ves y también los avisos a tu celular.</small></span><select class="agc-sel" aria-label="Cambiar la zona de las alertas">'+CIU.map(function(x){return '<option'+(x===cur?' selected':'')+'>'+x+'</option>';}).join('')+'</select></label>';}
     return html+'</div>';};
   document.addEventListener('change',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('agc-sel'))return;try{localStorage.setItem('tc_hoyloc',t.value);}catch(x){}try{document.dispatchEvent(new CustomEvent('tc-zona-avisos',{detail:t.value}));}catch(x){}try{document.dispatchEvent(new CustomEvent('tc-zona',{detail:window.tcZonaElegida()}));}catch(x){}});
-  document.addEventListener('tc-zona',function(ev){try{var P=window.tcPF||window.tcPron,top=document.getElementById('inicioTop');if(!P||!top)return;var z=(ev&&ev.detail)||window.tcZonaElegida(),h=window.tcAlertaGrande(P.smn,z.dep,z.loc,P,z.loc),old=top.querySelector(':scope > .ag'),t=document.createElement('div');t.innerHTML=h;var nu=t.firstElementChild;
+  document.addEventListener('tc-zona',function(ev){try{var P=window.tcPF||window.tcPron,top=document.getElementById('inicioTop');if(!P||!top)return;var z=window.tcZonaAlertas?window.tcZonaAlertas():((ev&&ev.detail)||window.tcZonaElegida()),h=window.tcAlertaGrande(P.smn,z.dep,z.loc,P,z.loc),old=top.querySelector(':scope > .ag'),t=document.createElement('div');t.innerHTML=h;var nu=t.firstElementChild;
     if(old){if(nu)old.replaceWith(nu);else old.remove();}else if(nu){var ref=document.getElementById('tc-hoy');if(ref&&ref.parentNode===top)top.insertBefore(nu,ref);else{var st=document.getElementById('satTop');if(st&&st.parentNode===top)top.insertBefore(nu,st);else top.insertBefore(nu,top.firstChild);}}
     [].forEach.call(document.querySelectorAll('.zcap'),function(e){e.innerHTML=window.tcZonaTexto?tcZonaTexto(P.smn,z.dep,z.loc,e.getAttribute('data-k')):e.innerHTML;});}catch(e){}});
   window.tcZonaTexto=function(smn,dep,loc,k){if(dep==='todos')dep='Capital';var ok=(smn||[]).some(function(a){var h=a.hasta_iso?Date.parse(a.hasta_iso):NaN;return a.incluye_corrientes!==false&&(isNaN(h)||h>Date.now())&&alcanza(a,dep);}),n=dep==='Capital'?'la Capital':loc;return k==='frase'?(ok?', incluye a '+n:', no incluye a '+n):(ok?'Incluye '+n:'No incluye '+n);};
@@ -1070,6 +1070,8 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     return (ll?res:res+', con lluvia')+' ('+(mm<1?'menos de 1 mm':'unos '+Math.round(mm)+' mm')+')';}
   function loc0(){try{var l=localStorage.getItem('tc_hoyloc');if(l&&(l===PROV||CIU.indexOf(l)>=0))return l;var p=JSON.parse(localStorage.getItem('tc-push')||'null');if(p&&p.deptos==='todos')return PROV;if(p&&p.deptos&&DEPC[p.deptos.split(',')[0]])return DEPC[p.deptos.split(',')[0]];}catch(e){}return 'Corrientes Capital';}
   window.tcDEPC=DEPC;document.addEventListener('tc-zona',function(){var l=loc0();if(l!==loc){loc=l;try{pintar();}catch(e){}}});
+  window.tcZonaAlertas=function(){try{var p=JSON.parse(localStorage.getItem('tc-push')||'null');if(p&&p.deptos&&window.Notification&&Notification.permission==='granted'){var d=String(p.deptos).split(',')[0];
+    if(d==='todos')return {loc:PROV,dep:'todos'};if(d==='Capital')return {loc:'Corrientes Capital',dep:'Capital'};var c=DEPC[d];return {loc:(c&&c!=='Corrientes Capital'&&c===d)?c:d,dep:d};}}catch(e){}return window.tcZonaElegida();};
   window.tcZonaElegida=function(){var l=loc0();return {loc:l,dep:l===PROV?'todos':l==='Corrientes Capital'?'Capital':l};};
   function sv(x){return '<svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>';}
   var NUBE='<path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/>';
