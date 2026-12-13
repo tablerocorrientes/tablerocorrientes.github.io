@@ -396,7 +396,9 @@
   "ll|Curuzú Cuatiá|20261213|2": "2026-12-13T17:21-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T18|2026-12-13T20": "2026-12-13T17:28-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T20|2026-12-13T22": "2026-12-13T17:28-03:00",
-  "peor|Mercedes|2026121319": "2026-12-13T17:35-03:00"
+  "peor|Mercedes|2026121319": "2026-12-13T17:35-03:00",
+  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T17|2026-12-13T19": "2026-12-13T17:50-03:00",
+  "inicio|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T17|2026-12-13T19": "2026-12-13T17:50-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -417,7 +419,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 17:48 h",
+ "actualizado": "13/12/2026, 17:50 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -612,6 +614,26 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T17|2026-12-13T19": {
+   "nivel": "roja",
+   "fen": "lluvias intensas · tormentas",
+   "corto": false,
+   "desde": "2026-12-13T17:18:00-03:00",
+   "hasta": "2026-12-13T19:18:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "Sauce"
+   ],
+   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T16|2026-12-13T18": {
    "nivel": "roja",
    "fen": "lluvias intensas · tormentas",
@@ -640,9 +662,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 17:41 h",
+  "fecha": "13/12/2026, 17:50 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🚨 Alerta roja por lluvias intensas · tormentas: 21 dispositivos",
+   "⏰ Comienza la alerta roja por lluvias intensas · tormentas: 21 dispositivos"
   ]
  },
  "pron": {
@@ -662,7 +685,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-13T17:48-03:00",
+ "subs_ok": "2026-12-13T17:50-03:00",
  "subs_n": 36,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -670,10 +693,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612121418|a": {
-   "hora": "2026-12-12T14:18-03:00",
-   "dispositivos": 64
-  },
   "202612121604|a": {
    "hora": "2026-12-12T16:04-03:00",
    "dispositivos": 64
@@ -909,6 +928,10 @@
   "202612131728|a": {
    "hora": "2026-12-13T17:28-03:00",
    "dispositivos": 10
+  },
+  "202612131750|a": {
+   "hora": "2026-12-13T17:50-03:00",
+   "dispositivos": 11
   }
  },
  "pend": {
@@ -927,8 +950,8 @@
       "dev": "be42062553499c7e"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T17:35-03:00"
+     "n": 2,
+     "ult": "2026-12-13T17:50-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -941,8 +964,8 @@
       "dev": "f566ba44fca9e563"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T17:35-03:00"
+     "n": 2,
+     "ult": "2026-12-13T17:50-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -955,8 +978,8 @@
       "dev": "1e6179e25b1ea219"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T17:35-03:00"
+     "n": 2,
+     "ult": "2026-12-13T17:50-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -969,8 +992,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T17:35-03:00"
+     "n": 2,
+     "ult": "2026-12-13T17:50-03:00"
     }
    }
   },
@@ -1111,6 +1134,155 @@
      "ult": "2026-12-13T17:48-03:00"
     }
    }
+  },
+  "202612131750|a": {
+   "hora": "2026-12-13T17:50-03:00",
+   "vence": "2026-12-13T23:50-03:00",
+   "items": {
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "4ed1a9617226f2a2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:24 h hasta 19:24 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:24 h (ya comenzó) hasta las 19:24 h. 🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienz Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "e0f72880910e4ab9": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 13/12, 17:18 h hasta 19:18 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 17:18 h (ya comenzó) hasta las 19:18 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612131750|a",
+      "dev": "e0f72880910e4ab9",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 1
+    }
+   }
   }
  },
  "dev_ack": [
@@ -1171,7 +1343,8 @@
   "Ituzaingó|roja|2026-12-13T16|2026-12-13T18": 21.4,
   "Saladas|roja|2026-12-13T16|2026-12-13T18": 6.8,
   "Monte Caseros|naranja|2026-12-13T15|2026-12-13T20": 8.5,
-  "Mercedes|roja|2026-12-13T16|2026-12-13T18": 5.0
+  "Mercedes|roja|2026-12-13T16|2026-12-13T18": 5.0,
+  "Mercedes|roja|2026-12-13T17|2026-12-13T19": 5.0
  },
  "peor_todos": "2026-12-13T15:04-03:00",
  "cola_menor": []
