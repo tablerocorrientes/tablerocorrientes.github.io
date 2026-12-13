@@ -1,6 +1,6 @@
 {
- "consultado": "13/12/2026, 09:22 h",
- "consultado_iso": "2026-12-13T09:22-03:00",
+ "consultado": "13/12/2026, 09:56 h",
+ "consultado_iso": "2026-12-13T09:56-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0200-CP",
     "https://coe.corrientes.gob.ar/a/2026-0198-CP",
     "https://coe.corrientes.gob.ar/a/2026-0197-CP",
     "https://coe.corrientes.gob.ar/a/2026-0196-CP",
@@ -34,7 +35,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0037-NT"
    ],
    "estado": 200,
-   "caracteres": 4845,
+   "caracteres": 5167,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -57,7 +58,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8259,
+   "caracteres": 8223,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -99,6 +100,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0200_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0200-CP",
+   "estado": 200,
+   "caracteres": 2382,
+   "archivo": "data/fuentes/coe_a_2026_0200_CP.txt"
+  },
   "coe_a_2026_0198_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0198-CP",
    "estado": 200,
@@ -128,12 +135,6 @@
    "estado": 200,
    "caracteres": 2244,
    "archivo": "data/fuentes/coe_a_2026_0194_CP.txt"
-  },
-  "coe_a_2026_0193_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0193-CP",
-   "estado": 200,
-   "caracteres": 2165,
-   "archivo": "data/fuentes/coe_a_2026_0193_CP.txt"
   }
  },
  "portales": {
@@ -164,7 +165,7 @@
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
    "estado": "error",
-   "detalle": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
+   "detalle": "HTTP Error 403: Site Disabled"
   }
  }
 }
