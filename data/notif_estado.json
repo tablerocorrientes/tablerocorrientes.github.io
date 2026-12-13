@@ -368,7 +368,9 @@
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T12|2026-12-13T13": "2026-12-13T12:52-03:00",
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T12|2026-12-13T13": "2026-12-13T12:52-03:00",
   "peor|Bella Vista|2026121315": "2026-12-13T13:36-03:00",
-  "peor|Saladas|2026121315": "2026-12-13T13:36-03:00"
+  "peor|Saladas|2026121315": "2026-12-13T13:36-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T14|2026-12-13T16": "2026-12-13T13:42-03:00",
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T12|2026-12-13T13": "2026-12-13T13:42-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -389,7 +391,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 13:36 h",
+ "actualizado": "13/12/2026, 13:42 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -552,26 +554,13 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T12|2026-12-13T13": {
-   "nivel": "roja",
-   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
-   "corto": false,
-   "desde": "2026-12-13T12:40:00-03:00",
-   "hasta": "2026-12-13T13:40:00-03:00",
-   "deps": [
-    "Esquina",
-    "Goya"
-   ],
-   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 13:36 h",
+  "fecha": "13/12/2026, 13:42 h",
   "detalle": [
-   "2 hechos nuevos, ningún dispositivo suscripto para esas zonas"
+   "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): 10 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 10 dispositivos"
   ]
  },
  "pron": {
@@ -591,7 +580,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-13T13:36-03:00",
+ "subs_ok": "2026-12-13T13:42-03:00",
  "subs_n": 32,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -599,10 +588,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612111829|a": {
-   "hora": "2026-12-11T18:29-03:00",
-   "dispositivos": 7
-  },
   "202612111904|d": {
    "hora": "2026-12-11T19:04-03:00",
    "dispositivos": 22
@@ -838,6 +823,10 @@
   "202612131252|a": {
    "hora": "2026-12-13T12:52-03:00",
    "dispositivos": 10
+  },
+  "202612131342|a": {
+   "hora": "2026-12-13T13:42-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -889,6 +878,132 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-13T13:29-03:00"
+    }
+   }
+  },
+  "202612131342|a": {
+   "hora": "2026-12-13T13:42-03:00",
+   "vence": "2026-12-13T19:42-03:00",
+   "items": {
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "4ed1a9617226f2a2"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "1e6179e25b1ea219"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): Finalizó a las 13:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 14:40 h hasta las 16:40 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612131342|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
     }
    }
   }
