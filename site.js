@@ -1419,11 +1419,20 @@ window.tcEstadoAlerta=function(P,loc){
 (function(){if(!('serviceWorker' in navigator))return;var ctx=null;
   function tono(f,ini,dur,vol){var o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(f,ctx.currentTime+ini);g.gain.setValueAtTime(0,ctx.currentTime+ini);g.gain.linearRampToValueAtTime(vol,ctx.currentTime+ini+.02);g.gain.setValueAtTime(vol,ctx.currentTime+ini+dur-.03);g.gain.linearRampToValueAtTime(0,ctx.currentTime+ini+dur);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+ini);o.stop(ctx.currentTime+ini+dur+.05);}
   function sonar(nv){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
-    if(nv==='roja'||nv==='urgente'){for(var i=0;i<6;i++){tono(960,i*.5,.25,.35);tono(640,i*.5+.25,.25,.35);}}
+    if(nv==='roja'||nv==='urgente'){/* sirena de emergencia: barrido de frecuencia subiendo y bajando, unos 7 segundos */
+      var t0=ctx.currentTime+.05,dur=7,o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+      o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=3200;
+      for(var c=0;c<dur/1.4;c++){var tc=t0+c*1.4;o.frequency.setValueAtTime(620,tc);o.frequency.linearRampToValueAtTime(1450,tc+.7);o.frequency.linearRampToValueAtTime(620,tc+1.4);
+        o2.frequency.setValueAtTime(625,tc);o2.frequency.linearRampToValueAtTime(1460,tc+.7);o2.frequency.linearRampToValueAtTime(625,tc+1.4);}
+      g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.28,t0+.15);g.gain.setValueAtTime(.28,t0+dur-.4);g.gain.linearRampToValueAtTime(0,t0+dur);
+      o.connect(f);o2.connect(f);f.connect(g);g.connect(ctx.destination);o.start(t0);o2.start(t0);o.stop(t0+dur+.05);o2.stop(t0+dur+.05);}
     else{for(var j=0;j<3;j++){tono(880,j*.6,.3,.25);}}
     if(navigator.vibrate)navigator.vibrate(nv==='naranja'?[700,250,700,250,700]:[1000,300,1000,300,1000,300,2000]);}catch(e){}}
   ['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();}catch(e){}},{once:true,passive:true});});
   navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.tipo==='tc-sonar')sonar(e.data.nivel);});
+  window.tcSonar=sonar;
+  if(/[?&]sirena=1/.test(location.search)){var bt=document.createElement('button');bt.textContent='🚨 Probar la sirena de alerta roja';bt.style.cssText='position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:3000;padding:18px 22px;border:0;border-radius:14px;background:#c0392b;color:#fff;font:900 1.1rem system-ui;box-shadow:0 8px 24px rgba(0,0,0,.4)';
+    bt.onclick=function(){sonar('roja');bt.textContent='🔊 Sonando… (tocá para repetir)';};document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(bt);});if(document.body)document.body.appendChild(bt);}
 })();
 
 /* acceso directo al panel de Vecino 24, solo en los dispositivos del responsable (se habilita abriendo /panel/ una vez) */
