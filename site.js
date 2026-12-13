@@ -1229,7 +1229,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     b.setAttribute('style','display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0;padding:13px 16px;border-radius:14px;background:#25d366;color:#fff;font-weight:800;font-size:1.02rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)');
     b.innerHTML='💬 Invitá a tus vecinos por WhatsApp';t.parentNode.insertBefore(b,t);
     /* redes del autor: seguir en Facebook o Instagram, y enviar los enlaces por WhatsApp */
-    var FB='https://www.facebook.com/ingenierocerdan',IG='https://www.instagram.com/ingmarcelocerdan_oficial';
+    var FB='https://www.facebook.com/share/p/1JD85BW9Rd/',IG='https://www.instagram.com/ingmarcelocerdan_oficial';
     var r=document.createElement('div');r.id='tc-redes';r.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 12px';
     var est='flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:12px;color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.15)';
     var tx='https://tablerocorrientes.github.io/redes/\n\nHola, te invito a seguirme en mis redes. Publico análisis e informes sobre la gestión pública de Corrientes, el clima, los ríos y los problemas de los barrios.\n\n👍 Facebook: '+FB+'\n📸 Instagram: '+IG+'\n\n🔔 Y el Tablero Ciudadano de Corrientes, con las alertas oficiales en tu celular: https://tablerocorrientes.github.io\n\nMag. Ing. Marcelo Cerdán';
