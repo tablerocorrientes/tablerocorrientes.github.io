@@ -426,7 +426,13 @@
   "smn|alerta|naranja|tormentas|2026-12-13T06|2026-12-13T20": "2026-12-13T19:34-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-13T21|2026-12-14T02": "2026-12-13T20:04-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-13T21|2026-12-14T08": "2026-12-13T20:04-03:00",
-  "inicio|smn|alerta|naranja|tormentas|2026-12-13T21|2026-12-14T14": "2026-12-13T20:04-03:00"
+  "inicio|smn|alerta|naranja|tormentas|2026-12-13T21|2026-12-14T14": "2026-12-13T20:04-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T21|2026-12-13T23": "2026-12-13T20:24-03:00",
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T21": "2026-12-13T20:24-03:00",
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T21": "2026-12-13T20:24-03:00",
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": "2026-12-13T20:24-03:00",
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": "2026-12-13T20:24-03:00",
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T18|2026-12-13T20": "2026-12-13T20:24-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -447,7 +453,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 20:04 h",
+ "actualizado": "13/12/2026, 20:24 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -693,32 +699,49 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-13T18|2026-12-13T20": {
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T21": {
    "nivel": "roja",
-   "fen": "lluvias intensas · tormentas",
+   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
    "corto": false,
-   "desde": "2026-12-13T18:10:00-03:00",
-   "hasta": "2026-12-13T20:10:00-03:00",
+   "desde": "2026-12-13T19:33:00-03:00",
+   "hasta": "2026-12-13T21:33:00-03:00",
    "deps": [
-    "Bella Vista",
-    "Capital",
+    "Berón de Astrada",
     "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
     "General Alvear",
-    "Goya",
+    "General Paz",
+    "Itatí",
     "Ituzaingó",
-    "Lavalle",
     "Mburucuyá",
-    "Mercedes",
-    "Paso de los Libres",
-    "Saladas",
+    "San Cosme",
     "San Luis del Palmar",
     "San Martín",
     "San Miguel",
-    "San Roque"
+    "Santo Tomé"
    ],
-   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-13T19|2026-12-13T20": {
+   "nivel": "roja",
+   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
+   "corto": false,
+   "desde": "2026-12-13T19:27:00-03:00",
+   "hasta": "2026-12-13T20:27:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
    "origen": "COE",
    "faltas": 0
   },
@@ -773,10 +796,12 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "13/12/2026, 20:04 h",
+  "fecha": "13/12/2026, 20:24 h",
   "detalle": [
-   "⏰ Comienza la alerta naranja por tormentas: 48 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 10 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: 37 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 37 dispositivos",
+   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 23 dispositivos",
+   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 23 dispositivos"
   ]
  },
  "pron": {
@@ -796,7 +821,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-13T20:04-03:00",
+ "subs_ok": "2026-12-13T20:24-03:00",
  "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -804,10 +829,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612121905|d": {
-   "hora": "2026-12-12T19:05-03:00",
-   "dispositivos": 28
-  },
   "202612121923|a": {
    "hora": "2026-12-12T19:23-03:00",
    "dispositivos": 76
@@ -1043,6 +1064,10 @@
   "202612132004|a": {
    "hora": "2026-12-13T20:04-03:00",
    "dispositivos": 38
+  },
+  "202612132024|a": {
+   "hora": "2026-12-13T20:24-03:00",
+   "dispositivos": 38
   }
  },
  "pend": {
@@ -1061,22 +1086,8 @@
       "dev": "3918cf82abb1fe91"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
-    },
-    "f566ba44fca9e563": {
-     "d": {
-      "titulo": "⚠️ 4 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas (no incluye Capital): Finalizó a las 19:18 h. ✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 20:18 h hasta las 22 Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612131924|a",
-      "dev": "f566ba44fca9e563"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1089,8 +1100,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1103,8 +1114,8 @@
       "dev": "1e6179e25b1ea219"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1117,8 +1128,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     }
    }
   },
@@ -1138,8 +1149,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1153,23 +1164,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
-    },
-    "503baf9c81fc0e3a": {
-     "d": {
-      "titulo": "⚠️ Alerta naranja por tormentas",
-      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-13",
-      "grave": false,
-      "envio": "202612131934|a",
-      "dev": "503baf9c81fc0e3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1183,8 +1179,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1198,23 +1194,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
-    },
-    "f566ba44fca9e563": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: Desde hoy 13/12, 06:32 h hasta 20:59 h. Aviso a muy corto plazo por tormentas fuertes: Posible granizo. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612131934|a",
-      "dev": "f566ba44fca9e563",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1228,8 +1209,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1243,23 +1224,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
-    },
-    "51d8e10d4ee3cb93": {
-     "d": {
-      "titulo": "⚠️ Alerta naranja por tormentas",
-      "cuerpo": "Desde hoy 13/12, 06:32 h hasta 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-13",
-      "grave": false,
-      "envio": "202612131934|a",
-      "dev": "51d8e10d4ee3cb93",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "4ed1a9617226f2a2": {
      "d": {
@@ -1273,8 +1239,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1288,8 +1254,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1303,8 +1269,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -1318,8 +1284,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -1333,8 +1299,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3c0048533f4fc20f": {
      "d": {
@@ -1348,8 +1314,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1363,8 +1329,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-13T19:54-03:00"
+     "n": 2,
+     "ult": "2026-12-13T20:24-03:00"
     }
    }
   },
@@ -1383,7 +1349,9 @@
       "dev": "0d535c099192e786",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "77a425e2f2c44bc3": {
      "d": {
@@ -1396,7 +1364,9 @@
       "dev": "77a425e2f2c44bc3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1409,20 +1379,9 @@
       "dev": "bee6c500fb590a20",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "f71956aadaa5f73b": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "f71956aadaa5f73b",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1435,7 +1394,9 @@
       "dev": "503baf9c81fc0e3a",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1448,7 +1409,9 @@
       "dev": "3918cf82abb1fe91",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3a8299fa0c9120d2": {
      "d": {
@@ -1461,7 +1424,9 @@
       "dev": "3a8299fa0c9120d2",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1474,7 +1439,9 @@
       "dev": "05b2892bf12f10f1",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1487,98 +1454,9 @@
       "dev": "be42062553499c7e",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "4f8086a8180362a7": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "4f8086a8180362a7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "f566ba44fca9e563": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 02:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "f566ba44fca9e563",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "b11183d09b222852",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "4fed04d8501ad783": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "4fed04d8501ad783",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "39b296240dd09872": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "39b296240dd09872",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 02:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "faaba79ae3e53270",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 02:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "0d8e6faf53b4a467",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1591,7 +1469,9 @@
       "dev": "fe3e16abd0c12495",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1604,7 +1484,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1617,7 +1499,9 @@
       "dev": "d1e71c2db5bd16ac",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1630,20 +1514,9 @@
       "dev": "51d8e10d4ee3cb93",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "4ed1a9617226f2a2": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 02:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "4ed1a9617226f2a2",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -1656,7 +1529,9 @@
       "dev": "ccf627fb134d9884",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1669,7 +1544,9 @@
       "dev": "5cc76b79ee5247f8",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1682,46 +1559,9 @@
       "dev": "117c6fb2f8e2ee30",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "1e6179e25b1ea219": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 02:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "1e6179e25b1ea219",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "a4e2e2d725e60784": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "a4e2e2d725e60784",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "46df3a631943fdbf": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 14/12, 02:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "46df3a631943fdbf",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1734,33 +1574,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "222c33b6d6adc22c": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "222c33b6d6adc22c",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "74456c2490de87eb": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "74456c2490de87eb",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -1773,7 +1589,9 @@
       "dev": "08f238c0e333e014",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "3c0048533f4fc20f": {
      "d": {
@@ -1786,46 +1604,9 @@
       "dev": "3c0048533f4fc20f",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "2244664d3f7ba2c8": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "2244664d3f7ba2c8",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "fe31d8da3d9c5c17": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "fe31d8da3d9c5c17",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "ba79ffda146c80c6": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
-      "dev": "ba79ffda146c80c6",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
     },
     "e0f72880910e4ab9": {
      "d": {
@@ -1838,31 +1619,483 @@
       "dev": "e0f72880910e4ab9",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
+     "max": 1,
+     "n": 1,
+     "ult": "2026-12-13T20:24-03:00"
+    }
+   }
+  },
+  "202612132024|a": {
+   "hora": "2026-12-13T20:24-03:00",
+   "vence": "2026-12-14T02:24-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. ✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4ed1a9617226f2a2": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "4ed1a9617226f2a2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "117c6fb2f8e2ee30"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "a4e2e2d725e60784"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 6 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. 🚨 Alerta roja por granizo · lluvias intensas · ráfagas ·  Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "3c0048533f4fc20f": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "3c0048533f4fc20f"
+     },
+     "max": 3
+    },
+    "2244664d3f7ba2c8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "2244664d3f7ba2c8"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612132024|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:33 h hasta 21:33 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:33 h (ya comenzó) hasta las 21:33 h. ✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "e0f72880910e4ab9": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:27 h hasta 20:27 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:27 h (ya comenzó) hasta las 20:27 h. ✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
+      "dev": "e0f72880910e4ab9",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
      "max": 1
     },
     "f31523ceaadc8b79": {
      "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 13/12, 19:27 h hasta 20:27 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 19:27 h (ya comenzó) hasta las 20:27 h. ✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
-      "grave": false,
-      "envio": "202612132004|a",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612132024|a",
       "dev": "f31523ceaadc8b79",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3
     },
     "913121e2c3f59b50": {
      "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: Finalizó a las 20:10 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 21:10 h hasta las 23:10 h. Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-13T21",
+      "tag": "smn-grupo",
       "grave": false,
-      "envio": "202612132004|a",
-      "dev": "913121e2c3f59b50",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+      "envio": "202612132024|a",
+      "dev": "913121e2c3f59b50"
      },
      "max": 3
     }
