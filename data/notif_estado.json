@@ -274,7 +274,8 @@
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T20|2026-12-12T22": "2026-12-12T21:19-03:00",
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T20|2026-12-12T22": "2026-12-12T21:19-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": "2026-12-12T21:25-03:00",
-  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T19|2026-12-12T21": "2026-12-12T21:25-03:00"
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-12T19|2026-12-12T21": "2026-12-12T21:25-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": "2026-12-12T22:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -295,7 +296,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 21:59 h",
+ "actualizado": "12/12/2026, 22:07 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -338,24 +339,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-12T22:23:00-03:00",
-   "hasta": "2026-12-13T00:23:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Mercedes",
-    "Monte Caseros",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-12T21:32:32-03:00"
-  },
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -476,7 +459,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-12T21:59-03:00",
+ "subs_ok": "2026-12-12T22:07-03:00",
  "subs_n": 28,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -742,8 +725,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T21:50-03:00"
+     "n": 3,
+     "ult": "2026-12-12T22:07-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -757,8 +740,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T21:50-03:00"
+     "n": 3,
+     "ult": "2026-12-12T22:07-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -772,8 +755,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T21:50-03:00"
+     "n": 3,
+     "ult": "2026-12-12T22:07-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -787,8 +770,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T21:50-03:00"
+     "n": 3,
+     "ult": "2026-12-12T22:07-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -802,8 +785,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-12T21:50-03:00"
+     "n": 3,
+     "ult": "2026-12-12T22:07-03:00"
     }
    }
   },
@@ -907,5 +890,24 @@
  "diario_noche": "2026-12-12",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00",
+   "tipo": "alertas",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Mercedes",
+    "Monte Caseros",
+    "Sauce"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Curuzú Cuatiá, Esquina, Mercedes, Monte Caseros, Sauce. Siguen vigentes o previstas: en Capital sigue la alerta amarilla hasta las 20 h del lun 14/12; alerta roja en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres y 1 departamentos más; alerta naranja en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres y 1 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-12T22",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-12T22:07-03:00"
+  }
+ ]
 }
