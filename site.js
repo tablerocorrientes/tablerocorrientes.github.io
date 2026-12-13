@@ -1406,3 +1406,10 @@ window.tcEstadoAlerta=function(P,loc){
   ['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,function(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();}catch(e){}},{once:true,passive:true});});
   navigator.serviceWorker.addEventListener('message',function(e){if(e.data&&e.data.tipo==='tc-sonar')sonar(e.data.nivel);});
 })();
+
+/* acceso directo al panel de Vecino 24, solo en los dispositivos del responsable (se habilita abriendo /panel/ una vez) */
+(function(){var ok=false;try{ok=localStorage.getItem('tc-admin')==='1';}catch(e){}if(!ok||/^\/panel/.test(location.pathname))return;
+  function poner(){if(document.getElementById('tc-adm'))return;var a=document.createElement('a');a.id='tc-adm';a.href='/panel/';a.textContent='🛠️ Panel Vecino 24';
+    a.style.cssText='position:fixed;right:12px;bottom:20px;z-index:990;background:#13262d;color:#fff;font:800 .9rem Archivo,system-ui,sans-serif;padding:11px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none';
+    document.body.appendChild(a);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();})();
