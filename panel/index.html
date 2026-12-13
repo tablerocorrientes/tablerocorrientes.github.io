@@ -1,8 +1,19 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Vecino 24, administración</title>
-<script>try{localStorage.setItem("tc-admin","1");}catch(e){}setTimeout(function(){location.replace("https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec?panel=1");},400);</script>
-</head><body style="font-family:system-ui,sans-serif;padding:20px">
-<p>Abriendo el panel de administración… Requiere la cuenta de Google del Tablero Ciudadano.</p><p>Desde ahora, en este dispositivo el tablero muestra un botón de acceso directo al panel.</p>
-<p><a href="https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec?panel=1">Entrar al panel</a></p>
-</body></html>
+<style>body{font-family:system-ui,sans-serif;background:#0c3246;color:#fff;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.c{max-width:420px;padding:24px 20px;text-align:center}h1{font-size:1.35rem;margin:8px 0}p{color:#cde4ec;line-height:1.45}
+a.b{display:block;margin:14px 0;padding:15px;border-radius:14px;font-weight:800;font-size:1.05rem;text-decoration:none}
+.p{background:#e65100;color:#fff}.s{background:#fff;color:#0c3f52}small{display:block;color:#9fc0cc;margin-top:18px;line-height:1.4}</style></head>
+<body><div class="c"><div style="font-size:2.4rem">🛠️</div><h1>Panel de Vecino 24</h1>
+<p>El panel se abre solo con la cuenta <b>tablerocorrientes@gmail.com</b>.</p>
+<a class="b p" id="b1" href="#">Entrar con la cuenta del tablero</a>
+<a class="b s" id="b2" href="#">Elegir o agregar otra cuenta de Google</a>
+<small>Si el celular abre otra cuenta, usá el segundo botón: Google te muestra tus cuentas para elegir la del tablero, o te deja agregarla con su contraseña.<br>Desde ahora, en este dispositivo el tablero muestra el botón de acceso directo al panel.</small></div>
+<script>
+try{localStorage.setItem("tc-admin","1");}catch(e){}
+var CTA="tablerocorrientes@gmail.com",URL="https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec?panel=1";
+var directo=URL+"&authuser="+encodeURIComponent(CTA);
+document.getElementById("b1").href=directo;
+document.getElementById("b2").href="https://accounts.google.com/AccountChooser?Email="+encodeURIComponent(CTA)+"&continue="+encodeURIComponent(directo);
+</script></body></html>
