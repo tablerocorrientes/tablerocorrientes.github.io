@@ -1,6 +1,6 @@
 {
- "consultado": "13/12/2026, 16:05 h",
- "consultado_iso": "2026-12-13T16:05-03:00",
+ "consultado": "13/12/2026, 16:39 h",
+ "consultado_iso": "2026-12-13T16:39-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0203-CP",
     "https://coe.corrientes.gob.ar/a/2026-0202-CP",
     "https://coe.corrientes.gob.ar/a/2026-0201-CP",
     "https://coe.corrientes.gob.ar/a/2026-0200-CP",
@@ -35,7 +36,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0037-NT"
    ],
    "estado": 200,
-   "caracteres": 5030,
+   "caracteres": 5313,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -58,7 +59,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8220,
+   "caracteres": 8228,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -100,6 +101,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0203_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0203-CP",
+   "estado": 200,
+   "caracteres": 2287,
+   "archivo": "data/fuentes/coe_a_2026_0203_CP.txt"
+  },
   "coe_a_2026_0202_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0202-CP",
    "estado": 200,
@@ -129,12 +136,6 @@
    "estado": 200,
    "caracteres": 2227,
    "archivo": "data/fuentes/coe_a_2026_0197_CP.txt"
-  },
-  "coe_a_2026_0196_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0196-CP",
-   "estado": 200,
-   "caracteres": 2362,
-   "archivo": "data/fuentes/coe_a_2026_0196_CP.txt"
   }
  },
  "portales": {
@@ -165,7 +166,7 @@
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
    "estado": "error",
-   "detalle": "HTTP Error 403: Site Disabled"
+   "detalle": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
   }
  }
 }
