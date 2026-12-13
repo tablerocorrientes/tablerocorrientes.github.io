@@ -295,7 +295,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "12/12/2026, 21:26 h",
+ "actualizado": "12/12/2026, 21:32 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -338,18 +338,23 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T08": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
    "corto": true,
-   "desde": "2026-12-12T21:25:25-03:00",
-   "hasta": "2026-12-14T08:59:59-03:00",
+   "desde": "2026-12-12T22:23:00-03:00",
+   "hasta": "2026-12-13T00:23:00-03:00",
    "deps": [
-    "Monte Caseros"
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Mercedes",
+    "Monte Caseros",
+    "Sauce"
    ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-12T21:32:32-03:00"
   },
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T14": {
    "nivel": "amarilla",
@@ -367,6 +372,19 @@
     "Mercedes",
     "San Roque",
     "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T08": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": true,
+   "desde": "2026-12-12T21:25:25-03:00",
+   "hasta": "2026-12-14T08:59:59-03:00",
+   "deps": [
+    "Monte Caseros"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
    "origen": "SMN",
@@ -396,23 +414,6 @@
     "Santo Tomé"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-12T22|2026-12-13T00": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-12T22:23:00-03:00",
-   "hasta": "2026-12-13T00:23:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Mercedes",
-    "Monte Caseros",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
    "faltas": 0
   },
@@ -475,7 +476,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-12T21:26-03:00",
+ "subs_ok": "2026-12-12T21:32-03:00",
  "subs_n": 28,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -850,20 +851,6 @@
       "grave": false,
       "envio": "202612122107|a",
       "dev": "d1e71c2db5bd16ac"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-12T21:25-03:00"
-    },
-    "5cc76b79ee5247f8": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza el aviso por tormentas: Rige desde las 21:25 h hasta lunes 14/12, 20:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 21:25 h hasta lunes 14/12, 20:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612122107|a",
-      "dev": "5cc76b79ee5247f8"
      },
      "max": 3,
      "n": 1,
