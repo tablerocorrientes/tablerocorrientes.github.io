@@ -49,22 +49,31 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function textoAlerta(a){var niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja');return 'Alerta '+niv+' por '+(a.fenomeno||'tormentas')+' ('+(/toda la provincia/i.test(a.zonas||'')?'toda la provincia':(a.zonas||'').split(',').length<=6?a.zonas:'incluye '+((a.zonas||'').indexOf('Capital')>=0?'la Capital':'parte de la provincia'))+'), hasta el '+String(a.hasta||'').replace(/\/\d{4},/,',');}
   function corta(a){var niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja'),z=a.zonas||'',n=z.split(',').length;
     return 'Alerta '+niv+' por '+(a.fenomeno||'tormentas')+', '+(/toda la provincia/i.test(z)?'toda la provincia':z.indexOf('Capital')>=0?'incluye la Capital':n+' departamento'+(n>1?'s':''));}
-  function texto(){var x=datos(),L=[],ig=RED==='ig',lk=ig?'🔗 Link en mi bio':'👉 '+SITIO;
-    var hora=(((D.S||{}).captura||'').split(', ')[1]||'').replace(' h','');
+  /* franja de lluvia más probable en Capital para un día (0 hoy, 1 mañana), según el promedio de los modelos hora por hora */
+  function franja(off){var C=((((D.P||{}).riesgo_horario||{}).ciudades)||{})['Corrientes Capital'];if(!C||!C.horas)return null;
+    var d=new Date(Date.now()+off*864e5),f=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),hn=new Date().getHours(),H=[];
+    C.horas.forEach(function(h,i){if(h.slice(0,10)!==f)return;var hr=+h.slice(11,13);if(off===0&&hr<hn)return;H.push([hr,(C.lluvia_prom||[])[i]||0]);});
+    var B=[],cur=null;H.forEach(function(x){if(x[1]>=1){if(cur&&x[0]-cur.b<=2){cur.b=x[0];cur.s+=x[1];if(x[1]>cur.pv){cur.pv=x[1];cur.p=x[0];}}else{cur={a:x[0],b:x[0],s:x[1],p:x[0],pv:x[1]};B.push(cur);}}});
+    if(!B.length)return '';B.sort(function(u,v){return v.s-u.s;});var b=B[0];
+    return (b.a<=5&&off>0?'desde la madrugada hasta las '+(b.b+1)+' h':'entre las '+b.a+' y las '+(b.b+1)+' h')+(b.b>b.a?', lo más fuerte cerca de las '+b.p+' h':'');}
+  function texto(){var x=datos(),L=[],ig=RED==='ig',lk=ig?'🔗 Link en mi bio':'👉 '+SITIO,P=D.P||{};
+    var DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    var aC=(P.smn||[]).filter(function(a){var h=fechaAr(a.hasta);return a.incluye_capital&&(!h||h>new Date());})[0];
     if(!ig){L.push(lk);L.push('');}
-    if(x.al.length){var a=x.al[0],niv=(a.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase();
-      L.push('⚠️ ALERTA '+niv+' POR '+String(a.fenomeno||'tormentas').toUpperCase()+' EN CORRIENTES');
-      L.push('Hasta el '+String(a.hasta||'').replace(/\/\d{4},/,',')+', fuente SMN.');}
-    else L.push('🌤️ CORRIENTES HOY, '+x.fecha.toUpperCase());
-    var t=[];if(x.hoy.tmax!=null)t.push('máxima '+x.hoy.tmax+' °C');if(x.hoy.tmin!=null)t.push('mínima '+x.hoy.tmin+' °C');if(x.hoy.prob!=null)t.push('lluvia '+x.hoy.prob+' %');
-    if(t.length)L.push('🌡️ '+t.join(', ').replace(/^./,function(c){return c.toUpperCase();})+'.');
-    if(x.pu)L.push('🌊 Paraná: '+num(x.pu.altura)+' m'+(x.pu.variacion?(x.pu.variacion>0?', sube ':', baja ')+Math.abs(Math.round(x.pu.variacion*100))+' cm':'')+'.');
-    if(hora)L.push('🛰️ Satélite en vivo, '+hora+' h.');
+    if(aC){var niv=(aC.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase(),hs=new Date(aC.hasta_iso||fechaAr(aC.hasta));
+      var hh=hs.getMinutes()>=30?hs.getHours()+1:hs.getHours(),hoyD=new Date().getDate(),cuando=hs.getDate()===hoyD?'hoy':DS[hs.getDay()]+' '+hs.getDate();
+      L.push('⚠️ ALERTA '+niv+' POR '+String(aC.fenomeno||'tormentas').toUpperCase()+' EN CORRIENTES CAPITAL');
+      L.push('Vigente hasta '+(cuando==='hoy'?'hoy':'el '+cuando)+' a las '+hh+' h. Fuente oficial: SMN.');
+      var f0=franja(0),f1=hs.getDate()!==hoyD?franja(1):null;
+      if(f0||f1){L.push('');L.push('⏰ ¿Cuándo llueve en Capital?');
+        if(f0)L.push('Hoy: '+f0+'.');else if(f0==='')L.push('Hoy: lluvias aisladas.');
+        if(f1)L.push(DS[(new Date().getDay()+1)%7].replace(/^./,function(c){return c.toUpperCase();})+': '+f1+'.');}
+    }else{L.push('🌤️ CORRIENTES HOY, '+x.fecha.toUpperCase());var fh=franja(0);if(fh)L.push('⏰ Lluvia en Capital '+fh+'.');
+      var t=[];if(x.hoy.tmax!=null)t.push('máxima '+x.hoy.tmax+' °C');if(x.hoy.prob!=null)t.push('lluvia '+x.hoy.prob+' %');if(t.length)L.push('🌡️ '+t.join(', ').replace(/^./,function(c){return c.toUpperCase();})+'.');}
     L.push('');
-    L.push('🔔 Recibí las alertas oficiales en tu celular, gratis y al instante. La información oficial tiene que llegarte a vos, no al revés.');
-    L.push('🏘️ ¿Problemas en tu barrio? Registralo en el tablero, puede ser anónimo.');
-    L.push('');L.push(ig?lk+': '+SITIO.replace('https://',''):lk);
-    L.push('');L.push('#Corrientes #Clima #Alertas #TableroCiudadano');
+    L.push('🛰️ Seguí la tormenta en vivo por satélite y activá las alertas: te avisamos al celular antes de que llegue. 🔔');
+    L.push(ig?lk+': '+SITIO.replace('https://',''):lk);
+    L.push('');L.push(aC?'#Corrientes #Tormenta #Alerta'+(aC.nivel==='amarillo'?'Amarilla':'')+' #TableroCiudadano':'#Corrientes #Clima #TableroCiudadano');
     return L.join('\n');}
   function wrap(g,t,x,y,w,lh){var p=t.split(' '),l='';for(var i=0;i<p.length;i++){var z=l?l+' '+p[i]:p[i];if(g.measureText(z).width>w&&l){g.fillText(l,x,y);y+=lh;l=p[i];}else l=z;}if(l){g.fillText(l,x,y);y+=lh;}return y;}
   var TEMAS=[
@@ -128,13 +137,13 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function microVideo(){var btn=$('bvid'),t0=btn.textContent;btn.disabled=true;btn.textContent='⏳ Armando el video…';
     j('/data/sat.json').then(function(S){D.S=S;var C=(S.cuadros||[]).slice(-12);if(!C.length)throw 0;
       var W=1080,H=1350,FPS=10,PASO=4,FIN=20,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),x=datos(),F='Archivo,Arial,sans-serif';
-      var al=x.al[0],tit=al?'⚠️ ALERTA '+(al.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase():'🛰️ CORRIENTES EN VIVO',col=al?(/roj/.test(al.nivel)?'#c62828':/naranj/.test(al.nivel)?'#ef6c00':'#f9a825'):'#0c3f52';
+      var al=x.al.filter(function(a){return a.incluye_capital;})[0]||x.al[0],fr=franja(0),tit=al?'⚠️ ALERTA '+(al.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase():'🛰️ CORRIENTES EN VIVO',col=al?(/roj/.test(al.nivel)?'#c62828':/naranj/.test(al.nivel)?'#ef6c00':'#f9a825'):'#0c3f52';
       function cuadro(im,c,k){g.fillStyle='#061015';g.fillRect(0,0,W,H);g.fillStyle=col;g.fillRect(0,0,W,230);
-        g.fillStyle='#fff';g.font='900 70px '+F;g.fillText(tit,56,110);g.font='700 40px '+F;g.fillText(al?'por '+(al.fenomeno||'tormentas')+', fuente SMN':'Así se mueven las nubes ahora',56,180);
-        var ih=Math.round(W*im.naturalHeight/im.naturalWidth),iy=250;g.drawImage(im,0,iy,W,ih);
+        g.fillStyle='#fff';g.font='900 70px '+F;g.fillText(tit,56,110);g.font='700 40px '+F;g.fillText(al?'por '+(al.fenomeno||'tormentas')+(al.incluye_capital?' en Capital':'')+', fuente SMN':'Así se mueven las nubes ahora',56,180);
+        var ih=Math.round(W*im.naturalHeight/im.naturalWidth),iy=250;g.drawImage(im,0,iy,W,ih);var sc=W/im.naturalWidth,cx=301*sc,cy=iy+181*sc;g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.arc(cx,cy,16,0,7);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,5,0,7);g.fill();g.font='900 34px '+F;g.lineWidth=7;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText('Corrientes',cx-80,cy-28);g.fillText('Corrientes',cx-80,cy-28);
         g.fillStyle='rgba(0,0,0,.7)';g.fillRect(W-320,iy+20,290,100);g.fillStyle='#fff';g.font='900 76px '+F;g.textAlign='right';g.fillText(c.hora+' h',W-50,iy+98);g.textAlign='left';
         var by=iy+ih+30;g.fillStyle='#223640';g.fillRect(56,by,W-112,14);g.fillStyle='#f0a020';g.fillRect(56,by,(W-112)*(k+1)/C.length,14);
-        g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Rojo y amarillo: tormenta fuerte.',56,by+80);
+        g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Rojo y amarillo: tormenta fuerte.',56,by+80);if(fr){g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText('⏰ Capital, hoy: '+fr.replace(/, lo más fuerte.*/,''),56,by+140);}
         g.fillStyle='#1f6f8b';g.fillRect(0,H-170,W,170);g.fillStyle='#fff';g.font='900 46px '+F;g.fillText('🔔 Alertas oficiales en tu celular',56,H-100);
         g.fillStyle='#ffd27a';g.font='900 48px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);}
       var hoy=new Date(),nom='satelite_corrientes_'+hoy.getFullYear()+('0'+(hoy.getMonth()+1)).slice(-2)+('0'+hoy.getDate()).slice(-2)+'_'+C[C.length-1].hora.replace(':','');
