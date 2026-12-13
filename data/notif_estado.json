@@ -289,7 +289,10 @@
   "smn|alerta|amarilla|tormentas|2026-12-13T03|2026-12-14T14": "2026-12-13T01:19-03:00",
   "riesgo|Capital|2026121303|3110": "2026-12-13T01:19-03:00",
   "riesgo|Santo Tomé|2026121303": "2026-12-13T01:19-03:00",
-  "riesgo|Goya|2026121303": "2026-12-13T01:19-03:00"
+  "riesgo|Goya|2026121303": "2026-12-13T01:19-03:00",
+  "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T14": "2026-12-13T01:26-03:00",
+  "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T08": "2026-12-13T01:26-03:00",
+  "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T20": "2026-12-13T01:26-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -310,7 +313,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 01:20 h",
+ "actualizado": "13/12/2026, 01:26 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -354,70 +357,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T14": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-12T21:25:25-03:00",
-   "hasta": "2026-12-14T14:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-13T01:18:48-03:00"
-  },
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T08": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-12T21:25:25-03:00",
-   "hasta": "2026-12-14T08:59:59-03:00",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-13T01:18:48-03:00"
-  },
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T20": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-12T21:25:25-03:00",
-   "hasta": "2026-12-14T20:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Alvear",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
-    "Santo Tomé"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-13T01:18:48-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-13T03|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -511,7 +450,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-12",
- "subs_ok": "2026-12-13T01:20-03:00",
+ "subs_ok": "2026-12-13T01:26-03:00",
  "subs_n": 29,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -801,30 +740,6 @@
      },
      "max": 3
     },
-    "f71956aadaa5f73b": {
-     "d": {
-      "titulo": "🏘️ Pirayui: atención a la tormenta, de 03 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona sur): sin anegamiento generalizado, aunque en una tormenta muy concentrada pueden anegarse las partes bajas. Nombrado como prioritario en la Ordenanza 7707 de Emergencia Hídrica y Climática. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap",
-      "grave": false,
-      "envio": "202612130119|a",
-      "dev": "f71956aadaa5f73b"
-     },
-     "max": 3
-    },
-    "503baf9c81fc0e3a": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 03 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap",
-      "grave": true,
-      "envio": "202612130119|a",
-      "dev": "503baf9c81fc0e3a"
-     },
-     "max": 3
-    },
     "3918cf82abb1fe91": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -894,18 +809,6 @@
       "grave": false,
       "envio": "202612130119|a",
       "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Alerta amarilla por tormentas: 30 a 70 mm de lluvia, posible granizo. Alerta amarilla por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612130119|a",
-      "dev": "0d8e6faf53b4a467"
      },
      "max": 3
     },
@@ -981,18 +884,6 @@
      },
      "max": 3
     },
-    "a4e2e2d725e60784": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 03 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: agua en la calle; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap",
-      "grave": true,
-      "envio": "202612130119|a",
-      "dev": "a4e2e2d725e60784"
-     },
-     "max": 3
-    },
     "46df3a631943fdbf": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1058,5 +949,70 @@
  "diario_noche": "2026-12-12",
  "peor_hechos": {},
  "peor_todos": "2026-12-11T05:54-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T14",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, San Roque, Sauce. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 3 h hasta las 20 h del lun 14/12; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-12T21",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-13T01:26-03:00"
+  },
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T08",
+   "tipo": "alertas",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Monte Caseros. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 3 h hasta las 20 h del lun 14/12; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-12T21",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-13T01:26-03:00"
+  },
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-12T21|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 3 h hasta las 20 h del lun 14/12; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-12T21",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-13T01:26-03:00"
+  }
+ ]
 }
