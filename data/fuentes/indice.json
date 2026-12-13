@@ -1,6 +1,6 @@
 {
- "consultado": "13/12/2026, 08:51 h",
- "consultado_iso": "2026-12-13T08:51-03:00",
+ "consultado": "13/12/2026, 08:56 h",
+ "consultado_iso": "2026-12-13T08:56-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0199-CP",
     "https://coe.corrientes.gob.ar/a/2026-0198-CP",
     "https://coe.corrientes.gob.ar/a/2026-0197-CP",
     "https://coe.corrientes.gob.ar/a/2026-0196-CP",
@@ -33,7 +34,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0037-NT"
    ],
    "estado": 200,
-   "caracteres": 4468,
+   "caracteres": 4675,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -98,6 +99,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0199_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0199-CP",
+   "estado": 200,
+   "caracteres": 2205,
+   "archivo": "data/fuentes/coe_a_2026_0199_CP.txt"
+  },
   "coe_a_2026_0198_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0198-CP",
    "estado": 200,
@@ -127,12 +134,6 @@
    "estado": 200,
    "caracteres": 2244,
    "archivo": "data/fuentes/coe_a_2026_0194_CP.txt"
-  },
-  "coe_a_2026_0193_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0193-CP",
-   "estado": 200,
-   "caracteres": 2165,
-   "archivo": "data/fuentes/coe_a_2026_0193_CP.txt"
   }
  },
  "portales": {
@@ -163,7 +164,7 @@
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
    "estado": "error",
-   "detalle": "HTTP Error 403: Site Disabled"
+   "detalle": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)>"
   }
  }
 }
