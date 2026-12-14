@@ -519,7 +519,9 @@
   "peor|Paso de los Libres|2026121404": "2026-12-14T02:51-03:00",
   "peor|Saladas|2026121404": "2026-12-14T02:51-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T03|2026-12-14T05": "2026-12-14T03:24-03:00",
-  "peor-todos|2026121403": "2026-12-14T03:24-03:00"
+  "peor-todos|2026121403": "2026-12-14T03:24-03:00",
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": "2026-12-14T03:30-03:00",
+  "peor|Curuzú Cuatiá|2026121405": "2026-12-14T03:30-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -540,7 +542,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 03:24 h",
+ "actualizado": "14/12/2026, 03:30 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -731,30 +733,13 @@
    "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
    "origen": "COE",
    "faltas": 0
-  },
-  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": {
-   "nivel": "roja",
-   "fen": "lluvias intensas · tormentas",
-   "corto": false,
-   "desde": "2026-12-14T00:29:00-03:00",
-   "hasta": "2026-12-14T03:29:00-03:00",
-   "deps": [
-    "Capital",
-    "Empedrado",
-    "Itatí",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 03:24 h",
+  "fecha": "14/12/2026, 03:30 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo peor de la tormenta en 6 ciudades: 8 dispositivos",
-   "✅ Se levantó: aviso a muy corto plazo por tormentas severas: 38 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: 38 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Curuzú Cuatiá: 1 dispositivos"
   ]
  },
  "pron": {
@@ -774,7 +759,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T03:24-03:00",
+ "subs_ok": "2026-12-14T03:30-03:00",
  "subs_n": 41,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -782,10 +767,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612130851|a": {
-   "hora": "2026-12-13T08:51-03:00",
-   "dispositivos": 11
-  },
   "202612130907|a": {
    "hora": "2026-12-13T09:07-03:00",
    "dispositivos": 48
@@ -1021,6 +1002,10 @@
   "202612140324|a": {
    "hora": "2026-12-14T03:24-03:00",
    "dispositivos": 38
+  },
+  "202612140330|a": {
+   "hora": "2026-12-14T03:30-03:00",
+   "dispositivos": 39
   }
  },
  "pend": {
@@ -1402,21 +1387,6 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-14T03:24-03:00"
-    },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "🚨 2 alertas del SMN para su zona",
-      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 02:05 h hasta 05:05 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 02:05 h (ya comenzó) hasta las 05:05 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612140251|a",
-      "dev": "05feb3c02feddf34",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T03:24-03:00"
     }
    }
   },
@@ -1424,19 +1394,6 @@
    "hora": "2026-12-14T03:24-03:00",
    "vence": "2026-12-14T09:24-03:00",
    "items": {
-    "0d535c099192e786": {
-     "d": {
-      "titulo": "🚨 2 alertas del SMN para su zona",
-      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en 6 ciudades: Lo más intenso se espera entre las 4 y las 6 h en Goya, Paso de los Libres, Monte Caseros, Saladas, Curuzú Cuatiá y Ituzaingó. ✅ Se levantó: aviso a muy corto plazo por tormentas severas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612140324|a",
-      "dev": "0d535c099192e786",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "be42062553499c7e": {
      "d": {
       "titulo": "🚨 2 alertas del SMN para su zona",
@@ -1463,19 +1420,6 @@
      },
      "max": 3
     },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "🚨 2 alertas del SMN para su zona",
-      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en 6 ciudades: Lo más intenso se espera entre las 4 y las 6 h en Goya, Paso de los Libres, Monte Caseros, Saladas, Curuzú Cuatiá y Ituzaingó. ✅ Se levantó: aviso a muy corto plazo por tormentas severas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612140324|a",
-      "dev": "0d8e6faf53b4a467",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "11dddce8f477af37": {
      "d": {
       "titulo": "🚨 2 alertas del SMN para su zona",
@@ -1485,19 +1429,6 @@
       "grave": true,
       "envio": "202612140324|a",
       "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "1e6179e25b1ea219": {
-     "d": {
-      "titulo": "🚨 2 alertas del SMN para su zona",
-      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en 6 ciudades: Lo más intenso se espera entre las 4 y las 6 h en Goya, Paso de los Libres, Monte Caseros, Saladas, Curuzú Cuatiá y Ituzaingó. ✅ Se levantó: aviso a muy corto plazo por tormentas severas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612140324|a",
-      "dev": "1e6179e25b1ea219",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -1524,6 +1455,25 @@
       "grave": true,
       "envio": "202612140324|a",
       "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612140330|a": {
+   "hora": "2026-12-14T03:30-03:00",
+   "vence": "2026-12-14T05:30-03:00",
+   "items": {
+    "3cc6b0facfd5f961": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Curuzú Cuatiá",
+      "cuerpo": "Entre las 4 y las 6 h se espera lo más intenso de la tormenta (lluvia de hasta 26,8 mm en una hora). Quedate en un lugar seguro y no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Curuzú Cuatiá",
+      "grave": true,
+      "envio": "202612140330|a",
+      "dev": "3cc6b0facfd5f961",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -1596,7 +1546,8 @@
   "Goya|naranja|2026-12-14T03|2026-12-14T08": 33.2,
   "Monte Caseros|naranja|2026-12-14T03|2026-12-14T08": 10.2,
   "Paso de los Libres|naranja|2026-12-14T03|2026-12-14T14": 22.4,
-  "Saladas|naranja|2026-12-14T03|2026-12-14T08": 6.4
+  "Saladas|naranja|2026-12-14T03|2026-12-14T08": 6.4,
+  "Curuzú Cuatiá|naranja|2026-12-14T03|2026-12-14T08": 26.8
  },
  "peor_todos": "2026-12-14T03:24-03:00",
  "cola_menor": []
