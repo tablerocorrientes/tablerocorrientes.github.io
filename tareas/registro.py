@@ -229,7 +229,7 @@ def de_bitacora(T, D):
                     return False
                 c = sum(1 for h in HM if cubierta(h))
                 cub = 'si' if c == len(HM) else ('parcial' if c else 'no')
-            poner(T, 'resumen_diario_lluvia.csv', {'fecha': f, 'localidad': loc, 'pronosticado_mm': pron.get(loc), 'llovido_mm': tot, 'horas_medidas': n, 'hora_mas_lluviosa': ('%02d a %02d h' % (hm, hm + 1)) if hm is not None else '', 'alerta_maxima': amx.get('nivel') if amx else '', 'rango_alerta_mm': ('%s a %s' % tuple(rg)) if rg else '', 'alerta_cubrio_horas_de_mayor_lluvia': cub}, reemplazar=True)
+            poner(T, 'resumen_diario_lluvia.csv', {'fecha': f, 'localidad': loc, 'pronosticado_mm': pron.get(loc), 'llovido_mm': tot, 'horas_medidas': n, 'hora_mas_lluviosa': ('%02d a %02d h' % (hm, hm + 1)) if hm is not None else '', 'alerta_maxima': amx.get('nivel') if amx else '', 'rango_alerta_mm': (('%s a %s' % tuple(rg[:2])) if isinstance(rg, (list, tuple)) and len(rg) >= 2 else str(rg).replace(' mm', '')) if rg else '', 'alerta_cubrio_horas_de_mayor_lluvia': cub}, reemplazar=True)
 
 
 def de_historico_inicial(T):
