@@ -529,7 +529,8 @@
   "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T04|2026-12-14T06": "2026-12-14T06:14-03:00",
   "peor|Ituzaingó|2026121407": "2026-12-14T06:14-03:00",
   "peor-todos|2026121406": "2026-12-14T06:26-03:00",
-  "peor|Mercedes|2026121408": "2026-12-14T06:33-03:00"
+  "peor|Mercedes|2026121408": "2026-12-14T06:33-03:00",
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T04|2026-12-14T06": "2026-12-14T06:45-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -550,7 +551,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 06:39 h",
+ "actualizado": "14/12/2026, 06:45 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -728,31 +729,12 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T04|2026-12-14T06": {
-   "nivel": "roja",
-   "fen": "lluvias intensas · tormentas",
-   "corto": false,
-   "desde": "2026-12-14T04:41:00-03:00",
-   "hasta": "2026-12-14T06:41:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "General Paz",
-    "Itatí",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 06:33 h",
+  "fecha": "14/12/2026, 06:45 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Mercedes: 1 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas: 37 dispositivos"
   ]
  },
  "pron": {
@@ -772,7 +754,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T06:39-03:00",
+ "subs_ok": "2026-12-14T06:45-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -780,10 +762,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131114|a": {
-   "hora": "2026-12-13T11:14-03:00",
-   "dispositivos": 30
-  },
   "202612131204|a": {
    "hora": "2026-12-13T12:04-03:00",
    "dispositivos": 39
@@ -1019,6 +997,10 @@
   "202612140633|a": {
    "hora": "2026-12-14T06:33-03:00",
    "dispositivos": 1
+  },
+  "202612140645|a": {
+   "hora": "2026-12-14T06:45-03:00",
+   "dispositivos": 37
   }
  },
  "pend": {
@@ -1358,7 +1340,9 @@
       "dev": "be42062553499c7e",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T06:45-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1371,7 +1355,9 @@
       "dev": "46df3a631943fdbf",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T06:45-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1384,7 +1370,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T06:45-03:00"
     }
    }
   },
