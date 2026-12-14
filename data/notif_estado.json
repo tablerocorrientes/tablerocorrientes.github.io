@@ -470,7 +470,9 @@
   "peor|Saladas|2026121323": "2026-12-13T22:03-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T23|2026-12-14T02": "2026-12-13T22:16-03:00",
   "peor|Curuzú Cuatiá|2026121323": "2026-12-13T22:16-03:00",
-  "peor|Paso de los Libres|2026121323": "2026-12-13T22:16-03:00"
+  "peor|Paso de los Libres|2026121323": "2026-12-13T22:16-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T08": "2026-12-13T22:42-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T14": "2026-12-13T22:42-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -491,7 +493,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "13/12/2026, 22:36 h",
+ "actualizado": "13/12/2026, 22:42 h",
  "conocidas": [
   "0ec594ce42383ecc",
   "10fa9b6db0f473cd",
@@ -854,7 +856,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-13T22:36-03:00",
+ "subs_ok": "2026-12-13T22:42-03:00",
  "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1248,5 +1250,112 @@
   "Paso de los Libres|roja|2026-12-13T21|2026-12-14T00": 9.6
  },
  "peor_todos": "2026-12-13T21:23-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T08",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 23:42 h hasta mañana 14/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-13T23",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-13T22:42-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 23:42 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-13T23",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-13T22:42-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T08",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 23:42 h hasta mañana 14/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-13T23",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-13T22:42-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 23:42 h hasta mañana 14/12, 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-13T23",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-13T22:42-03:00"
+  }
+ ]
 }
