@@ -550,7 +550,8 @@
   "rio|Paraná|Ituzaingó|1|20261214": "2026-12-14T08:39-03:00",
   "rio|Paraná|Paso de la Patria|1|20261214": "2026-12-14T08:39-03:00",
   "fin|smn|alerta|roja|tormentas|2026-12-14T07|2026-12-14T08": "2026-12-14T08:46-03:00",
-  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T10|2026-12-14T11": "2026-12-14T08:58-03:00"
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T10|2026-12-14T11": "2026-12-14T09:01-03:00",
+  "peor|Corrientes Capital|2026121410": "2026-12-14T09:01-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -571,7 +572,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 08:58 h",
+ "actualizado": "14/12/2026, 09:01 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -723,9 +724,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 08:46 h",
+  "fecha": "14/12/2026, 09:01 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por tormentas: 37 dispositivos"
+   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: 37 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: 29 dispositivos",
+   "Resumen diario del tiempo: 40 dispositivos"
   ]
  },
  "pron": {
@@ -744,8 +747,8 @@
  },
  "planilla": {},
  "informe_usuarios": "2026-12-12",
- "diario": "2026-12-13",
- "subs_ok": "2026-12-14T08:58-03:00",
+ "diario": "2026-12-14",
+ "subs_ok": "2026-12-14T09:01-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -753,14 +756,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131525|a": {
-   "hora": "2026-12-13T15:25-03:00",
-   "dispositivos": 10
-  },
-  "202612131533|a": {
-   "hora": "2026-12-13T15:33-03:00",
-   "dispositivos": 10
-  },
   "202612131606|a": {
    "hora": "2026-12-13T16:06-03:00",
    "dispositivos": 10
@@ -992,6 +987,14 @@
   "202612140846|a": {
    "hora": "2026-12-14T08:46-03:00",
    "dispositivos": 37
+  },
+  "202612140901|a": {
+   "hora": "2026-12-14T09:01-03:00",
+   "dispositivos": 37
+  },
+  "202612140901|d": {
+   "hora": "2026-12-14T09:01-03:00",
+   "dispositivos": 40
   }
  },
  "pend": {
@@ -1269,21 +1272,6 @@
      "n": 2,
      "ult": "2026-12-14T08:58-03:00"
     },
-    "08f238c0e333e014": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-14T09",
-      "grave": false,
-      "envio": "202612140825|a",
-      "dev": "08f238c0e333e014",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T08:58-03:00"
-    },
     "fe31d8da3d9c5c17": {
      "d": {
       "titulo": "⏰ Comienza la alerta naranja por tormentas",
@@ -1308,21 +1296,6 @@
       "grave": false,
       "envio": "202612140825|a",
       "dev": "ba79ffda146c80c6",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T08:58-03:00"
-    },
-    "b52dc9103157fcb3": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-14T09",
-      "grave": false,
-      "envio": "202612140825|a",
-      "dev": "b52dc9103157fcb3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3,
@@ -1376,8 +1349,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "77a425e2f2c44bc3": {
      "d": {
@@ -1391,8 +1364,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1406,8 +1379,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1421,8 +1394,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1436,8 +1409,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1451,8 +1424,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1466,8 +1439,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1481,8 +1454,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1496,8 +1469,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1511,8 +1484,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1526,8 +1499,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1541,8 +1514,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1556,8 +1529,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1571,8 +1544,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1586,8 +1559,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1601,8 +1574,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1616,8 +1589,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1631,8 +1604,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -1646,8 +1619,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -1661,8 +1634,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1676,8 +1649,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "ba79ffda146c80c6": {
      "d": {
@@ -1691,8 +1664,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -1706,8 +1679,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -1721,8 +1694,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:46-03:00"
+     "n": 2,
+     "ult": "2026-12-14T09:01-03:00"
     }
    }
   },
@@ -1829,6 +1802,389 @@
      "ult": "2026-12-14T08:58-03:00"
     }
    }
+  },
+  "202612140901|a": {
+   "hora": "2026-12-14T09:01-03:00",
+   "vence": "2026-12-14T15:01-03:00",
+   "items": {
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "36cc233e01e7a437": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "36cc233e01e7a437",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo peor de la tormenta en Corrientes Capital: Entre las 9 y las 11 h se espera lo más intenso de la tormenta (lluvia de hasta 11 mm en una hora). ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140901|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
   }
  },
  "dev_ack": [
@@ -1893,28 +2249,9 @@
   "Ituzaingó|naranja|2026-12-14T03|2026-12-14T14": 25.8,
   "Ituzaingó|roja|2026-12-14T04|2026-12-14T06": 18.4,
   "Mercedes|naranja|2026-12-14T03|2026-12-14T08": 5.6,
-  "Saladas|naranja|2026-12-14T09|2026-12-14T14": 5.0
+  "Saladas|naranja|2026-12-14T09|2026-12-14T14": 5.0,
+  "Corrientes Capital|naranja|2026-12-14T09|2026-12-14T14": 11.0
  },
  "peor_todos": "2026-12-14T06:26-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T10|2026-12-14T11",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "General Paz",
-    "Itatí",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes",
-   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar. Siguen vigentes o previstas: en Capital está prevista la alerta naranja desde las 9 h hasta las 14 h; alerta naranja en Berón de Astrada, Empedrado, General Alvear, General Paz y 10 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 19 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-14T10",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-14T08:58-03:00"
-  }
- ]
+ "cola_menor": []
 }
