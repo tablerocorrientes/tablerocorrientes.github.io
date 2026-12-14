@@ -1,20 +1,52 @@
 {
- "actualizado": "10/12/2026, 09:05 h",
+ "actualizado": "14/12/2026, 09:30 h",
  "aviso": "Inferencias propias del tablero, elaboradas con procesamiento lógico a partir de sus registros y de fuentes oficiales. No son avisos oficiales: ante una emergencia, siga las indicaciones de Defensa Civil y del SMN.",
  "vigentes": [
   {
-   "id": "rio-parana-bajante",
+   "id": "rio-parana-suba",
    "tema": "🌊 Río Paraná",
-   "titulo": "El Paraná en la Capital marca 6,07 m, 43 cm debajo de la alerta",
-   "texto": "Corrientes marcó 6,07 m el 10/12, 43 cm debajo de la alerta (6,50 m) y 93 cm debajo de la evacuación (7,00 m). El INA (09/12) lo describe oscilante y en descenso, y prevé que sostenga niveles altos antes de una nueva suba.",
+   "titulo": "El Paraná en la Capital subió a 6,29 m y el INA prevé más suba desde el 15/12",
+   "texto": "Corrientes marcó 6,29 m el 14/12 a las 00:00 h, 21 cm más que el 10/12 (6,07 m), a 21 cm de la alerta (6,50 m). El INA prevé alerta o evacuación (7,00 m) desde el 15/12 y un escenario máximo de 7,90 m el 22/12; Yacyretá estima hasta 32.000 m³/s.",
    "base": [
-    "Prefectura Naval Argentina (rioparana.com.ar), 10/12/2026",
-    "INA, reporte diario del 09/12/2026"
+    "Prefectura Naval Argentina (rioparana.com.ar), 14/12/2026",
+    "INA, reporte diario del 11/12/2026",
+    "EBY, Alerta Hidrológico N.º 5 (Elonce, 14/12/2026)"
+   ],
+   "confianza": "media",
+   "horizonte": "próximos 3 días",
+   "ambito": "global",
+   "localidad": "Corrientes Capital",
+   "fecha": "2026-12-14"
+  },
+  {
+   "id": "lluvia-alerta-naranja",
+   "tema": "🌧️ Lluvia",
+   "titulo": "Alerta naranja por tormentas para la Capital hasta las 14:59 h del 14/12",
+   "texto": "El SMN prevé entre 60 y 150 mm en la Capital hasta las 14:59 h y entre 30 y 70 mm hasta las 20:59 h. Con el río en 6,29 m, la lluvia llega con los desagües ya exigidos por las lluvias del fin de semana; en Monte Caseros cayeron 105 mm y hubo 28 evacuados.",
+   "base": [
+    "SMN, canal oficial de alertas, 14/12/2026, 08:56 h",
+    "El Litoral, 14/12/2026"
    ],
    "confianza": "media",
    "horizonte": "hoy",
    "ambito": "global",
-   "localidad": "Corrientes Capital"
+   "localidad": "Corrientes Capital",
+   "fecha": "2026-12-14"
+  },
+  {
+   "id": "barrios-evacuados-interior",
+   "tema": "🏘️ Barrios",
+   "titulo": "Las tormentas del fin de semana dejaron evacuados en Monte Caseros y Sauce",
+   "texto": "El Municipio de Monte Caseros evacuó a 28 personas de San Ramón Sur y La Rana. En Sauce la prensa informa más de 30 evacuados y 107 viviendas sin techo por el temporal; falta un parte oficial. Las cifras de las localidades ribereñas siguen sin actualización desde el 23/11.",
+   "base": [
+    "El Litoral, 14/12/2026",
+    "Corrientes Hoy, 14/12/2026"
+   ],
+   "confianza": "media",
+   "horizonte": "hoy",
+   "ambito": "local",
+   "localidad": "Monte Caseros",
+   "fecha": "2026-12-14"
   },
   {
    "id": "rio-parana-repunte",
@@ -46,21 +78,6 @@
    "localidad": "Paso de los Libres"
   },
   {
-   "id": "lluvia-alerta-interior",
-   "tema": "🌧️ Lluvia",
-   "titulo": "Nueva alerta amarilla por tormentas para la Capital el 11/12, de 00:00 a 12:00 h",
-   "texto": "El COE de Corrientes (fuente SMN) anunció la alerta 2026-0113-AT, con 30 a 70 mm posibles y ráfagas que podrían superar los 90 km/h, que incluye a la Capital. Entre el 09 y el 10/12 el SNIH midió como máximo 0,5 mm por hora en la Capital, aunque en Santo Tomé cayeron 18 mm. Con el suelo saturado por las lluvias de días anteriores y el Paraná en 6,07 m, el agua puede acumularse más rápido en calles de la Capital.",
-   "base": [
-    "COE de Corrientes, alerta 2026-0113-AT, 10/12/2026",
-    "SNIH, 10/12/2026",
-    "Prefectura Naval Argentina, 10/12/2026"
-   ],
-   "confianza": "media",
-   "horizonte": "próximas 24 horas",
-   "ambito": "global",
-   "localidad": "Corrientes Capital"
-  },
-  {
    "id": "nino-transitoria",
    "tema": "🌎 El Niño",
    "titulo": "La bajante actual puede ser una pausa, no el final de la crecida",
@@ -74,23 +91,55 @@
    "horizonte": "próximas semanas",
    "ambito": "global",
    "localidad": "Provincia"
-  },
-  {
-   "id": "evacuados-sin-regreso",
-   "tema": "🏘️ Barrios",
-   "titulo": "Aunque el río baja, las familias evacuadas todavía no vuelven a sus casas",
-   "texto": "Según Defensa Civil, al 23/11 seguían fuera de sus casas 1.381 personas (318 evacuadas y 1.063 autoevacuadas), 528 menos que el 15/11. Itatí (429), Capital (348 autoevacuados) y Paso de la Patria (117) lideran, y se espera un nuevo repunte del río hacia el 1/12.",
-   "base": [
-    "Defensa Civil de Corrientes, informe al 23/11 (Diario Época vía Examedia)",
-    "INA, reporte diario del 24/11/2026"
-   ],
-   "confianza": "media",
-   "horizonte": "próximas semanas",
-   "ambito": "global",
-   "localidad": "Provincia de Corrientes"
   }
  ],
  "historial": [
+  {
+   "id": "barrios-evacuados-interior",
+   "tema": "🏘️ Barrios",
+   "titulo": "Las tormentas del fin de semana dejaron evacuados en Monte Caseros y Sauce",
+   "texto": "El Municipio de Monte Caseros evacuó a 28 personas de San Ramón Sur y La Rana. En Sauce la prensa informa más de 30 evacuados y 107 viviendas sin techo por el temporal; falta un parte oficial. Las cifras de las localidades ribereñas siguen sin actualización desde el 23/11.",
+   "base": [
+    "El Litoral, 14/12/2026",
+    "Corrientes Hoy, 14/12/2026"
+   ],
+   "confianza": "media",
+   "horizonte": "hoy",
+   "ambito": "local",
+   "localidad": "Monte Caseros",
+   "fecha": "2026-12-14"
+  },
+  {
+   "id": "lluvia-alerta-naranja",
+   "tema": "🌧️ Lluvia",
+   "titulo": "Alerta naranja por tormentas para la Capital hasta las 14:59 h del 14/12",
+   "texto": "El SMN prevé entre 60 y 150 mm en la Capital hasta las 14:59 h y entre 30 y 70 mm hasta las 20:59 h. Con el río en 6,29 m, la lluvia llega con los desagües ya exigidos por las lluvias del fin de semana; en Monte Caseros cayeron 105 mm y hubo 28 evacuados.",
+   "base": [
+    "SMN, canal oficial de alertas, 14/12/2026, 08:56 h",
+    "El Litoral, 14/12/2026"
+   ],
+   "confianza": "media",
+   "horizonte": "hoy",
+   "ambito": "global",
+   "localidad": "Corrientes Capital",
+   "fecha": "2026-12-14"
+  },
+  {
+   "id": "rio-parana-suba",
+   "tema": "🌊 Río Paraná",
+   "titulo": "El Paraná en la Capital subió a 6,29 m y el INA prevé más suba desde el 15/12",
+   "texto": "Corrientes marcó 6,29 m el 14/12 a las 00:00 h, 21 cm más que el 10/12 (6,07 m), a 21 cm de la alerta (6,50 m). El INA prevé alerta o evacuación (7,00 m) desde el 15/12 y un escenario máximo de 7,90 m el 22/12; Yacyretá estima hasta 32.000 m³/s.",
+   "base": [
+    "Prefectura Naval Argentina (rioparana.com.ar), 14/12/2026",
+    "INA, reporte diario del 11/12/2026",
+    "EBY, Alerta Hidrológico N.º 5 (Elonce, 14/12/2026)"
+   ],
+   "confianza": "media",
+   "horizonte": "próximos 3 días",
+   "ambito": "global",
+   "localidad": "Corrientes Capital",
+   "fecha": "2026-12-14"
+  },
   {
    "id": "rio-parana-bajante",
    "tema": "🌊 Río Paraná",
