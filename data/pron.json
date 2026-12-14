@@ -1,10 +1,10 @@
 {
- "actualizado": "14/12/2026, 02:50 h",
+ "actualizado": "14/12/2026, 03:10 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "14/12/2026, 00:15 h",
-  "fuente": "SMN y COE de Corrientes"
+  "fecha": "14/12/2026, 03:10 h",
+  "fuente": "SMN (canal oficial CAP) y COE de Corrientes"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -146,6 +146,44 @@
    "url": "https://coe.corrientes.gob.ar/",
    "origen": "COE de Corrientes (alerta, consulta del 13/12/2026, 21:02 h)",
    "texto": "Alerta naranja del COE de Corrientes por tormentas. Zonas: Toda la provincia. Desde el 14/12/2026, 00:00 h hasta el 14/12/2026, 17:00 h."
+  },
+  {
+   "id_oficial": null,
+   "tipo": "aviso a muy corto plazo",
+   "aviso": "Aviso a muy corto plazo naranja por tormentas severas",
+   "nivel": "naranja",
+   "fenomeno": "tormentas severas",
+   "rango_mm": "",
+   "zonas": "Capital, San Cosme",
+   "desde": "14/12/2026, 02:05 h",
+   "hasta": "14/12/2026, 05:05 h",
+   "desde_iso": "2026-12-14T02:05:00-03:00",
+   "hasta_iso": "2026-12-14T05:05:00-03:00",
+   "emision": "14/12/2026, 02:05 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://ssl.smn.gob.ar/CAP/AR.php",
+   "origen": "SMN (aviso a muy corto plazo, canal oficial CAP); horario verificado con el COE de Corrientes",
+   "texto": "AVISO NARANJA POR TORMENTAS SEVERAS CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO. TORMENTAS SEVERAS CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "aviso a muy corto plazo",
+   "aviso": "Aviso a muy corto plazo naranja por tormentas severas",
+   "nivel": "naranja",
+   "fenomeno": "tormentas severas",
+   "rango_mm": "",
+   "zonas": "Berón de Astrada, General Paz, Itatí, Ituzaingó, San Luis del Palmar, San Miguel",
+   "desde": "14/12/2026, 02:17 h",
+   "hasta": "14/12/2026, 05:17 h",
+   "desde_iso": "2026-12-14T02:17:00-03:00",
+   "hasta_iso": "2026-12-14T05:17:00-03:00",
+   "emision": "14/12/2026, 02:17 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://ssl.smn.gob.ar/CAP/AR.php",
+   "origen": "SMN (aviso a muy corto plazo, canal oficial CAP); horario verificado con el COE de Corrientes",
+   "texto": "AVISO NARANJA POR TORMENTAS SEVERAS CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO. TORMENTAS SEVERAS CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO"
   }
  ],
  "ciudades": {
@@ -759,7 +797,7 @@
   ]
  },
  "horario_act": "14/12/2026, 02:50 h",
- "consultado": "14/12/2026, 00:15 h",
+ "consultado": "14/12/2026, 03:10 h",
  "consulta_resultado": "datos nuevos",
  "extendido": {
   "actualizado": "14/12/2026, 02:50 h",
@@ -1742,7 +1780,7 @@
    }
   }
  },
- "nota_alertas": "El SMN emitió a las 23:42 h del 13/12 un aviso a muy corto plazo naranja por tormentas (60 a 150 mm) que incluye a la Capital y rige hasta las 14:59 h del lunes 14/12; luego continúa una alerta amarilla (30 a 70 mm) hasta las 20:59 h. Además hay un aviso naranja por tormentas severas para departamentos del este y noreste (Ituzaingó, Santo Tomé y otros) y el COE de Corrientes mantiene una alerta naranja para toda la provincia hasta las 17:00 h. Fuente: SMN, canal oficial de alertas, consulta del 13/12/2026, 23:36 h, y COE de Corrientes.",
+ "nota_alertas": "Rige un aviso a muy corto plazo naranja por tormentas (60 a 150 mm) que incluye a la Capital hasta las 14:59 h del lunes 14/12, seguido de una alerta amarilla (30 a 70 mm) hasta las 20:59 h. Además, entre las 02:05 y las 05:05 h hay un aviso naranja por tormentas severas con lluvias intensas y ocasional caída de granizo para Capital y San Cosme, y entre las 02:17 y las 05:17 h para Berón de Astrada, General Paz, Itatí, Ituzaingó, San Luis del Palmar y San Miguel. El COE de Corrientes mantiene una alerta roja en esos departamentos y una alerta naranja para toda la provincia hasta las 17:00 h. Fuente: SMN, canal oficial de alertas, y COE de Corrientes, consulta del 14/12/2026, 03:03 h.",
  "riesgo_horario": {
   "actualizado": "14/12/2026, 02:50 h",
   "modelos": [
