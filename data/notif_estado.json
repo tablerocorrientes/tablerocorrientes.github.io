@@ -609,7 +609,11 @@
   "smn|alerta|naranja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T18:14-03:00",
   "smn|alerta|naranja|tormentas|2026-12-14T11|2026-12-14T20": "2026-12-14T18:14-03:00",
   "riesgo|Ituzaingó|2026121421": "2026-12-14T18:14-03:00",
-  "riesgo|Santo Tomé|2026121421": "2026-12-14T18:14-03:00"
+  "riesgo|Santo Tomé|2026121421": "2026-12-14T18:14-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T18|2026-12-14T20": "2026-12-14T18:21-03:00",
+  "fin|smn|aviso a muy corto plazo|roja|tormentas|2026-12-14T18|2026-12-14T20": "2026-12-14T18:21-03:00",
+  "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-15T02": "2026-12-14T18:21-03:00",
+  "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-14T20": "2026-12-14T18:21-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -630,7 +634,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 18:14 h",
+ "actualizado": "14/12/2026, 18:21 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -694,78 +698,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T18|2026-12-14T20": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-14T18:35:07-03:00",
-   "hasta": "2026-12-14T20:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T18:13:42-03:00"
-  },
-  "smn|aviso a muy corto plazo|roja|tormentas|2026-12-14T18|2026-12-14T20": {
-   "nivel": "roja",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-14T18:35:07-03:00",
-   "hasta": "2026-12-14T20:59:59-03:00",
-   "deps": [
-    "Ituzaingó",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T18:13:42-03:00"
-  },
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-15T02": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-14T18:35:07-03:00",
-   "hasta": "2026-12-15T02:59:59-03:00",
-   "deps": [
-    "General Alvear",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T18:13:42-03:00"
-  },
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-14T20": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-14T18:35:07-03:00",
-   "hasta": "2026-12-14T20:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T18:13:42-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-14T21|2026-12-15T02": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -935,7 +867,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T18:14-03:00",
+ "subs_ok": "2026-12-14T18:21-03:00",
  "subs_n": 39,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1228,32 +1160,6 @@
      },
      "max": 3
     },
-    "503baf9c81fc0e3a": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. Alerta naranja por tormentas: Desde hoy 14/12, 11:30 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 12:00 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 00:00 h hasta 20:59 h. ⏰ Comienza el avis Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141814|a",
-      "dev": "503baf9c81fc0e3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "3a8299fa0c9120d2": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. Alerta naranja por tormentas: Desde hoy 14/12, 11:30 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 12:00 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 00:00 h hasta 20:59 h. ⏰ Comienza el avis Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141814|a",
-      "dev": "3a8299fa0c9120d2",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "05b2892bf12f10f1": {
      "d": {
       "titulo": "⚠️ 6 alertas del SMN para su zona",
@@ -1449,19 +1355,6 @@
      },
      "max": 3
     },
-    "ba79ffda146c80c6": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. Alerta naranja por tormentas: Desde hoy 14/12, 11:30 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 12:00 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 00:00 h hasta 20:59 h. ⏰ Comienza el avis Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141814|a",
-      "dev": "ba79ffda146c80c6",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "f31523ceaadc8b79": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -1509,79 +1402,6 @@
       "grave": false,
       "envio": "202612141814|a",
       "dev": "3cc6b0facfd5f961"
-     },
-     "max": 3
-    },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "⚠️ 6 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. Alerta naranja por tormentas: Desde hoy 14/12, 11:30 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 12:00 h hasta 20:00 h. Alerta amarilla por tormentas: Desde hoy 14/12, 00:00 h hasta 20:59 h. ⏰ Comienza el avis Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141814|a",
-      "dev": "05feb3c02feddf34",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "0d535c099192e786": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 03 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Santo Tomé",
-      "grave": true,
-      "envio": "202612141814|a",
-      "dev": "0d535c099192e786"
-     },
-     "max": 3
-    },
-    "be42062553499c7e": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 03 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Santo Tomé",
-      "grave": true,
-      "envio": "202612141814|a",
-      "dev": "be42062553499c7e"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 03 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Santo Tomé",
-      "grave": true,
-      "envio": "202612141814|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
-    "1e6179e25b1ea219": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 03 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Santo Tomé",
-      "grave": true,
-      "envio": "202612141814|a",
-      "dev": "1e6179e25b1ea219"
-     },
-     "max": 3
-    },
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 03 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Santo Tomé",
-      "grave": true,
-      "envio": "202612141814|a",
-      "dev": "3414c409342b283c"
      },
      "max": 3
     }
@@ -1648,6 +1468,79 @@
   "Corrientes Capital|naranja|2026-12-14T09|2026-12-14T14": 11.0
  },
  "peor_todos": "2026-12-14T12:57-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Siguen vigentes o previstas: en Capital sigue la alerta naranja hasta las 20 h; alerta roja en Ituzaingó, San Miguel; alerta naranja en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-14T18",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-14T18:21-03:00"
+  },
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|roja|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Ituzaingó",
+    "San Miguel"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Ituzaingó, San Miguel. Siguen vigentes o previstas: en Capital sigue la alerta naranja hasta las 20 h; alerta roja en Ituzaingó, San Miguel; alerta naranja en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-14T18",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-14T18:21-03:00"
+  },
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-15T02",
+   "tipo": "alertas",
+   "deps": [
+    "General Alvear",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: General Alvear, Paso de los Libres, San Martín, Santo Tomé. Siguen vigentes o previstas: en Capital sigue la alerta naranja hasta las 20 h; alerta roja en Ituzaingó, San Miguel; alerta naranja en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-14T18",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-14T18:21-03:00"
+  },
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Concepción, Curuzú Cuatiá, Mercedes, San Roque, Sauce. Siguen vigentes o previstas: en Capital sigue la alerta naranja hasta las 20 h; alerta roja en Ituzaingó, San Miguel; alerta naranja en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-14T18",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-14T18:21-03:00"
+  }
+ ],
  "informe_intento": "2026-12-14 18"
 }
