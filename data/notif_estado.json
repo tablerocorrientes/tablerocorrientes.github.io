@@ -548,7 +548,8 @@
   "inicio|smn|alerta|roja|tormentas|2026-12-14T07|2026-12-14T08": "2026-12-14T08:27-03:00",
   "peor|Saladas|2026121410": "2026-12-14T08:33-03:00",
   "rio|Paraná|Ituzaingó|1|20261214": "2026-12-14T08:39-03:00",
-  "rio|Paraná|Paso de la Patria|1|20261214": "2026-12-14T08:39-03:00"
+  "rio|Paraná|Paso de la Patria|1|20261214": "2026-12-14T08:39-03:00",
+  "fin|smn|alerta|roja|tormentas|2026-12-14T07|2026-12-14T08": "2026-12-14T08:46-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -569,7 +570,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 08:40 h",
+ "actualizado": "14/12/2026, 08:46 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -736,31 +737,12 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|roja|tormentas|2026-12-14T07|2026-12-14T08": {
-   "nivel": "roja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-14T07:43:00-03:00",
-   "hasta": "2026-12-14T08:43:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "General Paz",
-    "Itatí",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "🚨 Alerta roja por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 08:39 h",
+  "fecha": "14/12/2026, 08:46 h",
   "detalle": [
-   "🌊 Paraná en Ituzaingó superó la cota de alerta: 8 dispositivos",
-   "🌊 Paraná en Paso de la Patria superó la cota de alerta: 9 dispositivos"
+   "✅ Terminó: 🚨 Alerta roja por tormentas: 37 dispositivos"
   ]
  },
  "pron": {
@@ -780,7 +762,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T08:40-03:00",
+ "subs_ok": "2026-12-14T08:46-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -788,10 +770,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131512|a": {
-   "hora": "2026-12-13T15:12-03:00",
-   "dispositivos": 10
-  },
   "202612131525|a": {
    "hora": "2026-12-13T15:25-03:00",
    "dispositivos": 10
@@ -1027,6 +1005,10 @@
   "202612140839|a": {
    "hora": "2026-12-14T08:39-03:00",
    "dispositivos": 17
+  },
+  "202612140846|a": {
+   "hora": "2026-12-14T08:46-03:00",
+   "dispositivos": 37
   }
  },
  "pend": {
@@ -1456,21 +1438,6 @@
      "n": 1,
      "ult": "2026-12-14T08:40-03:00"
     },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-14T09",
-      "grave": false,
-      "envio": "202612140825|a",
-      "dev": "b11183d09b222852",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:40-03:00"
-    },
     "4fed04d8501ad783": {
      "d": {
       "titulo": "⏰ Comienza la alerta naranja por tormentas",
@@ -1695,21 +1662,6 @@
      "n": 1,
      "ult": "2026-12-14T08:40-03:00"
     },
-    "36cc233e01e7a437": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-14T09",
-      "grave": false,
-      "envio": "202612140825|a",
-      "dev": "36cc233e01e7a437",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T08:40-03:00"
-    },
     "05feb3c02feddf34": {
      "d": {
       "titulo": "⏰ Comienza la alerta naranja por tormentas",
@@ -1742,7 +1694,9 @@
       "dev": "0d535c099192e786",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "77a425e2f2c44bc3": {
      "d": {
@@ -1755,7 +1709,9 @@
       "dev": "77a425e2f2c44bc3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1768,7 +1724,9 @@
       "dev": "bee6c500fb590a20",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1781,7 +1739,9 @@
       "dev": "f71956aadaa5f73b",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1794,7 +1754,9 @@
       "dev": "503baf9c81fc0e3a",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1807,7 +1769,9 @@
       "dev": "3918cf82abb1fe91",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1820,7 +1784,9 @@
       "dev": "05b2892bf12f10f1",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1833,7 +1799,9 @@
       "dev": "be42062553499c7e",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1846,7 +1814,9 @@
       "dev": "4f8086a8180362a7",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1859,7 +1829,9 @@
       "dev": "f566ba44fca9e563",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1872,7 +1844,9 @@
       "dev": "4fed04d8501ad783",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1885,7 +1859,9 @@
       "dev": "fe3e16abd0c12495",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1898,7 +1874,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1911,7 +1889,9 @@
       "dev": "d1e71c2db5bd16ac",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1924,7 +1904,9 @@
       "dev": "51d8e10d4ee3cb93",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -1937,7 +1919,9 @@
       "dev": "ccf627fb134d9884",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1950,7 +1934,9 @@
       "dev": "117c6fb2f8e2ee30",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1963,7 +1949,9 @@
       "dev": "1e6179e25b1ea219",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "a4e2e2d725e60784": {
      "d": {
@@ -1976,7 +1964,9 @@
       "dev": "a4e2e2d725e60784",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1989,7 +1979,9 @@
       "dev": "46df3a631943fdbf",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -2002,7 +1994,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -2015,7 +2009,9 @@
       "dev": "222c33b6d6adc22c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "74456c2490de87eb": {
      "d": {
@@ -2028,7 +2024,9 @@
       "dev": "74456c2490de87eb",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -2041,7 +2039,9 @@
       "dev": "08f238c0e333e014",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -2054,7 +2054,9 @@
       "dev": "fe31d8da3d9c5c17",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "ba79ffda146c80c6": {
      "d": {
@@ -2067,7 +2069,9 @@
       "dev": "ba79ffda146c80c6",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "19d948eb2ae9f782": {
      "d": {
@@ -2080,7 +2084,9 @@
       "dev": "19d948eb2ae9f782",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -2093,7 +2099,9 @@
       "dev": "b52dc9103157fcb3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "36cc233e01e7a437": {
      "d": {
@@ -2106,7 +2114,9 @@
       "dev": "36cc233e01e7a437",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -2119,7 +2129,9 @@
       "dev": "05feb3c02feddf34",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T08:46-03:00"
     }
    }
   },
@@ -2148,18 +2160,6 @@
       "grave": false,
       "envio": "202612140839|a",
       "dev": "be42062553499c7e"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🌊 Paraná en Ituzaingó superó la cota de alerta",
-      "cuerpo": "Altura: 3,52 m (cota de alerta: 3,50 m). Registro: 14/12/2026, 06:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Ituzaingó",
-      "grave": false,
-      "envio": "202612140839|a",
-      "dev": "faaba79ae3e53270"
      },
      "max": 3
     },
