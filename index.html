@@ -153,6 +153,24 @@ a:focus-visible{outline:3px solid #e3ad1f;outline-offset:2px}
 
 
 <div id="staleT" style="margin-top:12px"></div>
+<section id="novPub" hidden style="margin:12px 0 0;border:2px solid #0c3f52;background:#fff;color:#0c2a35;border-radius:16px;padding:12px 14px"></section>
+<script>
+/* Novedad en la portada: la publicación más reciente del autor se destaca durante 5 días */
+(function(){var el=document.getElementById('novPub');if(!el)return;
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+fetch('/data/publicaciones.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.json();}).then(function(d){
+ var P=(d.publicaciones||[]).filter(function(x){return x.fecha;});if(!P.length)return;
+ var f=P.map(function(x){return x.fecha;}).sort().pop();
+ var dias=(Date.now()-new Date(f+'T12:00:00-03:00').getTime())/864e5;if(dias>5)return;
+ var G=P.filter(function(x){return x.fecha===f;}),t=G[0].titulo;G=G.filter(function(x){return x.titulo===t;});
+ var base=G.filter(function(x){return x.red==='Facebook';})[0]||G[0];
+ var txt=(base.texto||'').split('\n').filter(function(l){return !/https?:\/\//.test(l);}).join(' ').replace(/^Resumen:\s*/,'').trim();txt=txt.charAt(0).toUpperCase()+txt.slice(1);
+ if(txt.length>520)txt=txt.slice(0,520).replace(/\s+\S*$/,'')+'…';
+ var fe=f.split('-');
+ G.sort(function(a,b){return a.red==='Facebook'?-1:b.red==='Facebook'?1:0;});var bot=G.map(function(x){return '<a href="'+esc(x.enlace)+'" target="_blank" rel="noopener" style="display:inline-block;margin:8px 8px 0 0;background:#0c3f52;color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:6px 13px;text-decoration:none">'+(x.red==='Instagram'?'Ver en Instagram ›':'Leer completa en Facebook ›')+'</a>';}).join('');
+ el.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="background:#ffd27a;color:#2b1d00;font-weight:900;font-size:.72rem;letter-spacing:.04em;border-radius:999px;padding:3px 10px">NUEVO</span><span style="font-size:.78rem;color:#3d5a64">Publicación del autor · '+fe[2]+'/'+fe[1]+'/'+fe[0]+'</span></div><b style="display:block;margin-top:6px;font-size:1.05rem;line-height:1.3">'+esc(t)+'</b><p style="margin:6px 0 0;font-size:.88rem;line-height:1.45">'+esc(txt)+'</p><div>'+bot+'<a href="/publicaciones/" style="display:inline-block;margin:8px 0 0;color:#0c3f52;font-weight:800;font-size:.85rem;padding:6px 4px">Todas las publicaciones ›</a></div>';
+ el.hidden=false;}).catch(function(){});})();
+</script>
 
 <section class="cap" id="capRes"><h2 class="capt"><span aria-hidden="true">📊</span>Indicadores clave de la situación</h2><div class="capb">
 <div id="sitG"></div><div class="sth" style="margin-top:14px">🌊 Ríos, alertas y pasos</div><div id="resumenG" class="resg"></div><div class="sth" style="margin-top:14px">📈 Evolución</div><div id="kpiG" class="kpig"></div>
