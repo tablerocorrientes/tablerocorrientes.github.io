@@ -582,7 +582,9 @@
   "smn|alerta|naranja|tormentas|2026-12-14T15|2026-12-14T20": "2026-12-14T13:07-03:00",
   "riesgo|Santo Tomé|2026121415": "2026-12-14T13:07-03:00",
   "riesgo|Capital|2026121415|3111": "2026-12-14T13:07-03:00",
-  "riesgo|Ituzaingó|2026121415": "2026-12-14T13:07-03:00"
+  "riesgo|Ituzaingó|2026121415": "2026-12-14T13:07-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14": "2026-12-14T13:15-03:00",
+  "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T13:15-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -603,7 +605,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 13:08 h",
+ "actualizado": "14/12/2026, 13:15 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -666,52 +668,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-14T12:54:58-03:00",
-   "hasta": "2026-12-14T14:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T13:07:48-03:00"
-  },
-  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": true,
-   "desde": "2026-12-14T12:54:58-03:00",
-   "hasta": "2026-12-14T20:59:59-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "General Alvear",
-    "Mercedes",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T13:07:48-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-14T15|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -805,7 +761,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T13:08-03:00",
+ "subs_ok": "2026-12-14T13:15-03:00",
  "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1070,20 +1026,9 @@
       "dev": "0d535c099192e786",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
-    },
-    "be42062553499c7e": {
-     "d": {
-      "titulo": "🚨 3 alertas del SMN para su zona",
-      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612141257|a",
-      "dev": "be42062553499c7e",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T13:15-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1096,7 +1041,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T13:15-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1109,7 +1056,9 @@
       "dev": "1e6179e25b1ea219",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T13:15-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1122,7 +1071,9 @@
       "dev": "46df3a631943fdbf",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T13:15-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1135,7 +1086,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T13:15-03:00"
     }
    }
   },
@@ -1364,19 +1317,6 @@
      },
      "max": 3
     },
-    "a4e2e2d725e60784": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141307|a",
-      "dev": "a4e2e2d725e60784",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "46df3a631943fdbf": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1524,6 +1464,53 @@
   "Ituzaingó|naranja|2026-12-14T06|2026-12-14T12": 12.7
  },
  "peor_todos": "2026-12-14T12:57-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Siguen vigentes o previstas: en Capital está prevista la alerta naranja desde las 15 h hasta las 20 h; alerta roja en Ituzaingó, San Miguel; alerta naranja en Berón de Astrada, Empedrado, General Paz, Itatí y 4 departamentos más; alerta amarilla en Concepción, Curuzú Cuatiá, General Alvear, Mercedes y 5 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-14T12",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-14T13:15-03:00"
+  },
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Siguen vigentes o previstas: en Capital está prevista la alerta naranja desde las 15 h hasta las 20 h; alerta roja en Ituzaingó, San Miguel; alerta naranja en Berón de Astrada, Empedrado, General Paz, Itatí y 4 departamentos más; alerta amarilla en Concepción, Curuzú Cuatiá, General Alvear, Mercedes y 5 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-14T12",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-14T13:15-03:00"
+  }
+ ],
  "informe_intento": "2026-12-14 13"
 }
