@@ -1,7 +1,7 @@
 {
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "14/12/2026, 12:12 h",
+  "fecha": "14/12/2026, 15:12 h",
   "fuente": "SMN (canal oficial de alertas) y COE de Corrientes"
  },
  "met_archivo": {
@@ -449,7 +449,7 @@
     "mm": 0.0,
     "horas": 0
    },
-   "smn": "Alerta amarilla por tormentas del SMN para la Capital desde hoy 13/12 a las 15:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Modelo numérico del SMN (Corrientes Aero): 1,0 mm de 18 a 21 h y 4,1 mm de 21 a 24 h de hoy; mañana el máximo es de 13,8 mm de 12 a 15 h. Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta naranja por tormentas del SMN para la Capital hasta las 20:59 h de hoy (60 a 100 mm). Parte del SMN para la ciudad (La Nación, 12:47 h): tarde con tormentas fuertes (70 %) y noche con tormentas aisladas (70 %); mañana, tormentas aisladas por la mañana (40 %). Modelo numérico del SMN (Corrientes Aero): 9,8 mm de 12 a 15 h y 0,5 mm de 15 a 18 h; sin lluvia prevista después de las 18 h. Fuente: SMN, canal oficial de alertas, emisión del 14/12/2026, 15:03 h.",
    "modelos": {
     "hoy": [
      [
@@ -1147,36 +1147,55 @@
  "smn": [
   {
    "id_oficial": null,
-   "tipo": "aviso a muy corto plazo",
-   "aviso": "Aviso a muy corto plazo, naranja por tormentas",
+   "tipo": "alerta",
+   "aviso": "Alerta rojo por tormentas",
+   "nivel": "rojo",
+   "fenomeno": "tormentas",
+   "rango_mm": "60 a 120 mm",
+   "zonas": "Ituzaingó, San Miguel",
+   "desde": "14/12/2026, 15:03 h",
+   "hasta": "14/12/2026, 20:59 h",
+   "desde_iso": "2026-12-14T15:03:53-03:00",
+   "hasta_iso": "2026-12-14T20:59:59-03:00",
+   "emision": "14/12/2026, 15:03 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://ssl.smn.gob.ar/CAP/AR.php",
+   "origen": "SMN (alerta, canal oficial CAP)",
+   "texto": "Tormentas. El área continuará siendo afectada por lluvias y tormentas de variada intensidad, algunas fuertes o localmente severas. Las mismas estarán acompañadas por abundante caída de agua en cortos períodos, intensa actividad eléctrica, ráfagas que podrían acanzar los 100 km/h y ocasional caída de granizo. Se prevén valores de precipitación acumulada entre 60 y 120 mm durante este período, pudie"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "Alerta naranja por tormentas",
    "nivel": "naranja",
    "fenomeno": "tormentas",
-   "rango_mm": "60 a 150 mm",
-   "zonas": "Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel",
-   "desde": "14/12/2026, 12:54 h",
-   "hasta": "14/12/2026, 14:59 h",
-   "desde_iso": "2026-12-14T12:54:56-03:00",
-   "hasta_iso": "2026-12-14T14:59:59-03:00",
-   "emision": "14/12/2026, 12:54 h",
+   "rango_mm": "60 a 100 mm",
+   "zonas": "Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar",
+   "desde": "14/12/2026, 15:03 h",
+   "hasta": "14/12/2026, 20:59 h",
+   "desde_iso": "2026-12-14T15:03:53-03:00",
+   "hasta_iso": "2026-12-14T20:59:59-03:00",
+   "emision": "14/12/2026, 15:03 h",
    "incluye_corrientes": true,
    "incluye_capital": true,
    "url": "https://ssl.smn.gob.ar/CAP/AR.php",
    "origen": "SMN (alerta, canal oficial CAP)",
-   "texto": "Tormentas. El área será afectada por tormentas fuertes, algunas severas. Las mismas podrían estar acompañadas por precipitaciones abundantes en cortos períodos, caída de granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y frecuente actividad eléctrica. Se esperan valores de precipitación acumulada entre 60 y 150 mm, que pueden excederse en forma puntual."
+   "texto": "Tormentas. El área será afectada por tormentas fuertes, algunas severas. Las mismas podrían estar acompañadas por precipitaciones abundantes en cortos períodos, caída de granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y frecuente actividad eléctrica. Se esperan valores de precipitación acumulada entre 60 y 100 mm, que pueden excederse en forma puntual."
   },
   {
    "id_oficial": null,
-   "tipo": "aviso a muy corto plazo",
-   "aviso": "Aviso a muy corto plazo, amarillo por tormentas",
+   "tipo": "alerta",
+   "aviso": "Alerta amarillo por tormentas",
    "nivel": "amarillo",
    "fenomeno": "tormentas",
    "rango_mm": "30 a 70 mm",
    "zonas": "Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce",
-   "desde": "14/12/2026, 12:54 h",
+   "desde": "14/12/2026, 15:03 h",
    "hasta": "14/12/2026, 20:59 h",
-   "desde_iso": "2026-12-14T12:54:56-03:00",
+   "desde_iso": "2026-12-14T15:03:53-03:00",
    "hasta_iso": "2026-12-14T20:59:59-03:00",
-   "emision": "14/12/2026, 12:54 h",
+   "emision": "14/12/2026, 15:03 h",
    "incluye_corrientes": true,
    "incluye_capital": false,
    "url": "https://ssl.smn.gob.ar/CAP/AR.php",
@@ -1186,41 +1205,21 @@
   {
    "id_oficial": null,
    "tipo": "alerta",
-   "aviso": "Alerta amarillo por tormentas",
+   "aviso": "Alerta amarilla por tormentas",
    "nivel": "amarillo",
-   "fenomeno": "tormentas",
-   "rango_mm": "30 a 70 mm",
-   "zonas": "Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel",
-   "desde": "14/12/2026, 15:00 h",
-   "hasta": "14/12/2026, 20:59 h",
-   "desde_iso": "2026-12-14T15:00:00-03:00",
-   "hasta_iso": "2026-12-14T20:59:59-03:00",
-   "emision": "14/12/2026, 12:54 h",
-   "incluye_corrientes": true,
-   "incluye_capital": true,
-   "url": "https://ssl.smn.gob.ar/CAP/AR.php",
-   "origen": "SMN (alerta, canal oficial CAP)",
-   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
-  },
-  {
-   "id_oficial": null,
-   "tipo": "alerta",
-   "aviso": "Alerta naranja por tormentas",
-   "nivel": "naranja",
    "fenomeno": "tormentas",
    "rango_mm": "",
    "zonas": "Toda la provincia",
    "desde": "14/12/2026, 00:00 h",
-   "hasta": "14/12/2026, 17:00 h",
+   "hasta": "14/12/2026, 20:59 h",
    "desde_iso": "2026-12-14T00:00:00-03:00",
-   "hasta_iso": "2026-12-14T17:00:00-03:00",
+   "hasta_iso": "2026-12-14T20:59:59-03:00",
    "emision": "14/12/2026, 00:00 h",
    "incluye_corrientes": true,
    "incluye_capital": true,
    "url": "https://coe.corrientes.gob.ar/",
-   "origen": "COE de Corrientes (alerta, consulta del 13/12/2026, 21:02 h)",
-   "texto": "Alerta naranja del COE de Corrientes por tormentas. Zonas: Toda la provincia. Desde el 14/12/2026, 00:00 h hasta el 14/12/2026, 17:00 h."
+   "origen": "COE de Corrientes (alerta, consulta del 14/12/2026, 14:43 h)"
   }
  ],
- "nota_alertas": "Rige un aviso a muy corto plazo naranja por tormentas (60 a 150 mm) que incluye a la Capital hasta las 14:59 h del lunes 14/12, seguido de una alerta amarilla (30 a 70 mm) hasta las 20:59 h. Además, entre las 02:05 y las 05:05 h hay un aviso naranja por tormentas severas con lluvias intensas y ocasional caída de granizo para Capital y San Cosme, y entre las 02:17 y las 05:17 h para Berón de Astrada, General Paz, Itatí, Ituzaingó, San Luis del Palmar y San Miguel. El COE de Corrientes mantiene una alerta roja en esos departamentos y una alerta naranja para toda la provincia hasta las 17:00 h. Fuente: SMN, canal oficial de alertas, y COE de Corrientes, consulta del 14/12/2026, 03:03 h."
+ "nota_alertas": "Rige una alerta naranja por tormentas (60 a 100 mm) para la Capital y otros ocho departamentos hasta las 20:59 h del lunes 14/12, con tormentas fuertes, algunas severas, granizo y ráfagas que pueden superar los 90 km/h. Para Ituzaingó y San Miguel el SMN emitió una alerta roja (60 a 120 mm, ráfagas de hasta 100 km/h) y para otros nueve departamentos una alerta amarilla (30 a 70 mm), ambas hasta las 20:59 h. El COE de Corrientes mantiene alertas hasta las 20:00 h y una alerta amarilla para toda la provincia hasta las 20:59 h. Fuente: SMN, canal oficial de alertas (emisión de las 15:03 h), y COE de Corrientes, consulta del 14/12/2026, 15:12 h."
 }
