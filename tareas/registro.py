@@ -159,6 +159,9 @@ def de_pronostico(T, D):
 
 def alerta(T, a, visto):
     rg = a.get('rango_mm') or [None, None]
+    if isinstance(rg, str):
+        nums = re.findall(r'\d+(?:[.,]\d+)?', rg)
+        rg = [nums[0], nums[1]] if len(nums) >= 2 else [nums[0] if nums else None, None]
     z = a.get('zonas')
     poner(T, 'alertas.csv', {'nivel': a.get('nivel'), 'fenomeno': a.get('fenomeno'), 'desde': a.get('desde_iso'), 'hasta': a.get('hasta_iso'), 'zonas': '; '.join(z) if isinstance(z, list) else z, 'rango_min_mm': rg[0], 'rango_max_mm': rg[1], 'incluye_capital': a.get('incluye_capital'), 'origen': a.get('origen'), 'vista_por_primera_vez': visto})
 
