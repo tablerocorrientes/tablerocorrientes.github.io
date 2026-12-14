@@ -509,7 +509,11 @@
   "fin|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T02|2026-12-14T04": "2026-12-14T02:02-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T03|2026-12-14T05": "2026-12-14T02:09-03:00",
   "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T02": "2026-12-14T02:09-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08": "2026-12-14T02:15-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08": "2026-12-14T02:15-03:00",
+  "inicio|smn|alerta|naranja|tormentas|2026-12-14T03|2026-12-14T08": "2026-12-14T02:30-03:00",
+  "inicio|smn|alerta|naranja|tormentas|2026-12-14T03|2026-12-14T14": "2026-12-14T02:30-03:00",
+  "peor|Goya|2026121404": "2026-12-14T02:30-03:00",
+  "peor|Monte Caseros|2026121404": "2026-12-14T02:30-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -530,7 +534,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 02:24 h",
+ "actualizado": "14/12/2026, 02:30 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -663,11 +667,15 @@
    "nivel": "naranja",
    "fen": "tormentas severas",
    "corto": true,
-   "desde": "2026-12-14T05:05:00-03:00",
-   "hasta": "2026-12-14T08:05:00-03:00",
+   "desde": "2026-12-14T05:17:00-03:00",
+   "hasta": "2026-12-14T08:17:00-03:00",
    "deps": [
-    "Capital",
-    "San Cosme"
+    "Berón de Astrada",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "San Luis del Palmar",
+    "San Miguel"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
    "origen": "SMN",
@@ -740,9 +748,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 02:15 h",
+  "fecha": "14/12/2026, 02:30 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas severas: 36 dispositivos"
+   "⏰ Comienza la alerta naranja por tormentas: 98 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Goya: 1 dispositivos"
   ]
  },
  "pron": {
@@ -762,7 +771,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T02:24-03:00",
+ "subs_ok": "2026-12-14T02:30-03:00",
  "subs_n": 41,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -770,10 +779,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612130803|a": {
-   "hora": "2026-12-13T08:03-03:00",
-   "dispositivos": 10
-  },
   "202612130818|a": {
    "hora": "2026-12-13T08:18-03:00",
    "dispositivos": 10
@@ -1009,6 +1014,10 @@
   "202612140215|a": {
    "hora": "2026-12-14T02:15-03:00",
    "dispositivos": 36
+  },
+  "202612140230|a": {
+   "hora": "2026-12-14T02:30-03:00",
+   "dispositivos": 41
   }
  },
  "pend": {
@@ -1130,7 +1139,9 @@
       "envio": "202612140215|a",
       "dev": "77a425e2f2c44bc3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1142,7 +1153,9 @@
       "envio": "202612140215|a",
       "dev": "bee6c500fb590a20"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1154,7 +1167,9 @@
       "envio": "202612140215|a",
       "dev": "f71956aadaa5f73b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1166,7 +1181,9 @@
       "envio": "202612140215|a",
       "dev": "503baf9c81fc0e3a"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1178,7 +1195,9 @@
       "envio": "202612140215|a",
       "dev": "05b2892bf12f10f1"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1190,7 +1209,9 @@
       "envio": "202612140215|a",
       "dev": "be42062553499c7e"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1202,7 +1223,9 @@
       "envio": "202612140215|a",
       "dev": "4f8086a8180362a7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1214,7 +1237,9 @@
       "envio": "202612140215|a",
       "dev": "f566ba44fca9e563"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1226,7 +1251,9 @@
       "envio": "202612140215|a",
       "dev": "4fed04d8501ad783"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -1238,7 +1265,9 @@
       "envio": "202612140215|a",
       "dev": "faaba79ae3e53270"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1250,7 +1279,9 @@
       "envio": "202612140215|a",
       "dev": "fe3e16abd0c12495"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1262,7 +1293,9 @@
       "envio": "202612140215|a",
       "dev": "d1e71c2db5bd16ac"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1274,7 +1307,9 @@
       "envio": "202612140215|a",
       "dev": "51d8e10d4ee3cb93"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1286,19 +1321,9 @@
       "envio": "202612140215|a",
       "dev": "117c6fb2f8e2ee30"
      },
-     "max": 3
-    },
-    "a4e2e2d725e60784": {
-     "d": {
-      "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
-      "cuerpo": "Posible granizo. Desde hoy 14/12, 05:05 h hasta 08:05 h. Departamentos: Capital, San Cosme. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-14",
-      "grave": false,
-      "envio": "202612140215|a",
-      "dev": "a4e2e2d725e60784"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1310,7 +1335,9 @@
       "envio": "202612140215|a",
       "dev": "46df3a631943fdbf"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1322,7 +1349,9 @@
       "envio": "202612140215|a",
       "dev": "3414c409342b283c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -1334,7 +1363,9 @@
       "envio": "202612140215|a",
       "dev": "222c33b6d6adc22c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "2244664d3f7ba2c8": {
      "d": {
@@ -1346,7 +1377,9 @@
       "envio": "202612140215|a",
       "dev": "2244664d3f7ba2c8"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1358,7 +1391,9 @@
       "envio": "202612140215|a",
       "dev": "fe31d8da3d9c5c17"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "913121e2c3f59b50": {
      "d": {
@@ -1370,7 +1405,9 @@
       "envio": "202612140215|a",
       "dev": "913121e2c3f59b50"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "19d948eb2ae9f782": {
      "d": {
@@ -1382,7 +1419,9 @@
       "envio": "202612140215|a",
       "dev": "19d948eb2ae9f782"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -1393,6 +1432,547 @@
       "grave": false,
       "envio": "202612140215|a",
       "dev": "b52dc9103157fcb3"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T02:30-03:00"
+    }
+   }
+  },
+  "202612140230|a": {
+   "hora": "2026-12-14T02:30-03:00",
+   "vence": "2026-12-14T08:30-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "2244664d3f7ba2c8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "2244664d3f7ba2c8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "e0f72880910e4ab9": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "e0f72880910e4ab9",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f31523ceaadc8b79": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Goya: Entre las 3 y las 5 h se espera lo más intenso de la tormenta (lluvia de ha Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140230|a",
+      "dev": "f31523ceaadc8b79",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3cc6b0facfd5f961": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 08:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "3cc6b0facfd5f961",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "36cc233e01e7a437": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "36cc233e01e7a437",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 03:26 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140230|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     }
@@ -1460,7 +2040,9 @@
   "Curuzú Cuatiá|roja|2026-12-13T20|2026-12-13T23": 5.4,
   "Paso de los Libres|roja|2026-12-13T21|2026-12-14T00": 9.6,
   "Ituzaingó|roja|2026-12-13T23|2026-12-14T01": 9.1,
-  "Ituzaingó|roja|2026-12-14T00|2026-12-14T02": 17.1
+  "Ituzaingó|roja|2026-12-14T00|2026-12-14T02": 17.1,
+  "Goya|naranja|2026-12-14T03|2026-12-14T08": 33.2,
+  "Monte Caseros|naranja|2026-12-14T03|2026-12-14T08": 10.2
  },
  "peor_todos": "2026-12-14T00:23-03:00",
  "cola_menor": []
