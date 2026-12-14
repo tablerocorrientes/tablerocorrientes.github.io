@@ -500,8 +500,10 @@
   "riesgo|Capital|2026121403|3221": "2026-12-14T01:02-03:00",
   "riesgo|Ituzaingó|2026121403": "2026-12-14T01:02-03:00",
   "riesgo|Santo Tomé|2026121403": "2026-12-14T01:02-03:00",
-  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T08": "2026-12-14T01:09-03:00",
-  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T14": "2026-12-14T01:09-03:00"
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T08": "2026-12-14T01:11-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T14": "2026-12-14T01:11-03:00",
+  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": "2026-12-14T01:11-03:00",
+  "inicio|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": "2026-12-14T01:11-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -522,7 +524,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 01:09 h",
+ "actualizado": "14/12/2026, 01:11 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -712,6 +714,23 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": {
+   "nivel": "roja",
+   "fen": "lluvias intensas · tormentas",
+   "corto": false,
+   "desde": "2026-12-14T00:29:00-03:00",
+   "hasta": "2026-12-14T03:29:00-03:00",
+   "deps": [
+    "Capital",
+    "Empedrado",
+    "Itatí",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T02": {
    "nivel": "roja",
    "fen": "lluvias intensas · tormentas",
@@ -747,21 +766,12 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 01:02 h",
+  "fecha": "14/12/2026, 01:11 h",
   "detalle": [
-   "⚠️ Alerta naranja por tormentas: 24 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Goya, de 03 a 09 h: 10 dispositivos",
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 03 a 15 h: 23 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 03 a 15 h: 9 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 15 h: 9 dispositivos",
-   "🏘️ Pirayui: Agua en la calle, de 03 a 15 h: 2 dispositivos",
-   "🚨 Luz y Fuerza: Calle anegada, de 03 a 15 h: 1 dispositivos",
-   "🚨 Anahi: Calle anegada, de 03 a 15 h: 1 dispositivos",
-   "🚨 Sol de Mayo: Calle anegada, de 03 a 15 h: 1 dispositivos",
-   "🏘️ 9 de Julio: Agua en la calle, de 03 a 15 h: 1 dispositivos",
-   "🚨 Santa Teresita: Calle anegada, de 03 a 15 h: 1 dispositivos",
-   "🚨 Pujol: Calle anegada, de 03 a 15 h: 1 dispositivos",
-   "🏘️ Serantes: Agua en la calle, de 03 a 15 h: 1 dispositivos"
+   "🚨 Alerta roja por lluvias intensas · tormentas: 37 dispositivos",
+   "⏰ Comienza la alerta roja por lluvias intensas · tormentas: 37 dispositivos",
+   "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): 12 dispositivos",
+   "✅ Se levantó: aviso a muy corto plazo por tormentas: 37 dispositivos"
   ]
  },
  "pron": {
@@ -781,7 +791,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T01:09-03:00",
+ "subs_ok": "2026-12-14T01:11-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -789,10 +799,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612130609|a": {
-   "hora": "2026-12-13T06:09-03:00",
-   "dispositivos": 20
-  },
   "202612130656|a": {
    "hora": "2026-12-13T06:56-03:00",
    "dispositivos": 10
@@ -1028,6 +1034,10 @@
   "202612140102|a": {
    "hora": "2026-12-14T01:02-03:00",
    "dispositivos": 72
+  },
+  "202612140111|a": {
+   "hora": "2026-12-14T01:11-03:00",
+   "dispositivos": 40
   }
  },
  "pend": {
@@ -1035,21 +1045,6 @@
    "hora": "2026-12-14T00:23-03:00",
    "vence": "2026-12-14T03:23-03:00",
    "items": {
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
-      "cuerpo": "Lo más intenso se espera cerca de las 1 h en Ituzaingó. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos",
-      "grave": true,
-      "envio": "202612140023|a",
-      "dev": "3918cf82abb1fe91",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T01:02-03:00"
-    },
     "faaba79ae3e53270": {
      "d": {
       "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
@@ -1083,8 +1078,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T00:55-03:00"
+     "n": 2,
+     "ult": "2026-12-14T01:11-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1098,8 +1093,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T00:55-03:00"
+     "n": 2,
+     "ult": "2026-12-14T01:11-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1113,8 +1108,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T00:55-03:00"
+     "n": 2,
+     "ult": "2026-12-14T01:11-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -1128,8 +1123,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T00:55-03:00"
+     "n": 2,
+     "ult": "2026-12-14T01:11-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1143,8 +1138,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T00:55-03:00"
+     "n": 2,
+     "ult": "2026-12-14T01:11-03:00"
     },
     "ba79ffda146c80c6": {
      "d": {
@@ -1158,8 +1153,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T00:55-03:00"
+     "n": 2,
+     "ult": "2026-12-14T01:11-03:00"
     }
    }
   },
@@ -1413,6 +1408,493 @@
      "max": 1
     }
    }
+  },
+  "202612140111|a": {
+   "hora": "2026-12-14T01:11-03:00",
+   "vence": "2026-12-14T07:11-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 4 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "2244664d3f7ba2c8": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "2244664d3f7ba2c8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 1
+    },
+    "36cc233e01e7a437": {
+     "d": {
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por lluvias intensas · tormentas: Desde hoy 14/12, 00:29 h hasta 03:29 h. ⏰ Comienza la alerta roja por lluvias intensas · tormentas: Rige desde las 00:29 h (ya comenzó) hasta las 03:29 h. ✅ Se levantó: aviso a muy corto plazo por tormentas: El SMN ya no la incluye entre sus alertas vi Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612140111|a",
+      "dev": "36cc233e01e7a437",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    }
+   }
   }
  },
  "dev_ack": [
@@ -1483,57 +1965,5 @@
   "Ituzaingó|roja|2026-12-14T00|2026-12-14T02": 17.1
  },
  "peor_todos": "2026-12-14T00:23-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T08",
-   "tipo": "alertas",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital)",
-   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Siguen vigentes o previstas: en Capital está prevista la alerta naranja desde las 3 h hasta las 5 h; alerta roja en Berón de Astrada, General Paz, Itatí, Ituzaingó y 4 departamentos más; alerta naranja en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 19 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-13T23",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-14T01:09-03:00"
-  },
-  {
-   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T23|2026-12-14T14",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Alvear",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
-    "Santo Tomé"
-   ],
-   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas",
-   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Siguen vigentes o previstas: en Capital está prevista la alerta naranja desde las 3 h hasta las 5 h; alerta roja en Berón de Astrada, General Paz, Itatí, Ituzaingó y 4 departamentos más; alerta naranja en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 19 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-13T23",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-14T01:09-03:00"
-  }
- ]
+ "cola_menor": []
 }
