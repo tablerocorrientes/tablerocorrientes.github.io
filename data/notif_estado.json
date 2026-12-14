@@ -577,7 +577,12 @@
   "fin|smn|alerta|naranja|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T12:03-03:00",
   "smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:57-03:00",
   "inicio|smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:57-03:00",
-  "peor-todos|2026121412": "2026-12-14T12:57-03:00"
+  "peor-todos|2026121412": "2026-12-14T12:57-03:00",
+  "smn|alerta|roja|tormentas|2026-12-14T15|2026-12-14T20": "2026-12-14T13:07-03:00",
+  "smn|alerta|naranja|tormentas|2026-12-14T15|2026-12-14T20": "2026-12-14T13:07-03:00",
+  "riesgo|Santo Tomé|2026121415": "2026-12-14T13:07-03:00",
+  "riesgo|Capital|2026121415|3111": "2026-12-14T13:07-03:00",
+  "riesgo|Ituzaingó|2026121415": "2026-12-14T13:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -598,7 +603,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 12:57 h",
+ "actualizado": "14/12/2026, 13:07 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -682,7 +687,8 @@
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-14T13:07:48-03:00"
   },
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": {
    "nivel": "amarilla",
@@ -703,13 +709,35 @@
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-14T13:07:48-03:00"
   },
   "smn|alerta|amarilla|tormentas|2026-12-14T15|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-14T15:00:00-03:00",
+   "desde": "2026-12-14T15:03:54-03:00",
+   "hasta": "2026-12-14T20:59:59-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|naranja|tormentas|2026-12-14T15|2026-12-14T20": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-14T15:03:54-03:00",
    "hasta": "2026-12-14T20:59:59-03:00",
    "deps": [
     "Berón de Astrada",
@@ -717,38 +745,47 @@
     "Empedrado",
     "General Paz",
     "Itatí",
-    "Ituzaingó",
     "Mburucuyá",
     "Saladas",
     "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
+    "San Luis del Palmar"
    ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": {
+  "smn|alerta|roja|tormentas|2026-12-14T15|2026-12-14T20": {
    "nivel": "roja",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-14T12:05:00-03:00",
-   "hasta": "2026-12-14T20:00:00-03:00",
+   "desde": "2026-12-14T15:03:54-03:00",
+   "hasta": "2026-12-14T20:59:59-03:00",
    "deps": [
     "Ituzaingó",
     "San Miguel"
    ],
    "titulo": "🚨 Alerta roja por tormentas",
-   "origen": "COE",
+   "origen": "SMN",
    "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 12:57 h",
+  "fecha": "14/12/2026, 13:07 h",
   "detalle": [
-   "🚨 Alerta roja por tormentas: 7 dispositivos",
-   "⏰ Comienza la alerta roja por tormentas: 7 dispositivos",
-   "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: 7 dispositivos"
+   "⚠️ Alerta naranja por tormentas: 70 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 15 a 21 h: 7 dispositivos",
+   "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h: 20 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 15 a 21 h: 7 dispositivos",
+   "🏘️ Pirayui: Agua en la calle, de 15 a 21 h: 2 dispositivos",
+   "🏘️ San Marcelo: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Luz y Fuerza: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Anahi: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Sol de Mayo: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ 9 de Julio: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Santa Teresita: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Pujol: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Serantes: Agua en la calle, de 15 a 21 h: 1 dispositivos",
+   "🏘️ Primera Junta: Agua en la calle, de 15 a 21 h: 1 dispositivos"
   ]
  },
  "pron": {
@@ -768,7 +805,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T12:57-03:00",
+ "subs_ok": "2026-12-14T13:07-03:00",
  "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -776,10 +813,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131813|a": {
-   "hora": "2026-12-13T18:13-03:00",
-   "dispositivos": 13
-  },
   "202612131820|a": {
    "hora": "2026-12-13T18:20-03:00",
    "dispositivos": 36
@@ -1015,6 +1048,10 @@
   "202612141257|a": {
    "hora": "2026-12-14T12:57-03:00",
    "dispositivos": 7
+  },
+  "202612141307|a": {
+   "hora": "2026-12-14T13:07-03:00",
+   "dispositivos": 80
   }
  },
  "pend": {
@@ -1044,19 +1081,6 @@
       "grave": true,
       "envio": "202612141257|a",
       "dev": "be42062553499c7e",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🚨 3 alertas del SMN para su zona",
-      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612141257|a",
-      "dev": "faaba79ae3e53270",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3
@@ -1110,6 +1134,467 @@
       "envio": "202612141257|a",
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612141307|a": {
+   "hora": "2026-12-14T13:07-03:00",
+   "vence": "2026-12-14T19:07-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Alerta naranja por tormentas: 60 a 100 mm de lluvia, posible granizo. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141307|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     }
@@ -1183,5 +1668,5 @@
  },
  "peor_todos": "2026-12-14T12:57-03:00",
  "cola_menor": [],
- "informe_intento": "2026-12-14 12"
+ "informe_intento": "2026-12-14 13"
 }
