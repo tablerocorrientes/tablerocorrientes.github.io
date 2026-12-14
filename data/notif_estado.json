@@ -527,7 +527,8 @@
   "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T07|2026-12-14T09": "2026-12-14T05:21-03:00",
   "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T02|2026-12-14T05": "2026-12-14T05:21-03:00",
   "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T04|2026-12-14T06": "2026-12-14T06:14-03:00",
-  "peor|Ituzaingó|2026121407": "2026-12-14T06:14-03:00"
+  "peor|Ituzaingó|2026121407": "2026-12-14T06:14-03:00",
+  "peor-todos|2026121406": "2026-12-14T06:26-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -548,7 +549,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 06:20 h",
+ "actualizado": "14/12/2026, 06:26 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -748,9 +749,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 06:14 h",
+  "fecha": "14/12/2026, 06:26 h",
   "detalle": [
-   "🚨 Alerta roja por lluvias intensas · tormentas: 37 dispositivos"
+   "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades: 8 dispositivos"
   ]
  },
  "pron": {
@@ -770,7 +771,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T06:20-03:00",
+ "subs_ok": "2026-12-14T06:26-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -778,10 +779,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612130958|a": {
-   "hora": "2026-12-13T09:58-03:00",
-   "dispositivos": 10
-  },
   "202612131105|d": {
    "hora": "2026-12-13T11:05-03:00",
    "dispositivos": 30
@@ -1017,6 +1014,10 @@
   "202612140614|a": {
    "hora": "2026-12-14T06:14-03:00",
    "dispositivos": 37
+  },
+  "202612140626|a": {
+   "hora": "2026-12-14T06:26-03:00",
+   "dispositivos": 8
   }
  },
  "pend": {
@@ -1206,19 +1207,6 @@
      },
      "max": 3
     },
-    "ccf627fb134d9884": {
-     "d": {
-      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
-      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-14",
-      "grave": true,
-      "envio": "202612140614|a",
-      "dev": "ccf627fb134d9884",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3
-    },
     "5cc76b79ee5247f8": {
      "d": {
       "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
@@ -1376,6 +1364,116 @@
      "max": 3
     }
    }
+  },
+  "202612140626|a": {
+   "hora": "2026-12-14T06:26-03:00",
+   "vence": "2026-12-14T09:26-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 7 y las 8 h en Paso de los Libres, Ituzaingó y Mercedes. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140626|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
   }
  },
  "dev_ack": [
@@ -1442,6 +1540,6 @@
   "Ituzaingó|naranja|2026-12-14T03|2026-12-14T14": 25.8,
   "Ituzaingó|roja|2026-12-14T04|2026-12-14T06": 18.4
  },
- "peor_todos": "2026-12-14T03:24-03:00",
+ "peor_todos": "2026-12-14T06:26-03:00",
  "cola_menor": []
 }
