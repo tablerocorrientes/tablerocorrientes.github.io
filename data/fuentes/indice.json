@@ -1,6 +1,6 @@
 {
- "consultado": "14/12/2026, 09:03 h",
- "consultado_iso": "2026-12-14T09:03-03:00",
+ "consultado": "14/12/2026, 09:36 h",
+ "consultado_iso": "2026-12-14T09:36-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0218-CP",
     "https://coe.corrientes.gob.ar/a/2026-0217-CP",
     "https://coe.corrientes.gob.ar/a/2026-0216-CP",
     "https://coe.corrientes.gob.ar/a/2026-0215-CP",
@@ -30,7 +31,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0041-NT"
    ],
    "estado": 200,
-   "caracteres": 4196,
+   "caracteres": 4375,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -53,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8280,
+   "caracteres": 8293,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -98,8 +99,14 @@
   "coe_": {
    "url": "https://coe.corrientes.gob.ar/",
    "estado": 200,
-   "caracteres": 4196,
+   "caracteres": 4375,
    "archivo": "data/fuentes/coe_.txt"
+  },
+  "coe_a_2026_0218_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0218-CP",
+   "estado": 200,
+   "caracteres": 2130,
+   "archivo": "data/fuentes/coe_a_2026_0218_CP.txt"
   },
   "coe_a_2026_0217_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0217-CP",
@@ -130,36 +137,6 @@
    "estado": 200,
    "caracteres": 1983,
    "archivo": "data/fuentes/coe_a_2026_0213_CP.txt"
-  },
-  "coe_a_2026_0212_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0212-CP",
-   "estado": 200,
-   "caracteres": 2103,
-   "archivo": "data/fuentes/coe_a_2026_0212_CP.txt"
-  }
- },
- "pedidas": {
-  "https://www.ellitoral.com.ar/sociedad/2026-12-14-6-57-0-temporal-en-monte-caseros-la-corriente-arrastro-dos-vehiculos-y-hay-28-evacuados": {
-   "url": "https://www.ellitoral.com.ar/sociedad/2026-12-14-6-57-0-temporal-en-monte-caseros-la-corriente-arrastro-dos-vehiculos-y-hay-28-evacuados",
-   "estado": 200,
-   "caracteres": 3205,
-   "archivo": "data/fuentes/web/ellitoral_com_ar_sociedad_2026_12_14_6_57_0_temporal_en_monte_caseros_la_corriente_arrastr.txt"
-  },
-  "https://www.corrienteshoy.com/info-general/sauce-corrientes-sigue-sin-luz-desde-el-sabado-mas-de-30-evacuados-y-107-viviendas-sin-techo.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/sauce-corrientes-sigue-sin-luz-desde-el-sabado-mas-de-30-evacuados-y-107-viviendas-sin-techo.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.corrienteshoy.com/info-general/nuevo-alerta-de-yacyreta-aumento-de-caudales-de-rios-en-corrientes.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/nuevo-alerta-de-yacyreta-aumento-de-caudales-de-rios-en-corrientes.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.elonce.com/sociedad/crecida-del-rio-parana-en-navidad-preven-caudales-record.htm": {
-   "url": "https://www.elonce.com/sociedad/crecida-del-rio-parana-en-navidad-preven-caudales-record.htm",
-   "estado": 200,
-   "caracteres": 11926,
-   "archivo": "data/fuentes/web/elonce_com_sociedad_crecida_del_rio_parana_en_navidad_preven_caudales_record_htm.txt"
   }
  },
  "portales": {
@@ -191,6 +168,30 @@
    "url": "https://www.eby.gov.py/",
    "estado": "error",
    "detalle": "HTTP Error 403: Site Disabled"
+  }
+ },
+ "pedidas": {
+  "https://www.ellitoral.com.ar/sociedad/2026-12-14-6-57-0-temporal-en-monte-caseros-la-corriente-arrastro-dos-vehiculos-y-hay-28-evacuados": {
+   "url": "https://www.ellitoral.com.ar/sociedad/2026-12-14-6-57-0-temporal-en-monte-caseros-la-corriente-arrastro-dos-vehiculos-y-hay-28-evacuados",
+   "estado": 200,
+   "caracteres": 3205,
+   "archivo": "data/fuentes/web/ellitoral_com_ar_sociedad_2026_12_14_6_57_0_temporal_en_monte_caseros_la_corriente_arrastr.txt"
+  },
+  "https://www.corrienteshoy.com/info-general/sauce-corrientes-sigue-sin-luz-desde-el-sabado-mas-de-30-evacuados-y-107-viviendas-sin-techo.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/sauce-corrientes-sigue-sin-luz-desde-el-sabado-mas-de-30-evacuados-y-107-viviendas-sin-techo.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.corrienteshoy.com/info-general/nuevo-alerta-de-yacyreta-aumento-de-caudales-de-rios-en-corrientes.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/nuevo-alerta-de-yacyreta-aumento-de-caudales-de-rios-en-corrientes.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.elonce.com/sociedad/crecida-del-rio-parana-en-navidad-preven-caudales-record.htm": {
+   "url": "https://www.elonce.com/sociedad/crecida-del-rio-parana-en-navidad-preven-caudales-record.htm",
+   "estado": 200,
+   "caracteres": 11926,
+   "archivo": "data/fuentes/web/elonce_com_sociedad_crecida_del_rio_parana_en_navidad_preven_caudales_record_htm.txt"
   }
  },
  "pedidas_consultado": "14/12/2026, 09:04 h"
