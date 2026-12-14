@@ -599,7 +599,11 @@
   "fin|smn|alerta|amarilla|tormentas|2026-12-14T15|2026-12-14T20": "2026-12-14T16:10-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-14T15|2026-12-14T20": "2026-12-14T16:10-03:00",
   "fin|smn|alerta|roja|tormentas|2026-12-14T15|2026-12-14T20": "2026-12-14T16:10-03:00",
-  "rio|Paraná|Itatí|1|20261214": "2026-12-14T17:16-03:00"
+  "rio|Paraná|Itatí|1|20261214": "2026-12-14T17:16-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T18|2026-12-14T20": "2026-12-14T17:41-03:00",
+  "inicio|smn|aviso a muy corto plazo|roja|tormentas|2026-12-14T18|2026-12-14T20": "2026-12-14T17:41-03:00",
+  "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-15T02": "2026-12-14T17:41-03:00",
+  "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-14T20": "2026-12-14T17:41-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -620,7 +624,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 17:34 h",
+ "actualizado": "14/12/2026, 17:41 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -789,7 +793,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T17:34-03:00",
+ "subs_ok": "2026-12-14T17:41-03:00",
  "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1043,20 +1047,6 @@
    "hora": "2026-12-14T17:16-03:00",
    "vence": "2026-12-15T05:16-03:00",
    "items": {
-    "0d535c099192e786": {
-     "d": {
-      "titulo": "🌊 Paraná en Itatí superó la cota de alerta",
-      "cuerpo": "Altura: 6,80 m (cota de alerta: 6,80 m). Registro: 14/12/2026, 16:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Itatí",
-      "grave": false,
-      "envio": "202612141716|a",
-      "dev": "0d535c099192e786"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T17:34-03:00"
-    },
     "11dddce8f477af37": {
      "d": {
       "titulo": "🌊 Paraná en Itatí superó la cota de alerta",
@@ -1149,6 +1139,122 @@
   "Ituzaingó|naranja|2026-12-14T06|2026-12-14T12": 12.7
  },
  "peor_todos": "2026-12-14T12:57-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 18:35 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T18",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T17:41-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|roja|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Ituzaingó",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 18:35 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T18",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T17:41-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-15T02",
+   "tipo": "alertas",
+   "deps": [
+    "General Alvear",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 18:35 h hasta mañana 15/12, 02:59 h. General Alvear, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T18",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T17:41-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 18:35 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, Mercedes, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T18",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T17:41-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 18:35 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T18",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T17:41-03:00"
+  },
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|roja|tormentas|2026-12-14T18|2026-12-14T20",
+   "tipo": "alertas",
+   "deps": [
+    "Ituzaingó",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas",
+   "cuerpo": "Rige desde las 18:35 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T18",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T17:41-03:00"
+  }
+ ],
  "informe_intento": "2026-12-14 17"
 }
