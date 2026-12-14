@@ -523,7 +523,9 @@
   "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": "2026-12-14T03:30-03:00",
   "peor|Curuzú Cuatiá|2026121405": "2026-12-14T03:30-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08": "2026-12-14T04:34-03:00",
-  "peor|Ituzaingó|2026121406": "2026-12-14T04:34-03:00"
+  "peor|Ituzaingó|2026121406": "2026-12-14T04:34-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T07|2026-12-14T09": "2026-12-14T05:21-03:00",
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T02|2026-12-14T05": "2026-12-14T05:21-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -544,7 +546,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 05:15 h",
+ "actualizado": "14/12/2026, 05:21 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -656,17 +658,18 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08": {
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T07|2026-12-14T09": {
    "nivel": "naranja",
    "fen": "tormentas severas",
    "corto": true,
-   "desde": "2026-12-14T05:17:00-03:00",
-   "hasta": "2026-12-14T08:17:00-03:00",
+   "desde": "2026-12-14T07:51:00-03:00",
+   "hasta": "2026-12-14T09:51:00-03:00",
    "deps": [
     "Berón de Astrada",
+    "Capital",
     "General Paz",
     "Itatí",
-    "Ituzaingó",
+    "San Cosme",
     "San Luis del Palmar",
     "San Miguel"
    ],
@@ -721,31 +724,12 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T02|2026-12-14T05": {
-   "nivel": "roja",
-   "fen": "lluvias intensas · tormentas",
-   "corto": false,
-   "desde": "2026-12-14T02:17:00-03:00",
-   "hasta": "2026-12-14T05:17:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 04:34 h",
+  "fecha": "14/12/2026, 05:21 h",
   "detalle": [
-   "⏰ Comienza el aviso por tormentas severas: 35 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas (no incluye Capital): 10 dispositivos"
   ]
  },
  "pron": {
@@ -765,7 +749,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T05:15-03:00",
+ "subs_ok": "2026-12-14T05:21-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -773,10 +757,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612130915|a": {
-   "hora": "2026-12-13T09:15-03:00",
-   "dispositivos": 30
-  },
   "202612130930|a": {
    "hora": "2026-12-13T09:30-03:00",
    "dispositivos": 10
@@ -1012,6 +992,10 @@
   "202612140434|a": {
    "hora": "2026-12-14T04:34-03:00",
    "dispositivos": 35
+  },
+  "202612140521|a": {
+   "hora": "2026-12-14T05:21-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -1351,7 +1335,8 @@
   "Paso de los Libres|naranja|2026-12-14T03|2026-12-14T14": 22.4,
   "Saladas|naranja|2026-12-14T03|2026-12-14T08": 6.4,
   "Curuzú Cuatiá|naranja|2026-12-14T03|2026-12-14T08": 26.8,
-  "Ituzaingó|roja|2026-12-14T02|2026-12-14T05": 25.8
+  "Ituzaingó|roja|2026-12-14T02|2026-12-14T05": 25.8,
+  "Ituzaingó|naranja|2026-12-14T03|2026-12-14T14": 25.8
  },
  "peor_todos": "2026-12-14T03:24-03:00",
  "cola_menor": []
