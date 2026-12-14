@@ -155,20 +155,27 @@ a:focus-visible{outline:3px solid #e3ad1f;outline-offset:2px}
 <div id="staleT" style="margin-top:12px"></div>
 <section id="novPub" hidden style="margin:12px 0 0;border:2px solid #0c3f52;background:#fff;color:#0c2a35;border-radius:16px;padding:12px 14px"></section>
 <script>
-/* Novedad en la portada: la publicación más reciente del autor se destaca durante 5 días */
+/* Novedad en la portada: las dos publicaciones más recientes del autor, en un mismo recuadro, durante 5 días */
 (function(){var el=document.getElementById('novPub');if(!el)return;
 function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 fetch('/data/publicaciones.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.json();}).then(function(d){
  var P=(d.publicaciones||[]).filter(function(x){return x.fecha;});if(!P.length)return;
- var f=P.map(function(x){return x.fecha;}).sort().pop();
- var dias=(Date.now()-new Date(f+'T12:00:00-03:00').getTime())/864e5;if(dias>5)return;
- var G=P.filter(function(x){return x.fecha===f;}),t=G[0].titulo;G=G.filter(function(x){return x.titulo===t;});
- var base=G.filter(function(x){return x.red==='Facebook';})[0]||G[0];
- var txt=(base.texto||'').split('\n').filter(function(l){return !/https?:\/\//.test(l);}).join(' ').replace(/^Resumen:\s*/,'').trim();txt=txt.charAt(0).toUpperCase()+txt.slice(1);
- if(txt.length>520)txt=txt.slice(0,520).replace(/\s+\S*$/,'')+'…';
- var fe=f.split('-');
- G.sort(function(a,b){return a.red==='Facebook'?-1:b.red==='Facebook'?1:0;});var bot=G.map(function(x){return '<a href="'+esc(x.enlace)+'" target="_blank" rel="noopener" style="display:inline-block;margin:8px 8px 0 0;background:#0c3f52;color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:6px 13px;text-decoration:none">'+(x.red==='Instagram'?'Ver en Instagram ›':'Leer completa en Facebook ›')+'</a>';}).join('');
- el.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="background:#ffd27a;color:#2b1d00;font-weight:900;font-size:.72rem;letter-spacing:.04em;border-radius:999px;padding:3px 10px">NUEVO</span><span style="font-size:.78rem;color:#3d5a64">Publicación del autor · '+fe[2]+'/'+fe[1]+'/'+fe[0]+'</span></div><b style="display:block;margin-top:6px;font-size:1.05rem;line-height:1.3">'+esc(t)+'</b><p style="margin:6px 0 0;font-size:.88rem;line-height:1.45">'+esc(txt)+'</p><div>'+bot+'<a href="/publicaciones/" style="display:inline-block;margin:8px 0 0;color:#0c3f52;font-weight:800;font-size:.85rem;padding:6px 4px">Todas las publicaciones ›</a></div>';
+ /* la lista viene de la más nueva a la más vieja; se ordena por fecha sin perder ese orden dentro del mismo día */
+ P=P.map(function(x,i){return [x,i];}).sort(function(a,b){return a[0].fecha<b[0].fecha?1:a[0].fecha>b[0].fecha?-1:a[1]-b[1];}).map(function(x){return x[0];});
+ var titulos=[];P.forEach(function(x){var k=x.titulo||x.enlace;if(titulos.indexOf(k)<0)titulos.push(k);});
+ var bloques=titulos.slice(0,2).map(function(t){
+  var G=P.filter(function(x){return (x.titulo||x.enlace)===t;}),f=G[0].fecha;
+  if((Date.now()-new Date(f+'T12:00:00-03:00').getTime())/864e5>5)return '';
+  var base=G.filter(function(x){return x.red==='Facebook';})[0]||G[0];
+  var txt=(base.texto||'').split('\n').filter(function(l){return !/https?:\/\//.test(l);}).join(' ').replace(/^Resumen:\s*/,'').trim();txt=txt.charAt(0).toUpperCase()+txt.slice(1);
+  if(txt.length>360)txt=txt.slice(0,360).replace(/\s+\S*$/,'')+'…';
+  var fe=f.split('-');
+  G.sort(function(a,b){return a.red==='Facebook'?-1:b.red==='Facebook'?1:0;});
+  var bot=G.map(function(x){return '<a href="'+esc(x.enlace)+'" target="_blank" rel="noopener" style="display:inline-block;margin:8px 8px 0 0;background:#0c3f52;color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:6px 13px;text-decoration:none">'+(x.red==='Instagram'?'Ver en Instagram ›':'Leer completa en Facebook ›')+'</a>';}).join('');
+  return '<div style="padding:10px 0;border-top:1px solid #d3dfe2"><span style="font-size:.78rem;color:#3d5a64">Publicación del '+fe[2]+'/'+fe[1]+'/'+fe[0]+'</span><b style="display:block;margin-top:4px;font-size:1.02rem;line-height:1.3">'+esc(base.titulo||t)+'</b><p style="margin:6px 0 0;font-size:.88rem;line-height:1.45">'+esc(txt)+'</p><div>'+bot+'</div></div>';
+ }).filter(Boolean);
+ if(!bloques.length)return;
+ el.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><span style="background:#ffd27a;color:#2b1d00;font-weight:900;font-size:.72rem;letter-spacing:.04em;border-radius:999px;padding:3px 10px">NUEVO</span><span style="font-size:.85rem;font-weight:800;color:#0c3f52">Últimas publicaciones del autor</span></div>'+bloques.join('')+'<a href="/publicaciones/" style="display:inline-block;margin:4px 0 0;color:#0c3f52;font-weight:800;font-size:.85rem;padding:6px 4px">Todas las publicaciones ›</a>';
  el.hidden=false;}).catch(function(){});})();
 </script>
 
