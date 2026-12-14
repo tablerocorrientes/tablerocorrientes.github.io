@@ -1441,3 +1441,32 @@ window.tcEstadoAlerta=function(P,loc){
     a.style.cssText='position:fixed;right:12px;bottom:20px;z-index:990;background:#13262d;color:#fff;font:800 .9rem Archivo,system-ui,sans-serif;padding:11px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none';
     document.body.appendChild(a);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();})();
+
+/* mapa chico de alertas de toda la provincia, debajo del satélite del inicio; al tocarlo lleva al mapa completo */
+(function(){var MAPA=null,PRON=null,R={amarillo:1,naranja:2,rojo:3},COL=['#dfe7ea','#f6d55c','#f29c38','#d64545'],NOM=['Sin alerta','Amarilla','Naranja','Roja'];
+  function nr(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function niveles(){var now=Date.now(),f=new Date();f.setHours(23,59,59,0);var fin=Math.max(f.getTime(),now+12*36e5),lv={};Object.keys(MAPA.deps).forEach(function(d){lv[d]=0;});
+    (PRON.smn||[]).forEach(function(a){if(a.incluye_corrientes===false||!R[a.nivel])return;var d0=Date.parse(a.desde_iso||'')||0,d1=Date.parse(a.hasta_iso||'')||Infinity;if(d1<now||d0>fin)return;
+      var z=nr([].concat(a.zonas||[]).join(' ')),all=/toda la provincia|provincia de corrientes/.test(z);
+      Object.keys(MAPA.deps).forEach(function(d){if(d==='CAPITAL'&&a.incluye_capital===false)return;if(all||z.indexOf(nr(d))>=0)lv[d]=Math.max(lv[d],R[a.nivel]);});});return lv;}
+  function centro(p){var pts=p.replace(/[MLZ]/g,' ').trim().split(/\s+/).map(function(q){return q.split(',').map(Number);}),A2=0,cx=0,cy=0;
+    for(var i=0;i<pts.length-1;i++){var c=pts[i][0]*pts[i+1][1]-pts[i+1][0]*pts[i][1];A2+=c;cx+=(pts[i][0]+pts[i+1][0])*c;cy+=(pts[i][1]+pts[i+1][1])*c;}return Math.abs(A2)<1?null:[cx/(3*A2),cy/(3*A2)];}
+  function pintar(){var st=document.getElementById('satTop');if(!st||!MAPA||!PRON)return;var lv=niveles(),mx=0,cnt=[0,0,0,0];Object.keys(lv).forEach(function(d){mx=Math.max(mx,lv[d]);cnt[lv[d]]++;});
+    var OF={'SAN COSME':[-5,5],'ITATI':[5,-1],'SAN LUIS DEL PALMAR':[5,4],'GENERAL ALVEAR':[10,10],'SAN MARTIN':[-5,0],'SAUCE':[2,4]};
+    var g='<svg viewBox="-4 -4 '+(MAPA.w+8)+' '+(MAPA.h+8)+'" style="width:100%;height:auto;display:block" role="img" aria-label="Mapa de alertas por departamento">';
+    Object.keys(MAPA.deps).forEach(function(d){g+='<path d="'+MAPA.deps[d]+'" fill="'+COL[lv[d]]+'" stroke="#0b2530" stroke-width="1" stroke-linejoin="round"/>';});
+    Object.keys(MAPA.deps).forEach(function(d){if(d==='CAPITAL')return;var c=centro(MAPA.deps[d]);if(!c)return;var o=OF[d]||[0,0],nm=(MAPA.nombres||{})[d]||d.toLowerCase().replace(/(^|\s)\S/g,function(x){return x.toUpperCase();});
+      g+='<text x="'+(c[0]+o[0]).toFixed(1)+'" y="'+(c[1]+o[1]).toFixed(1)+'" text-anchor="middle" font-size="'+(nm.length>14?7:8)+'" font-weight="800" fill="#13262d" stroke="#fff" stroke-width="2.2" paint-order="stroke" font-family="Archivo,sans-serif">'+nm+'</text>';});
+    g+='<circle cx="'+MAPA.capital[0]+'" cy="'+MAPA.capital[1]+'" r="4" fill="#13262d" stroke="#fff" stroke-width="1.5"/><text x="'+(MAPA.capital[0]-6)+'" y="'+(MAPA.capital[1]+3)+'" text-anchor="end" font-size="9" font-weight="900" fill="#13262d" stroke="#fff" stroke-width="2.4" paint-order="stroke" font-family="Archivo,sans-serif">Capital</text></svg>';
+    var ley=[3,2,1,0].filter(function(n){return cnt[n];}).map(function(n){return '<span style="display:inline-flex;align-items:center;gap:4px;margin-right:10px"><i style="width:12px;height:12px;border-radius:3px;background:'+COL[n]+';border:1px solid rgba(0,0,0,.3)"></i>'+NOM[n]+' ('+cnt[n]+')</span>';}).join('');
+    var box=document.getElementById('tc-mapa-mini');if(!box){box=document.createElement('a');box.id='tc-mapa-mini';box.href='#alertMap';st.appendChild(box);
+      box.addEventListener('click',function(e){e.preventDefault();var el=document.getElementById('alertMap');if(!el)return;var d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}var c=el.closest('[hidden]');while(c){c.hidden=false;c=c.parentElement&&c.parentElement.closest('[hidden]');}
+        setTimeout(function(){var nv=document.getElementById('tc-nav');window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-(nv?nv.offsetHeight:0)-20,behavior:'smooth'});},120);});}
+    box.style.cssText='display:block;max-width:440px;margin:12px auto;padding:10px 12px 8px;border-radius:16px;background:#fff;border:2px solid '+(mx?COL[mx]:'#c9d6db')+';box-shadow:0 4px 14px rgba(0,0,0,.12);color:#13262d;text-decoration:none';
+    box.innerHTML='<div style="font-weight:900;font-size:1.02rem;margin-bottom:4px">🗺️ '+(mx?'Alertas en toda la provincia':'Toda la provincia sin alertas')+'</div><div style="font-size:.8rem;color:#5b6d74;margin-bottom:4px">Hoy y próximas horas, fuente SMN. Tocá para ver el mapa completo.</div>'+g+'<div style="font-size:.82rem;font-weight:700;margin-top:4px">'+ley+'</div>';}
+  function cargar(){Promise.all([fetch('/data/deptos_mapa.json').then(function(r){return r.json();}),fetch('/data/pron.json?t='+Math.floor(Date.now()/3e5)).then(function(r){return r.json();})]).then(function(x){MAPA=x[0];PRON=x[1];pintar();}).catch(function(){});}
+  if(!/^\/(index\.html)?$/.test(location.pathname))return;
+  new MutationObserver(function(){var b=document.getElementById('tc-mapa-mini'),st=document.getElementById('satTop');if(MAPA&&PRON&&(!b||(st&&b.parentNode!==st)||(st&&st.lastElementChild!==b))){if(b&&st)st.appendChild(b);else pintar();}}).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cargar);else cargar();
+  setInterval(cargar,10*60*1000);
+})();
