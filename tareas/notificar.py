@@ -638,6 +638,10 @@ def informe_usuarios(fuente, estado):
     hoy = AHORA.strftime('%Y-%m-%d')
     if AHORA.hour < 8 or estado.get('informe_usuarios') == hoy:
         return
+    # si el programa de recepción falla, se reintenta como mucho una vez por hora
+    if estado.get('informe_intento') == AHORA.strftime('%Y-%m-%d %H'):
+        return
+    estado['informe_intento'] = AHORA.strftime('%Y-%m-%d %H')
     base, _, qs = fuente.partition('?')
     clave = urllib.parse.parse_qs(qs).get('clave', [''])[0]
     try:

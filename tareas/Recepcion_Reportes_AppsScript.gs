@@ -577,7 +577,7 @@ function informe_(d) {
       tabla('Con alertas, por localidad o barrio según su ubicación', ['Localidad o barrio', 'Dispositivos'], conteo(S.por_ubicacion)) +
       tabla('Con alertas, sin ubicación compartida, por zona elegida', ['Zona de los avisos', 'Dispositivos'], conteo(S.por_zona_elegida_sin_ubicacion)) +
       tabla('Por tipo de dispositivo', ['Dispositivo', 'Cantidad'], conteo(I.por_dispositivo)) +
-      tabla('Registro completo', ['Alta', 'Dispositivo', 'Última apertura', 'Alertas', 'Zona de los avisos', 'Localidad por ubicación', 'Aperturas'], DET) +
+      tabla('Últimos 40 dispositivos nuevos (el registro completo va en el archivo adjunto)', ['Alta', 'Dispositivo', 'Última apertura', 'Alertas', 'Zona de los avisos', 'Localidad por ubicación', 'Aperturas'], DET.slice(-40).reverse()) +
       '<p style="margin-top:14px;font-size:12px;color:#555">Se adjunta el registro completo en una planilla (CSV) para abrir con Excel o Google Sheets. Detalle en las pestañas Instalaciones y Suscripciones de la <a href="' + SpreadsheetApp.openById(prop_('HOJA')).getUrl() + '">planilla de reportes</a>.</p></div>';
     var csv = '﻿' + [['Alta', 'Dispositivo', 'Ultima apertura', 'Alertas', 'Zona de los avisos', 'Localidad por ubicacion', 'Aperturas']].concat(DET)
       .map(function (f) { return f.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
