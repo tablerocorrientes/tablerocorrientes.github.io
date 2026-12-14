@@ -540,7 +540,10 @@
   "riesgo|Santo Tomé|2026121409": "2026-12-14T07:06-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-14T03|2026-12-14T08": "2026-12-14T07:19-03:00",
   "an|2026-12-14|06:57|Monte Caseros|Sin precisar (según el título de la nota": "2026-12-14T07:46-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T10|2026-12-14T11": "2026-12-14T08:00-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T10|2026-12-14T11": "2026-12-14T08:00-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T14": "2026-12-14T08:25-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T20": "2026-12-14T08:25-03:00",
+  "inicio|smn|alerta|naranja|tormentas|2026-12-14T09|2026-12-14T14": "2026-12-14T08:25-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -561,7 +564,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 08:19 h",
+ "actualizado": "14/12/2026, 08:25 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -731,9 +734,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 08:00 h",
+  "fecha": "14/12/2026, 08:25 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 37 dispositivos"
+   "⏰ Comienza la alerta naranja por tormentas: 37 dispositivos",
+   "⏰ Comienza la alerta amarilla por tormentas: 19 dispositivos"
   ]
  },
  "pron": {
@@ -753,7 +757,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T08:19-03:00",
+ "subs_ok": "2026-12-14T08:25-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -761,10 +765,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131342|a": {
-   "hora": "2026-12-13T13:42-03:00",
-   "dispositivos": 10
-  },
   "202612131406|a": {
    "hora": "2026-12-13T14:06-03:00",
    "dispositivos": 33
@@ -1000,6 +1000,10 @@
   "202612140800|a": {
    "hora": "2026-12-14T08:00-03:00",
    "dispositivos": 37
+  },
+  "202612140825|a": {
+   "hora": "2026-12-14T08:25-03:00",
+   "dispositivos": 40
   }
  },
  "pend": {
@@ -1300,6 +1304,529 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-14T08:19-03:00"
+    }
+   }
+  },
+  "202612140825|a": {
+   "hora": "2026-12-14T08:25-03:00",
+   "vence": "2026-12-14T10:25-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 3 alertas del SMN para su zona",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:25 h hasta las 20:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "e0f72880910e4ab9": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, Mercedes, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "e0f72880910e4ab9"
+     },
+     "max": 3
+    },
+    "f31523ceaadc8b79": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Bella Vista, Esquina, Goya, Lavalle. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "f31523ceaadc8b79"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3cc6b0facfd5f961": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, Mercedes, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "3cc6b0facfd5f961"
+     },
+     "max": 3
+    },
+    "36cc233e01e7a437": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "36cc233e01e7a437",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta naranja por tormentas",
+      "cuerpo": "Rige desde las 09:25 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-14T09",
+      "grave": false,
+      "envio": "202612140825|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
     }
    }
   }
