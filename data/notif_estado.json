@@ -525,7 +525,9 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08": "2026-12-14T04:34-03:00",
   "peor|Ituzaingó|2026121406": "2026-12-14T04:34-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T07|2026-12-14T09": "2026-12-14T05:21-03:00",
-  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T02|2026-12-14T05": "2026-12-14T05:21-03:00"
+  "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T02|2026-12-14T05": "2026-12-14T05:21-03:00",
+  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T04|2026-12-14T06": "2026-12-14T06:14-03:00",
+  "peor|Ituzaingó|2026121407": "2026-12-14T06:14-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -546,7 +548,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 06:12 h",
+ "actualizado": "14/12/2026, 06:14 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -724,12 +726,31 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T04|2026-12-14T06": {
+   "nivel": "roja",
+   "fen": "lluvias intensas · tormentas",
+   "corto": false,
+   "desde": "2026-12-14T04:41:00-03:00",
+   "hasta": "2026-12-14T06:41:00-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "General Paz",
+    "Itatí",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 05:21 h",
+  "fecha": "14/12/2026, 06:14 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por lluvias intensas · tormentas (no incluye Capital): 10 dispositivos"
+   "🚨 Alerta roja por lluvias intensas · tormentas: 37 dispositivos"
   ]
  },
  "pron": {
@@ -749,7 +770,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T06:12-03:00",
+ "subs_ok": "2026-12-14T06:14-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -757,10 +778,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612130930|a": {
-   "hora": "2026-12-13T09:30-03:00",
-   "dispositivos": 10
-  },
   "202612130958|a": {
    "hora": "2026-12-13T09:58-03:00",
    "dispositivos": 10
@@ -996,9 +1013,501 @@
   "202612140521|a": {
    "hora": "2026-12-14T05:21-03:00",
    "dispositivos": 10
+  },
+  "202612140614|a": {
+   "hora": "2026-12-14T06:14-03:00",
+   "dispositivos": 37
   }
  },
- "pend": {},
+ "pend": {
+  "202612140614|a": {
+   "hora": "2026-12-14T06:14-03:00",
+   "vence": "2026-12-14T12:14-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "3a8299fa0c9120d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "117c6fb2f8e2ee30",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "a4e2e2d725e60784",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "36cc233e01e7a437": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "36cc233e01e7a437",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "🚨 Alerta roja por lluvias intensas · tormentas",
+      "cuerpo": "Desde hoy 14/12, 04:41 h hasta 06:41 h. Departamentos: Berón de Astrada, Capital, General Paz, Itatí, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-14",
+      "grave": true,
+      "envio": "202612140614|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1060,7 +1569,8 @@
   "Saladas|naranja|2026-12-14T03|2026-12-14T08": 6.4,
   "Curuzú Cuatiá|naranja|2026-12-14T03|2026-12-14T08": 26.8,
   "Ituzaingó|roja|2026-12-14T02|2026-12-14T05": 25.8,
-  "Ituzaingó|naranja|2026-12-14T03|2026-12-14T14": 25.8
+  "Ituzaingó|naranja|2026-12-14T03|2026-12-14T14": 25.8,
+  "Ituzaingó|roja|2026-12-14T04|2026-12-14T06": 18.4
  },
  "peor_todos": "2026-12-14T03:24-03:00",
  "cola_menor": []
