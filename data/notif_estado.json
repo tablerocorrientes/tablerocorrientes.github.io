@@ -521,7 +521,8 @@
   "fin|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T03|2026-12-14T05": "2026-12-14T03:24-03:00",
   "peor-todos|2026121403": "2026-12-14T03:24-03:00",
   "fin|smn|alerta|roja|lluvias intensas · tormentas|2026-12-14T00|2026-12-14T03": "2026-12-14T03:30-03:00",
-  "peor|Curuzú Cuatiá|2026121405": "2026-12-14T03:30-03:00"
+  "peor|Curuzú Cuatiá|2026121405": "2026-12-14T03:30-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08": "2026-12-14T04:09-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -542,7 +543,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 04:03 h",
+ "actualizado": "14/12/2026, 04:09 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -759,7 +760,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T04:03-03:00",
+ "subs_ok": "2026-12-14T04:09-03:00",
  "subs_n": 41,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1059,27 +1060,6 @@
      "ult": "2026-12-14T04:00-03:00"
     }
    }
-  },
-  "202612140330|a": {
-   "hora": "2026-12-14T03:30-03:00",
-   "vence": "2026-12-14T05:30-03:00",
-   "items": {
-    "3cc6b0facfd5f961": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Curuzú Cuatiá",
-      "cuerpo": "Entre las 4 y las 6 h se espera lo más intenso de la tormenta (lluvia de hasta 26,8 mm en una hora). Quedate en un lugar seguro y no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Curuzú Cuatiá",
-      "grave": true,
-      "envio": "202612140330|a",
-      "dev": "3cc6b0facfd5f961",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-14T03:49-03:00"
-    }
-   }
   }
  },
  "dev_ack": [
@@ -1151,5 +1131,22 @@
   "Curuzú Cuatiá|naranja|2026-12-14T03|2026-12-14T08": 26.8
  },
  "peor_todos": "2026-12-14T03:24-03:00",
- "cola_menor": []
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-14T05|2026-12-14T08",
+   "tipo": "alertas",
+   "deps": [
+    "Capital",
+    "San Cosme"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas severas",
+   "cuerpo": "Rige desde las 05:05 h hasta las 08:05 h. Capital, San Cosme. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-14T05",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-14T04:09-03:00"
+  }
+ ]
 }
