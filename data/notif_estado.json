@@ -537,7 +537,8 @@
   "riesgo|Goya|2026121409": "2026-12-14T07:06-03:00",
   "riesgo|Capital|2026121409|3221": "2026-12-14T07:06-03:00",
   "riesgo|Ituzaingó|2026121409": "2026-12-14T07:06-03:00",
-  "riesgo|Santo Tomé|2026121409": "2026-12-14T07:06-03:00"
+  "riesgo|Santo Tomé|2026121409": "2026-12-14T07:06-03:00",
+  "fin|smn|alerta|naranja|tormentas|2026-12-14T03|2026-12-14T08": "2026-12-14T07:19-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 0,
@@ -558,7 +559,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 07:13 h",
+ "actualizado": "14/12/2026, 07:19 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -621,29 +622,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|naranja|tormentas|2026-12-14T03|2026-12-14T08": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-14T03:26:50-03:00",
-   "hasta": "2026-12-14T08:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-14T07:06:33-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -733,24 +711,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 07:06 h",
+  "fecha": "14/12/2026, 07:19 h",
   "detalle": [
-   "⏰ Comienza el aviso por tormentas severas: 37 dispositivos",
-   "✅ Se levantó: aviso a muy corto plazo por tormentas severas: 37 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Goya, de 09 a 15 h: 9 dispositivos",
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h: 22 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 09 a 15 h: 8 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 09 a 15 h: 8 dispositivos",
-   "🏘️ Pirayui: Agua en la calle, de 09 a 15 h: 2 dispositivos",
-   "🏘️ San Marcelo: Agua en la calle, de 09 a 15 h: 1 dispositivos",
-   "🚨 Luz y Fuerza: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Anahi: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Sol de Mayo: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🏘️ 9 de Julio: Agua en la calle, de 09 a 15 h: 1 dispositivos",
-   "🚨 Santa Teresita: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Pujol: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🏘️ Serantes: Agua en la calle, de 09 a 15 h: 1 dispositivos",
-   "🏘️ Primera Junta: Agua en la calle, de 09 a 15 h: 1 dispositivos"
+   "✅ Se levantó: alerta naranja por tormentas (no incluye Capital): 11 dispositivos"
   ]
  },
  "pron": {
@@ -770,7 +733,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-13",
- "subs_ok": "2026-12-14T07:13-03:00",
+ "subs_ok": "2026-12-14T07:19-03:00",
  "subs_n": 40,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -778,10 +741,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131206|a": {
-   "hora": "2026-12-13T12:06-03:00",
-   "dispositivos": 20
-  },
   "202612131241|a": {
    "hora": "2026-12-13T12:41-03:00",
    "dispositivos": 41
@@ -1017,6 +976,10 @@
   "202612140706|a": {
    "hora": "2026-12-14T07:06-03:00",
    "dispositivos": 95
+  },
+  "202612140719|a": {
+   "hora": "2026-12-14T07:19-03:00",
+   "dispositivos": 11
   }
  },
  "pend": {
@@ -1036,8 +999,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T07:00-03:00"
+     "n": 3,
+     "ult": "2026-12-14T07:19-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1051,8 +1014,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T07:00-03:00"
+     "n": 3,
+     "ult": "2026-12-14T07:19-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1066,8 +1029,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-14T07:00-03:00"
+     "n": 3,
+     "ult": "2026-12-14T07:19-03:00"
     }
    }
   },
@@ -1204,18 +1167,6 @@
       "grave": false,
       "envio": "202612140706|a",
       "dev": "4fed04d8501ad783"
-     },
-     "max": 3
-    },
-    "0d8e6faf53b4a467": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza el aviso por tormentas severas: Rige desde las 07:51 h hasta las 09:51 h. ✅ Se levantó: aviso a muy corto plazo por tormentas severas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612140706|a",
-      "dev": "0d8e6faf53b4a467"
      },
      "max": 3
     },
@@ -1396,18 +1347,6 @@
       "grave": false,
       "envio": "202612140706|a",
       "dev": "19d948eb2ae9f782"
-     },
-     "max": 3
-    },
-    "b52dc9103157fcb3": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza el aviso por tormentas severas: Rige desde las 07:51 h hasta las 09:51 h. ✅ Se levantó: aviso a muy corto plazo por tormentas severas: El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612140706|a",
-      "dev": "b52dc9103157fcb3"
      },
      "max": 3
     },
