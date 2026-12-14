@@ -574,7 +574,10 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14": "2026-12-14T12:03-03:00",
   "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:03-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T12:03-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T12:03-03:00"
+  "fin|smn|alerta|naranja|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T12:03-03:00",
+  "smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:57-03:00",
+  "inicio|smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:57-03:00",
+  "peor-todos|2026121412": "2026-12-14T12:57-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -595,7 +598,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 12:55 h",
+ "actualizado": "14/12/2026, 12:57 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -724,14 +727,28 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": {
+   "nivel": "roja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-14T12:05:00-03:00",
+   "hasta": "2026-12-14T20:00:00-03:00",
+   "deps": [
+    "Ituzaingó",
+    "San Miguel"
+   ],
+   "titulo": "🚨 Alerta roja por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 12:03 h",
+  "fecha": "14/12/2026, 12:57 h",
   "detalle": [
-   "✅ Terminó: alerta naranja por tormentas: 35 dispositivos",
-   "✅ Terminó: alerta amarilla por tormentas (no incluye Capital): 10 dispositivos",
-   "⏰ Comienza el aviso por tormentas: 88 dispositivos"
+   "🚨 Alerta roja por tormentas: 7 dispositivos",
+   "⏰ Comienza la alerta roja por tormentas: 7 dispositivos",
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: 7 dispositivos"
   ]
  },
  "pron": {
@@ -751,7 +768,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T12:55-03:00",
+ "subs_ok": "2026-12-14T12:57-03:00",
  "subs_n": 38,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -759,10 +776,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131806|a": {
-   "hora": "2026-12-13T18:06-03:00",
-   "dispositivos": 10
-  },
   "202612131813|a": {
    "hora": "2026-12-13T18:13-03:00",
    "dispositivos": 13
@@ -998,180 +1011,107 @@
   "202612141203|a": {
    "hora": "2026-12-14T12:03-03:00",
    "dispositivos": 38
+  },
+  "202612141257|a": {
+   "hora": "2026-12-14T12:57-03:00",
+   "dispositivos": 7
   }
  },
  "pend": {
-  "202612141203|a": {
-   "hora": "2026-12-14T12:03-03:00",
-   "vence": "2026-12-14T18:03-03:00",
+  "202612141257|a": {
+   "hora": "2026-12-14T12:57-03:00",
+   "vence": "2026-12-14T18:57-03:00",
    "items": {
-    "bee6c500fb590a20": {
+    "0d535c099192e786": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "bee6c500fb590a20"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     },
-    "f71956aadaa5f73b": {
+    "be42062553499c7e": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "f71956aadaa5f73b"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     },
-    "503baf9c81fc0e3a": {
+    "faaba79ae3e53270": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "503baf9c81fc0e3a"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     },
-    "05b2892bf12f10f1": {
+    "11dddce8f477af37": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "05b2892bf12f10f1"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     },
-    "f566ba44fca9e563": {
+    "1e6179e25b1ea219": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "f566ba44fca9e563"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     },
-    "fe3e16abd0c12495": {
+    "46df3a631943fdbf": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "fe3e16abd0c12495"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     },
-    "d1e71c2db5bd16ac": {
+    "3414c409342b283c": {
      "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "titulo": "🚨 3 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 14/12, 12:05 h hasta 20:00 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 12:05 h (ya comenzó) hasta las 20:00 h. 🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: Lo más intenso se espera cerca de las 15 h en Ituzaingó. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
       "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "d1e71c2db5bd16ac"
+      "grave": true,
+      "envio": "202612141257|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
-    },
-    "51d8e10d4ee3cb93": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "51d8e10d4ee3cb93"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
-    },
-    "fe31d8da3d9c5c17": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "fe31d8da3d9c5c17"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
-    },
-    "913121e2c3f59b50": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "913121e2c3f59b50"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
-    },
-    "b52dc9103157fcb3": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta naranja por tormentas: Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 14:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "b52dc9103157fcb3"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
-    },
-    "3cc6b0facfd5f961": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: alerta amarilla por tormentas (no incluye Capital): Finalizó a las 12:00 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 20:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 12:54 h hasta las 20:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612141203|a",
-      "dev": "3cc6b0facfd5f961"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-14T12:55-03:00"
+     "max": 3
     }
    }
   }
@@ -1241,7 +1181,7 @@
   "Santo Tomé|naranja|2026-12-14T06|2026-12-14T12": 7.7,
   "Ituzaingó|naranja|2026-12-14T06|2026-12-14T12": 12.7
  },
- "peor_todos": "2026-12-14T09:30-03:00",
+ "peor_todos": "2026-12-14T12:57-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-14 12"
 }
