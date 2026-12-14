@@ -554,7 +554,8 @@
   "peor|Corrientes Capital|2026121410": "2026-12-14T09:01-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T11|2026-12-14T13": "2026-12-14T09:11-03:00",
   "an|2026-12-13||Monte Caseros|San Ramón Sur, La Rana y calle Armenia (": "2026-12-14T09:11-03:00",
-  "zr|Monte Caseros|14/12/2026|Anegamientos por 105 mm de lluvia y desb": "2026-12-14T09:11-03:00"
+  "zr|Monte Caseros|14/12/2026|Anegamientos por 105 mm de lluvia y desb": "2026-12-14T09:11-03:00",
+  "peor-todos|2026121409": "2026-12-14T09:30-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -575,7 +576,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 09:24 h",
+ "actualizado": "14/12/2026, 09:30 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -746,12 +747,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 09:11 h",
+  "fecha": "14/12/2026, 09:30 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 36 dispositivos",
-   "🏘️ Anegamiento en San Ramón Sur: 8 dispositivos",
-   "🏘️ Zonas anegadas en Monte Caseros: 8 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó: 8 dispositivos"
   ]
  },
  "pron": {
@@ -771,7 +769,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T09:24-03:00",
+ "subs_ok": "2026-12-14T09:30-03:00",
  "subs_n": 39,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -779,10 +777,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131619|a": {
-   "hora": "2026-12-13T16:19-03:00",
-   "dispositivos": 11
-  },
   "202612131641|a": {
    "hora": "2026-12-13T16:41-03:00",
    "dispositivos": 11
@@ -1018,6 +1012,10 @@
   "202612140911|a": {
    "hora": "2026-12-14T09:11-03:00",
    "dispositivos": 52
+  },
+  "202612140930|a": {
+   "hora": "2026-12-14T09:30-03:00",
+   "dispositivos": 8
   }
  },
  "pend": {
@@ -1344,7 +1342,9 @@
       "envio": "202612140911|a",
       "dev": "77a425e2f2c44bc3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1356,7 +1356,9 @@
       "envio": "202612140911|a",
       "dev": "bee6c500fb590a20"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1368,7 +1370,9 @@
       "envio": "202612140911|a",
       "dev": "f71956aadaa5f73b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1380,7 +1384,9 @@
       "envio": "202612140911|a",
       "dev": "503baf9c81fc0e3a"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1392,7 +1398,9 @@
       "envio": "202612140911|a",
       "dev": "3918cf82abb1fe91"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1404,7 +1412,9 @@
       "envio": "202612140911|a",
       "dev": "05b2892bf12f10f1"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1416,19 +1426,9 @@
       "envio": "202612140911|a",
       "dev": "be42062553499c7e"
      },
-     "max": 3
-    },
-    "4f8086a8180362a7": {
-     "d": {
-      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-      "cuerpo": "Posible granizo. Desde hoy 14/12, 11:59 h hasta 13:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-14",
-      "grave": false,
-      "envio": "202612140911|a",
-      "dev": "4f8086a8180362a7"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1440,7 +1440,9 @@
       "envio": "202612140911|a",
       "dev": "f566ba44fca9e563"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1452,7 +1454,9 @@
       "envio": "202612140911|a",
       "dev": "b11183d09b222852"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1464,7 +1468,9 @@
       "envio": "202612140911|a",
       "dev": "4fed04d8501ad783"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1476,7 +1482,9 @@
       "envio": "202612140911|a",
       "dev": "fe3e16abd0c12495"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1488,7 +1496,9 @@
       "envio": "202612140911|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1500,7 +1510,9 @@
       "envio": "202612140911|a",
       "dev": "d1e71c2db5bd16ac"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1512,7 +1524,9 @@
       "envio": "202612140911|a",
       "dev": "117c6fb2f8e2ee30"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1524,7 +1538,9 @@
       "envio": "202612140911|a",
       "dev": "1e6179e25b1ea219"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "a4e2e2d725e60784": {
      "d": {
@@ -1536,7 +1552,9 @@
       "envio": "202612140911|a",
       "dev": "a4e2e2d725e60784"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1548,7 +1566,9 @@
       "envio": "202612140911|a",
       "dev": "3414c409342b283c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -1560,7 +1580,9 @@
       "envio": "202612140911|a",
       "dev": "222c33b6d6adc22c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -1572,7 +1594,9 @@
       "envio": "202612140911|a",
       "dev": "08f238c0e333e014"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "ba79ffda146c80c6": {
      "d": {
@@ -1584,7 +1608,9 @@
       "envio": "202612140911|a",
       "dev": "ba79ffda146c80c6"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "19d948eb2ae9f782": {
      "d": {
@@ -1596,7 +1622,9 @@
       "envio": "202612140911|a",
       "dev": "19d948eb2ae9f782"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -1608,7 +1636,9 @@
       "envio": "202612140911|a",
       "dev": "b52dc9103157fcb3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -1619,6 +1649,118 @@
       "grave": false,
       "envio": "202612140911|a",
       "dev": "05feb3c02feddf34"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-14T09:30-03:00"
+    }
+   }
+  },
+  "202612140930|a": {
+   "hora": "2026-12-14T09:30-03:00",
+   "vence": "2026-12-14T12:30-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "0d8e6faf53b4a467",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo peor de la tormenta en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 12 h en Ituzaingó. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612140930|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -1690,6 +1832,6 @@
   "Saladas|naranja|2026-12-14T09|2026-12-14T14": 5.0,
   "Corrientes Capital|naranja|2026-12-14T09|2026-12-14T14": 11.0
  },
- "peor_todos": "2026-12-14T06:26-03:00",
+ "peor_todos": "2026-12-14T09:30-03:00",
  "cola_menor": []
 }
