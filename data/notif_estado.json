@@ -557,7 +557,12 @@
   "zr|Monte Caseros|14/12/2026|Anegamientos por 105 mm de lluvia y desb": "2026-12-14T09:11-03:00",
   "peor-todos|2026121409": "2026-12-14T09:30-03:00",
   "smn|alerta|roja|tormentas|2026-12-14T08|2026-12-14T10": "2026-12-14T09:38-03:00",
-  "inicio|smn|alerta|roja|tormentas|2026-12-14T08|2026-12-14T10": "2026-12-14T09:38-03:00"
+  "inicio|smn|alerta|roja|tormentas|2026-12-14T08|2026-12-14T10": "2026-12-14T09:38-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T10:03-03:00",
+  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T10:03-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14": "2026-12-14T10:03-03:00",
+  "riesgo|Capital|2026121412|3222": "2026-12-14T10:03-03:00",
+  "riesgo|Ituzaingó|2026121412": "2026-12-14T10:03-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -578,7 +583,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 09:57 h",
+ "actualizado": "14/12/2026, 10:03 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -641,22 +646,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T14": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-14T09:25:32-03:00",
-   "hasta": "2026-12-14T14:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|naranja|tormentas|2026-12-14T09|2026-12-14T14": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -682,7 +671,8 @@
    ],
    "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-14T10:03:21-03:00"
   },
   "smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T20": {
    "nivel": "amarilla",
@@ -699,7 +689,8 @@
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-14T10:03:21-03:00"
   },
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T11|2026-12-14T13": {
    "nivel": "naranja",
@@ -720,6 +711,50 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": true,
+   "desde": "2026-12-14T12:54:58-03:00",
+   "hasta": "2026-12-14T14:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": true,
+   "desde": "2026-12-14T12:54:58-03:00",
+   "hasta": "2026-12-14T20:59:59-03:00",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-14T15|2026-12-14T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -730,18 +765,14 @@
     "Berón de Astrada",
     "Capital",
     "Empedrado",
-    "General Alvear",
     "General Paz",
     "Itatí",
     "Ituzaingó",
     "Mburucuyá",
-    "Paso de los Libres",
     "Saladas",
     "San Cosme",
     "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
-    "Santo Tomé"
+    "San Miguel"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -765,13 +796,45 @@
    "titulo": "🚨 Alerta roja por tormentas",
    "origen": "COE",
    "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-14T06|2026-12-14T12": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-14T06:30:00-03:00",
+   "hasta": "2026-12-14T12:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 09:38 h",
+  "fecha": "14/12/2026, 10:03 h",
   "detalle": [
-   "🚨 Alerta roja por tormentas: 36 dispositivos",
-   "⏰ Comienza la alerta roja por tormentas: 36 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas: 92 dispositivos",
+   "🚨 Riesgo de anegamiento en Corrientes Capital, de 12 a 15 h: 21 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 12 a 15 h: 8 dispositivos",
+   "🚨 Pirayui: Calle anegada, de 12 a 15 h: 2 dispositivos",
+   "🚨 San Marcelo: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Luz y Fuerza: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Anahi: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Sol de Mayo: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 9 de Julio: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Santa Teresita: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Pujol: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Serantes: Calle anegada, de 12 a 15 h: 1 dispositivos",
+   "🚨 Primera Junta: Calle anegada, de 12 a 15 h: 1 dispositivos"
   ]
  },
  "pron": {
@@ -791,7 +854,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T09:57-03:00",
+ "subs_ok": "2026-12-14T10:03-03:00",
  "subs_n": 39,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -799,10 +862,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612131715|a": {
-   "hora": "2026-12-13T17:15-03:00",
-   "dispositivos": 10
-  },
   "202612131721|a": {
    "hora": "2026-12-13T17:21-03:00",
    "dispositivos": 10
@@ -1038,6 +1097,10 @@
   "202612140938|a": {
    "hora": "2026-12-14T09:38-03:00",
    "dispositivos": 36
+  },
+  "202612141003|a": {
+   "hora": "2026-12-14T10:03-03:00",
+   "dispositivos": 78
   }
  },
  "pend": {
@@ -1610,6 +1673,468 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-14T09:57-03:00"
+    }
+   }
+  },
+  "202612141003|a": {
+   "hora": "2026-12-14T10:03-03:00",
+   "vence": "2026-12-14T16:03-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "0d8e6faf53b4a467": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "0d8e6faf53b4a467"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "117c6fb2f8e2ee30"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "1e6179e25b1ea219"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "a4e2e2d725e60784"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 4 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, pos Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "ba79ffda146c80c6"
+     },
+     "max": 3
+    },
+    "e0f72880910e4ab9": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "e0f72880910e4ab9"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "913121e2c3f59b50"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "19d948eb2ae9f782"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "b52dc9103157fcb3"
+     },
+     "max": 3
+    },
+    "3cc6b0facfd5f961": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 30 a 70 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "3cc6b0facfd5f961"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Aviso a muy corto plazo por tormentas: 60 a 150 mm de lluvia, posible granizo. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612141003|a",
+      "dev": "05feb3c02feddf34"
+     },
+     "max": 3
     }
    }
   }
