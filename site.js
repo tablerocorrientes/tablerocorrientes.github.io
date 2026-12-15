@@ -1439,7 +1439,8 @@ window.tcEstadoAlerta=function(P,loc){
 (function(){var ok=false;try{ok=localStorage.getItem('tc-admin')==='1';}catch(e){}if(!ok||/^\/panel/.test(location.pathname))return;
   function poner(){if(document.getElementById('tc-adm'))return;var a=document.createElement('a');a.id='tc-adm';a.href='/panel/';a.textContent='🛠️ Panel Vecino 24';
     a.style.cssText='position:fixed;right:12px;bottom:20px;z-index:990;background:#13262d;color:#fff;font:800 .9rem Archivo,system-ui,sans-serif;padding:11px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35);text-decoration:none';
-    document.body.appendChild(a);}
+    document.body.appendChild(a);
+    var w=document.createElement('a');w.id='tc-adm-wa';w.href='/publicar/#canal';w.textContent='📲 Novedades para WhatsApp';w.style.cssText=a.style.cssText.replace('bottom:20px','bottom:72px').replace('#13262d','#1d6b3a');document.body.appendChild(w);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();})();
 
 /* mapa chico de alertas de toda la provincia, debajo del satélite del inicio; al tocarlo lleva al mapa completo */
