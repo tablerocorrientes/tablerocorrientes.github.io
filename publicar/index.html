@@ -20,7 +20,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 </style></head><body><main>
 <section class="hero"><h1>📣 Publicar el resumen del día</h1><p>Texto e imagen listos para Facebook e Instagram, armados con los datos del tablero de este momento.</p></section>
 
-<section class="card" id="canal" style="border:3px solid #1d6b3a"><h2>Novedades para el canal de WhatsApp</h2>
+<section class="card" id="canal" hidden style="border:3px solid #1d6b3a"><h2>Novedades para el canal de WhatsApp</h2>
 <p class="s" id="cEd">Cargando los últimos partes…</p>
 <canvas id="cvC" width="1080" height="1350" style="width:100%;max-width:340px;display:block;margin:0 auto 10px;border-radius:12px"></canvas>
 <textarea id="txc" style="min-height:260px"></textarea>
@@ -327,7 +327,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   $('bsha').onclick=function(){copiar().then(function(){return blob();}).then(function(b){var f=new File([b],nombre(),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else aviso('Tu navegador no comparte archivos: descargá la imagen y pegá el texto.');});};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
-  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/ina_pico.json'),j('/data/capturas/capturas.json'),j('/data/lluvia.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],I:r[3],L:r[5]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();armarCanal();if(/canal/.test(location.hash))setTimeout(function(){$('canal').scrollIntoView();},300);
+  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/ina_pico.json'),j('/data/capturas/capturas.json'),j('/data/lluvia.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],I:r[3],L:r[5]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();var adm=false;try{adm=localStorage.getItem('tc-admin')==='1';}catch(e){}if(adm){$('canal').hidden=false;armarCanal();}if(adm&&/canal/.test(location.hash))setTimeout(function(){$('canal').scrollIntoView();},300);
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
   var cargado=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-cargado>5*6e4)location.reload();});
 })();
