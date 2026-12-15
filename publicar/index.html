@@ -41,6 +41,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <textarea id="tx"></textarea>
 <button class="btn" id="bvid" style="width:100%;padding:16px;font-size:1.1rem;background:#e65100;color:#fff;border:0;margin:0 0 10px">🎬 Micro video del satélite (20 s, se arma en este momento)</button>
 <button class="btn" id="brio" style="width:100%;padding:16px;font-size:1.1rem;background:#0c3f52;color:#fff;border:0;margin:0 0 10px">🌊 Micro video de resumen de clima y ríos (25 s, con satélite)</button>
+<button class="btn" id="banu" style="width:100%;padding:16px;font-size:1.08rem;background:#25d366;color:#fff;border:0;margin:0 0 10px">📣 Anuncio en Facebook del nuevo canal de WhatsApp</button>
 <button class="btn" id="bmap" style="width:100%;padding:14px;font-size:1.02rem;background:#13262d;color:#fff;border:0;margin:0 0 10px">🗺️ Imagen del mapa de alertas por departamento</button>
 <div class="row"><button class="btn" id="bcop">📋 Copiar texto</button><button class="btn o" id="bsha">📤 Compartir con imagen</button><a class="btn fb" id="bfb" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a></div>
 <ol class="s"><li>Descargá la imagen y copiá el texto.</li><li>En Facebook o Instagram, creá la publicación, pegá el texto y adjuntá la imagen (o el video).</li></ol>
@@ -229,6 +230,36 @@ ol.s{padding-left:18px;margin:6px 0 0}
     x.children[0].onclick=function(){copiar();if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else bajar();};
     x.children[1].onclick=function(){x.remove();btn.textContent=t0;btn.onclick=rehacer;rehacer();};
     btn.parentNode.insertBefore(x,btn.nextSibling);}
+  /* anuncio del canal de WhatsApp para Facebook: texto e imagen */
+  function textoAnuncio(){return ['NUEVO: EL TABLERO CIUDADANO DE CORRIENTES TIENE SU CANAL DE WHATSAPP','',
+    'Circulan muchas noticias falsas en las redes. Desde hoy, la información oficial del clima y de los ríos llega directo a tu WhatsApp, con su fuente.','',
+    'Seguí el canal, es gratis:',CANALWA,'',
+    'QUÉ VAS A RECIBIR EN EL CANAL',
+    '▸ Un resumen diario del clima y de la altura de los ríos Paraná y Uruguay en toda la provincia.',
+    '▸ Avisos cuando el SMN emita alertas o cuando el río supere los niveles de alerta y de evacuación.',
+    '▸ Los partes oficiales de Prefectura, Salto Grande, Yacyretá, el INA y el SMN, y las noticias de la prensa, con su enlace.',
+    '▸ Mis análisis sobre los temas sociales y políticos que afectan a Corrientes.','',
+    'QUÉ ENCONTRÁS EN EL TABLERO',
+    '▸ El satélite en tiempo real y el mapa de alertas por departamento.',
+    '▸ La altura de cada puerto del Paraná y del Uruguay, con sus cotas de alerta y de evacuación.',
+    '▸ La lluvia caída, el pronóstico por localidad y los simuladores de anegamiento por barrio.',
+    '▸ Alertas oficiales gratis en tu celular, para la zona que elijas.',
+    '▸ El portal de información oficial, evacuados, pasos y rutas, y teléfonos útiles.','',
+    'En el canal, los demás seguidores no ven tu número de teléfono.','',
+    'Tablero Ciudadano de Corrientes:',SITIO,'',
+    'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','',
+    '#Corrientes #WhatsApp #ElNiño #TableroCiudadano'].join('\n');}
+  function anuncioCanal(){var b=$('banu'),t0=b.textContent;b.disabled=true;b.textContent='Armando el anuncio…';
+    cargarImg('/icons/logo-canal.png').then(function(ic){var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),F='Archivo,Arial,sans-serif';
+      var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#075e54');gr.addColorStop(1,'#25d366');g.fillStyle=gr;g.fillRect(0,0,W,H);
+      g.drawImage(ic,W/2-150,60,300,300);g.textAlign='center';
+      g.fillStyle='#c62828';rrect(g,W/2-110,400,220,60,12);g.fill();g.fillStyle='#fff';g.font='900 38px '+F;g.fillText('NUEVO',W/2,443);
+      g.font='900 70px '+F;g.fillText('CANAL DE WHATSAPP',W/2,550);g.font='800 44px '+F;g.fillText('del Tablero Ciudadano de Corrientes',W/2,615);
+      g.textAlign='left';g.font='800 38px '+F;var y=720;['Clima y altura de los ríos, todos los días.','Avisos de alerta del SMN y del río.','Partes oficiales y prensa, con su fuente.','Análisis de los temas de Corrientes.'].forEach(function(t){g.fillStyle='#fff';g.beginPath();g.arc(100,y-13,10,0,7);g.fill();g.fillText(t,130,y);y+=70;});
+      g.fillStyle='#fff';rrect(g,60,H-330,W-120,150,24);g.fill();g.fillStyle='#075e54';g.textAlign='center';g.font='900 46px '+F;g.fillText('Buscalo en WhatsApp:',W/2,H-262);g.font='900 44px '+F;g.fillText('Tablero Ciudadano Corrientes',W/2,H-206);
+      g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Enlace en la publicación',W/2,H-110);g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText('tablerocorrientes.github.io',W/2,H-50);
+      $('tx').value=textoAnuncio();
+      cv.toBlob(function(bl){listoDoble(b,bl,'anuncio_canal_whatsapp_tablero.png',t0,anuncioCanal);},'image/png');}).catch(function(){b.disabled=false;b.textContent=t0;});}
   function imagenMapa(){var b=$('bmap'),t0=b.textContent;b.disabled=true;b.textContent='⏳ Armando el mapa…';
     Promise.all([j('/data/pron.json'),j('/data/deptos_mapa.json')]).then(function(R){var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;mapaAlertas(cv.getContext('2d'),1080,1350,R[0],R[1]);
       cv.toBlob(function(bl){var d=new Date();listoDoble(b,bl,'mapa_alertas_corrientes_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png',t0,imagenMapa);},'image/png');}).catch(function(){b.disabled=false;b.textContent=t0;});}
@@ -359,7 +390,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
         rec.onstop=function(){var t=rec.mimeType||'video/webm';listo(new Blob(P,{type:t}),/mp4/.test(t)?'mp4':'webm');};rec.start();var Q=[];E.forEach(function(e){for(var r=0;r<e.n;r++)Q.push([e,r]);});var i=0;
         (function sig(){if(i>=Q.length){rec.stop();return;}Q[i][0].f(Q[i][1],i);i++;setTimeout(sig,1e3/FPS);})();});
     }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
-  $('bvid').onclick=function(){microVideo('sat');};$('bcan').onclick=compartirCanal;$('bc1').onclick=function(){var cv=$('cvC'),d=new Date();if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Imagen guardada en Descargas');},'image/png');};$('bc2b').onclick=function(){var d=new Date(),b=new Blob([$('txc').value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_'+({b:'bienvenida',r:'resumen',n:'noticias'}[MODOC]||'texto')+'_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.txt';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Texto guardado en Descargas');};$('bc2').onclick=function(){var t=$('txc');try{navigator.clipboard.writeText(t.value).then(function(){aviso('Texto copiado');},function(){t.select();document.execCommand('copy');aviso('Texto copiado');});}catch(e){t.select();document.execCommand('copy');aviso('Texto copiado');}};$('brio').onclick=function(){microVideo('rios');};$('bmap').onclick=imagenMapa;
+  $('bvid').onclick=function(){microVideo('sat');};$('banu').onclick=anuncioCanal;$('bcan').onclick=compartirCanal;$('bc1').onclick=function(){var cv=$('cvC'),d=new Date();if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Imagen guardada en Descargas');},'image/png');};$('bc2b').onclick=function(){var d=new Date(),b=new Blob([$('txc').value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_'+({b:'bienvenida',r:'resumen',n:'noticias'}[MODOC]||'texto')+'_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.txt';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Texto guardado en Descargas');};$('bc2').onclick=function(){var t=$('txc');try{navigator.clipboard.writeText(t.value).then(function(){aviso('Texto copiado');},function(){t.select();document.execCommand('copy');aviso('Texto copiado');});}catch(e){t.select();document.execCommand('copy');aviso('Texto copiado');}};$('brio').onclick=function(){microVideo('rios');};$('bmap').onclick=imagenMapa;
   $('botro').onclick=function(){nuevoEstilo();imagen();};
   $('bimg').onclick=function(){blob().then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);aviso('Imagen descargada');});};
   function copiar(){var t=$('tx').value;return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){$('tx').select();document.execCommand('copy');});}
