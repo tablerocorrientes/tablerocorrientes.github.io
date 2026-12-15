@@ -135,7 +135,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('');
     L.push('La situación cambia hora a hora. Seguila en tiempo real en el tablero, con la altura de cada puerto, el satélite y las alertas de tu localidad'+(ig?' (enlace en mi biografía):':', e instalalo gratis en tu celular:'));
     L.push(SITIO);
-    L.push('');L.push('Seguí el canal de WhatsApp del Tablero Ciudadano: '+CANALWA);
+    L.push('');L.push('Seguí el canal de WhatsApp del Tablero Ciudadano y compartí la invitación: '+CANALWA);L.push(ig?'Seguime también en Facebook: '+FBDIR:'Seguime también en Instagram: '+IGDIR);
     if(!ig){L.push('');L.push('Fuentes: Prefectura Naval, Salto Grande, Yacyretá, INA y SMN.');}
     L.push('');L.push(ig?'#Corrientes #RíoParaná #RíoUruguay #ElNiño #TableroCiudadano':'#Corrientes #RíoParaná #RíoUruguay #TableroCiudadano');
     return L.join('\n');}
@@ -417,9 +417,15 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function recargarTodo(){var v='?v='+Date.now();return Promise.all([j('/data/pron.json'+v),j('/data/puertos.json'+v),j('/data/ina_pico.json'+v),j('/data/lluvia.json'+v),j('/data/publicaciones.json'+v),j('/data/inferencias.json'+v),j('/data/nino.json'+v),j('/data/deptos_mapa.json')]).then(function(r){if(r[0]&&r[0].smn)D.P=r[0];if(r[1]&&r[1].puertos)D.R=r[1];if(r[2])D.I=r[2];if(r[3])D.L=r[3];if(r[4])D.PUB=r[4];if(r[5])D.INF=r[5];if(r[6])D.NINO=r[6];if(r[7])D.MAPA=r[7];});}
   function generarCompleto(){var b=$('bgen'),t0=b.textContent;b.disabled=true;b.textContent='Buscando lo último del tablero…';
     recargarTodo().then(function(){MODOC='c';armarCanal();b.disabled=false;b.textContent='✅ Resumen generado a las '+new Date().getHours()+':'+('0'+new Date().getMinutes()).slice(-2)+' h (tocá para actualizar)';$('txc').scrollIntoView({behavior:'smooth',block:'center'});}).catch(function(){b.disabled=false;b.textContent=t0;});}
+  /* cierre fijo de todos los mensajes del canal: tablero, redes y compartir la invitación */
+  var FBDIR='https://www.facebook.com/share/1JWNkGPMrD/',IGDIR='https://www.instagram.com/ingmarcelocerdan_oficial';
+  function pieCanal(t){var B=String(t).split('\n\n');var ult=B[B.length-1]||'';if(ult.indexOf(SITIO)>=0&&ult.split('\n').length<=2)B.pop();
+    return B.concat(['VISITÁ EL TABLERO CIUDADANO\nAlertas gratis en tu celular y toda la información en tiempo real:\n'+SITIO,
+      'SEGUIME EN MIS REDES\n▸ Facebook: '+FBDIR+'\n▸ Instagram: '+IGDIR,
+      'COMPARTÍ EL CANAL\nSi esta información te sirve, reenviá la invitación a tus contactos y grupos:\n'+CANALWA]).join('\n\n');}
   function edicion(){var h=new Date().getHours();return h<12?'Edición de la mañana':h<19?'Edición de la tarde':'Edición de la noche';}
   var MODOC=(function(){try{return localStorage.getItem('tc-canal-bienv')?'c':'b';}catch(e){return 'b';}})();
-  function armarCanal(){[].forEach.call(document.querySelectorAll('#tabC button'),function(b){b.className=b.getAttribute('data-c')===MODOC?'on':'';b.onclick=function(){MODOC=b.getAttribute('data-c');armarCanal();};});var cv=$('cvC');if(!cv)return;try{var txt=MODOC==='b'?bienvenida():MODOC==='n'?textoNoticias():MODOC==='c'?textoCompleto():textoCanal();if(MODOC==='c')dibujarCanal(cv.getContext('2d'),1080,1350);else tarjetaResumen(cv.getContext('2d'),1080,1350,20);$('txc').value=limpio(txt).replace(/ ?\n ?/g,'\n');
+  function armarCanal(){[].forEach.call(document.querySelectorAll('#tabC button'),function(b){b.className=b.getAttribute('data-c')===MODOC?'on':'';b.onclick=function(){MODOC=b.getAttribute('data-c');armarCanal();};});var cv=$('cvC');if(!cv)return;try{var txt=MODOC==='b'?bienvenida():MODOC==='n'?textoNoticias():MODOC==='c'?textoCompleto():textoCanal();if(MODOC==='c')dibujarCanal(cv.getContext('2d'),1080,1350);else tarjetaResumen(cv.getContext('2d'),1080,1350,20);$('txc').value=limpio(pieCanal(txt)).replace(/ ?\n ?/g,'\n');
       var ul=((D.R||{}).puertos||[]).filter(reciente).map(function(p){return p.registro;}).sort().slice(-1)[0]||'';$('cEd').textContent=edicion()+', '+new Date().getHours()+' h. Altura de los ríos: parte del '+ul.replace(/\/\d{4}/,'')+'.';}catch(e){}}
   function compartirCanal(){if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}var cv=$('cvC'),tx=$('txc').value,d=new Date(),nom='corrientes_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';
     try{navigator.clipboard.writeText(tx);}catch(e){}
