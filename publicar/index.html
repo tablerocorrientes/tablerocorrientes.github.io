@@ -89,6 +89,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function texto(){var ig=RED==='ig',R=D.R||{},L=[],d=new Date(),dia=DIAS[d.getDay()];dia=dia.charAt(0).toUpperCase()+dia.slice(1);
     var PA=(R.puertos||[]),UR=(R.puertos_uruguay||[]).filter(reciente),ct=PA.filter(function(x){return x.puerto==='Corrientes';})[0],AL=alertasProv(),pi=picoINA(),eb=caudalEBY(),ll=lluvia24();
     L.push('TABLERO CIUDADANO DE CORRIENTES');L.push(dia+' '+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+' h: clima y ríos de toda la provincia');L.push('');
+    L.push('NUEVO PORTAL DE ANUNCIOS OFICIALES Y NOTICIAS EN EL TABLERO. ENTERATE POR FUENTES OFICIALES DE LA ALTURA DE LOS RÍOS Y EL CLIMA: CIRCULAN MUCHAS NOTICIAS FALSAS EN LAS REDES.');L.push('');
     L.push('CLIMA');
     if(!AL.length)L.push('Sin alertas vigentes del SMN en la provincia.');
     else AL.forEach(function(x){L.push(ig?x.niv.charAt(0).toUpperCase()+x.niv.slice(1)+' por '+(x.a.fenomeno||'tormentas')+': '+zonasTxt(x.a.zonas)+'.':x.t);});
