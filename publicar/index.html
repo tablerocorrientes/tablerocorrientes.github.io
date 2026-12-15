@@ -467,9 +467,15 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var rh=Math.min(88,(H-170-y0-130)/Math.max(1,C.length));C.forEach(function(c,j){var y=y0+60+j*rh;g.textAlign='left';g.fillStyle=j%2?'#114a5f':'#0f5168';g.fillRect(30,y,W-60,rh-6);g.fillStyle='#fff';g.font='800 '+(c.length>14?26:30)+'px '+F;g.fillText(c.replace('Corrientes Capital','Capital'),44,y+rh/2+10);
       ((ex[c]||{}).dias||[]).slice(0,dd.length).forEach(function(d,i){var cx=x0+cw*i+cw/2;if(d.prob>=50){g.fillStyle=d.prob>=70?'#1565c0':'#42a5f5';rrect(g,cx-cw/2+4,y+4,cw-8,rh-14,10);g.fill();}g.textAlign='right';g.fillStyle='#fff';g.font='900 30px '+F;g.fillText(d.tmax+'°',cx+4,y+rh/2-4);g.textAlign='left';g.fillStyle=d.prob>=50?'#e3f2fd':'#9fc9d6';g.font='800 22px '+F;g.fillText(' '+d.tmin+'°',cx+4,y+rh/2-4);g.textAlign='center';g.font='700 22px '+F;g.fillStyle=d.prob>=50?'#fff':'#bfe3ee';g.fillText(d.prob+' %',cx,y+rh/2+24);});});
     g.textAlign='left';g.fillStyle='#bfe3ee';g.font='700 28px '+F;g.fillText('Máxima en grande, mínima al lado. En azul, 50 % o más de lluvia.',44,H-200);pie(g,W,H);}
+  function capSemana(){var ex=(((D.P||{}).extendido||{}).ciudades||{}),dd=((ex['Corrientes Capital']||{}).dias||[]).slice(0,6),L=['EL CLIMA DE LA SEMANA EN LA PROVINCIA DE CORRIENTES'];
+    var cap=dd.map(function(d){return d.tmax;}),mn=dd.map(function(d){return d.tmin;});if(dd.length)L.push('En Corrientes Capital, máximas de '+Math.min.apply(0,cap)+' a '+Math.max.apply(0,cap)+' °C y mínimas de '+Math.min.apply(0,mn)+' a '+Math.max.apply(0,mn)+' °C.');
+    var dias={};Object.keys(ex).forEach(function(c){((ex[c]||{}).dias||[]).slice(0,6).forEach(function(d){if(d.prob>=60){(dias[d.fecha]=dias[d.fecha]||[]).push(c.replace('Corrientes Capital','Capital')+' '+d.prob+' %');}});});
+    Object.keys(dias).sort().slice(0,3).forEach(function(f){L.push('▸ '+diaN(f)+', lluvia probable en '+lista(dias[f].slice(0,5))+'.');});
+    if(!Object.keys(dias).length)L.push('Sin días con lluvia probable en las principales ciudades.');
+    var al=alertasProv();if(al.length){var cu=hastaTxt(al[0].a);L.push((/^para /.test(cu)?'El SMN emitió una alerta ':'Rige una alerta ')+al[0].niv+' por '+(al[0].a.fenomeno||'tormentas')+' '+cu+'.');}return L.join('\n');}
   function armarPool(){var R=D.R||{},P=[],pi=picoINA();
-    alertasProv().forEach(function(x){P.push(['Alerta '+x.niv+' por '+(x.a.fenomeno||'tormentas'),function(g,W,H){tarjetaAlerta(g,W,H,x.a);}]);});
-    if(Object.keys((((D.P||{}).extendido||{}).ciudades)||{}).length)P.push(['El clima de la semana',function(g,W,H){tarjetaSemana(g,W,H);}]);
+    alertasProv().forEach(function(x){P.push(['Alerta '+x.niv+' por '+(x.a.fenomeno||'tormentas'),function(g,W,H){tarjetaAlerta(g,W,H,x.a);},{cap:function(){return 'ALERTA '+x.niv.toUpperCase()+' POR '+String(x.a.fenomeno||'tormentas').toUpperCase()+' EN LA PROVINCIA DE CORRIENTES\n'+hastaTxt(x.a).replace(/^para /,'Para el ').replace(/^./,function(c){return c.toUpperCase();})+'.'+(x.a.rango_mm?' Lluvia prevista: '+x.a.rango_mm+'.':'')+(/granizo/i.test(x.a.detalle||'')?' Posible caída de granizo.':'')+'\nDepartamentos: '+x.a.zonas+'.\nFuente: Servicio Meteorológico Nacional.';}}]);});
+    if(Object.keys((((D.P||{}).extendido||{}).ciudades)||{}).length)P.push(['El clima de la semana',function(g,W,H){tarjetaSemana(g,W,H);},{cap:capSemana}]);
     P.push(['Satélite ahora',function(g,W,H){satCard(g,W,H);}]);
     P.push(['Resumen con la lupa',function(g,W,H){tarjetaResumen(g,W,H,20);}]);
     if((R.puertos||[]).length)P.push(['Planilla del Paraná',function(g,W,H){tablaRio(g,W,H,'Paraná',R.puertos,pi?'Corrientes Capital, '+pi.breve.replace(/^P/,'p')+'.':'',0);}]);
@@ -491,6 +497,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   /* si la imagen es una nota o una publicación, su enlace va también en el texto */
   function notaEnTexto(x,pub,lbl){var lk=$('linkImg');if(lk){lk.hidden=!(x&&x.enlace);if(x&&x.enlace){$('linkImgA').textContent=x.enlace;$('linkImgA').href=x.enlace;}}var t=$('txn');if(!t)return;var L=[];
     if(x&&x.enlace){L.push(pub?'PUBLICACIÓN DEL AUTOR':'EN LA PRENSA'+(pub?'':', EN '+localidadDe(x).toUpperCase()));L.push(limpio(x.titulo)+(pub?'':' ('+limpio(String(x.medio||'').split('|')[0])+', '+ddmm(x.fecha)+')'));L.push('Leé la nota completa:');L.push(x.enlace);}
+    else if(x&&x.cap){L.push(x.cap());}
     else{L.push(String(lbl||'Tablero Ciudadano').toUpperCase());L.push('Imagen del Tablero Ciudadano de Corrientes, con datos oficiales.');}
     L.push('');L.push(INVITA);L.push(SITIO);L.push('');L.push('Seguime en Facebook: '+FBDIR);L.push('Seguime en Instagram: '+IGDIR);L.push('');L.push('Si esta información te sirve, reenviá la invitación al canal de WhatsApp a tus contactos y grupos:');L.push(CANALWA);t.value=limpio(L.join('\n')).replace(/ ?\n ?/g,'\n');}
   var INVITA='Para más detalles, seguí esta información en vivo en el Tablero Ciudadano de Corrientes y activá las alertas en tu celular para que te avisen en tiempo real:';
