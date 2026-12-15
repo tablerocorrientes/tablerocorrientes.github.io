@@ -28,7 +28,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <div class="tabs"><button class="on" data-r="fb">Facebook</button><button data-r="ig">Instagram</button></div>
 <textarea id="tx"></textarea>
 <button class="btn" id="bvid" style="width:100%;padding:16px;font-size:1.1rem;background:#e65100;color:#fff;border:0;margin:0 0 10px">🎬 Micro video del satélite (20 s, se arma en este momento)</button>
-<button class="btn" id="brio" style="width:100%;padding:16px;font-size:1.1rem;background:#0c3f52;color:#fff;border:0;margin:0 0 10px">🌊 Micro video de resumen de clima y ríos (20 s)</button>
+<button class="btn" id="brio" style="width:100%;padding:16px;font-size:1.1rem;background:#0c3f52;color:#fff;border:0;margin:0 0 10px">🌊 Micro video de resumen de clima y ríos (25 s, con satélite)</button>
 <button class="btn" id="bmap" style="width:100%;padding:14px;font-size:1.02rem;background:#13262d;color:#fff;border:0;margin:0 0 10px">🗺️ Imagen del mapa de alertas por departamento</button>
 <div class="row"><button class="btn" id="bcop">📋 Copiar texto</button><button class="btn o" id="bsha">📤 Compartir con imagen</button><a class="btn fb" id="bfb" href="https://www.facebook.com/" target="_blank" rel="noopener">Abrir Facebook</a></div>
 <ol class="s"><li>Descargá la imagen y copiá el texto.</li><li>En Facebook o Instagram, creá la publicación, pegá el texto y adjuntá la imagen (o el video).</li></ol>
@@ -228,7 +228,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     bloque('CLIMA',AL.length?AL.map(function(x){return x.niv.charAt(0).toUpperCase()+x.niv.slice(1)+' por '+(x.a.fenomeno||'tormentas')+': '+zonasTxt(x.a.zonas);}).slice(0,2).join('. ')+'.':'Sin alertas vigentes del SMN en la provincia.');
     g.fillStyle='#1f6f8b';g.fillRect(0,H-170,W,170);g.fillStyle='#fff';g.font='900 46px '+F;g.fillText('Seguilo en tiempo real',56,H-100);g.fillStyle='#ffd27a';g.font='900 48px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);}
   function microVideo(modo){var btn=$(modo==='rios'?'brio':'bvid'),t0=btn.textContent,re=function(){microVideo(modo);};btn.disabled=true;btn.textContent='Armando el video…';
-    Promise.all([j('/data/sat.json'),j('/data/pron.json'),j('/data/deptos_mapa.json'),j('/data/puertos.json'),j('/data/ina_pico.json'),j('/data/lluvia.json')]).then(function(R){var S=R[0];D.S=S;if(R[1]&&R[1].smn)D.P=R[1];if(R[3]&&R[3].puertos)D.R=R[3];if(R[4])D.I=R[4];if(R[5])D.L=R[5];var MAPA=R[2];try{$('tx').value=texto();}catch(e){}var C=(S.cuadros||[]).slice(-12);if(!C.length&&modo!=='rios')throw 0;
+    Promise.all([j('/data/sat.json'),j('/data/pron.json'),j('/data/deptos_mapa.json'),j('/data/puertos.json'),j('/data/ina_pico.json'),j('/data/lluvia.json')]).then(function(R){var S=R[0];D.S=S;if(R[1]&&R[1].smn)D.P=R[1];if(R[3]&&R[3].puertos)D.R=R[3];if(R[4])D.I=R[4];if(R[5])D.L=R[5];var MAPA=R[2];try{$('tx').value=texto();}catch(e){}var C=(S.cuadros||[]).slice(-12);if(!C.length)throw 0;
       var W=1080,H=1350,FPS=10,SEG=50,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),x=datos(),F='Archivo,Arial,sans-serif',RR=D.R||{},pi=picoINA();
       var OR={rojo:3,naranja:2,amarillo:1},al=x.al.slice().sort(function(a,b){return (b.incluye_capital?10:0)+(OR[b.nivel]||0)-((a.incluye_capital?10:0)+(OR[a.nivel]||0));})[0],fr=franja(0),tit=al?'ALERTA '+(al.nivel||'').replace('amarillo','amarilla').replace('rojo','roja').toUpperCase():'CORRIENTES EN VIVO',col=al?(/roj/.test(al.nivel)?'#c62828':/naranj/.test(al.nivel)?'#ef6c00':'#f9a825'):'#0c3f52';
       function cuadro(im,c,k){g.textAlign='left';g.fillStyle='#061015';g.fillRect(0,0,W,H);g.fillStyle=col;g.fillRect(0,0,W,230);
@@ -245,10 +245,10 @@ ol.s{padding-left:18px;margin:6px 0 0}
         btn.disabled=false;btn.textContent='Video listo: tocá para publicar';
         btn.onclick=function(){copiar();if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(e){if(e&&e.name!=='AbortError')bajar();});else{bajar();aviso('Video descargado y texto copiado: pegalo en la publicación');}
           setTimeout(function(){btn.textContent=t0;btn.onclick=re;},4000);};}
-      return Promise.all((modo==='rios'?[]:C).map(function(c){return cargarImg(c.url+'?v='+encodeURIComponent(c.utc||''));})).then(function(IM){
+      return Promise.all(C.map(function(c){return cargarImg(c.url+'?v='+encodeURIComponent(c.utc||''));})).then(function(IM){
         /* escenas: satélite 5 s, mapa de alertas 5 s, tabla del Paraná 5 s, tabla del Uruguay 5 s */
-        var E=[];if(modo!=='rios'){var tot=SEG*4,por=Math.floor(tot/C.length);for(var k=0;k<C.length;k++)E.push({n:k===C.length-1?tot-por*(C.length-1):por,f:(function(k){return function(){cuadro(IM[k],C[k],k);};})(k)});}
-        else{if(MAPA)E.push({n:SEG,f:function(){mapaAlertas(g,W,H,D.P,MAPA);}});
+        var E=[];{var tot=modo==='rios'?SEG:SEG*4,por=Math.floor(tot/C.length);for(var k=0;k<C.length;k++)E.push({n:k===C.length-1?tot-por*(C.length-1):por,f:(function(k){return function(){cuadro(IM[k],C[k],k);};})(k)});}
+        if(modo==='rios'){if(MAPA)E.push({n:SEG,f:function(){mapaAlertas(g,W,H,D.P,MAPA);}});
           if((RR.puertos||[]).length)E.push({n:SEG,f:function(){tablaRio(g,W,H,'Paraná',RR.puertos,pi?'Corrientes Capital, '+pi.breve.replace(/^P/,'p')+'.':(RR.ina_parana_breve||''));}});
           if((RR.puertos_uruguay||[]).length)E.push({n:SEG,f:function(){tablaRio(g,W,H,'Uruguay',RR.puertos_uruguay,(RR.puertos_uruguay||[]).some(function(p){return !reciente(p);})?'s/d: el puerto no tiene una lectura oficial de los últimos 3 días.':'');}});
           E.push({n:SEG,f:function(){tarjetaResumen(g,W,H);}});}
