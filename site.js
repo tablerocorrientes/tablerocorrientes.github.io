@@ -1229,13 +1229,13 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     b.setAttribute('style','display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0;padding:13px 16px;border-radius:14px;background:#25d366;color:#fff;font-weight:800;font-size:1.02rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)');
     b.innerHTML='💬 Invitá a tus vecinos por WhatsApp';t.parentNode.insertBefore(b,t);
     /* redes del autor: seguir en Facebook o Instagram, y enviar los enlaces por WhatsApp */
-    var FB='https://www.facebook.com/share/1JWNkGPMrD/',IG='https://www.instagram.com/ingmarcelocerdan_oficial';
+    var FB='https://www.facebook.com/share/1JWNkGPMrD/',IG='https://www.instagram.com/ingmarcelocerdan_oficial',WC='https://whatsapp.com/channel/0029VbEak6FLikg6MmUR651l';
     var r=document.createElement('div');r.id='tc-redes';r.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 12px';
     var est='flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;border-radius:12px;color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.15)';
-    var tx='https://tablerocorrientes.github.io/redes/\n\nHola, te invito a seguirme en mis redes. Publico análisis e informes sobre la gestión pública de Corrientes, el clima, los ríos y los problemas de los barrios.\n\n👍 Facebook: '+FB+'\n📸 Instagram: '+IG+'\n\n🔔 Y el Tablero Ciudadano de Corrientes, con las alertas oficiales en tu celular: https://tablerocorrientes.github.io\n\nMag. Ing. Marcelo Cerdán';
+    var tx='https://tablerocorrientes.github.io/redes/\n\nHola, te invito a seguirme en mis redes. Publico análisis e informes sobre la gestión pública de Corrientes, el clima, los ríos y los problemas de los barrios.\n\n👍 Facebook: '+FB+'\n📸 Instagram: '+IG+'\n📲 Canal de WhatsApp: '+WC+'\n\n🔔 Y el Tablero Ciudadano de Corrientes, con las alertas oficiales en tu celular: https://tablerocorrientes.github.io\n\nMag. Ing. Marcelo Cerdán';
     r.innerHTML='<a href="'+FB+'" target="_blank" rel="noopener" style="'+est+';background:#1877f2">👍 Seguime en Facebook</a>'+
       '<a href="'+IG+'" target="_blank" rel="noopener" style="'+est+';background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">📸 Seguime en Instagram</a>'+
-      '<a href="https://wa.me/?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener" style="'+est+';flex-basis:100%;background:#128c7e">💬 Enviar mis redes por WhatsApp</a>';
+      '<a href="'+WC+'" target="_blank" rel="noopener" style="'+est+';flex-basis:100%;background:#25d366">📲 Seguí el canal de WhatsApp</a>'+'<a href="https://wa.me/?text='+encodeURIComponent(tx)+'" target="_blank" rel="noopener" style="'+est+';flex-basis:100%;background:#128c7e">💬 Enviar mis redes por WhatsApp</a>';
     t.parentNode.insertBefore(r,t);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boton);else boton();
 })();
@@ -1471,3 +1471,15 @@ window.tcEstadoAlerta=function(P,loc){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cargar);else cargar();
   setInterval(cargar,10*60*1000);
 })();
+
+/* canal de WhatsApp: tres carteles titilantes en la portada (al principio, en el medio y al final) */
+(function(){if(!/^\/(index\.html)?$/.test(location.pathname))return;var WC='https://whatsapp.com/channel/0029VbEak6FLikg6MmUR651l';
+  function cartel(id){var d=document.createElement('a');d.id=id;d.href=WC;d.target='_blank';d.rel='noopener';d.className='tc-canal';
+    d.innerHTML='<span class="tcc-n">NUEVO</span><span class="tcc-t">CANAL DE WHATSAPP DEL TABLERO CIUDADANO</span><span class="tcc-s">Información oficial del clima y los ríos, novedades y análisis, directo en tu WhatsApp.</span><span class="tcc-b">Seguir el canal</span>';return d;}
+  function css(){if(document.getElementById('tcc-css'))return;var st=document.createElement('style');st.id='tcc-css';
+    st.textContent='.tc-canal{display:block;margin:12px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#128c7e,#25d366);color:#fff;text-decoration:none;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.2);animation:tccLat 1.6s ease-in-out infinite}.tc-canal .tcc-n{display:inline-block;background:#c62828;color:#fff;font:900 .7rem Archivo,system-ui,sans-serif;letter-spacing:.08em;border-radius:6px;padding:3px 8px;animation:tccParp 1s steps(2,start) infinite}.tc-canal .tcc-t{display:block;margin-top:6px;font:900 1.08rem/1.2 Archivo,system-ui,sans-serif}.tc-canal .tcc-s{display:block;margin-top:4px;font:600 .86rem/1.35 Archivo,system-ui,sans-serif;opacity:.95}.tc-canal .tcc-b{display:inline-block;margin-top:9px;background:#fff;color:#075e54;font:900 .95rem Archivo,system-ui,sans-serif;border-radius:999px;padding:8px 18px}@keyframes tccLat{0%,100%{transform:scale(1);box-shadow:0 4px 14px rgba(0,0,0,.2)}50%{transform:scale(1.015);box-shadow:0 0 0 5px rgba(37,211,102,.35)}}@keyframes tccParp{0%,100%{opacity:1}50%{opacity:.2}}@media (prefers-reduced-motion:reduce){.tc-canal,.tc-canal .tcc-n{animation:none}}';document.head.appendChild(st);}
+  function poner(){css();var top=document.getElementById('inicioTop');
+    if(top&&!document.getElementById('tcc-1'))top.insertBefore(cartel('tcc-1'),top.firstChild);
+    var tm=document.getElementById('temas');if(tm&&!document.getElementById('tcc-2'))tm.parentNode.insertBefore(cartel('tcc-2'),tm.nextSibling);
+    var ft=document.querySelector('p.foot')||document.getElementById('tc-foot');if(ft&&!document.getElementById('tcc-3'))ft.parentNode.insertBefore(cartel('tcc-3'),ft);}
+  var n=0,iv=setInterval(function(){poner();if(++n>20||(document.getElementById('tcc-1')&&document.getElementById('tcc-2')&&document.getElementById('tcc-3')))clearInterval(iv);},700);})();

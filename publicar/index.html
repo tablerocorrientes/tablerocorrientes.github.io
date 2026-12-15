@@ -23,6 +23,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <section class="card" id="canal" hidden style="border:3px solid #1d6b3a"><h2>Novedades para el canal de WhatsApp</h2>
 <p class="s" id="cEd">Cargando los últimos partes…</p>
 <canvas id="cvC" width="1080" height="1350" style="width:100%;max-width:340px;display:block;margin:0 auto 10px;border-radius:12px"></canvas>
+<div class="tabs" id="tabC"><button class="on" data-c="b">Publicación de bienvenida</button><button data-c="r">Resumen del día</button></div>
 <textarea id="txc" style="min-height:260px"></textarea>
 <button class="btn" id="bcan" style="width:100%;padding:16px;font-size:1.1rem;background:#1d6b3a;color:#fff;border:0;margin:6px 0 10px">Compartir en el canal de WhatsApp</button>
 <p class="s">Se arma con los datos del tablero en el momento en que abrís esta página: clima del SMN, alturas de Prefectura y Salto Grande, Yacyretá e INA. Al tocar el botón elegí WhatsApp y después tu canal. Si el canal no aparece, la imagen se descarga y el texto queda copiado para pegarlo.</p></section>
@@ -127,6 +128,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('');
     L.push('La situación cambia hora a hora. Seguila en tiempo real en el tablero, con la altura de cada puerto, el satélite y las alertas de tu localidad'+(ig?' (enlace en mi biografía):':', e instalalo gratis en tu celular:'));
     L.push(SITIO);
+    L.push('');L.push('Seguí el canal de WhatsApp del Tablero Ciudadano: '+CANALWA);
     if(!ig){L.push('');L.push('Fuentes: Prefectura Naval, Salto Grande, Yacyretá, INA y SMN.');}
     L.push('');L.push(ig?'#Corrientes #RíoParaná #RíoUruguay #ElNiño #TableroCiudadano':'#Corrientes #RíoParaná #RíoUruguay #TableroCiudadano');
     return L.join('\n');}
@@ -259,6 +261,12 @@ ol.s{padding-left:18px;margin:6px 0 0}
     if(!(e.clima&&!e.rio))bloque(e.clima?'ALERTA DEL SMN':'CLIMA',climaTxt,e.clima);
     g.fillStyle='#1f6f8b';g.fillRect(0,H-170,W,170);g.fillStyle='#fff';g.font='900 46px '+F;g.fillText('Seguilo en tiempo real',56,H-100);g.fillStyle='#ffd27a';g.font='900 48px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);}
   /* resumen corto para el canal de WhatsApp (negritas con asteriscos, sin emojis) */
+  var CANALWA='https://whatsapp.com/channel/0029VbEak6FLikg6MmUR651l';
+  function bienvenida(){var P=(D.PUB||{}).publicaciones||[],vis=[],F=[];P.filter(function(x){return x.red==='Facebook'&&x.fecha;}).slice().sort(function(a,b){return a.fecha<b.fecha?1:a.fecha>b.fecha?-1:0;}).forEach(function(x){if(vis.indexOf(x.titulo)<0&&F.length<4){vis.push(x.titulo);F.push(x);}});
+    var L=['*BIENVENIDOS AL CANAL DEL TABLERO CIUDADANO DE CORRIENTES*','','Acá vas a recibir información oficial y verificada sobre el clima y la altura de los ríos en toda la provincia, las novedades de la prensa y de las fuentes oficiales, y mis análisis sobre los temas sociales y políticos que afectan a Corrientes.','','Circulan muchas noticias falsas en las redes: en este canal, cada dato lleva su fuente.','','*RESUMEN DE HOY*'];
+    var r=textoCanal().split('\n');L=L.concat(r.slice(3,r.length-3));
+    if(F.length){L.push('');L.push('*MIS ÚLTIMAS PUBLICACIONES*');F.forEach(function(x,i){var d=x.fecha.split('-');L.push((i+1)+'. '+x.titulo+' ('+d[2]+'/'+d[1]+')');L.push(x.enlace);});}
+    L.push('');L.push('Tablero Ciudadano, con alertas gratis en tu celular:');L.push(SITIO);L.push('');L.push('Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente');return L.join('\n');}
   function textoCanal(){var R=D.R||{},e=enfoque(),c=e.ct,d=new Date(),dia=DIAS[d.getDay()],L=[],pi=picoINA(),eb=caudalEBY(),AL=alertasProv();dia=dia.charAt(0).toUpperCase()+dia.slice(1);
     var PA=(R.puertos||[]).filter(reciente),UR=(R.puertos_uruguay||[]).filter(reciente);
     L.push('*CLIMA Y RÍOS EN CORRIENTES*');L.push(dia+' '+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+' h');L.push('');
@@ -276,9 +284,10 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('');L.push('Información oficial en tiempo real y alertas en tu celular:');L.push(SITIO);
     return L.join('\n');}
   function edicion(){var h=new Date().getHours();return h<12?'Edición de la mañana':h<19?'Edición de la tarde':'Edición de la noche';}
-  function armarCanal(){var cv=$('cvC');if(!cv)return;try{tarjetaResumen(cv.getContext('2d'),1080,1350,20);$('txc').value=textoCanal();
+  var MODOC=(function(){try{return localStorage.getItem('tc-canal-bienv')?'r':'b';}catch(e){return 'b';}})();
+  function armarCanal(){[].forEach.call(document.querySelectorAll('#tabC button'),function(b){b.className=b.getAttribute('data-c')===MODOC?'on':'';b.onclick=function(){MODOC=b.getAttribute('data-c');armarCanal();};});var cv=$('cvC');if(!cv)return;try{tarjetaResumen(cv.getContext('2d'),1080,1350,20);$('txc').value=MODOC==='b'?bienvenida():textoCanal();
       var ul=((D.R||{}).puertos||[]).filter(reciente).map(function(p){return p.registro;}).sort().slice(-1)[0]||'';$('cEd').textContent=edicion()+', '+new Date().getHours()+' h. Altura de los ríos: parte del '+ul.replace(/\/\d{4}/,'')+'.';}catch(e){}}
-  function compartirCanal(){var cv=$('cvC'),tx=$('txc').value,d=new Date(),nom='corrientes_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';
+  function compartirCanal(){if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}var cv=$('cvC'),tx=$('txc').value,d=new Date(),nom='corrientes_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';
     try{navigator.clipboard.writeText(tx);}catch(e){}
     cv.toBlob(function(b){var f=null;try{f=new File([b],nom,{type:'image/png'});}catch(e){}
       if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:tx}).catch(function(){});
@@ -327,7 +336,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   $('bsha').onclick=function(){copiar().then(function(){return blob();}).then(function(b){var f=new File([b],nombre(),{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:$('tx').value}).catch(function(){});else aviso('Tu navegador no comparte archivos: descargá la imagen y pegá el texto.');});};
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
-  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/ina_pico.json'),j('/data/capturas/capturas.json'),j('/data/lluvia.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],I:r[3],L:r[5]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();var adm=false;try{adm=localStorage.getItem('tc-admin')==='1';}catch(e){}if(adm){$('canal').hidden=false;armarCanal();}if(adm&&/canal/.test(location.hash))setTimeout(function(){$('canal').scrollIntoView();},300);
+  Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/ina_pico.json'),j('/data/capturas/capturas.json'),j('/data/lluvia.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],I:r[3],L:r[5]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';$('tx').value=texto();imagen();var adm=false;try{adm=localStorage.getItem('tc-admin')==='1';}catch(e){}if(adm){$('canal').hidden=false;j('/data/publicaciones.json').then(function(x){D.PUB=x||{};armarCanal();});}if(adm&&/canal/.test(location.hash))setTimeout(function(){$('canal').scrollIntoView();},300);
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
   var cargado=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-cargado>5*6e4)location.reload();});
 })();
