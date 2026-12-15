@@ -622,7 +622,8 @@
   "fin|smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T20:02-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T20:02-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-14T11|2026-12-14T20": "2026-12-14T20:02-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-14T00|2026-12-14T20": "2026-12-14T21:00-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-14T00|2026-12-14T20": "2026-12-14T21:07-03:00",
+  "an|2026-12-14|18:02|Mburucuyá|Sin precisar (según el título de la nota": "2026-12-14T21:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -643,7 +644,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "14/12/2026, 21:00 h",
+ "actualizado": "14/12/2026, 21:07 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -727,12 +728,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "14/12/2026, 20:02 h",
+  "fecha": "14/12/2026, 21:07 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por tormentas (no incluye Capital): 7 dispositivos",
-   "✅ Terminó: alerta naranja por tormentas: 72 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 7 dispositivos",
-   "✅ Terminó: alerta amarilla por tormentas: 38 dispositivos"
+   "✅ Terminó: alerta amarilla por tormentas: 39 dispositivos",
+   "🏘️ Anegamiento en Sin precisar (según el título de la nota): 7 dispositivos"
   ]
  },
  "pron": {
@@ -752,7 +751,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-12",
  "diario": "2026-12-14",
- "subs_ok": "2026-12-14T21:00-03:00",
+ "subs_ok": "2026-12-14T21:07-03:00",
  "subs_n": 39,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -760,10 +759,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612132123|a": {
-   "hora": "2026-12-13T21:23-03:00",
-   "dispositivos": 51
-  },
   "202612132136|a": {
    "hora": "2026-12-13T21:36-03:00",
    "dispositivos": 12
@@ -999,6 +994,10 @@
   "202612142002|a": {
    "hora": "2026-12-14T20:02-03:00",
    "dispositivos": 38
+  },
+  "202612142107|a": {
+   "hora": "2026-12-14T21:07-03:00",
+   "dispositivos": 46
   }
  },
  "pend": {},
@@ -1057,45 +1056,6 @@
  "diario_noche": "2026-12-14",
  "peor_hechos": {},
  "peor_todos": "2026-12-14T12:57-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-14T00|2026-12-14T20",
-   "tipo": "alertas",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
-    "Esquina",
-    "General Alvear",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Ituzaingó",
-    "Lavalle",
-    "Mburucuyá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "✅ Terminó: alerta amarilla por tormentas",
-   "cuerpo": "Finalizó a las 20:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Siguen vigentes o previstas: Capital ya no tiene alerta; alerta amarilla en General Alvear, Ituzaingó, Paso de los Libres, San Martín y 2 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-14T00",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-14T21:00-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-14 21"
 }
