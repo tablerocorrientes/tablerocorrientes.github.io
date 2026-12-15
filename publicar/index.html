@@ -25,7 +25,12 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <canvas id="cvC" width="1080" height="1350" style="width:100%;max-width:340px;display:block;margin:0 auto 10px;border-radius:12px"></canvas>
 <div class="tabs" id="tabC"><button class="on" data-c="b">Publicación de bienvenida</button><button data-c="r">Resumen del día</button></div>
 <textarea id="txc" style="min-height:260px"></textarea>
-<button class="btn" id="bcan" style="width:100%;padding:16px;font-size:1.1rem;background:#1d6b3a;color:#fff;border:0;margin:6px 0 10px">Compartir en el canal de WhatsApp</button>
+<p class="s" style="font-weight:800;color:#13262d">Para publicar en el canal, en tres pasos:</p>
+<button class="btn" id="bc1" style="width:100%;padding:14px;font-size:1.02rem;background:#1d6b3a;color:#fff;border:0;margin:4px 0 8px">1. Guardar la imagen en el celular</button>
+<button class="btn" id="bc2" style="width:100%;padding:14px;font-size:1.02rem;background:#1d6b3a;color:#fff;border:0;margin:0 0 8px">2. Copiar el texto</button>
+<a class="btn" id="bc3" href="https://whatsapp.com/channel/0029VbEak6FLikg6MmUR651l" target="_blank" rel="noopener" style="display:block;text-align:center;width:100%;box-sizing:border-box;padding:14px;font-size:1.02rem;background:#25d366;color:#fff;border:0;margin:0 0 8px;text-decoration:none">3. Abrir mi canal de WhatsApp</a>
+<p class="s">En el canal tocá el clip o el ícono de la cámara, elegí la imagen recién guardada, mantené presionado el campo de texto, pegá y enviá.</p>
+<button class="btn o" id="bcan" style="width:100%;padding:12px;font-size:.95rem;margin:6px 0 10px">Compartir de otra forma (menú del celular)</button>
 <p class="s">Se arma con los datos del tablero en el momento en que abrís esta página: clima del SMN, alturas de Prefectura y Salto Grande, Yacyretá e INA. Al tocar el botón elegí WhatsApp y después tu canal. Si el canal no aparece, la imagen se descarga y el texto queda copiado para pegarlo.</p></section>
 <section class="card"><h2>1. La imagen</h2><canvas id="cv" width="1080" height="1350"></canvas>
 <div class="row"><button class="btn o" id="botro">🎲 Otra imagen</button><button class="btn" id="bimg">⬇️ Descargar imagen</button></div>
@@ -328,7 +333,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
         rec.onstop=function(){var t=rec.mimeType||'video/webm';listo(new Blob(P,{type:t}),/mp4/.test(t)?'mp4':'webm');};rec.start();var Q=[];E.forEach(function(e){for(var r=0;r<e.n;r++)Q.push([e,r]);});var i=0;
         (function sig(){if(i>=Q.length){rec.stop();return;}Q[i][0].f(Q[i][1],i);i++;setTimeout(sig,1e3/FPS);})();});
     }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
-  $('bvid').onclick=function(){microVideo('sat');};$('bcan').onclick=compartirCanal;$('brio').onclick=function(){microVideo('rios');};$('bmap').onclick=imagenMapa;
+  $('bvid').onclick=function(){microVideo('sat');};$('bcan').onclick=compartirCanal;$('bc1').onclick=function(){var cv=$('cvC'),d=new Date();if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Imagen guardada en Descargas');},'image/png');};$('bc2').onclick=function(){var t=$('txc');try{navigator.clipboard.writeText(t.value).then(function(){aviso('Texto copiado');},function(){t.select();document.execCommand('copy');aviso('Texto copiado');});}catch(e){t.select();document.execCommand('copy');aviso('Texto copiado');}};$('brio').onclick=function(){microVideo('rios');};$('bmap').onclick=imagenMapa;
   $('botro').onclick=function(){nuevoEstilo();imagen();};
   $('bimg').onclick=function(){blob().then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);aviso('Imagen descargada');});};
   function copiar(){var t=$('tx').value;return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){$('tx').select();document.execCommand('copy');});}
