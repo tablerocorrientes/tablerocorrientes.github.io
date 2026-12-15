@@ -440,7 +440,8 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function notaCard(g,W,H,x,pub){var F='Archivo,Arial,sans-serif';tarjetaBase(g,W,H,pub?'PUBLICACIÓN DEL AUTOR':'EN LA PRENSA',pub?(x.red||'Facebook')+', '+ddmm(x.fecha):'En '+localidadDe(x)+', '+ddmm(x.fecha),pub?'#0c3f52':'#ad1457');
     g.fillStyle='#ffd27a';g.font='900 58px '+F;var y=wrap(g,limpio(x.titulo),56,320,W-112,72)+40;if(!pub){g.fillStyle='#fff';g.font='800 38px '+F;g.fillText('Fuente: '+limpio(String(x.medio||'').split('|')[0]),56,y);}
     else{g.fillStyle='#fff';g.font='700 36px '+F;wrap(g,limpio(String(x.texto||'').replace(/^Resumen:\s*/i,'').split('\n')[0]).slice(0,320),56,y,W-112,48);}
-    g.fillStyle='#bfe3ee';g.font='800 32px '+F;g.fillText('Enlace en el texto de esta publicación',56,H-210);pie(g,W,H);}
+    var u=String(x.enlace||'').replace(/^https?:\/\//,'');g.fillStyle='#fff';rrect(g,40,H-400,W-80,210,16);g.fill();g.fillStyle='#0c3f52';g.font='900 32px '+F;g.fillText(pub?'Leela completa en:':'Leé la nota completa en:',64,H-352);g.font='700 28px '+F;var yy=H-310;
+    var parts=u.match(/.{1,58}/g)||[];parts.slice(0,3).forEach(function(pz,i){g.fillText(pz+(i===2&&parts.length>3?'…':''),64,yy+i*38);});pie(g,W,H);}
   function satCard(g,W,H){var F='Archivo,Arial,sans-serif';tarjetaBase(g,W,H,'SATÉLITE AHORA','Corrientes y la región, '+((D.S||{}).cuadros||[{}]).slice(-1)[0].hora+' h, GOES-19','#0c3f52');if(!IMSAT)return;
     var ih=Math.round(W*IMSAT.naturalHeight/IMSAT.naturalWidth),iy=260;g.drawImage(IMSAT,0,iy,W,ih);var sc=W/IMSAT.naturalWidth,cx=301*sc,cy=iy+181*sc;g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.arc(cx,cy,16,0,7);g.stroke();g.font='900 34px '+F;g.lineWidth=7;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText('Corrientes',cx-80,cy-28);g.fillStyle='#fff';g.fillText('Corrientes',cx-80,cy-28);
     g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Rojo y amarillo: tormenta fuerte.',56,iy+ih+70);pie(g,W,H);}
@@ -459,12 +460,16 @@ ol.s{padding-left:18px;margin:6px 0 0}
     if((D.NINO||{}).breve)P.push(['El Niño hoy',function(g,W,H){tarjetaNino(g,W,H);}]);
     infVig().forEach(function(x){P.push(['Inferencia: '+limpio(x.titulo).slice(0,40),function(g,W,H){tarjetaInf(g,W,H,x);}]);});
     var FOR=/tijuana|california|m[eé]xico|miami|madrid|chile|per[uú]|colombia|venezuela/i,TEMA=/ni[ñn]o|crecida|paran[aá]|uruguay|yacyret|lluvia|temporal|tormenta|inund|anega|evacu|alerta|r[ií]o/i;
-    (R.prensa||[]).filter(function(x){return x.titulo&&TEMA.test(x.titulo)&&!FOR.test(x.titulo+' '+(x.medio||''))&&Date.now()-Date.parse(ordF(x.fecha)+'T12:00:00-03:00')<3*864e5;}).slice(0,8).forEach(function(x){P.push(['Prensa: '+limpio(x.titulo).slice(0,40),function(g,W,H){notaCard(g,W,H,x,false);}]);});
-    var vis=[];((D.PUB||{}).publicaciones||[]).filter(function(x){return x.red==='Facebook'&&x.fecha;}).sort(function(a,b){return a.fecha<b.fecha?1:-1;}).forEach(function(x){if(vis.indexOf(x.titulo)<0&&vis.length<6){vis.push(x.titulo);P.push(['Publicación: '+limpio(x.titulo).slice(0,40),function(g,W,H){notaCard(g,W,H,x,true);}]);}});
+    (R.prensa||[]).filter(function(x){return x.enlace&&x.titulo&&TEMA.test(x.titulo)&&!FOR.test(x.titulo+' '+(x.medio||''))&&Date.now()-Date.parse(ordF(x.fecha)+'T12:00:00-03:00')<3*864e5;}).slice(0,8).forEach(function(x){P.push(['Prensa: '+limpio(x.titulo).slice(0,40),function(g,W,H){notaCard(g,W,H,x,false);},x]);});
+    var vis=[];((D.PUB||{}).publicaciones||[]).filter(function(x){return x.red==='Facebook'&&x.fecha;}).sort(function(a,b){return a.fecha<b.fecha?1:-1;}).forEach(function(x){if(vis.indexOf(x.titulo)<0&&vis.length<6){vis.push(x.titulo);P.push(['Publicación: '+limpio(x.titulo).slice(0,40),function(g,W,H){notaCard(g,W,H,x,true);},x,true]);}});
     IMCAP.forEach(function(c){P.push(['Tablero: '+c.t,function(g,W,H){capCard(g,W,H,c);}]);});
     POOL=P;}
   function cambiarImagen(){var cv=$('cvC');if(!cv)return;if(!POOL.length)armarPool();IMGI=(IMGI+1)%POOL.length;var it=POOL[IMGI],g=cv.getContext('2d');
-    try{it[1](g,1080,1350);}catch(e){tarjetaResumen(g,1080,1350,20);}var lb=$('imgLbl');if(lb)lb.textContent='Imagen '+(IMGI+1)+' de '+POOL.length+': '+it[0];}
+    try{it[1](g,1080,1350);}catch(e){tarjetaResumen(g,1080,1350,20);}var lb=$('imgLbl');if(lb)lb.textContent='Imagen '+(IMGI+1)+' de '+POOL.length+': '+it[0];notaEnTexto(it[2],it[3]);}
+  /* si la imagen es una nota o una publicación, su enlace va también en el texto */
+  function notaEnTexto(x,pub){var t=$('txc');if(!t)return;var v=t.value.replace(/\n\n(LA NOTA DE LA IMAGEN|LA PUBLICACIÓN DE LA IMAGEN)\n[^\n]*\n[^\n]*/,'');
+    if(x&&x.enlace&&v.indexOf(x.enlace)<0){var bl=(pub?'LA PUBLICACIÓN DE LA IMAGEN':'LA NOTA DE LA IMAGEN')+'\n'+limpio(x.titulo)+(pub?'':' ('+limpio(String(x.medio||'').split('|')[0])+', en '+localidadDe(x)+')')+'\n'+x.enlace,k=v.indexOf('\n\nVISITÁ EL TABLERO');v=k>0?v.slice(0,k)+'\n\n'+bl+v.slice(k):v+'\n\n'+bl;}
+    t.value=v;}
   function dibujarCanal(g,W,H){var RR=D.R||{},pi=picoINA(),im=ULTIMG;
     if(im&&im.inf)return tarjetaInf(g,W,H,im.inf);
     if(im==='parana'&&(RR.puertos||[]).length)return tablaRio(g,W,H,'Paraná',RR.puertos,pi?'Corrientes Capital, '+pi.breve.replace(/^P/,'p')+'.':'',0);
