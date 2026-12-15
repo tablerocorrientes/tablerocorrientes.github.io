@@ -22,7 +22,8 @@ ol.s{padding-left:18px;margin:6px 0 0}
 
 <section class="card" id="canal" hidden style="border:3px solid #1d6b3a"><h2>Novedades para el canal de WhatsApp</h2>
 <p class="s" id="cEd">Cargando los últimos partes…</p>
-<canvas id="cvC" width="1080" height="1350" style="width:100%;max-width:340px;display:block;margin:0 auto 10px;border-radius:12px"></canvas>
+<canvas id="cvC" width="1080" height="1350" style="width:100%;max-width:340px;display:block;margin:0 auto 6px;border-radius:12px"></canvas>
+<button class="btn o" id="bimgC" type="button" style="display:block;width:100%;max-width:340px;margin:0 auto 12px">🖼️ Cambiar imagen (el texto no cambia)</button>
 <button class="btn" id="bgen" type="button" style="width:100%;padding:16px;font-size:1.1rem;background:#0c3f52;color:#fff;border:0;margin:4px 0 10px">🔄 Generar resumen completo (cambia en cada toque)</button>
 <div class="tabs" id="tabC"><button data-c="c">Resumen completo</button><button class="on" data-c="b">Publicación de bienvenida</button><button data-c="r">Resumen del día</button><button data-c="n">Noticias y fuentes</button></div>
 <textarea id="txc" style="min-height:260px"></textarea>
@@ -105,8 +106,8 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var rios=PA.concat(UR).filter(function(x){return estado(x)>0;});return {clima:AL.length>0,al:AL[0]||null,rio:rios.length>0,rios:rios,ct:ct};}
   function titular(){var e=enfoque(),c=e.ct,t=[];
     if(e.clima){var a=e.al;t.push('ATENCIÓN: ALERTA '+a.niv.toUpperCase()+' POR '+String(a.a.fenomeno||'tormentas').toUpperCase()+' EN '+(/toda la provincia/.test(zonasTxt(a.a.zonas))?'TODA LA PROVINCIA':'CORRIENTES'));}
-    if(e.rio){if(c&&estado(c)===2)t.push('EL RÍO PARANÁ EN LA CAPITAL ESTÁ SOBRE LA EVACUACIÓN: '+m2(c.altura).toUpperCase());
-      else if(c&&estado(c)===1)t.push('EL RÍO PARANÁ EN LA CAPITAL ESTÁ EN ALERTA, A '+Math.round((c.evacuacion-c.altura)*100)+' CM DE LA EVACUACIÓN');
+    if(e.rio){if(c&&estado(c)===2)t.push('EL RÍO PARANÁ EN CORRIENTES CAPITAL ESTÁ SOBRE LA EVACUACIÓN: '+m2(c.altura).toUpperCase());
+      else if(c&&estado(c)===1)t.push('EL RÍO PARANÁ EN CORRIENTES CAPITAL ESTÁ EN ALERTA, A '+Math.round((c.evacuacion-c.altura)*100)+' CM DE LA EVACUACIÓN');
       else t.push(e.rios.length+' PUERTOS DE CORRIENTES EN ALERTA O EVACUACIÓN');}
     return t.length?(e.clima&&e.rio?t.join('. ADEMÁS, ')+'.':t[0]+'.'):'';}
   function texto(){var ig=RED==='ig',R=D.R||{},L=[],d=new Date(),dia=DIAS[d.getDay()];dia=dia.charAt(0).toUpperCase()+dia.slice(1);
@@ -118,7 +119,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     if(!AL.length)L.push('Sin alertas vigentes del SMN en la provincia.');
     else AL.forEach(function(x){L.push(ig?x.niv.charAt(0).toUpperCase()+x.niv.slice(1)+' por '+(x.a.fenomeno||'tormentas')+': '+zonasTxt(x.a.zonas)+'.':x.t);});
     if(ll.length&&!ig)L.push('Mayor lluvia en 24 h: '+lista(ll.map(function(x){return x[0]+' '+x[1]+' mm';}))+'.');
-    var fr=franja(0);if(fr)L.push('Lluvia en la Capital: hoy '+fr+'.');else if(!ig){var pc=pronCap();if(pc)L.push('Capital: '+pc+'.');}
+    var fr=franja(0);if(fr)L.push('Lluvia en Corrientes Capital: hoy '+fr+'.');else if(!ig){var pc=pronCap();if(pc)L.push('Corrientes Capital: '+pc+'.');}
     L.push('');L.push('RÍO PARANÁ');
     if(ct){var e=estado(ct),dA=Math.round((ct.altura-ct.alerta)*100),dE=Math.round((ct.evacuacion-ct.altura)*100);
       L.push('Corrientes Capital: '+m2(ct.altura)+', '+varTxt(ct.variacion)+'. '+(e===2?'Sobre la evacuación ('+m2(ct.evacuacion)+').':e===1?'Está '+dA+' cm sobre la alerta y '+dE+' cm bajo la evacuación.':'Está '+(-dA)+' cm bajo la alerta.'));
@@ -329,10 +330,10 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var PA=(R.puertos||[]).filter(reciente),UR=(R.puertos_uruguay||[]).filter(reciente);
     L.push('*CLIMA Y RÍOS EN CORRIENTES*');L.push(dia+' '+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+' h');L.push('');
     var tt=titular();if(tt){L.push('*'+tt+'*');L.push('');}
-    L.push('*Clima:* '+(AL.length?AL.map(function(x){return x.niv+' por '+(x.a.fenomeno||'tormentas')+', '+hastaTxt(x.a)+': '+zonasTxt(x.a.zonas);}).join('. ')+'.':'sin alertas vigentes del SMN en la provincia.'));
-    var fr=franja(0);if(fr)L.push('Lluvia en la Capital: hoy '+fr+'.');
+    L.push('*Clima en la provincia:* '+(AL.length?AL.map(function(x){return x.niv+' por '+(x.a.fenomeno||'tormentas')+', '+hastaTxt(x.a)+': '+zonasTxt(x.a.zonas);}).join('. ')+'.':'sin alertas vigentes del SMN en la provincia.'));
+    var fr=franja(0);if(fr)L.push('Lluvia en Corrientes Capital: hoy '+fr+'.');
     if(c){var es=estado(c),dA=Math.round((c.altura-c.alerta)*100),dE=Math.round((c.evacuacion-c.altura)*100);
-      L.push('*Paraná en Corrientes:* '+m2(c.altura)+', '+varTxt(c.variacion)+'. '+(es===2?'Sobre la evacuación.':es===1?'En alerta, a '+dE+' cm de la evacuación.':'A '+(-dA)+' cm de la alerta.'));}
+      L.push('*Paraná en Corrientes Capital:* '+m2(c.altura)+', '+varTxt(c.variacion)+'. '+(es===2?'Sobre la evacuación.':es===1?'En alerta, a '+dE+' cm de la evacuación.':'A '+(-dA)+' cm de la alerta.'));}
     if(pi)L.push('*INA:* '+pi.breve.replace(/^Pico previsto por el INA: /,'pico ')+'.');
     if(eb)L.push('*Yacyretá:* '+eb.txt.replace('Yacyretá prevé','prevé')+'.');
     var ev=PA.filter(function(x){return x.puerto!=='Corrientes'&&estado(x)===2;}).map(function(x){return x.puerto;}),al=PA.filter(function(x){return x.puerto!=='Corrientes'&&estado(x)===1;}).map(function(x){return x.puerto;});
@@ -344,6 +345,14 @@ ol.s{padding-left:18px;margin:6px 0 0}
   /* noticias y fuentes: mis últimas publicaciones, los últimos partes oficiales y la prensa más reciente, cada uno con su enlace */
   function ordF(f){var m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(f||'');return m?m[3]+'-'+m[2]+'-'+m[1]:String(f||'').slice(0,10);}
   function ddmm(f){var x=ordF(f).split('-');return x.length===3?x[2]+'/'+x[1]:'';}
+  /* localidad de una noticia: busca nombres de localidades de Corrientes y de las provincias y países vecinos en el título y el medio */
+  var LOCS=['Corrientes Capital','Paso de la Patria','Paso de los Libres','Gobernador Virasoro','Santo Tomé','Monte Caseros','Curuzú Cuatiá','Bella Vista','Itá Ibaté','San Luis del Palmar','San Cosme','San Roque','San Miguel','Berón de Astrada','Ituzaingó','Itatí','Empedrado','Esquina','Goya','Lavalle','Mercedes','Saladas','Mburucuyá','Concepción','Riachuelo','Sauce','Alvear','Garruchos','La Cruz','Yapeyú','Santa Lucía','Santa Rosa','Caá Catí','Loreto','Bonpland','Colonia Pellegrini','Esteros del Iberá','Iberá','Mocoretá','Chavarría','Perugorría','Herlitzka'];
+  function localidadDe(x){var t=(x.titulo||'')+' '+(x.breve||'')+' '+(x.resumen||'');
+    if(/Apip[eé]/i.test(t))return 'Ituzaingó, Isla Apipé';
+    for(var i=0;i<LOCS.length;i++)if(new RegExp('(^|[^A-Za-zÁÉÍÓÚáéíóúÑñÜü])'+LOCS[i].replace(/ /g,'\\s+')+'([^A-Za-zÁÉÍÓÚáéíóúÑñÜü]|$)','i').test(t))return LOCS[i];
+    if(/Resistencia|Barranqueras|\bChaco\b/i.test(t))return 'Chaco';if(/Posadas|Misiones/i.test(t))return 'Misiones';if(/Asunci[oó]n|Paraguay/i.test(t))return 'Paraguay';if(/Entre R[ií]os|Paran[aá] \(E/i.test(t))return 'Entre Ríos';if(/Santa Fe|Rosario/i.test(t))return 'Santa Fe';
+    if(/Yacyret/i.test(t))return 'Ituzaingó, represa Yacyretá';
+    if(/corrientes/i.test(t+' '+(x.medio||'')))return 'la provincia de Corrientes';return 'la región';}
   function textoNoticias(){var R=D.R||{},P=(D.PUB||{}).publicaciones||[],d=new Date(),dia=DIAS[d.getDay()],L=[];dia=dia.charAt(0).toUpperCase()+dia.slice(1);
     L.push('*NOVEDADES Y FUENTES OFICIALES*');L.push(dia+' '+d.getDate()+'/'+(d.getMonth()+1)+', '+d.getHours()+' h');
     var vis=[],F=[];P.filter(function(x){return x.fecha;}).slice().sort(function(a,b){return a.fecha<b.fecha?1:a.fecha>b.fecha?-1:(a.red==='Facebook'?-1:1);}).forEach(function(x){if(vis.indexOf(x.titulo)<0&&F.length<4){vis.push(x.titulo);F.push(x);}});
@@ -353,15 +362,15 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var O=[['Yacyretá',ult(/yacyret/i)],['INA',ult(/^(INA|Instituto Nacional del Agua)/)],['COE de Corrientes',ult(/^COE/)],['Defensa Civil',ult(/Defensa Civil/)]].filter(function(x){return x[1]&&Date.now()-Date.parse(ordF(x[1].fecha))<5*864e5;});
     L.push('');L.push('*FUENTES OFICIALES*');
     var ct=(R.puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0];
-    if(ct)L.push('- Prefectura Naval ('+String(ct.registro||'').replace(/\/\d{4}/,'')+'): Paraná en Corrientes '+m2(ct.altura)+', '+varTxt(ct.variacion)+(estado(ct)===2?', sobre la evacuación':estado(ct)===1?', en alerta':', bajo la alerta')+'.');
+    if(ct)L.push('- Prefectura Naval ('+String(ct.registro||'').replace(/\/\d{4}/,'')+'): Paraná en Corrientes Capital '+m2(ct.altura)+', '+varTxt(ct.variacion)+(estado(ct)===2?', sobre la evacuación':estado(ct)===1?', en alerta':', bajo la alerta')+'.');
     if(ct)L.push('https://contenidosweb.prefecturanaval.gob.ar/alturas/');
-    var AL=alertasProv();L.push('- SMN: '+(AL.length?AL.map(function(x){return 'alerta '+x.niv+' por '+(x.a.fenomeno||'tormentas')+', '+hastaTxt(x.a);}).join('; ')+'.':'sin alertas vigentes en la provincia.'));L.push('https://www.smn.gob.ar/alertas');
-    var pi=picoINA();if(pi){L.push('- INA ('+ddmm(D.I.fecha||'')+'): '+pi.breve.replace(/^Pico previsto por el INA: /,'pico ')+'.');L.push(D.I.enlace||'https://alerta.ina.gob.ar/a5/diario/reporte_diario');}
-    O.forEach(function(x){if(x[0]==='INA'&&pi)return;var t=String(x[1].breve||x[1].resumen||'').replace(/\s+/g,' ');if(t.length>160)t=t.slice(0,160).replace(/\s+\S*$/,'')+'…';var en=x[1].enlace||'';if(/news\.google\./.test(en)){var k=String(x[1].breve||'').toLowerCase().replace(/[^a-záéíóúñ0-9 ]/g,'').split(' ').filter(function(w){return w.length>4;});var mj=(R.prensa||[]).filter(function(q){var tq=String(q.titulo||'').toLowerCase();return q.enlace&&!/news\.google\./.test(q.enlace)&&k.filter(function(w){return tq.indexOf(w)>=0;}).length>=Math.min(3,k.length);})[0];en=mj?mj.enlace:(/yacyret/i.test(x[0])?'https://www.eby.org.ar':en);}L.push('- '+x[0]+' ('+ddmm(x[1].fecha)+'): '+t);L.push(en);});
+    var AL=alertasProv();L.push('- SMN, provincia de Corrientes: '+(AL.length?AL.map(function(x){return 'alerta '+x.niv+' por '+(x.a.fenomeno||'tormentas')+', '+hastaTxt(x.a)+', en '+zonasTxt(x.a.zonas);}).join('; ')+'.':'sin alertas vigentes.'));L.push('https://www.smn.gob.ar/alertas');
+    var pi=picoINA();if(pi){L.push('- INA ('+ddmm(D.I.fecha||'')+', Corrientes Capital): '+pi.breve.replace(/^Pico previsto por el INA: /,'pico ')+'.');L.push(D.I.enlace||'https://alerta.ina.gob.ar/a5/diario/reporte_diario');}
+    O.forEach(function(x){if(x[0]==='INA'&&pi)return;var t=String(x[1].breve||x[1].resumen||'').replace(/\s+/g,' ');if(t.length>160)t=t.slice(0,160).replace(/\s+\S*$/,'')+'…';var en=x[1].enlace||'';if(/news\.google\./.test(en)){var k=String(x[1].breve||'').toLowerCase().replace(/[^a-záéíóúñ0-9 ]/g,'').split(' ').filter(function(w){return w.length>4;});var mj=(R.prensa||[]).filter(function(q){var tq=String(q.titulo||'').toLowerCase();return q.enlace&&!/news\.google\./.test(q.enlace)&&k.filter(function(w){return tq.indexOf(w)>=0;}).length>=Math.min(3,k.length);})[0];en=mj?mj.enlace:(/yacyret/i.test(x[0])?'https://www.eby.org.ar':en);}var lc=localidadDe(x[1]);L.push('- '+x[0]+' ('+ddmm(x[1].fecha)+(lc&&!/región|provincia/.test(lc)?', '+lc:'')+'): '+t);L.push(en);});
     var FOR=/tijuana|california|m[eé]xico|monterrey|miami|florida|madrid|chile|per[uú]|colombia|venezuela/i,TEMA=/ni[ñn]o|crecida|paran[aá]|uruguay|yacyret|lluvia|temporal|tormenta|inund|anega|evacu|alerta|r[ií]o/i,NAC=/perfil|clar[ií]n|la naci[oó]n|infobae|^tn|todo noticias|p[aá]gina ?12|[aá]mbito|t[eé]lam|noticias argentinas|cronista|cr[oó]nica|la pol[ií]tica online|bae negocios|radio del plata|mdz|agrofy|la voz del interior|el destape|minuto uno|c5n|a24/i;
     var PR=(R.prensa||[]).filter(function(x){var t=x.titulo||'';return x.enlace&&x.fecha&&TEMA.test(t)&&!FOR.test(t)&&!FOR.test(x.medio||'')&&!/^facebook$/i.test(x.medio||'');}).slice().sort(function(a,b){return ordF(b.fecha)<ordF(a.fecha)?-1:ordF(b.fecha)>ordF(a.fecha)?1:0;});
     var na=PR.filter(function(x){return NAC.test(x.medio||'');}).slice(0,1),lo=PR.filter(function(x){return !NAC.test(x.medio||'');}).slice(0,3),PS=lo.concat(na);
-    if(PS.length){L.push('');L.push('*PRENSA*');PS.forEach(function(x){L.push('- '+x.titulo+' ('+String(x.medio||'').split('|')[0].trim()+', '+ddmm(x.fecha)+')');L.push(x.enlace);});}
+    if(PS.length){L.push('');L.push('*PRENSA*');PS.forEach(function(x){L.push('- En '+localidadDe(x)+': '+x.titulo+' ('+String(x.medio||'').split('|')[0].trim()+', '+ddmm(x.fecha)+')');L.push(x.enlace);});}
     L.push('');L.push('Toda la información, en tiempo real, en el Tablero Ciudadano:');L.push(SITIO);return L.join('\n');}
   /* resumen completo y rotativo: un núcleo fijo (titular, Paraná en Corrientes y clima) y tres bloques elegidos al azar
      entre pronóstico, lluvia caída, inferencias, El Niño, puertos, Yacyretá e INA, prensa y una publicación; sin asteriscos, comillas ni emojis */
@@ -371,14 +380,14 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function infVig(){var I=(D.INF||{}).vigentes||[];return I.filter(function(x){return x.fecha&&Date.now()-Date.parse(x.fecha+'T12:00:00-03:00')<3*864e5&&!/paran|uruguay|lluvia|alerta/i.test((x.tema||'')+' '+(x.titulo||''));});}
   function bloques(){var R=D.R||{},B=[],ex=(((D.P||{}).extendido||{}).ciudades||{}),PA=(R.puertos||[]).filter(reciente),UR=(R.puertos_uruguay||[]).filter(reciente);
     var cap=(ex['Corrientes Capital']||{}).dias||[];if(cap.length){var otras=Object.keys(ex).filter(function(c){return c!=='Corrientes Capital';}),oc=otras[Math.floor(Math.random()*otras.length)],od=((ex[oc]||{}).dias||[])[0];
-      B.push({k:'pron',img:'pron',t:'PRONÓSTICO PARA LOS PRÓXIMOS DÍAS\n'+cap.slice(0,4).map(function(d){return '▸ '+diaN(d.fecha)+', Capital: '+String(d.resumen||'').toLowerCase()+', de '+d.tmin+' a '+d.tmax+' °C'+(d.prob>=30?', probabilidad de lluvia '+d.prob+' %':'')+'.';}).join('\n')+(od?'\n▸ En '+oc+', mañana: '+String(od.resumen||'').toLowerCase()+', máxima '+od.tmax+' °C.':'')});}
+      B.push({k:'pron',img:'pron',t:'PRONÓSTICO PARA LOS PRÓXIMOS DÍAS\n'+cap.slice(0,4).map(function(d){return '▸ '+diaN(d.fecha)+', Corrientes Capital: '+String(d.resumen||'').toLowerCase()+', de '+d.tmin+' a '+d.tmax+' °C'+(d.prob>=30?', probabilidad de lluvia '+d.prob+' %':'')+'.';}).join('\n')+(od?'\n▸ En '+oc+', mañana: '+String(od.resumen||'').toLowerCase()+', máxima '+od.tmax+' °C.':'')});}
     var ll=lluvia24();if(ll.length)B.push({k:'llu',t:'LLUVIA CAÍDA EN LAS ÚLTIMAS 24 HORAS\n'+ll.map(function(x){return '▸ '+x[0]+': '+x[1]+' mm.';}).join('\n')+'\nFuente: estaciones oficiales del SNIH.'});
-    var iv=infVig();if(iv.length){var x=iv[Math.floor(Math.random()*iv.length)];B.push({k:'inf',img:'inf',dato:x,t:'INFERENCIA DEL TABLERO\n'+limpio(x.titulo)+'.\n'+limpio(x.texto)+'\nEs una lectura propia a partir de datos oficiales, no un aviso oficial.'});}
+    var iv=infVig();if(iv.length){var x=iv[Math.floor(Math.random()*iv.length)];B.push({k:'inf',img:'inf',dato:x,t:'INFERENCIA DEL TABLERO'+(x.localidad?', '+limpio(x.localidad).toUpperCase():'')+'\n'+limpio(x.titulo)+'.\n'+limpio(x.texto)+'\nEs una lectura propia a partir de datos oficiales, no un aviso oficial.'});}
     var N=D.NINO||{};if(N.breve){var ind=(N.indicadores||[])[Math.floor(Math.random()*((N.indicadores||[]).length||1))];B.push({k:'nino',img:'nino',t:'EL NIÑO HOY\n'+limpio(N.breve)+(ind?'\n▸ '+limpio(ind.t)+': '+limpio(ind.v)+', '+limpio(ind.s)+'.':'')});}
     var ev=PA.filter(function(x){return estado(x)===2;}).map(function(x){return x.puerto+' '+m2(x.altura);}),al=PA.filter(function(x){return estado(x)===1;}).map(function(x){return x.puerto+' '+m2(x.altura);});
-    if(ev.length||al.length)B.push({k:'pue',img:'parana',t:'PUERTOS DEL PARANÁ\n'+(ev.length?'▸ En evacuación: '+lista(ev)+'.\n':'')+(al.length?'▸ En alerta: '+lista(al)+'.':'')});
-    var su=UR.filter(function(x){return (+x.variacion||0)>=0.1;});if(UR.length)B.push({k:'uru',img:'uruguay',t:'RÍO URUGUAY\n'+(su.length?'▸ En crecida: '+lista(su.map(function(x){return x.puerto+' '+m2(x.altura);}))+'.\n':'')+'▸ '+(UR.some(function(x){return estado(x)>0;})?'Hay puertos sobre la alerta.':'Todos los puertos con lectura reciente siguen bajo la alerta.')});
-    var pi=picoINA(),eb=caudalEBY();if(pi||eb)B.push({k:'eby',img:'resumen',t:'LO QUE VIENE EN EL PARANÁ\n'+(pi?'▸ INA: '+pi.breve.replace(/^Pico previsto por el INA: /,'pico ')+'.\n':'')+(eb?'▸ '+eb.txt+'.':'')});
+    if(ev.length||al.length)B.push({k:'pue',img:'parana',t:'PUERTOS DEL PARANÁ EN LA PROVINCIA DE CORRIENTES\n'+(ev.length?'▸ En evacuación: '+lista(ev)+'.\n':'')+(al.length?'▸ En alerta: '+lista(al)+'.':'')});
+    var su=UR.filter(function(x){return (+x.variacion||0)>=0.1;});if(UR.length)B.push({k:'uru',img:'uruguay',t:'RÍO URUGUAY EN LA PROVINCIA DE CORRIENTES\n'+(su.length?'▸ En crecida: '+lista(su.map(function(x){return x.puerto+' '+m2(x.altura);}))+'.\n':'')+'▸ '+(UR.some(function(x){return estado(x)>0;})?'Hay puertos sobre la alerta.':'Todos los puertos con lectura reciente siguen bajo la alerta.')});
+    var pi=picoINA(),eb=caudalEBY();if(pi||eb)B.push({k:'eby',img:'resumen',t:'LO QUE VIENE EN EL PARANÁ\n'+(pi?'▸ INA, para Corrientes Capital: '+pi.breve.replace(/^Pico previsto por el INA: /,'pico ')+'.\n':'')+(eb?'▸ '+eb.txt.replace('Yacyretá prevé','Yacyretá, la represa ubicada en Ituzaingó, prevé')+' para el río Paraná.':'')});
     var NT=textoNoticias().split('\n\n').filter(function(b){return b.indexOf('*PRENSA*')===0;})[0];if(NT){var ln=NT.split('\n').slice(1),pares=[];for(var i=0;i+1<ln.length;i+=2)pares.push(ln[i]+'\n'+ln[i+1]);pares=mezclar(pares).slice(0,2);B.push({k:'pre',t:'EN LA PRENSA\n'+pares.map(function(x){return limpio(x.replace(/^- /,'▸ '));}).join('\n')});}
     var PB=((D.PUB||{}).publicaciones||[]).filter(function(x){return x.red==='Facebook'&&x.fecha;}).sort(function(a,b){return a.fecha<b.fecha?1:-1;}),vis=[],U=[];PB.forEach(function(x){if(vis.indexOf(x.titulo)<0&&U.length<4){vis.push(x.titulo);U.push(x);}});
     if(U.length){var u=U[Math.floor(Math.random()*U.length)];B.push({k:'pub',t:'PARA LEER\n'+limpio(u.titulo)+'\n'+u.enlace});}
@@ -387,9 +396,9 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function textoCompleto(){var e=enfoque(),c=e.ct,hh=new Date(),hm=hh.getHours()+':'+('0'+hh.getMinutes()).slice(-2),dd=DIAS[hh.getDay()],AL=alertasProv(),L=[];dd=dd.charAt(0).toUpperCase()+dd.slice(1);
     L.push('RESUMEN DEL TABLERO CIUDADANO\n'+dd+' '+hh.getDate()+'/'+(hh.getMonth()+1)+', actualizado a las '+hm+' h');
     var tt=titular();if(tt)L.push(tt);
-    var core=[];if(c){var es=estado(c),dA=Math.round((c.altura-c.alerta)*100),dE=Math.round((c.evacuacion-c.altura)*100);core.push('▸ Río Paraná en Corrientes: '+m2(c.altura)+', '+varTxt(c.variacion)+'. '+(es===2?'Sobre la evacuación.':es===1?'En alerta, a '+dE+' cm de la evacuación.':'A '+(-dA)+' cm de la alerta.'));}
-    core.push('▸ Clima: '+(AL.length?AL.map(function(x){return 'alerta '+x.niv+' por '+(x.a.fenomeno||'tormentas')+', '+hastaTxt(x.a)+', en '+zonasTxt(x.a.zonas);}).join('; ')+'.':'sin alertas vigentes del SMN en la provincia.'));
-    var fr=franja(0);if(fr)core.push('▸ Lluvia en la Capital: hoy '+fr+'.');L.push('LO PRINCIPAL\n'+core.join('\n'));
+    var core=[];if(c){var es=estado(c),dA=Math.round((c.altura-c.alerta)*100),dE=Math.round((c.evacuacion-c.altura)*100);core.push('▸ Río Paraná en Corrientes Capital: '+m2(c.altura)+', '+varTxt(c.variacion)+'. '+(es===2?'Sobre la evacuación.':es===1?'En alerta, a '+dE+' cm de la evacuación.':'A '+(-dA)+' cm de la alerta.'));}
+    core.push('▸ Clima en la provincia de Corrientes: '+(AL.length?AL.map(function(x){return 'alerta '+x.niv+' por '+(x.a.fenomeno||'tormentas')+', '+hastaTxt(x.a)+', en '+zonasTxt(x.a.zonas);}).join('; ')+'.':'sin alertas vigentes del SMN.'));
+    var fr=franja(0);if(fr)core.push('▸ Lluvia en Corrientes Capital: hoy '+fr+'.');L.push('LO PRINCIPAL\n'+core.join('\n'));
     var B=bloques(),elegidos=mezclar(B).slice(0,3);if(!elegidos.some(function(b){return b.k==='pre'||b.k==='pub';})){var np=B.filter(function(b){return b.k==='pre'||b.k==='pub';});if(np.length)elegidos[elegidos.length-1]=np[Math.floor(Math.random()*np.length)];}
     elegidos.forEach(function(b){L.push(b.t);});
     var conImg=elegidos.filter(function(b){return b.img;}),pool=['resumen','parana','uruguay','mapa','pron','nino'];ULTIMG=conImg.length&&Math.random()<0.7?conImg[Math.floor(Math.random()*conImg.length)].img:pool[Math.floor(Math.random()*pool.length)];
@@ -406,6 +415,9 @@ ol.s{padding-left:18px;margin:6px 0 0}
     (N.indicadores||[]).slice(0,4).forEach(function(x){g.fillStyle='#ffd27a';g.font='900 34px '+F;g.fillText(limpio(x.t).toUpperCase(),56,y);g.fillStyle='#fff';g.font='900 58px '+F;g.fillText(limpio(x.v),56,y+66);y+=130;});}
   function tarjetaInf(g,W,H,x){var F='Archivo,Arial,sans-serif';tarjetaBase(g,W,H,'INFERENCIA DEL TABLERO',limpio(x.tema||'')+(x.localidad?', '+x.localidad:''),'#6a1b9a');g.fillStyle='#ffd27a';g.font='900 50px '+F;var y=wrap(g,limpio(x.titulo),56,300,W-112,62)+40;g.fillStyle='#fff';g.font='700 38px '+F;y=wrap(g,limpio(x.texto),56,y,W-112,50)+30;
     g.fillStyle='#bfe3ee';g.font='700 30px '+F;wrap(g,'Lectura propia a partir de datos oficiales, no es un aviso oficial.',56,Math.min(y,H-230),W-112,40);}
+  var IMGS=['resumen','parana','uruguay','mapa','pron','nino','inf'],IMGI=0;
+  function cambiarImagen(){var cv=$('cvC');if(!cv)return;for(var k=0;k<IMGS.length;k++){IMGI=(IMGI+1)%IMGS.length;var op=IMGS[IMGI];if(op==='inf'){var iv=infVig();if(!iv.length)continue;ULTIMG={inf:iv[Math.floor(Math.random()*iv.length)]};}else ULTIMG=op;break;}
+    var g=cv.getContext('2d');try{dibujarCanal(g,1080,1350);}catch(e){tarjetaResumen(g,1080,1350,20);}}
   function dibujarCanal(g,W,H){var RR=D.R||{},pi=picoINA(),im=ULTIMG;
     if(im&&im.inf)return tarjetaInf(g,W,H,im.inf);
     if(im==='parana'&&(RR.puertos||[]).length)return tablaRio(g,W,H,'Paraná',RR.puertos,pi?'Corrientes Capital, '+pi.breve.replace(/^P/,'p')+'.':'',0);
@@ -425,7 +437,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
       'COMPARTÍ EL CANAL\nSi esta información te sirve, reenviá la invitación a tus contactos y grupos:\n'+CANALWA]).join('\n\n');}
   function edicion(){var h=new Date().getHours();return h<12?'Edición de la mañana':h<19?'Edición de la tarde':'Edición de la noche';}
   var MODOC=(function(){try{return localStorage.getItem('tc-canal-bienv')?'c':'b';}catch(e){return 'b';}})();
-  function armarCanal(){[].forEach.call(document.querySelectorAll('#tabC button'),function(b){b.className=b.getAttribute('data-c')===MODOC?'on':'';b.onclick=function(){MODOC=b.getAttribute('data-c');armarCanal();};});var cv=$('cvC');if(!cv)return;try{var txt=MODOC==='b'?bienvenida():MODOC==='n'?textoNoticias():MODOC==='c'?textoCompleto():textoCanal();if(MODOC==='c')dibujarCanal(cv.getContext('2d'),1080,1350);else tarjetaResumen(cv.getContext('2d'),1080,1350,20);$('txc').value=limpio(pieCanal(txt)).replace(/ ?\n ?/g,'\n');
+  function armarCanal(){[].forEach.call(document.querySelectorAll('#tabC button'),function(b){b.className=b.getAttribute('data-c')===MODOC?'on':'';b.onclick=function(){MODOC=b.getAttribute('data-c');armarCanal();};});var cv=$('cvC');if(!cv)return;try{var txt=MODOC==='b'?bienvenida():MODOC==='n'?textoNoticias():MODOC==='c'?textoCompleto():textoCanal();if(MODOC!=='c')ULTIMG='resumen';dibujarCanal(cv.getContext('2d'),1080,1350);$('txc').value=limpio(pieCanal(txt)).replace(/ ?\n ?/g,'\n');
       var ul=((D.R||{}).puertos||[]).filter(reciente).map(function(p){return p.registro;}).sort().slice(-1)[0]||'';$('cEd').textContent=edicion()+', '+new Date().getHours()+' h. Altura de los ríos: parte del '+ul.replace(/\/\d{4}/,'')+'.';}catch(e){}}
   function compartirCanal(){if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}var cv=$('cvC'),tx=$('txc').value,d=new Date(),nom='corrientes_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';
     try{navigator.clipboard.writeText(tx);}catch(e){}
@@ -464,7 +476,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
         rec.onstop=function(){var t=rec.mimeType||'video/webm';listo(new Blob(P,{type:t}),/mp4/.test(t)?'mp4':'webm');};rec.start();var Q=[];E.forEach(function(e){for(var r=0;r<e.n;r++)Q.push([e,r]);});var i=0;
         (function sig(){if(i>=Q.length){rec.stop();return;}Q[i][0].f(Q[i][1],i);i++;setTimeout(sig,1e3/FPS);})();});
     }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
-  $('bvid').onclick=function(){microVideo('sat');};$('banu').onclick=anuncioCanal;$('bcan').onclick=compartirCanal;$('bgen').onclick=generarCompleto;$('bc1').onclick=function(){var cv=$('cvC'),d=new Date();if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Imagen guardada en Descargas');},'image/png');};$('bc2b').onclick=function(){var d=new Date(),b=new Blob([$('txc').value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_'+({b:'bienvenida',r:'resumen',n:'noticias',c:'resumen_completo'}[MODOC]||'texto')+'_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.txt';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Texto guardado en Descargas');};$('bc2').onclick=function(){var t=$('txc');try{navigator.clipboard.writeText(t.value).then(function(){aviso('Texto copiado');},function(){t.select();document.execCommand('copy');aviso('Texto copiado');});}catch(e){t.select();document.execCommand('copy');aviso('Texto copiado');}};$('brio').onclick=function(){microVideo('rios');};$('bmap').onclick=imagenMapa;
+  $('bvid').onclick=function(){microVideo('sat');};$('banu').onclick=anuncioCanal;$('bcan').onclick=compartirCanal;$('bgen').onclick=generarCompleto;$('bimgC').onclick=cambiarImagen;$('bc1').onclick=function(){var cv=$('cvC'),d=new Date();if(MODOC==='b'){try{localStorage.setItem('tc-canal-bienv','1');}catch(e){}}cv.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_clima_y_rios_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Imagen guardada en Descargas');},'image/png');};$('bc2b').onclick=function(){var d=new Date(),b=new Blob([$('txc').value],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canal_'+({b:'bienvenida',r:'resumen',n:'noticias',c:'resumen_completo'}[MODOC]||'texto')+'_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.txt';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},3000);aviso('Texto guardado en Descargas');};$('bc2').onclick=function(){var t=$('txc');try{navigator.clipboard.writeText(t.value).then(function(){aviso('Texto copiado');},function(){t.select();document.execCommand('copy');aviso('Texto copiado');});}catch(e){t.select();document.execCommand('copy');aviso('Texto copiado');}};$('brio').onclick=function(){microVideo('rios');};$('bmap').onclick=imagenMapa;
   $('botro').onclick=function(){nuevoEstilo();imagen();};
   $('bimg').onclick=function(){blob().then(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre();document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);aviso('Imagen descargada');});};
   function copiar(){var t=$('tx').value;return (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){$('tx').select();document.execCommand('copy');});}
