@@ -197,10 +197,10 @@ function nuevo(lst){return lst.map(function(x,i){return [x,i];}).sort(function(a
 var v=Math.floor(Date.now()/6e4);function J(u){return fetch(u+'?v='+v).then(function(r){return r.json();}).catch(function(){return {};});}
 Promise.all([J('/data/publicaciones.json'),J('/data/puertos.json'),J('/data/pron.json'),J('/data/ina_pico.json')]).then(function(R){
  var A=[],O=[],N=[],p=R[1]||{},P=R[2]||{},I=R[3]||{};
- /* mis dos últimas publicaciones (Facebook e Instagram de una misma publicación van juntas) */
+ /* mis tres últimas publicaciones, de la más nueva a la más vieja (Facebook e Instagram de una misma publicación van juntas) */
  var PB=(R[0].publicaciones||[]).filter(function(x){return x.fecha;}).map(function(x,i){return [x,i];}).sort(function(a,b){return a[0].fecha<b[0].fecha?1:a[0].fecha>b[0].fecha?-1:a[1]-b[1];}).map(function(x){return x[0];});
  var tits=[];PB.forEach(function(x){var k=x.titulo||x.enlace;if(tits.indexOf(k)<0)tits.push(k);});
- tits.slice(0,2).forEach(function(t){var G=PB.filter(function(x){return (x.titulo||x.enlace)===t;}),fb=G.filter(function(x){return x.red==='Facebook';})[0]||G[0];A.push(fila('pub',fb.fecha,fb.titulo||corta(fb.texto,110),fb.enlace,G.length>1?'Facebook e Instagram':fb.red,fb.titulo?res(fb.texto):''));});
+ tits.slice(0,3).forEach(function(t){var G=PB.filter(function(x){return (x.titulo||x.enlace)===t;}),fb=G.filter(function(x){return x.red==='Facebook';})[0]||G[0];A.push(fila('pub',fb.fecha,fb.titulo||corta(fb.texto,110),fb.enlace,G.length>1?'Facebook e Instagram':fb.red,fb.titulo?res(fb.texto):''));});
  /* Yacyretá: el último parte; si hay uno de los últimos dos días con cifras, ese */
  var EB=nuevo((p.partes_oficiales||[]).filter(function(x){return /yacyret/i.test(x.organismo||'')&&/^\d{2}\/\d{2}\/\d{4}/.test(x.fecha||'');}));
  var e0=EB[0],cq=null;[].concat(p.partes_oficiales||[],p.prensa||[]).forEach(function(x){var t=Date.parse(iso(x.fecha));if(!t||Date.now()-t>3*864e5)return;var z=(x.titulo||'')+' '+(x.breve||'')+' '+(x.resumen||'');if(!/yacyret|EBY/i.test(z+' '+(x.organismo||'')))return;
