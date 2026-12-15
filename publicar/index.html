@@ -249,17 +249,30 @@ ol.s{padding-left:18px;margin:6px 0 0}
     'Tablero Ciudadano de Corrientes:',SITIO,'',
     'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','',
     '#Corrientes #WhatsApp #ElNiño #TableroCiudadano'].join('\n');}
-  function anuncioCanal(){var b=$('banu'),t0=b.textContent;b.disabled=true;b.textContent='Armando el anuncio…';
-    cargarImg('/icons/logo-canal.png').then(function(ic){var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),F='Archivo,Arial,sans-serif';
-      var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#075e54');gr.addColorStop(1,'#25d366');g.fillStyle=gr;g.fillRect(0,0,W,H);
-      g.drawImage(ic,W/2-150,60,300,300);g.textAlign='center';
-      g.fillStyle='#c62828';rrect(g,W/2-110,400,220,60,12);g.fill();g.fillStyle='#fff';g.font='900 38px '+F;g.fillText('NUEVO',W/2,443);
-      g.font='900 70px '+F;g.fillText('CANAL DE WHATSAPP',W/2,550);g.font='800 44px '+F;g.fillText('del Tablero Ciudadano de Corrientes',W/2,615);
-      g.textAlign='left';g.font='800 38px '+F;var y=720;['Clima y altura de los ríos, todos los días.','Avisos de alerta del SMN y del río.','Partes oficiales y prensa, con su fuente.','Análisis de los temas de Corrientes.'].forEach(function(t){g.fillStyle='#fff';g.beginPath();g.arc(100,y-13,10,0,7);g.fill();g.fillText(t,130,y);y+=70;});
-      g.fillStyle='#fff';rrect(g,60,H-330,W-120,150,24);g.fill();g.fillStyle='#075e54';g.textAlign='center';g.font='900 46px '+F;g.fillText('Buscalo en WhatsApp:',W/2,H-262);g.font='900 44px '+F;g.fillText('Tablero Ciudadano Corrientes',W/2,H-206);
-      g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Enlace en la publicación',W/2,H-110);g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText('tablerocorrientes.github.io',W/2,H-50);
-      $('tx').value=textoAnuncio();
-      cv.toBlob(function(bl){listoDoble(b,bl,'anuncio_canal_whatsapp_tablero.png',t0,anuncioCanal);},'image/png');}).catch(function(){b.disabled=false;b.textContent=t0;});}
+  /* graba un video cuadro por cuadro: dibujar(g,i) para i de 0 a n-1 */
+  function grabarVideo(W,H,FPS,n,dibujar){var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+    if(window.VideoEncoder&&window.VideoFrame)return cargarMuxer().then(function(){var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
+      return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
+        var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
+        var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:4e6,framerate:FPS});
+        for(var i=0;i<n;i++){dibujar(g,i);var vf=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(vf,{keyFrame:i%(FPS*2)===0});vf.close();}
+        return enc.flush().then(function(){mux.finalize();return {b:new Blob([mux.target.buffer],{type:'video/mp4'}),ext:'mp4'};});});});
+    return new Promise(function(ok){var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t);})[0];
+      var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:4e6}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
+      rec.onstop=function(){var t=rec.mimeType||'video/webm';ok({b:new Blob(P,{type:t}),ext:/mp4/.test(t)?'mp4':'webm'});};rec.start();var i=0;(function sig(){if(i>=n){rec.stop();return;}dibujar(g,i);i++;setTimeout(sig,1e3/FPS);})();});}
+  /* anuncio del canal: la imagen del logo del canal con el texto debajo; también video para reel */
+  function anuncioCanal(){var b=$('banu'),t0=b.textContent;b.disabled=true;b.textContent='Armando el anuncio…';$('tx').value=textoAnuncio();
+    cargarImg('/icons/foto-canal.png?v=2').then(function(ic){var pv=$('anuPrev');if(!pv){pv=document.createElement('div');pv.id='anuPrev';b.parentNode.insertBefore(pv,b);}
+      pv.innerHTML='<img src="/icons/foto-canal.png?v=2" alt="Logo del canal" style="display:block;width:100%;max-width:360px;margin:0 auto 6px;border-radius:14px"><p class="s" style="text-align:center;margin:0 0 10px">El texto del anuncio ya está en el cuadro de arriba.</p><button class="btn" id="banuV" type="button" style="width:100%;padding:14px;font-size:1rem;background:#075e54;color:#fff;border:0;margin:0 0 10px">🎬 Video para reel con el logo (10 s)</button>';
+      $('banuV').onclick=function(){var bv=$('banuV'),tv=bv.textContent;bv.disabled=true;bv.textContent='Armando el video…';
+        grabarVideo(1080,1920,30,300,function(g,i){var W=1080,H=1920,F='Archivo,Arial,sans-serif',t=i/300;g.fillStyle='#0a233c';g.fillRect(0,0,W,H);
+          var z=0.80+0.08*t,k=W*z;g.drawImage(ic,(W-k)/2,790-k/2,k,k);
+          var a=Math.min(1,i/30);g.globalAlpha=a;g.textAlign='center';g.fillStyle='#c62828';rrect(g,W/2-120,140,240,70,14);g.fill();g.fillStyle='#fff';g.font='900 44px '+F;g.fillText('NUEVO',W/2,190);
+          g.font='900 78px '+F;g.fillText('CANAL DE WHATSAPP',W/2,320);g.globalAlpha=1;
+          var a2=Math.max(0,Math.min(1,(i-60)/30));g.globalAlpha=a2;g.font='800 50px '+F;var y=1340;['Clima y ríos, todos los días','Partes oficiales, con su fuente','Análisis de los temas de Corrientes'].forEach(function(s2){g.fillText(s2,W/2,y);y+=78;});g.globalAlpha=1;
+          var on=(i%20)<12;g.fillStyle=on?'#25d366':'#1da851';rrect(g,90,H-300,W-180,130,65);g.fill();g.fillStyle='#fff';g.font='900 54px '+F;g.fillText('Seguí el canal: enlace abajo',W/2,H-218);
+          g.fillStyle='#ffd27a';g.font='900 46px '+F;g.fillText('tablerocorrientes.github.io',W/2,H-90);g.textAlign='left';}).then(function(r){listoDoble(bv,r.b,'reel_canal_whatsapp_tablero.'+r.ext,tv,$('banuV').onclick);}).catch(function(){bv.disabled=false;bv.textContent='No se pudo armar el video en este dispositivo';});};
+      fetch('/icons/foto-canal.png?v=2').then(function(r){return r.blob();}).then(function(bl){listoDoble(b,bl,'anuncio_canal_whatsapp_tablero.png',t0,anuncioCanal);});}).catch(function(){b.disabled=false;b.textContent=t0;});}
   function imagenMapa(){var b=$('bmap'),t0=b.textContent;b.disabled=true;b.textContent='⏳ Armando el mapa…';
     Promise.all([j('/data/pron.json'),j('/data/deptos_mapa.json')]).then(function(R){var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;mapaAlertas(cv.getContext('2d'),1080,1350,R[0],R[1]);
       cv.toBlob(function(bl){var d=new Date();listoDoble(b,bl,'mapa_alertas_corrientes_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.png',t0,imagenMapa);},'image/png');}).catch(function(){b.disabled=false;b.textContent=t0;});}
