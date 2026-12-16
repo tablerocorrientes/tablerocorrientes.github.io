@@ -1,6 +1,6 @@
 {
- "consultado": "16/12/2026, 08:43 h",
- "consultado_iso": "2026-12-16T08:43-03:00",
+ "consultado": "16/12/2026, 09:00 h",
+ "consultado_iso": "2026-12-16T09:00-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -32,9 +32,8 @@
   },
   "ina_reporte_diario": {
    "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
-   "estado": 200,
-   "caracteres": 18503,
-   "archivo": "data/fuentes/ina_reporte_diario.txt"
+   "estado": "error",
+   "detalle": "<urlopen error [Errno -3] Temporary failure in name resolution>"
   },
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
@@ -129,6 +128,43 @@
    "archivo": "data/fuentes/coe_a_2026_0129_AT.txt"
   }
  },
+ "pedidas": {
+  "https://www.perfil.com/nea/el-nino-golpea-a-corrientes-en-un-paraje-cayeron-300-mm-y-el-parana-supero-la-evacuacion-en-el-paso-de-la-patria-asSKa4D49vMX": {
+   "url": "https://www.perfil.com/nea/el-nino-golpea-a-corrientes-en-un-paraje-cayeron-300-mm-y-el-parana-supero-la-evacuacion-en-el-paso-de-la-patria-asSKa4D49vMX",
+   "estado": 200,
+   "caracteres": 5317,
+   "archivo": "data/fuentes/web/perfil_com_nea_el_nino_golpea_a_corrientes_en_un_paraje_cayeron_300_mm_y_el_parana_supero_.txt"
+  },
+  "https://www.ellitoral.com.ar/sociedad/2026-12-15-17-13-0-alerta-en-ituzaingo-el-rio-parana-marco-4-55-metros-y-seguira-por-encima-del-nivel-de-evacuacion": {
+   "url": "https://www.ellitoral.com.ar/sociedad/2026-12-15-17-13-0-alerta-en-ituzaingo-el-rio-parana-marco-4-55-metros-y-seguira-por-encima-del-nivel-de-evacuacion",
+   "estado": 200,
+   "caracteres": 4623,
+   "archivo": "data/fuentes/web/ellitoral_com_ar_sociedad_2026_12_15_17_13_0_alerta_en_ituzaingo_el_rio_parana_marco_4_55_.txt"
+  },
+  "https://fmradioelcondor.com.ar/inundaciones-en-corrientes-familias-evacuadas-y-danos-materiales-tras-intensas-lluvias/": {
+   "url": "https://fmradioelcondor.com.ar/inundaciones-en-corrientes-familias-evacuadas-y-danos-materiales-tras-intensas-lluvias/",
+   "estado": 200,
+   "caracteres": 4855,
+   "archivo": "data/fuentes/web/fmradioelcondor_com_ar_inundaciones_en_corrientes_familias_evacuadas_y_danos_materiales_tr.txt"
+  },
+  "https://www.elonce.com/sociedad/temporal-en-corrientes-107-casas-sin-techo-y-familias-evacuadas.htm": {
+   "url": "https://www.elonce.com/sociedad/temporal-en-corrientes-107-casas-sin-techo-y-familias-evacuadas.htm",
+   "estado": 200,
+   "caracteres": 12898,
+   "archivo": "data/fuentes/web/elonce_com_sociedad_temporal_en_corrientes_107_casas_sin_techo_y_familias_evacuadas_htm.txt"
+  },
+  "https://www.republicadecorrientes.com/77342-crecida-del-parana-el-50-de-la-isla-apipe-esta-bajo-agua-y-ya-hay-unos-130-evacuados": {
+   "url": "https://www.republicadecorrientes.com/77342-crecida-del-parana-el-50-de-la-isla-apipe-esta-bajo-agua-y-ya-hay-unos-130-evacuados",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.perfil.com/nea/el-nino-golpeo-a-corrientes-evacuados-voladuras-de-techos-y-rutas-cortadas-en-la-provincia-axzFl0g3if57": {
+   "url": "https://www.perfil.com/nea/el-nino-golpeo-a-corrientes-evacuados-voladuras-de-techos-y-rutas-cortadas-en-la-provincia-axzFl0g3if57",
+   "estado": 200,
+   "caracteres": 6483,
+   "archivo": "data/fuentes/web/perfil_com_nea_el_nino_golpeo_a_corrientes_evacuados_voladuras_de_techos_y_rutas_cortadas_.txt"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -161,17 +197,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.ellitoral.com/sociedad/2026-12-14-18-32-0-tras-el-temporal-continua-la-asistencia-en-sauce-y-otras-localidades-de-corrientes": {
-   "url": "https://www.ellitoral.com/sociedad/2026-12-14-18-32-0-tras-el-temporal-continua-la-asistencia-en-sauce-y-otras-localidades-de-corrientes",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.corrienteshoy.com/info-general/sauce-corrientes-sigue-sin-luz-desde-el-sabado-mas-de-30-evacuados-y-107-viviendas-sin-techo.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/sauce-corrientes-sigue-sin-luz-desde-el-sabado-mas-de-30-evacuados-y-107-viviendas-sin-techo.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "pedidas_consultado": "15/12/2026, 08:58 h"
+ "pedidas_consultado": "16/12/2026, 09:00 h"
 }
