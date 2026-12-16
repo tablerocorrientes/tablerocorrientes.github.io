@@ -1,9 +1,9 @@
 {
  "actualizado": "16/12/2026, 08:44 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
- "estado_alertas": "VERIFICADO_SIN_ALERTAS",
+ "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "15/12/2026, 08:56 h",
+  "fecha": "16/12/2026, 09:05 h",
   "fuente": "SMN (canal oficial de alertas) y COE de Corrientes"
  },
  "met_archivo": {
@@ -13,7 +13,30 @@
   "fecha": "13/11/2026, 18:35 h"
  },
  "met_revision": "aae6c54b1ab7086a927cf2e4bb8e34a53a584e781ba42ff90ab9d653046ddc38",
- "smn": [],
+ "smn": [
+  {
+   "id_oficial": "",
+   "tipo": "alerta",
+   "aviso": "Alerta amarilla por tormentas",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    30,
+    60
+   ],
+   "zonas": "Berón de Astrada - Capital - Empedrado - General Paz - Itatí - Ituzaingó - Mburucuyá - Saladas - San Cosme - San Luis del Palmar - San Miguel",
+   "desde": "18/12/2026, 15:00 h",
+   "hasta": "18/12/2026, 20:59 h",
+   "desde_iso": "2026-12-18T15:00:00-03:00",
+   "hasta_iso": "2026-12-18T20:59:59-03:00",
+   "emision": "16/12/2026, 09:18 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consulta del 16/12/2026, 08:35 h",
+   "texto": "Tormentas. El área será afectada por lluvias y tormentas de variada intensidad, algunas puntualmente fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, con eventual caída de granizo y/o ráfagas intensas. Se esperan valores de precipitación acumulada entre 30 y 60 mm, que pueden ser superados en forma puntual."
+  }
+ ],
  "ciudades": {
   "Corrientes Capital": {
    "hoy": {
@@ -625,8 +648,8 @@
   ]
  },
  "horario_act": "16/12/2026, 08:44 h",
- "consultado": "16/12/2026, 06:10 h",
- "consulta_resultado": "sin alerta ni lluvia",
+ "consultado": "16/12/2026, 09:05 h",
+ "consulta_resultado": "con alertas",
  "extendido": {
   "actualizado": "16/12/2026, 08:44 h",
   "aviso": "Pronóstico extendido informativo. No se usa en los cálculos del simulador.",
@@ -1608,7 +1631,7 @@
    }
   }
  },
- "nota_alertas": "Sin alertas vigentes del SMN para Corrientes. La alerta amarilla por tormentas que regía para General Alvear, Ituzaingó, Paso de los Libres, San Martín, San Miguel y Santo Tomé terminó a las 02:59 h del martes 15/12 y no fue reconfirmada. Fuente: SMN, canal oficial de alertas, consulta del 15/12/2026, 03:10 h.",
+ "nota_alertas": "Alerta amarilla por tormentas del SMN para la Capital y otros 10 departamentos el viernes 18/12/2026 de 15:00 a 20:59 h, con 30 a 60 mm posibles, que pueden ser superados en forma puntual, con eventual granizo y ráfagas intensas. Todavía no rige: hoy no hay alertas vigentes. Fuente: SMN, canal oficial de alertas, consulta del 16/12/2026.",
  "riesgo_horario": {
   "actualizado": "16/12/2026, 08:44 h",
   "modelos": [
