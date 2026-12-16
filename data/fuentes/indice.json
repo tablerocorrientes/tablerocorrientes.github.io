@@ -1,6 +1,6 @@
 {
- "consultado": "16/12/2026, 09:00 h",
- "consultado_iso": "2026-12-16T09:00-03:00",
+ "consultado": "16/12/2026, 09:13 h",
+ "consultado_iso": "2026-12-16T09:13-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -32,8 +32,9 @@
   },
   "ina_reporte_diario": {
    "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
-   "estado": "error",
-   "detalle": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+   "estado": 200,
+   "caracteres": 18503,
+   "archivo": "data/fuentes/ina_reporte_diario.txt"
   },
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
@@ -128,6 +129,38 @@
    "archivo": "data/fuentes/coe_a_2026_0129_AT.txt"
   }
  },
+ "portales": {
+  "munired_municipio_corrientes": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
+  },
+  "munired_municipio_corrientes_p2": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
+  },
+  "diputados_corrientes": {
+   "url": "https://hcdcorrientes.gov.ar/",
+   "estado": 200,
+   "notas": 9,
+   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
+  },
+  "senado_corrientes": {
+   "url": "https://www.senadoctes.gov.ar/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/senado_corrientes.txt"
+  },
+  "eby_noticias": {
+   "url": "https://www.eby.gov.py/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
  "pedidas": {
   "https://www.perfil.com/nea/el-nino-golpea-a-corrientes-en-un-paraje-cayeron-300-mm-y-el-parana-supero-la-evacuacion-en-el-paso-de-la-patria-asSKa4D49vMX": {
    "url": "https://www.perfil.com/nea/el-nino-golpea-a-corrientes-en-un-paraje-cayeron-300-mm-y-el-parana-supero-la-evacuacion-en-el-paso-de-la-patria-asSKa4D49vMX",
@@ -163,38 +196,6 @@
    "estado": 200,
    "caracteres": 6483,
    "archivo": "data/fuentes/web/perfil_com_nea_el_nino_golpeo_a_corrientes_evacuados_voladuras_de_techos_y_rutas_cortadas_.txt"
-  }
- },
- "portales": {
-  "munired_municipio_corrientes": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
-  },
-  "munired_municipio_corrientes_p2": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
-  },
-  "diputados_corrientes": {
-   "url": "https://hcdcorrientes.gov.ar/",
-   "estado": 200,
-   "notas": 9,
-   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
-  },
-  "senado_corrientes": {
-   "url": "https://www.senadoctes.gov.ar/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/senado_corrientes.txt"
-  },
-  "eby_noticias": {
-   "url": "https://www.eby.gov.py/",
-   "estado": 200,
-   "notas": 0,
-   "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
  "pedidas_consultado": "16/12/2026, 09:00 h"
