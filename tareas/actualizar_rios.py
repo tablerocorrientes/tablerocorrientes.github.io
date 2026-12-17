@@ -128,7 +128,11 @@ def uruguay_respaldo(p,h,v):
         if not (0<val<30) or obs>ahora+dt.timedelta(hours=2) or (previo and obs<=previo): continue
         ant=it.get('altura')
         it['altura']=val
-        if isinstance(ant,(int,float)) and previo and (obs-previo).total_seconds()<=48*3600: it['variacion']=round(val-ant,2)
+        m24=re.search(r'([+\-−]\s*\d+(?:,\d+)?)\s*(cm|m)\s+en\s+24\s*h',tx)
+        if m24:
+            x=float(m24.group(1).replace('−','-').replace(' ','').replace(',','.'));it['variacion']=round(x/100 if m24.group(2)=='cm' else x,2)
+        elif isinstance(ant,(int,float)) and previo and (obs-previo).total_seconds()<=48*3600: it['variacion']=round(val-ant,2)
+        else: it['variacion']=None
         it['registro']=obs.strftime('%d/%m/%Y, %H:%M h')
         it['fuente']='Prefectura Naval Argentina, lectura del '+obs.strftime('%d/%m/%Y a las %H:%M h')+', publicada por copernicus.com.ar'
         for serie in h['series']:
