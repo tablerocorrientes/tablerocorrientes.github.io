@@ -246,7 +246,7 @@ Promise.all([J('/data/publicaciones.json'),J('/data/puertos.json'),J('/data/pron
 <div class="sec"><h2>Río Paraná, por puerto</h2><p class="s" id="sP"></p><div id="par"></div><div id="parN"></div>
   <div class="leg"><span><i style="background:var(--ok)"></i>Normal</span><span><i style="background:var(--warn)"></i>Alerta</span><span><i style="background:var(--bad)"></i>Evacuación</span><span>Marcas: cota de alerta y de evacuación</span></div></div>
 <div class="sec"><h2>Río Uruguay, por puerto</h2><p class="s" id="sU"></p><div id="uru"></div><div id="uruN"></div></div>
-<details class="sec hx" id="histSec" open><summary><span class="hxs"><span class="hxh" id="hTit">Río Paraná en Corrientes: evolución de la altura</span><span class="pnote" id="hBadge">📍 Disponible para cada ciudad costera del Paraná y del Uruguay</span></span><span class="kch" aria-hidden="true">⌄</span></summary><label class="psel-l" for="hSel">📍 Tocá acá para cambiar de ciudad</label><select id="hSel" class="psel"></select><div id="hCorr"><p class="s" id="hS"></p>
+<details class="sec hx" id="histSec" open><summary><span class="hxs"><span class="hxh" id="hTit">Río Paraná en Corrientes: evolución de la altura</span><span class="pnote" id="hBadge">📍 Disponible para cada ciudad costera del Paraná y del Uruguay</span></span><span class="kch" aria-hidden="true">⌄</span></summary><label class="psel-l" for="hSel">📍 Tocá acá para cambiar de ciudad</label><select id="hSel" class="psel"></select><button type="button" id="hAnimB" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 6px;padding:13px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#0d47a1,#1f6f8b);color:#fff;font:800 1.02rem Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(13,71,161,.35)">▶️ Ver la crecida en animación, sin leer gráficos</button><div id="hAnim" hidden style="margin:4px 0 12px"><canvas id="hAnimC" style="display:block;width:100%;max-width:520px;margin:0 auto;border-radius:16px;background:#0b2530" width="1040" height="1240"></canvas><div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button type="button" id="hAnimR" style="padding:9px 16px;border-radius:999px;border:0;background:#0c3f52;color:#fff;font:700 .9rem Archivo,system-ui,sans-serif;cursor:pointer">🔁 Ver de nuevo</button><button type="button" id="hAnimX" style="padding:9px 16px;border-radius:999px;border:1px solid #0c3f52;background:transparent;color:inherit;font:700 .9rem Archivo,system-ui,sans-serif;cursor:pointer">Cerrar</button></div></div><div id="hCorr"><p class="s" id="hS"></p>
   <svg id="hChart" viewBox="0 0 340 190" role="img" aria-label="Evolución diaria de la altura del río Paraná en el puerto de Corrientes"></svg>
   <div class="leg"><span><i style="background:var(--water)"></i>Altura diaria (m)</span><span><i style="background:var(--warn)"></i>Cota de alerta</span><span><i style="background:var(--bad)"></i>Cota de evacuación</span></div>
   <p class="s" id="hF" style="margin-top:8px"></p>
@@ -1176,6 +1176,52 @@ else{$('pron').innerHTML='<p class="s">Sin pronóstico cargado.</p>';}
     $('hTit').textContent='Río '+s.rio+' en '+s.puerto+': evolución de la altura';
     if(n==='Corrientes'){$('hCorr').hidden=false;$('hOtro').hidden=true;}
     else{$('hCorr').hidden=true;$('hOtro').hidden=false;$('hOtro').innerHTML=hBig(s,'sel')+leg;}};
+})();
+
+/* la crecida en animación: el agua sube y baja día por día frente a una casa en la costa, con las marcas de alerta y de evacuación */
+(function(){var B=$('hAnimB'),box=$('hAnim'),cv=$('hAnimC');if(!B||!box||!cv)return;var HD=null;try{HD=JSON.parse(document.getElementById('hist-data').textContent);}catch(e){}
+  var PU={};try{var PP=JSON.parse(document.getElementById('puertos-data').textContent);(PP.puertos||[]).concat(PP.puertos_uruguay||[]).forEach(function(p){PU[p.puerto]=p;});}catch(e){}
+  var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],DSL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],raf=0,g=cv.getContext('2d'),W=cv.width,H=cv.height,F='Archivo,Arial,sans-serif';
+  function serie(n){var s=((HD&&HD.series)||[]).filter(function(x){return x.puerto===n;})[0];if(!s)return null;var por={};(s.lecturas||[]).filter(function(l){return (l[2]||'verificado')!=='no_verificada';}).forEach(function(l){por[String(l[0]).slice(0,10)]=[l[0],+l[1]];});
+    var k=Object.keys(por).sort(),lim=new Date(Date.now()-46*864e5).toISOString().slice(0,10);k=k.filter(function(x){return x>=lim;});return {s:s,d:k.map(function(x){var z=String(por[x][0]);return {f:x,t:Date.parse(z.length===10?z+'T12:00:00-03:00':z.length<=19?z+'-03:00':z),v:por[x][1]};})};}
+  function nf(v){return String((+v).toFixed(2)).replace('.',',');}
+  function cm(x){var c=Math.round(Math.abs(x)*100);return c>=100?nf(c/100)+' m':c+' cm';}
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  function play(){cancelAnimationFrame(raf);var n=$('hSel').value||'Corrientes',S=serie(n);if(!S||S.d.length<2)return;var s=S.s,D=S.d,al=+s.alerta,ev=+s.evacuacion,vs=D.map(function(x){return x.v;});
+    var lo=Math.min(Math.min.apply(null,vs),al)-0.6,hi=Math.max(Math.max.apply(null,vs),ev)+0.5,y0=250,y1=1000,Y=function(v){return y1-(y1-y0)*(v-lo)/(hi-lo);};
+    var dur=Math.min(12,Math.max(7,D.length*0.2))*1000,t0=performance.now(),cruces=[];for(var i=1;i<D.length;i++){[[al,'alerta'],[ev,'evacuación']].forEach(function(c){if(D[i-1].v<c[0]&&D[i].v>=c[0])cruces.push({i:i,txt:'Superó la '+c[1]+' el '+new Date(D[i].t).getDate()+'/'+(new Date(D[i].t).getMonth()+1),c:c[1]});if(D[i-1].v>=c[0]&&D[i].v<c[0])cruces.push({i:i,txt:'Bajó de la '+c[1]+' el '+new Date(D[i].t).getDate()+'/'+(new Date(D[i].t).getMonth()+1),c:c[1]});});}
+    var pk=D.reduce(function(m,x){return x.v>m.v?x:m;}),mn=D.reduce(function(m,x){return x.v<m.v?x:m;});
+    function frame(now){var p=Math.min(1,(now-t0)/dur),fi=p*(D.length-1),i=Math.floor(fi),fr=fi-i,v=i>=D.length-1?D[D.length-1].v:D[i].v+(D[i+1].v-D[i].v)*fr,cur=D[Math.min(D.length-1,Math.round(fi))],dt=new Date(cur.t),est=v>=ev?2:v>=al?1:0,COL=['#2e7d32','#ef6c00','#c62828'];
+      g.fillStyle='#0b2530';g.fillRect(0,0,W,H);
+      /* encabezado */
+      g.fillStyle=COL[est];g.fillRect(0,0,W,190);g.fillStyle='#fff';g.textAlign='left';g.font='800 30px '+F;g.fillText('RÍO '+String(s.rio).toUpperCase(),40,52);g.font='900 66px '+F;g.fillText((n==='Corrientes'?'CORRIENTES CAPITAL':n.toUpperCase()),40,122);
+      g.font='800 32px '+F;g.fillText(p<1?'Así cambió el río, día por día':'Hoy, después de '+D.length+' días',40,170);
+      /* cielo y costa con casa a la altura de la evacuación */
+      var sky=g.createLinearGradient(0,190,0,y1);sky.addColorStop(0,'#123947');sky.addColorStop(1,'#0e2f3b');g.fillStyle=sky;g.fillRect(0,190,W,y1-190+60);
+      var cx=W-330,base=Y(ev);g.fillStyle='#3b5f4a';g.beginPath();g.moveTo(cx-40,y1+60);g.lineTo(cx+40,base+6);g.lineTo(W,base+6);g.lineTo(W,y1+60);g.closePath();g.fill();
+      g.fillStyle='#e8d9b5';g.fillRect(cx+90,base-110,150,116);g.fillStyle='#b5523b';g.beginPath();g.moveTo(cx+70,base-104);g.lineTo(cx+165,base-180);g.lineTo(cx+260,base-104);g.closePath();g.fill();g.fillStyle='#6b4a2b';g.fillRect(cx+150,base-60,36,66);g.fillStyle='#8fd3ff';g.fillRect(cx+105,base-90,34,30);g.fillRect(cx+198,base-90,34,30);
+      /* agua con olas */
+      var wy=Y(v),tt=now/400;g.fillStyle='rgba(40,140,200,.88)';g.beginPath();g.moveTo(0,H);g.lineTo(0,wy);for(var x=0;x<=W;x+=20)g.lineTo(x,wy+Math.sin(x/60+tt)*7);g.lineTo(W,H);g.closePath();g.fill();
+      g.fillStyle='rgba(160,220,255,.35)';g.beginPath();g.moveTo(0,wy+12);for(x=0;x<=W;x+=20)g.lineTo(x,wy+12+Math.sin(x/45-tt*1.3)*5);g.lineTo(W,wy+30);g.lineTo(0,wy+30);g.closePath();g.fill();
+      /* marcas de alerta y evacuación */
+      [[al,'#ffb74d','ALERTA '+nf(al)+' m'],[ev,'#ff6b6b','EVACUACIÓN '+nf(ev)+' m']].forEach(function(m){var y=Y(m[0]);g.strokeStyle=m[1];g.lineWidth=5;g.setLineDash([22,14]);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.setLineDash([]);
+        g.font='900 30px '+F;g.textAlign='left';var tw=g.measureText(m[2]).width;g.fillStyle='rgba(11,37,48,.85)';rr(26,y-46,tw+28,40,10);g.fill();g.fillStyle=m[1];g.fillText(m[2],40,y-15);});
+      /* regla con la altura */
+      g.fillStyle='rgba(255,255,255,.15)';g.fillRect(70,y0,16,y1-y0);for(var r=Math.ceil(lo);r<=hi;r++){var ry=Y(r);g.fillStyle='#cfe6ee';g.fillRect(60,ry-2,36,4);g.font='700 24px '+F;g.textAlign='left';g.fillText(r+' m',104,ry+8);}
+      /* fecha y altura en grande */
+      g.fillStyle='rgba(11,37,48,.85)';rr(150,215,560,190,22);g.fill();g.fillStyle='#ffd27a';g.font='900 38px '+F;g.textAlign='center';g.fillText((p<1?DSL[dt.getDay()]+' ':'')+dt.getDate()+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][dt.getMonth()],430,268);
+      g.fillStyle='#fff';g.font='900 110px '+F;g.fillText(nf(v)+' m',430,380);
+      /* cruces de cota ya ocurridos */
+      var ya=cruces.filter(function(c){return c.i<=fi+0.01;}).slice(-2),yy=430;g.textAlign='left';ya.forEach(function(c){g.font='900 32px '+F;var tw=g.measureText('● '+c.txt).width;g.fillStyle='rgba(11,37,48,.85)';rr(150,yy,tw+30,48,12);g.fill();g.fillStyle=c.c==='evacuación'?'#ff8a80':'#ffcc80';g.fillText('● '+c.txt,165,yy+35);yy+=58;});
+      /* pie: estado y cuánto falta */
+      var fy=H-120;g.fillStyle=COL[est];g.fillRect(0,fy,W,120);g.fillStyle='#fff';g.font='900 40px '+F;g.textAlign='center';
+      g.fillText(est===2?'SUPERA LA EVACUACIÓN POR '+cm(v-ev).toUpperCase():est===1?'SOBRE LA ALERTA, FALTAN '+cm(ev-v).toUpperCase()+' PARA EVACUACIÓN':'FALTAN '+cm(al-v).toUpperCase()+' PARA LA ALERTA',W/2,fy+58);
+      g.font='700 26px '+F;g.fillText(p<1?'Pico del período: '+nf(pk.v)+' m el '+new Date(pk.t).getDate()+'/'+(new Date(pk.t).getMonth()+1)+'. Mínimo: '+nf(mn.v)+' m el '+new Date(mn.t).getDate()+'/'+(new Date(mn.t).getMonth()+1)+'.':'Lectura oficial de Prefectura Naval. Seguilo en tablerocorrientes.github.io',W/2,fy+98);
+      if(p<1)raf=requestAnimationFrame(frame);}
+    raf=requestAnimationFrame(frame);}
+  B.onclick=function(){box.hidden=false;try{play();}catch(e){console.error('anim',e);}setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'center'});},60);};
+  $('hAnimR').onclick=play;$('hAnimX').onclick=function(){cancelAnimationFrame(raf);box.hidden=true;};
+  $('hSel').addEventListener('change',function(){if(!box.hidden)play();});
 })();
 /* selector de localidad para la lluvia hora por hora */
 (function(){var sel=$('lSel');if(!sel||!est.length)return;var svg=$('lcap'),o0=svg.innerHTML,s0=$('sL').innerHTML,cols=(L&&L.columnas)||[];
