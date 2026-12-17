@@ -621,12 +621,19 @@ ol.s{padding-left:18px;margin:6px 0 0}
     Object.keys(MAPA.deps).forEach(function(d){var pa=new Path2D(MAPA.deps[d]);g.fillStyle='#2b4a56';g.fill(pa);if(lv[d]){g.globalAlpha=alfa*(parp?0.75:1);g.fillStyle=lv[d];g.fill(pa);g.globalAlpha=1;}g.strokeStyle='#0b2530';g.lineWidth=2/sc*1.6;g.stroke(pa);});g.restore();
     var kx=ox+MAPA.capital[0]*sc,ky=oy+MAPA.capital[1]*sc;g.beginPath();g.arc(kx,ky,10,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=4;g.strokeStyle='#0b2530';g.stroke();
     g.font='900 28px Archivo,Arial,sans-serif';g.textAlign='right';g.lineWidth=7;g.strokeStyle='#0b2530';g.strokeText('Capital',kx-16,ky+9);g.fillStyle='#fff';g.fillText('Capital',kx-16,ky+9);g.textAlign='left';}
-  function textoAlertasVideo(AL){var L=['ALERTAS DEL SMN PARA LA PROVINCIA DE CORRIENTES',''];
-    if(!AL.length)L.push('Hoy no hay alertas del Servicio Meteorológico Nacional vigentes ni anunciadas para la provincia de Corrientes.');
-    else{L.push('Hay '+AL.length+(AL.length>1?' alertas vigentes o anunciadas':' alerta vigente o anunciada')+' por el Servicio Meteorológico Nacional:','');
-      AL.forEach(function(a){var d0=new Date(a.desde),d1=horaFin(a.hasta),mismo=d0.toDateString()===new Date(Date.parse(a.hasta)).toDateString();
-        L.push('▸ ALERTA '+nomNivel(a.nivel).toUpperCase()+' POR '+String(a.fenomeno).toUpperCase()+(a.subio?' (subió de nivel)':'')+'. '+(mismo?diaLargo(d0).replace(/^./,function(c){return c.toUpperCase();})+', de '+hhmm(d0)+' a '+hhmm(d1)+' h':'Desde el '+diaLargo(d0)+' a las '+hhmm(d0)+' h hasta el '+diaLargo(d1)+' a las '+hhmm(d1)+' h')+'. Departamentos: '+a.deps.join(', ')+'.'+(a.mm?' Lluvia prevista: '+a.mm+(a.granizo?', con posible granizo':'')+'.':''));});}
-    L.push('','Información oficial, sin alarmismo. Fuente: Servicio Meteorológico Nacional (SMN).','','Seguí las alertas en tiempo real y activalas gratis en tu celular, para tu localidad:',SITIO,'','Canal de WhatsApp con las novedades:',CANALWA,'','Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #AlertaSMN #ElNiño #TableroCiudadano');return L.join('\n');}
+  function textoAlertasVideo(AL){var OR={rojo:3,naranja:2,amarillo:1},L=[];
+    if(!AL.length){L.push('CORRIENTES SIN ALERTAS DEL SMN','','Hoy no hay alertas del Servicio Meteorológico Nacional vigentes ni anunciadas para la provincia.');}
+    else{var mx=AL.slice().sort(function(a,b){return (OR[b.nivel]||0)-(OR[a.nivel]||0);})[0],cap=AL.some(function(a){return a.deps.some(function(d){return nrm(d)==='CAPITAL';});});
+      L.push((AL.length>1?AL.length+' ALERTAS':'ALERTA')+' DEL SMN EN LA PROVINCIA DE CORRIENTES'+(mx?', LA MÁS ALTA '+nomNivel(mx.nivel).toUpperCase():''),'');
+      AL.forEach(function(a){var d0=new Date(a.desde),d1=horaFin(a.hasta),mismo=d0.toDateString()===new Date(Date.parse(a.hasta)).toDateString(),cp=a.deps.some(function(d){return nrm(d)==='CAPITAL';});
+        L.push('▸ '+nomNivel(a.nivel).replace(/^./,function(c){return c.toUpperCase();})+' por '+a.fenomeno+(a.subio?' (subió de nivel)':'')+', '+(mismo?DIAS[d0.getDay()]+' '+d0.getDate()+'/'+(d0.getMonth()+1)+', de '+hhmm(d0)+' a '+hhmm(d1)+' h':'del '+DIAS[d0.getDay()]+' '+d0.getDate()+'/'+(d0.getMonth()+1)+' a las '+hhmm(d0)+' h al '+DIAS[d1.getDay()]+' '+d1.getDate()+'/'+(d1.getMonth()+1)+' a las '+hhmm(d1)+' h')+(a.mm?', '+a.mm+(a.granizo?' y posible granizo':''):'')+'.');
+        L.push('  Zona: '+a.deps.join(', ')+(cp?' (incluye Corrientes Capital)':'')+'.');});
+      L.push('',cap?'Si vivís en Corrientes Capital o en la zona, revisá los desagües de tu casa y evitá circular durante las tormentas.':'Si vivís en la zona, evitá circular durante las tormentas.');}
+    L.push('','Información oficial, sin alarmismo. Fuente: Servicio Meteorológico Nacional (SMN).','',
+      'Seguí el Tablero Ciudadano de Corrientes en tiempo real y activá las alertas gratis en tu celular:',SITIO,'',
+      'Seguí el canal de WhatsApp con las novedades:',CANALWA,'',
+      'Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
+      'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #AlertaSMN #ElNiño #TableroCiudadano');return L.join('\n');}
   function videoAlertas(){var btn=$('bale'),t0=btn.textContent;btn.disabled=true;btn.textContent='Armando el video de alertas…';
     Promise.all([j('/data/pron.json'),j('/data/avisos_feed.json'),j('/data/deptos_mapa.json')]).then(function(R){var MAPA=R[2];if(!MAPA||!MAPA.deps)throw 0;
       var AL=alertasVideo(R[0],R[1]),N=AL.length,AH=Date.now(),W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif';$('tx').value=textoAlertasVideo(AL);
