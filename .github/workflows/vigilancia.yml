@@ -28,7 +28,7 @@ jobs:
           PUSH_FUENTE: ${{ secrets.PUSH_FUENTE }}
           VAPID_PRIVADA: ${{ secrets.VAPID_PRIVADA }}
         run: |
-          pip install -q pillow pypdf googlenewsdecoder pywebpush || true
+          pip install -q pillow pypdf googlenewsdecoder pywebpush h5py || true
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"
           INICIO=$(date +%s); N=0

@@ -416,6 +416,10 @@ def ev_lluvia(estado=None):
         h0 = num(v[ult - 1]) if ult >= 1 else None
         h3 = sum(num(x) or 0 for x in v[max(0, ult - 2):ult + 1])
         est = e.get('estacion') or ''
+        if e.get('estimado_satelital'):
+            est = 'estimación satelital de la NOAA, no medición; dato a confirmar'
+        elif e.get('fuente_respaldo'):
+            est = est + ', ' + e['fuente_respaldo']
         ep = epis.get(loc)
         if h1 >= 10 or h3 >= 25:
             if ep and ep.get('marca') == marca:

@@ -1221,7 +1221,7 @@ else{$('pron').innerHTML='<p class="s">Sin pronóstico cargado.</p>';}
   var OBS=[],hoyK=(function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);})();
   var obsDe=function(l){return OBS.filter(function(o){return o.localidad===l&&String(o.hasta||o.desde||'').slice(0,10)===hoyK&&o.mm_total!=null;});};
   var hm=function(x){var d=new Date(x);return isNaN(d)?'':('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);};
-  var etq=function(s){var ob=obsDe(s.localidad),mo=ob.reduce(function(a,o){return Math.max(a,+o.mm_total||0);},0);return s.total==null?(mo?nf(mo,0)+' mm (observada, estación sin datos)':'estación sin datos'):nf(tot(s),1)+' mm';};
+  var etq=function(s){var ob=obsDe(s.localidad),mo=ob.reduce(function(a,o){return Math.max(a,+o.mm_total||0);},0);return s.total==null?(mo?nf(mo,0)+' mm (observada, estación sin datos)':'estación sin datos'):nf(tot(s),1)+' mm'+(s.estimado_satelital?' (estimación satelital)':s.fuente_respaldo?' (INTA)':'');};
   var llenar=function(){var v=sel.value;sel.innerHTML='<option value="-1">Corrientes Capital</option>'+otras.map(function(s,i){return '<option value="'+i+'">'+esc(nom(s))+' · '+etq(s)+'</option>';}).join('');sel.value=v||'-1';};
   fetch('/data/lluvia_synop.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){window.SYN=j;if(+sel.value>=0)sel.onchange();}).catch(function(){});
   llenar();fetch('/data/observacion_lluvia.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).then(function(j){OBS=j.observaciones||[];llenar();if(+sel.value>=0)sel.onchange();}).catch(function(){});

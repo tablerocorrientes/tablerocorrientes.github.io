@@ -114,6 +114,87 @@ def siga_respaldo(L, horas):
     return usadas
 
 
+CMORPH = 'https://ftp.cpc.ncep.noaa.gov/precip/CMORPH2/CMORPH2NRT/DATA/%Y/%Y%m/%Y%m%d/CMORPH2_0.25deg-30min_%Y%m%d%H%M.RT.nc'
+PUNTOS = {'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53), 'Curuzú Cuatiá': (-29.79, -58.05), 'Santo Tomé': (-28.55, -56.04),
+          'Monte Caseros': (-30.25, -57.64), 'Paso de los Libres': (-29.71, -57.09), 'Ituzaingó': (-27.59, -56.69), 'Itatí': (-27.27, -58.24),
+          'Mercedes': (-29.18, -58.08), 'Bella Vista': (-28.51, -59.04), 'San Roque': (-28.57, -58.71), 'Santa Rosa': (-28.27, -58.12),
+          'La Cruz': (-29.17, -56.64), 'Paso de los Libres ': (-29.71, -57.09)}
+
+
+def satelite_respaldo(L, horas):
+    """Plan C de la lluvia: estimación satelital de la NOAA (CMORPH2, cada 30 minutos, celdas de unos 25 km, con una
+    hora de demora aproximada) para las localidades cuya estación no publica en el SNIH ni en el INTA.
+    Es una ESTIMACIÓN, no una medición: se marca así en el tablero y en los avisos. Solo completa horas sin dato."""
+    try:
+        import h5py, io, urllib.request
+    except ImportError:
+        print('Satélite: falta h5py', file=sys.stderr)
+        return []
+    cache_p = os.path.join(DATA, 'fuentes', 'satelite_lluvia.json')
+    try:
+        cache = json.load(open(cache_p, encoding='utf-8'))
+    except Exception:
+        cache = {}
+    ahora = datetime.datetime.now(datetime.timezone.utc)
+    t0 = ahora.replace(minute=0 if ahora.minute < 30 else 30, second=0, microsecond=0)
+    for k in range(2, 9):   # las últimas 3 a 4 horas, de a media hora
+        t = t0 - datetime.timedelta(minutes=30 * k)
+        clave = t.strftime('%Y%m%d%H%M')
+        if clave in cache.get('_leidos', []):
+            continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(t.strftime(CMORPH), headers={'User-Agent': 'TableroCiudadano/1.0'}), timeout=40) as r:
+                f = h5py.File(io.BytesIO(r.read()), 'r')
+        except Exception:
+            continue
+        lat, lon, cm = f['lat'][:], f['lon'][:], f['cmorph'][0]
+        for loc, (la, lo) in PUNTOS.items():
+            i = int(round((la - lat[0]) / (lat[1] - lat[0])))
+            j = int(round(((lo + 360) % 360 - lon[0]) / (lon[1] - lon[0])))
+            v = float(cm[i, j])
+            if not (0 <= v < 300):
+                continue
+            hl = (t.astimezone(AR) + datetime.timedelta(minutes=30)).replace(minute=0)   # la media hora termina dentro de la hora HH
+            hk = (hl if (t.astimezone(AR) + datetime.timedelta(minutes=30)).minute == 0 else hl + datetime.timedelta(hours=1)).strftime('%Y-%m-%dT%H')
+            cache.setdefault(loc.strip(), {}).setdefault(hk, {})[clave] = round(v * 0.5, 2)
+        cache.setdefault('_leidos', []).append(clave)
+    cache['_leidos'] = cache.get('_leidos', [])[-200:]
+    limite = (datetime.datetime.now(AR) - datetime.timedelta(hours=30)).strftime('%Y-%m-%dT%H')
+    for loc in [k for k in cache if not k.startswith('_')]:
+        for hk in list(cache[loc]):
+            if hk < limite:
+                del cache[loc][hk]
+    usadas = []
+    for e in L['estaciones']:
+        loc = e.get('localidad')
+        c = cache.get(loc)
+        if not c:
+            continue
+        vals = e.get('valores') or [None] * len(horas)
+        if any(v is not None for v in vals[-7:-1]) and not e.get('estimado_satelital'):
+            continue   # la estación mide: no se usa la estimación
+        nuevo = list(vals)
+        for i, h in enumerate(horas):
+            k = h.strftime('%Y-%m-%dT%H')
+            if nuevo[i] is None and k in c and len(c[k]) == 2:
+                nuevo[i] = round(sum(c[k].values()), 1)
+        if nuevo != vals:
+            e['valores'] = nuevo
+            comp = [v for v in nuevo[:24] if v is not None]
+            e['total'] = round(sum(comp), 1) if comp else None
+            idx = [i for i, v in enumerate(nuevo) if v is not None]
+            e['ultimo'] = ('%s mm a las %02d h (estimación satelital)' % (num(nuevo[idx[-1]]), horas[idx[-1]].hour)) if idx else e.get('ultimo')
+            e['estimado_satelital'] = True
+            e['fuente_respaldo'] = 'Estimación satelital de la NOAA (CMORPH2), no es una medición'
+            usadas.append(loc)
+    try:
+        json.dump(cache, open(cache_p, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception:
+        pass
+    print('Lluvia, plan C (satélite NOAA):', ', '.join(sorted(set(usadas))) or 'sin datos nuevos', file=sys.stderr)
+    return usadas
+
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -164,6 +245,7 @@ def main():
         idx = [i for i, v in enumerate(vals) if v is not None]
         e['ultimo'] = ('%s mm a las %02d h' % (num(vals[idx[-1]]), horas[idx[-1]].hour)) if idx else 'sin datos en las últimas 24 horas'
     siga_respaldo(L, horas)
+    satelite_respaldo(L, horas)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '
