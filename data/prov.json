@@ -1,7 +1,7 @@
 {
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "17/12/2026, 06:15 h",
+  "fecha": "17/12/2026, 09:10 h",
   "fuente": "SMN (canal oficial de alertas)"
  },
  "met_archivo": {
@@ -11,7 +11,7 @@
   "fecha": "13/11/2026, 18:35 h"
  },
  "met_revision": "aae6c54b1ab7086a927cf2e4bb8e34a53a584e781ba42ff90ab9d653046ddc38",
- "actualizado": "17/12/2026, 08:41 h",
+ "actualizado": "17/12/2026, 09:10 h",
  "localidades": [
   {
    "n": "Corrientes Capital",
@@ -446,35 +446,43 @@
     "horas": 0
    },
    "manana": {
-    "mm": 36.8,
+    "mm": 47.5,
     "horas": 14
    },
-   "smn": "Alerta naranja por tormentas del SMN para la Capital hasta las 20:59 h de hoy (60 a 100 mm). Parte del SMN para la ciudad (La Nación, 12:47 h): tarde con tormentas fuertes (70 %) y noche con tormentas aisladas (70 %); mañana, tormentas aisladas por la mañana (40 %). Modelo numérico del SMN (Corrientes Aero): 9,8 mm de 12 a 15 h y 0,5 mm de 15 a 18 h; sin lluvia prevista después de las 18 h. Fuente: SMN, canal oficial de alertas, emisión del 14/12/2026, 15:03 h.",
+   "smn": "Alertas del SMN para el viernes 18/12 en la Capital: amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Parte del SMN para la ciudad (La Nación, 08:03 h del 17/12): hoy parcialmente nublado, sin lluvia; mañana tormentas fuertes por la mañana (70 %), la tarde (100 %) y la noche (70 %); sábado tormentas aisladas (40 %). Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      27.2
+      "GFS (NOAA)",
+      0.0
      ],
      [
-      "Modelo numérico del SMN",
-      20.0
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
     "manana": [
      [
-      "Modelo numérico del SMN",
-      0.0
+      "GFS (NOAA)",
+      39.4
      ],
      [
-      "Open-Meteo",
-      3.4
+      "ICON (DWD)",
+      23.4
+     ],
+     [
+      "ECMWF",
+      47.5
      ]
     ]
    },
-   "criterio": "Hoy el SMN prevé tormentas fuertes con 100 % por la mañana y 70 % por la tarde: se usa el modelo más alto, Open-Meteo, con 27,2 mm (lectura de las 05:21 h, no se pudo renovar; el modelo numérico del SMN da 20,0 mm). Mañana el SMN prevé 10 % por la mañana y hasta 40 % por la tarde y la noche; los modelos dan 0,0 mm (SMN) y 3,4 mm (Open-Meteo, lectura de las 05:21 h), y se mantiene 0,0 mm hasta renovar los modelos. El rango de las alertas (70 a 120 mm) no se usa como pronóstico central y se guarda aparte como escenario severo. Reparto horario aproximado. Estimación derivada, no una medición.",
-   "fuente": "Hoy 27,2 mm y mañana 0,0 mm. Open-Meteo (05:21 h) y modelo numérico del SMN (18/11, 07:09 h). Estimación derivada, no una medición.",
-   "act": "18/11, 07:09 h"
+   "criterio": "Mañana el SMN prevé tormentas fuertes con 70 % o más (mañana 70 %, tarde 100 %, noche 70 %): se usa el modelo más alto, ECMWF, con 47,5 mm (el promedio de los modelos es 36,8 mm). El rango de la alerta (60 a 90 mm) no se usa como pronóstico central y se guarda aparte como escenario severo. Reparto horario aproximado. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 47,5 mm (modelo más alto, ECMWF). Open-Meteo, 17/12/2026, 08:40 h. Estimación derivada, no una medición.",
+   "act": "17/12, 08:40 h"
   },
   "Goya": {
    "hoy": {
@@ -485,19 +493,40 @@
     "mm": 20.2,
     "horas": 16
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      2.0
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      17.9
+     ],
+     [
+      "ICON (DWD)",
+      23.5
+     ],
+     [
+      "ECMWF",
+      19.2
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 2,0 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 20,2 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Esquina": {
    "hoy": {
@@ -508,19 +537,40 @@
     "mm": 18.4,
     "horas": 17
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      5.6
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      14.2
+     ],
+     [
+      "ICON (DWD)",
+      28.0
+     ],
+     [
+      "ECMWF",
+      12.9
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 5,6 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 18,4 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Bella Vista": {
    "hoy": {
@@ -531,19 +581,40 @@
     "mm": 38.4,
     "horas": 15
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      24.5
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      45.4
+     ],
+     [
+      "ICON (DWD)",
+      17.9
+     ],
+     [
+      "ECMWF",
+      51.8
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 24,5 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 38,4 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Mercedes": {
    "hoy": {
@@ -554,19 +625,40 @@
     "mm": 21.4,
     "horas": 14
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      11.7
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      20.5
+     ],
+     [
+      "ICON (DWD)",
+      18.6
+     ],
+     [
+      "ECMWF",
+      25.0
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 11,7 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 21,4 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Curuzú Cuatiá": {
    "hoy": {
@@ -577,19 +669,40 @@
     "mm": 18.1,
     "horas": 13
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      0.9
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      8.5
+     ],
+     [
+      "ICON (DWD)",
+      27.1
+     ],
+     [
+      "ECMWF",
+      18.6
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,9 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 18,1 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Paso de los Libres": {
    "hoy": {
@@ -600,24 +713,40 @@
     "mm": 14.1,
     "horas": 13
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Modelo numérico del SMN",
-      12.7
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
     "manana": [
      [
-      "Modelo numérico del SMN",
-      1.9
+      "GFS (NOAA)",
+      11.4
+     ],
+     [
+      "ICON (DWD)",
+      14.6
+     ],
+     [
+      "ECMWF",
+      16.3
      ]
     ]
    },
-   "criterio": "Se usa el modelo numérico del SMN de las 05:10 h del 18/11, único modelo actualizado en esta consulta. Puede diferir del pronóstico emitido y no refleja las tormentas localmente fuertes de las alertas. Estimación derivada, no una medición.",
-   "fuente": "Hoy 12,7 mm y mañana 1,9 mm, Modelo numérico del SMN (18/11, 05:10 h), Estimación derivada, no una medición,",
-   "act": "18/11, 05:21 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 14,1 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Santo Tomé": {
    "hoy": {
@@ -628,19 +757,40 @@
     "mm": 21.0,
     "horas": 12
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      17.1
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      20.9
+     ],
+     [
+      "ICON (DWD)",
+      16.1
+     ],
+     [
+      "ECMWF",
+      26.0
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 17,1 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 21,0 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Gobernador Virasoro": {
    "hoy": {
@@ -651,19 +801,40 @@
     "mm": 16.3,
     "horas": 12
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      19.0
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      12.5
+     ],
+     [
+      "ICON (DWD)",
+      19.2
+     ],
+     [
+      "ECMWF",
+      17.2
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 19,0 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 16,3 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Ituzaingó": {
    "hoy": {
@@ -674,24 +845,40 @@
     "mm": 42.1,
     "horas": 14
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alertas del SMN por tormentas para este departamento el viernes 18/12: amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Modelo numérico del SMN",
-      21.2
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
     "manana": [
      [
-      "Modelo numérico del SMN",
-      0.7
+      "GFS (NOAA)",
+      44.7
+     ],
+     [
+      "ICON (DWD)",
+      44.0
+     ],
+     [
+      "ECMWF",
+      37.6
      ]
     ]
    },
-   "criterio": "Se usa el modelo numérico del SMN de las 05:10 h del 18/11, único modelo actualizado en esta consulta. Puede diferir del pronóstico emitido y no refleja las tormentas localmente fuertes de las alertas. Estimación derivada, no una medición.",
-   "fuente": "Hoy 21,2 mm y mañana 0,7 mm, Modelo numérico del SMN (18/11, 05:10 h), Estimación derivada, no una medición,",
-   "act": "18/11, 05:21 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 42,1 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Monte Caseros": {
    "hoy": {
@@ -702,24 +889,40 @@
     "mm": 21.3,
     "horas": 12
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 08:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Modelo numérico del SMN",
-      0.5
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
     "manana": [
      [
-      "Modelo numérico del SMN",
-      0.0
+      "GFS (NOAA)",
+      6.8
+     ],
+     [
+      "ICON (DWD)",
+      44.5
+     ],
+     [
+      "ECMWF",
+      12.6
      ]
     ]
    },
-   "criterio": "Se usa el modelo numérico del SMN de las 05:10 h del 18/11, único modelo actualizado en esta consulta. Puede diferir del pronóstico emitido y no refleja las tormentas localmente fuertes de las alertas. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,5 mm y mañana 0,0 mm, Modelo numérico del SMN (18/11, 05:10 h), Estimación derivada, no una medición,",
-   "act": "18/11, 05:21 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 21,3 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   },
   "Saladas": {
    "hoy": {
@@ -730,19 +933,40 @@
     "mm": 31.7,
     "horas": 14
    },
-   "smn": "Alerta amarilla por tormentas del SMN para este departamento desde hoy 13/12 a las 15:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alertas del SMN por tormentas para este departamento el viernes 18/12: amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
-      "Open-Meteo",
-      35.0
+      "GFS (NOAA)",
+      0.0
+     ],
+     [
+      "ICON (DWD)",
+      0.0
+     ],
+     [
+      "ECMWF",
+      0.0
      ]
     ],
-    "manana": []
+    "manana": [
+     [
+      "GFS (NOAA)",
+      22.3
+     ],
+     [
+      "ICON (DWD)",
+      28.6
+     ],
+     [
+      "ECMWF",
+      44.2
+     ]
+    ]
    },
-   "criterio": "Sin consulta nueva de modelos en esta corrida: se mantiene la estimación de Open-Meteo del 17/11 a las 18:12 h para hoy. Estimación derivada, no una medición.",
-   "fuente": "Hoy 35,0 mm según Open-Meteo (17/11, 18:12 h); mañana sin estimación actualizada, Estimación derivada, no una medición,",
-   "act": "17/11, 18:37 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 31,7 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "act": "17/12, 08:40 h"
   }
  },
  "antecedentes": {
@@ -1143,7 +1367,7 @@
    }
   ]
  },
- "pron_actualizado": "17/12/2026, 08:40 h",
+ "pron_actualizado": "17/12/2026, 09:10 h",
  "smn": [
   {
    "id_oficial": "",

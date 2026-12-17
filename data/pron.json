@@ -1,10 +1,10 @@
 {
- "actualizado": "17/12/2026, 08:40 h",
+ "actualizado": "17/12/2026, 09:10 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "17/12/2026, 08:58 h",
-  "fuente": "SMN (canal oficial de alertas)"
+  "fecha": "17/12/2026, 09:10 h",
+  "fuente": "SMN (canal oficial de alertas) y COE de Corrientes"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -110,7 +110,7 @@
     "horas": 0
    },
    "manana": {
-    "mm": 36.8,
+    "mm": 47.5,
     "horas": 14
    },
    "smn": "Alertas del SMN para el viernes 18/12 en la Capital: amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Parte del SMN para la ciudad (La Nación, 08:03 h del 17/12): hoy parcialmente nublado, sin lluvia; mañana tormentas fuertes por la mañana (70 %), la tarde (100 %) y la noche (70 %); sábado tormentas aisladas (40 %). Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
@@ -144,8 +144,8 @@
      ]
     ]
    },
-   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 36,8 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
+   "criterio": "Mañana el SMN prevé tormentas fuertes con 70 % o más (mañana 70 %, tarde 100 %, noche 70 %): se usa el modelo más alto, ECMWF, con 47,5 mm (el promedio de los modelos es 36,8 mm). El rango de la alerta (60 a 90 mm) no se usa como pronóstico central y se guarda aparte como escenario severo. Reparto horario aproximado. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 47,5 mm (modelo más alto, ECMWF). Open-Meteo, 17/12/2026, 08:40 h. Estimación derivada, no una medición.",
    "act": "17/12, 08:40 h"
   },
   "Goya": {
@@ -157,7 +157,7 @@
     "mm": 20.2,
     "horas": 16
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -201,7 +201,7 @@
     "mm": 18.4,
     "horas": 17
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -245,7 +245,7 @@
     "mm": 38.4,
     "horas": 15
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -289,7 +289,7 @@
     "mm": 21.4,
     "horas": 14
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -333,7 +333,7 @@
     "mm": 18.1,
     "horas": 13
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 14:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -377,7 +377,7 @@
     "mm": 14.1,
     "horas": 13
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -421,7 +421,7 @@
     "mm": 21.0,
     "horas": 12
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -465,7 +465,7 @@
     "mm": 16.3,
     "horas": 12
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -509,7 +509,7 @@
     "mm": 42.1,
     "horas": 14
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alertas del SMN por tormentas para este departamento el viernes 18/12: amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -553,7 +553,7 @@
     "mm": 21.3,
     "horas": 12
    },
-   "smn": "Alerta naranja por tormentas del SMN para este departamento hoy 13/12 de 15:00 a 20:59 h (60 a 120 mm), seguida de alerta amarilla desde las 21:00 h hasta el 14/12 a las 08:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alerta amarilla por tormentas del SMN para este departamento el viernes 18/12 de 09:00 a 20:59 h (30 a 60 mm, que pueden ser superados en forma puntual), con granizo, ráfagas intensas y actividad eléctrica. Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -597,7 +597,7 @@
     "mm": 31.7,
     "horas": 14
    },
-   "smn": "Alerta amarilla por tormentas del SMN para este departamento desde hoy 13/12 a las 15:00 h hasta el 14/12 a las 20:59 h (30 a 70 mm). Fuente: SMN, canal oficial de alertas, emisión del 13/12/2026, 14:58 h.",
+   "smn": "Alertas del SMN por tormentas para este departamento el viernes 18/12: amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Fuente: SMN, canal oficial de alertas, emisión del 17/12/2026.",
    "modelos": {
     "hoy": [
      [
@@ -671,20 +671,20 @@
    0.0,
    0.0,
    0.0,
-   0.12,
-   0.12,
-   0.46,
-   0.62,
-   0.22,
+   0.16,
+   0.16,
    0.59,
-   0.56,
-   4.29,
-   9.06,
-   4.32,
-   3.29,
-   4.22,
-   6.09,
-   2.79
+   0.8,
+   0.28,
+   0.76,
+   0.72,
+   5.54,
+   11.71,
+   5.58,
+   4.25,
+   5.45,
+   7.87,
+   3.61
   ],
   "2026-12-19": [
    3.72,
@@ -713,7 +713,7 @@
    0.0
   ]
  },
- "horario_act": "17/12/2026, 08:40 h",
+ "horario_act": "17/12/2026, 09:10 h",
  "consultado": "17/12/2026, 09:10 h",
  "consulta_resultado": "datos nuevos",
  "extendido": {
