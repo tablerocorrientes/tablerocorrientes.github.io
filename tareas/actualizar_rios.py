@@ -101,6 +101,47 @@ def uruguay(p,h,v,dry_run=False):
     print('Uruguay (Salto Grande):',', '.join(hechos) or 'sin lecturas nuevas')
     return hechos
 
+
+CP_SLUG={'Garruchos':'garruchos','Santo Tomé':'santo-tome','Alvear':'alvear','La Cruz':'la-cruz','Yapeyú':'yapeyu','Paso de los Libres':'paso-de-los-libres','Bonpland':'bompland','Monte Caseros':'monte-caseros'}
+def uruguay_respaldo(p,h,v):
+    """Río Uruguay, segunda fuente: lecturas de Prefectura Naval publicadas por copernicus.com.ar (una página por puerto).
+    Se usa para los puertos que Salto Grande no informa (La Cruz, Yapeyú, Bonpland, Monte Caseros) y para cualquiera
+    cuya lectura tenga más de 24 horas. Solo carga si la lectura es más nueva que la que ya tiene el tablero."""
+    import re
+    hechos=[];ahora=dt.datetime.now(AR)
+    for it in p.get('puertos_uruguay',[]):
+        pu=it.get('puerto');slug=CP_SLUG.get(pu)
+        if not slug: continue
+        previo=parse_registro(it.get('registro',''))
+        if pu in SG_PUERTOS and previo and (ahora-previo).total_seconds()<24*3600: continue
+        try:
+            req=urllib.request.Request('https://copernicus.com.ar/rio/'+slug,headers={'User-Agent':'Mozilla/5.0 (TableroCiudadano/1.0)'})
+            with urllib.request.urlopen(req,timeout=25) as res: tx=res.read().decode('utf-8','ignore')
+        except Exception as exc:
+            print('Uruguay respaldo: sin respuesta para',pu,exc,file=sys.stderr);continue
+        tx=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',tx))
+        m=re.search(r'mide\s*(\d{1,2},\d{2})\s*m\s*\((?:\w+\s+)?(\d{1,2})/(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*h,\s*Prefectura',tx)
+        if not m: print('Uruguay respaldo: formato no reconocido para',pu,file=sys.stderr);continue
+        val=float(m.group(1).replace(',','.'));d,mo,hh,mi=int(m.group(2)),int(m.group(3)),int(m.group(4)),int(m.group(5))
+        an=ahora.year-(1 if mo>ahora.month+1 else 0)
+        obs=dt.datetime(an,mo,d,hh,mi,tzinfo=AR)
+        if not (0<val<30) or obs>ahora+dt.timedelta(hours=2) or (previo and obs<=previo): continue
+        ant=it.get('altura')
+        it['altura']=val
+        if isinstance(ant,(int,float)) and previo and (obs-previo).total_seconds()<=48*3600: it['variacion']=round(val-ant,2)
+        it['registro']=obs.strftime('%d/%m/%Y, %H:%M h')
+        it['fuente']='Prefectura Naval Argentina, lectura del '+obs.strftime('%d/%m/%Y a las %H:%M h')+', publicada por copernicus.com.ar'
+        for serie in h['series']:
+            if serie.get('rio')=='Uruguay' and serie.get('puerto')==pu:
+                marca=obs.strftime('%Y-%m-%dT%H:%M:%S')
+                if marca not in {le[0] for le in serie.get('lecturas',[]) if isinstance(le,list) and le}:
+                    serie.setdefault('lecturas',[]).append([marca,val,'verificado']);serie['lecturas'].sort(key=lambda le:le[0])
+        for loc in v.get('localidades',[]):
+            if loc.get('rio')=='Uruguay' and loc.get('n')==pu:
+                loc['altura']=val;loc['reg']=it['registro']+' (Prefectura Naval, vía copernicus.com.ar)'
+        hechos.append(pu)
+    print('Uruguay (respaldo Prefectura):',', '.join(hechos) or 'sin lecturas nuevas')
+    return hechos
 def ejecutar(dry_run=False,archivo=None):
     ahora=dt.datetime.now(AR)
     consulta=ahora.strftime('%d/%m/%Y, %H:%M h')
@@ -166,6 +207,7 @@ def ejecutar(dry_run=False,archivo=None):
             b['rio']['altura']=valor
             b['rio']['actualizado']=obs.strftime('%d/%m/%Y, %H:%M h')+', Prefectura Naval Argentina (vía rioparana.com.ar)'
         novedades+=uruguay(p,h,v)
+        novedades+=uruguay_respaldo(p,h,v)
         p['consultado']=consulta
         p['ultimo_intento']=consulta
         p['consulta_resultado']='datos nuevos' if novedades else ('fuente sin respuesta' if errores else 'sin cambios')
