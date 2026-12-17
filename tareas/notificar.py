@@ -294,7 +294,17 @@ def ev_cambios(estado, actuales):
     return eventos, silenciar
 
 
+def _cm(x):
+    c = int(round(abs(x) * 100))
+    return ('%s m' % fmt(c / 100.0)) if c >= 100 else '%d cm' % c
+
+
 def ev_rio(estado):
+    """Altura de los ríos por puerto, para la zona de cada suscriptor:
+    - sube y supera la cota de alerta; sube y supera la cota de evacuación (urgente);
+    - mientras sigue sobre la evacuación, un parte dos veces por día (mañana y tarde) con cuánto la supera;
+    - avisos positivos al bajar: de evacuación a alerta, y de alerta a la normalidad (confirmados 5 cm por debajo).
+    Solo con lecturas de Prefectura de menos de 36 horas."""
     out, niveles = [], estado.setdefault('rio', {})
     d = leer('data/puertos.json')
     for rio, lista in (('Paraná', d.get('puertos') or []), ('Uruguay', d.get('puertos_uruguay') or [])):
@@ -302,8 +312,20 @@ def ev_rio(estado):
             nom, h, al, ev = p.get('puerto'), num(p.get('altura')), num(p.get('alerta')), num(p.get('evacuacion'))
             if not nom or h is None or al is None:
                 continue
+            try:
+                m = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})(?:,\s*(\d{1,2}):(\d{2}))?', p.get('registro') or '')
+                treg = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), int(m.group(4) or 12), int(m.group(5) or 0), tzinfo=AHORA.tzinfo)
+                if (AHORA - treg).total_seconds() > 36 * 3600:
+                    continue   # lectura vieja: no se avisa
+            except Exception:
+                continue
+            nomv = 'Corrientes Capital' if nom == 'Corrientes' else nom
+            var = num(p.get('variacion'))
+            vtx = '' if var is None else (' (%s%s en el último parte)' % ('+' if var > 0 else '-' if var < 0 else '', _cm(var)) if abs(var) >= 0.01 else ' (estable)')
+            reg = p.get('registro') or 'último parte'
             c = 2 if (ev is not None and h >= ev) else (1 if h >= al else 0)
             k = rio + '|' + nom
+            dep = [PUERTO_DEP.get(nom, '')]
             antes = niveles.get(k)
             if antes is not None and c < antes:
                 # bajada: se confirma recién 5 cm por debajo de la cota, para no avisar por oscilaciones
@@ -311,62 +333,126 @@ def ev_rio(estado):
                 if h > cota_b - 0.05:
                     continue
                 niveles[k] = c
-                nomb = 'evacuación' if antes == 2 else 'alerta'
-                out.append({'clave': 'rio-baja|%s|%d|%s' % (k, c, AHORA.strftime('%Y%m%d%H')), 'tipo': 'rio', 'deps': [PUERTO_DEP.get(nom, '')],
-                            'titulo': '🌊 %s en %s bajó de la cota de %s' % (rio, nom, nomb),
-                            'cuerpo': 'Altura: %s m (cota de %s: %s m). Registro: %s.' % (fmt(h), nomb, fmt(cota_b), p.get('registro') or 'último parte'),
+                if antes == 2 and c == 1:
+                    tit, cue = '✅ %s en %s bajó de la cota de evacuación' % (rio, nomv), 'Altura: %s m%s, %s por debajo de la evacuación (%s m). Sigue sobre la cota de alerta (%s m): mantené la precaución. Registro de Prefectura: %s.' % (fmt(h), vtx, _cm(ev - h), fmt(ev), fmt(al), reg)
+                else:
+                    tit, cue = '✅ %s en %s volvió a la normalidad' % (rio, nomv), 'Altura: %s m%s, por debajo de la cota de alerta (%s m). Registro de Prefectura: %s.' % (fmt(h), vtx, fmt(al), reg)
+                out.append({'clave': 'rio-baja|%s|%d|%s' % (k, c, AHORA.strftime('%Y%m%d%H')), 'tipo': 'rio', 'deps': dep, 'titulo': tit, 'cuerpo': cue,
                             'url': SITIO + '#capRio', 'tag': 'rio-' + nom, 'urgente': False, 'ttl': 12 * 3600})
                 continue
             niveles[k] = c
-            if antes is None or c <= antes:
+            if antes is not None and c > antes:
+                if c == 2:
+                    tit, cue = '🚨 %s en %s superó la cota de evacuación' % (rio, nomv), 'Altura: %s m%s, %s sobre la evacuación (%s m). Si vivís en la zona costera, seguí las indicaciones de Defensa Civil. Emergencias: 103. Registro de Prefectura: %s.' % (fmt(h), vtx, _cm(h - ev), fmt(ev), reg)
+                else:
+                    tit, cue = '⚠️ %s en %s superó la cota de alerta' % (rio, nomv), 'Altura: %s m%s, %s sobre la alerta (%s m). Faltan %s para la evacuación (%s m). Registro de Prefectura: %s.' % (fmt(h), vtx, _cm(h - al), fmt(al), _cm(ev - h) if ev is not None else 's/d', fmt(ev) if ev is not None else 's/d', reg)
+                out.append({'clave': 'rio|%s|%d|%s' % (k, c, AHORA.strftime('%Y%m%d')), 'tipo': 'rio', 'deps': dep, 'grave': c == 2, 'titulo': tit, 'cuerpo': cue,
+                            'url': SITIO + '#capRio', 'tag': 'rio-' + nom, 'urgente': True, 'ttl': 12 * 3600})
                 continue
-            cota = 'evacuación' if c == 2 else 'alerta'
-            out.append({'clave': 'rio|%s|%d|%s' % (k, c, AHORA.strftime('%Y%m%d')), 'tipo': 'rio', 'deps': [PUERTO_DEP.get(nom, '')],
-                        'titulo': '🌊 %s en %s superó la cota de %s' % (rio, nom, cota),
-                        'cuerpo': 'Altura: %s m (cota de %s: %s m). Registro: %s.' % (fmt(h), cota, fmt(ev if c == 2 else al), p.get('registro') or 'último parte'),
-                        'url': SITIO + '#capRio', 'tag': 'rio-' + nom, 'urgente': True, 'ttl': 12 * 3600})
+            # sigue sobre la evacuación: parte dos veces por día, a la mañana (desde las 9) y a la tarde (desde las 18)
+            if c == 2 and antes == 2 and AHORA.hour >= 9:
+                turno = 't' if AHORA.hour >= 18 else 'm'
+                out.append({'clave': 'rio-ev|%s|%s|%s' % (k, AHORA.strftime('%Y%m%d'), turno), 'tipo': 'rio', 'deps': dep,
+                            'titulo': '🌊 %s en %s sigue sobre la evacuación: %s m' % (rio, nomv, fmt(h)),
+                            'cuerpo': 'La supera por %s (cota de evacuación: %s m)%s. Registro de Prefectura: %s. Seguí la altura en tiempo real en el tablero.' % (_cm(h - ev), fmt(ev), vtx, reg),
+                            'url': SITIO + '#capRio', 'tag': 'rio-' + nom, 'urgente': False, 'ttl': 10 * 3600})
     return out
 
 
 ALERTA_DEPS = set()
 
 
-def ev_lluvia():
+def _mm(x):
+    t = ('%.1f' % (x or 0)).replace('.', ',')
+    return t[:-2] if t.endswith(',0') else t
+
+
+def ev_lluvia(estado=None):
+    """Lluvia medida por las estaciones (SNIH), hora por hora, para la zona de cada suscriptor:
+    - 'Lluvia intensa': la última hora cerrada llegó a 10 mm o más (o 25 mm en tres horas).
+    - 'Sigue lloviendo fuerte': cada nueva hora con 10 mm o más dentro del mismo episodio, con el acumulado.
+    - 'Lluvia intensa sostenida': dos horas seguidas con 20 mm o más (aviso grave).
+    - Aviso positivo 'cede la lluvia': la primera hora con menos de 2 mm después de un episodio intenso.
+    Solo usa la última hora cerrada y solo si tiene menos de tres horas de antigüedad."""
+    estado = estado if estado is not None else {}
+    epis = estado.setdefault('lluvia_epis', {})
     out, deps = [], deps_de_localidades()
     l = leer('data/lluvia.json')
     cols = l.get('columnas') or []
     if not cols:
         return out
+    try:
+        m = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4}),?\s*(\d{1,2}):(\d{2})', l.get('actualizado') or '')
+        act = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1)), int(m.group(4)), int(m.group(5)), tzinfo=AHORA.tzinfo)
+        if (AHORA - act).total_seconds() > 3 * 3600:
+            return out   # datos viejos: no se avisa nada
+    except Exception:
+        return out
     ult = len(cols) - 1
     if 'curso' in cols[ult]:
         ult -= 1
-    etiqueta = cols[ult] if ult >= 0 else ''
-    dia = AHORA.strftime('%Y%m%d')
+    if ult < 0:
+        return out
+    etiqueta = cols[ult]
+    hora_txt = re.sub(r'^\d{1,2}/\d{1,2}\s+', '', etiqueta).replace(' h', '')
+    marca = AHORA.strftime('%Y%m%d') + '-' + hora_txt
+    for k in list(epis):   # episodios sin actividad en 8 horas se cierran
+        try:
+            if (AHORA - datetime.fromisoformat(epis[k].get('t'))).total_seconds() > 8 * 3600:
+                del epis[k]
+        except Exception:
+            del epis[k]
+    vistos = set()
     for e in l.get('estaciones') or []:
         v = e.get('valores') or []
-        if len(v) <= ult or ult < 0:
+        if len(v) <= ult or v[ult] is None:
             continue
-        h1 = num(v[ult]) or 0
-        h3 = sum(num(x) or 0 for x in v[max(0, ult - 2):ult + 1])
         loc = re.sub(r'\s*\(.*\)$', '', e.get('localidad') or '').strip()
-        en_alerta = deps.get(loc, '') in ALERTA_DEPS
-        if h1 < (10 if en_alerta else 20) and h3 < (25 if en_alerta else 40):
-            continue
-        bloque = AHORA.hour // 6
+        if not loc or loc in vistos:
+            continue   # una sola estación por localidad (la primera, la principal)
+        vistos.add(loc)
+        dep = deps.get(loc, '')
+        h1 = num(v[ult]) or 0
         h0 = num(v[ult - 1]) if ult >= 1 else None
-        if h1 >= 20 and h0 is not None and h0 >= 20:
-            # lluvia intensa sostenida: dos horas seguidas con 20 mm o más
-            out.append({'clave': 'll-sost|%s|%s|%d' % (loc, dia, bloque), 'tipo': 'lluvia', 'deps': [deps.get(loc, '')], 'grave': True,
-                        'titulo': '🚨 Lluvia intensa sostenida en %s: posible anegamiento' % loc,
-                        'cuerpo': 'Dos horas seguidas con más de 20 mm: %s mm y %s mm (estación %s, SNIH). Evitá circular por calles anegadas. Emergencias: 103.'
-                                  % (fmt(h0).replace(',00', ''), fmt(h1).replace(',00', ''), e.get('estacion') or ''),
-                        'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
-            continue
-        out.append({'clave': 'll|%s|%s|%d' % (loc, dia, bloque), 'tipo': 'lluvia', 'deps': [deps.get(loc, '')],
-                    'titulo': '🌧️ Lluvia intensa en %s' % loc,
-                    'cuerpo': '%s mm en la hora de las %s h y %s mm en las últimas tres horas, según la estación %s (SNIH).'
-                              % (fmt(h1).replace(',00', ''), etiqueta.split(' ')[-2] if ' ' in etiqueta else etiqueta, fmt(h3).replace(',00', ''), e.get('estacion') or ''),
-                    'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
+        h3 = sum(num(x) or 0 for x in v[max(0, ult - 2):ult + 1])
+        est = e.get('estacion') or ''
+        ep = epis.get(loc)
+        if h1 >= 10 or h3 >= 25:
+            if ep and ep.get('marca') == marca:
+                continue   # esta hora ya se avisó
+            nuevo = not ep
+            ep = ep or {'inicio': AHORA.isoformat(timespec='minutes'), 'acum': 0.0, 'n': 0}
+            ep['acum'] = round((ep.get('acum') or 0) + h1, 1)
+            ep['n'] = (ep.get('n') or 0) + 1
+            ep['marca'] = marca
+            ep['t'] = AHORA.isoformat(timespec='minutes')
+            epis[loc] = ep
+            mm = _mm(h1)
+            if h1 >= 20 and h0 is not None and h0 >= 20:
+                out.append({'clave': 'll-sost|%s|%s' % (loc, marca), 'tipo': 'lluvia', 'deps': [dep], 'grave': True,
+                            'titulo': '🚨 Lluvia intensa sostenida en %s: posible anegamiento' % loc,
+                            'cuerpo': 'Dos horas seguidas con más de 20 mm: %s mm y %s mm (estación %s, SNIH). Acumulado del episodio: %s mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.'
+                                      % (_mm(h0), mm, est, _mm(ep['acum'])),
+                            'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
+            elif nuevo:
+                out.append({'clave': 'll|%s|%s' % (loc, marca), 'tipo': 'lluvia', 'deps': [dep], 'grave': h1 >= 20,
+                            'titulo': '🌧️ Lluvia intensa en %s ahora' % loc,
+                            'cuerpo': '%s mm en la hora de las %s h y %s mm en las últimas tres horas, según la estación %s (SNIH). Evitá circular por calles anegadas. Emergencias: 103.'
+                                      % (mm, hora_txt, _mm(h3), est),
+                            'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 3 * 3600})
+            else:
+                out.append({'clave': 'll-sigue|%s|%s' % (loc, marca), 'tipo': 'lluvia', 'deps': [dep], 'grave': h1 >= 20,
+                            'titulo': '🌧️ Sigue lloviendo fuerte en %s' % loc,
+                            'cuerpo': '+%s mm en la hora de las %s h. Acumulado desde que empezó la lluvia intensa: %s mm (estación %s, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.'
+                                      % (mm, hora_txt, _mm(ep['acum']), est),
+                            'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 2 * 3600})
+        elif ep and ep.get('marca') != marca and h1 < 2:
+            out.append({'clave': 'll-cede|%s|%s' % (loc, marca), 'tipo': 'lluvia', 'deps': [dep],
+                        'titulo': '✅ Cede la lluvia en %s' % loc,
+                        'cuerpo': 'En la hora de las %s h cayeron %s mm. Acumulado del episodio de lluvia intensa: %s mm (estación %s, SNIH). Puede quedar agua acumulada en las calles: circulá con precaución.'
+                                  % (hora_txt, _mm(h1), fmt((ep.get('acum') or 0) + h1).replace(',00', ''), est),
+                        'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': False, 'ttl': 3 * 3600})
+            del epis[loc]
     return out
 
 
@@ -1330,7 +1416,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
+    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
