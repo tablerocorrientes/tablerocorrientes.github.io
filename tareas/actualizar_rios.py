@@ -106,14 +106,13 @@ CP_SLUG={'Garruchos':'garruchos','Santo Tomé':'santo-tome','Alvear':'alvear','L
 def uruguay_respaldo(p,h,v):
     """Río Uruguay, segunda fuente: lecturas de Prefectura Naval publicadas por copernicus.com.ar (una página por puerto).
     Se usa para los puertos que Salto Grande no informa (La Cruz, Yapeyú, Bonpland, Monte Caseros) y para cualquiera
-    cuya lectura tenga más de 24 horas. Solo carga si la lectura es más nueva que la que ya tiene el tablero."""
+    cuya lectura sea más vieja que la publicada allí. Solo carga si la lectura es más nueva que la que ya tiene el tablero."""
     import re
     hechos=[];ahora=dt.datetime.now(AR)
     for it in p.get('puertos_uruguay',[]):
         pu=it.get('puerto');slug=CP_SLUG.get(pu)
         if not slug: continue
         previo=parse_registro(it.get('registro',''))
-        if pu in SG_PUERTOS and previo and (ahora-previo).total_seconds()<24*3600: continue
         try:
             req=urllib.request.Request('https://copernicus.com.ar/rio/'+slug,headers={'User-Agent':'Mozilla/5.0 (TableroCiudadano/1.0)'})
             with urllib.request.urlopen(req,timeout=25) as res: tx=res.read().decode('utf-8','ignore')
