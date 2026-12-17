@@ -403,7 +403,10 @@ def ev_lluvia(estado=None):
         except Exception:
             del epis[k]
     vistos = set()
+    medidas = {e.get('localidad') for e in l.get('estaciones') or [] if not e.get('estimado_satelital') and len(e.get('valores') or []) > ult and (e.get('valores') or [])[ult] is not None}
     for e in l.get('estaciones') or []:
+        if e.get('estimado_satelital') and e.get('localidad') in medidas:
+            continue   # si hay medición real en la localidad, no se usa la estimación satelital
         v = e.get('valores') or []
         if len(v) <= ult or v[ult] is None:
             continue
