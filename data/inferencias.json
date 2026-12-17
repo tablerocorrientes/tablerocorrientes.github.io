@@ -1,22 +1,22 @@
 {
- "actualizado": "16/12/2026, 09:05 h",
+ "actualizado": "17/12/2026, 09:10 h",
  "aviso": "Inferencias propias del tablero, elaboradas con procesamiento lógico a partir de sus registros y de fuentes oficiales. No son avisos oficiales: ante una emergencia, siga las indicaciones de Defensa Civil y del SMN.",
  "vigentes": [
   {
    "id": "rio-parana-suba",
    "tema": "🌊 Río Paraná",
-   "titulo": "El Paraná en la Capital llegó a 6,90 m, sobre la alerta y a 10 cm de la evacuación",
-   "texto": "Corrientes marcó 6,90 m el 16/12 a las 06:00 h, 61 cm más que el 14/12 (6,29 m) y 40 cm sobre la alerta (6,50 m). El INA prevé superar la evacuación (7,00 m) con mayores chances desde hoy y marcas parecidas o mayores a las de octubre en 7 a 15 días; con ese ritmo (unos 30 cm por día) cruzaría los 7,00 m en las próximas horas.",
+   "titulo": "El Paraná en la Capital superó la evacuación y marcó 7,20 m",
+   "texto": "Corrientes marcó 7,20 m el 17/12 a las 06:00 h, 6 cm más que el dato anterior y 20 cm sobre la evacuación (7,00 m); el 14/12 estaba en 6,29 m. El INA prevé franco ascenso, con 7,69 m el 23/12 y entre 8,13 y 8,30 m cerca del 29/12, según la prensa que reproduce sus estimaciones.",
    "base": [
-    "Prefectura Naval Argentina (rioparana.com.ar), 16/12/2026, 06:00 h",
-    "INA, reporte diario del 15/12/2026",
-    "Altura del 14/12/2026 en data/hist.json"
+    "Prefectura Naval Argentina (rioparana.com.ar), 17/12/2026, 06:00 h",
+    "INA, reporte diario del 16/12/2026",
+    "El Litoral, 16/12/2026; La Red Corrientes, 16/12/2026"
    ],
    "confianza": "alta",
    "horizonte": "hoy",
    "ambito": "global",
    "localidad": "Corrientes Capital",
-   "fecha": "2026-12-16"
+   "fecha": "2026-12-17"
   },
   {
    "id": "rio-parana-aguas-arriba",
@@ -34,19 +34,20 @@
    "localidad": "Provincia"
   },
   {
-   "id": "lluvia-alerta-amarilla-18",
+   "id": "riesgo-combinado-capital",
    "tema": "🌧️ Lluvia",
-   "titulo": "El SMN anunció tormentas para la Capital el viernes 18/12, con el río ya alto",
-   "texto": "La alerta amarilla del 18/12 (15:00 a 20:59 h) prevé entre 30 y 60 mm, con posible granizo y ráfagas. Con el Paraná en 6,90 m y subiendo, el drenaje de los desagües hacia el río es más lento, por lo que una lluvia así puede agravar los anegamientos en barrios bajos.",
+   "titulo": "Alerta naranja del 18/12 en la Capital con el Paraná sobre la evacuación: riesgo combinado",
+   "texto": "El SMN prevé el 18/12 alerta amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y otra amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Con el Paraná en 7,20 m, sobre la evacuación, el agua de los desagües baja más lento y una lluvia así puede agravar los anegamientos en barrios bajos. El modelo más alto prevé 47,5 mm para la Capital.",
    "base": [
-    "SMN, canal oficial de alertas, 16/12/2026",
-    "Prefectura, 16/12/2026"
+    "SMN, canal oficial de alertas, emisión del 17/12/2026",
+    "Prefectura, 17/12/2026, 06:00 h",
+    "Modelos GFS, ICON y ECMWF, 17/12/2026, 08:40 h"
    ],
    "confianza": "media",
    "horizonte": "próximos 3 días",
    "ambito": "global",
    "localidad": "Corrientes Capital",
-   "fecha": "2026-12-16"
+   "fecha": "2026-12-17"
   },
   {
    "id": "barrios-evacuados-interior",
@@ -94,6 +95,38 @@
   }
  ],
  "historial": [
+  {
+   "id": "riesgo-combinado-capital",
+   "tema": "🌧️ Lluvia",
+   "titulo": "Alerta naranja del 18/12 en la Capital con el Paraná sobre la evacuación: riesgo combinado",
+   "texto": "El SMN prevé el 18/12 alerta amarilla de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm) y otra amarilla de 21:00 h a 02:59 h del 19/12 (30 a 60 mm). Con el Paraná en 7,20 m, sobre la evacuación, el agua de los desagües baja más lento y una lluvia así puede agravar los anegamientos en barrios bajos. El modelo más alto prevé 47,5 mm para la Capital.",
+   "base": [
+    "SMN, canal oficial de alertas, emisión del 17/12/2026",
+    "Prefectura, 17/12/2026, 06:00 h",
+    "Modelos GFS, ICON y ECMWF, 17/12/2026, 08:40 h"
+   ],
+   "confianza": "media",
+   "horizonte": "próximos 3 días",
+   "ambito": "global",
+   "localidad": "Corrientes Capital",
+   "fecha": "2026-12-17"
+  },
+  {
+   "id": "rio-parana-suba",
+   "tema": "🌊 Río Paraná",
+   "titulo": "El Paraná en la Capital superó la evacuación y marcó 7,20 m",
+   "texto": "Corrientes marcó 7,20 m el 17/12 a las 06:00 h, 6 cm más que el dato anterior y 20 cm sobre la evacuación (7,00 m); el 14/12 estaba en 6,29 m. El INA prevé franco ascenso, con 7,69 m el 23/12 y entre 8,13 y 8,30 m cerca del 29/12, según la prensa que reproduce sus estimaciones.",
+   "base": [
+    "Prefectura Naval Argentina (rioparana.com.ar), 17/12/2026, 06:00 h",
+    "INA, reporte diario del 16/12/2026",
+    "El Litoral, 16/12/2026; La Red Corrientes, 16/12/2026"
+   ],
+   "confianza": "alta",
+   "horizonte": "hoy",
+   "ambito": "global",
+   "localidad": "Corrientes Capital",
+   "fecha": "2026-12-17"
+  },
   {
    "id": "rio-uruguay-pico",
    "tema": "🌊 Río Uruguay",
