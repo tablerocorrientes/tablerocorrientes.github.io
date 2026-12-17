@@ -102,6 +102,7 @@ def uruguay(p,h,v,dry_run=False):
     return hechos
 
 
+CP_PAR={'Ituzaingó':'ituzaingo','Itatí':'itati','Paso de la Patria':'paso-de-la-patria','Corrientes':'corrientes','Bella Vista':'bella-vista','Goya':'goya','Esquina':'esquina'}
 CP_SLUG={'Garruchos':'garruchos','Santo Tomé':'santo-tome','Alvear':'alvear','La Cruz':'la-cruz','Yapeyú':'yapeyu','Paso de los Libres':'paso-de-los-libres','Bonpland':'bompland','Monte Caseros':'monte-caseros'}
 def uruguay_respaldo(p,h,v):
     """Río Uruguay, segunda fuente: lecturas de Prefectura Naval publicadas por copernicus.com.ar (una página por puerto).
@@ -109,8 +110,9 @@ def uruguay_respaldo(p,h,v):
     cuya lectura sea más vieja que la publicada allí. Solo carga si la lectura es más nueva que la que ya tiene el tablero."""
     import re
     hechos=[];ahora=dt.datetime.now(AR)
-    for it in p.get('puertos_uruguay',[]):
-        pu=it.get('puerto');slug=CP_SLUG.get(pu)
+    for rio,clave,SL in (('Uruguay','puertos_uruguay',CP_SLUG),('Paraná','puertos',CP_PAR)):
+     for it in p.get(clave,[]):
+        pu=it.get('puerto');slug=SL.get(pu)
         if not slug: continue
         previo=parse_registro(it.get('registro',''))
         try:
@@ -135,15 +137,15 @@ def uruguay_respaldo(p,h,v):
         it['registro']=obs.strftime('%d/%m/%Y, %H:%M h')
         it['fuente']='Prefectura Naval Argentina, lectura del '+obs.strftime('%d/%m/%Y a las %H:%M h')+', publicada por copernicus.com.ar'
         for serie in h['series']:
-            if serie.get('rio')=='Uruguay' and serie.get('puerto')==pu:
+            if serie.get('rio')==rio and serie.get('puerto')==pu:
                 marca=obs.strftime('%Y-%m-%dT%H:%M:%S')
                 if marca not in {le[0] for le in serie.get('lecturas',[]) if isinstance(le,list) and le}:
                     serie.setdefault('lecturas',[]).append([marca,val,'verificado']);serie['lecturas'].sort(key=lambda le:le[0])
         for loc in v.get('localidades',[]):
-            if loc.get('rio')=='Uruguay' and loc.get('n')==pu:
+            if loc.get('rio')==rio and loc.get('n')==pu:
                 loc['altura']=val;loc['reg']=it['registro']+' (Prefectura Naval, vía copernicus.com.ar)'
         hechos.append(pu)
-    print('Uruguay (respaldo Prefectura):',', '.join(hechos) or 'sin lecturas nuevas')
+    print('Ríos (respaldo Prefectura, plan B):',', '.join(hechos) or 'sin lecturas nuevas')
     return hechos
 def ejecutar(dry_run=False,archivo=None):
     ahora=dt.datetime.now(AR)
