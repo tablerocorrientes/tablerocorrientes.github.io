@@ -565,7 +565,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-18T09|2026-12-18T14": "2026-12-16T19:06-03:00",
   "cambio|smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-18T20": "2026-12-16T19:06-03:00",
   "rio|Paraná|Corrientes|2|20261216": "2026-12-16T20:27-03:00",
-  "rio|Uruguay|Santo Tomé|1|20261217": "2026-12-17T02:54-03:00"
+  "rio|Uruguay|Santo Tomé|1|20261217": "2026-12-17T02:54-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-18T21|2026-12-19T02": "2026-12-17T07:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -586,7 +587,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "17/12/2026, 06:57 h",
+ "actualizado": "17/12/2026, 07:05 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0ec594ce42383ecc",
@@ -655,29 +656,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-18T09|2026-12-18T14": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-18T09:00:00-03:00",
-   "hasta": "2026-12-18T14:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-18T09|2026-12-18T20": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -699,6 +677,29 @@
     "San Roque",
     "Santo Tomé",
     "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-18T09|2026-12-18T14": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-18T09:00:00-03:00",
+   "hasta": "2026-12-18T14:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -726,6 +727,29 @@
    "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-18T21|2026-12-19T02": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-18T21:00:00-03:00",
+   "hasta": "2026-12-19T02:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
@@ -751,7 +775,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-16",
  "diario": "2026-12-16",
- "subs_ok": "2026-12-17T06:57-03:00",
+ "subs_ok": "2026-12-17T07:05-03:00",
  "subs_n": 42,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1060,7 +1084,56 @@
  "diario_noche": "2026-12-16",
  "peor_hechos": {},
  "peor_todos": "2026-12-14T12:57-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-18T21|2026-12-19T02",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "30 a 60 mm de lluvia, posible granizo. Desde mañana 18/12, 21:00 h hasta sábado 19/12, 02:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-18",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-18T21:00:00-03:00",
+    "hasta": "2026-12-19T02:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Miguel"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-17T07:05-03:00"
+  }
+ ],
  "informe_intento": "2026-12-16 17",
  "lluvia_epis": {}
 }
