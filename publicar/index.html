@@ -640,10 +640,16 @@ ol.s{padding-left:18px;margin:6px 0 0}
       'Seguí el canal de WhatsApp con las novedades:',CANALWA,'',
       'Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
       fuentesTxt('al'),'','Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #AlertaSMN #ElNiño #TableroCiudadano');return L.join('\n');}
+  function mapaGrande(g,MAPA,lv,x,y,w,h,alfa,parp,F){var sc=Math.min(w/MAPA.w,h/MAPA.h),ox=x+(w-MAPA.w*sc)/2,oy=y+(h-MAPA.h*sc)/2,C=MAPA.centros||{},NM=MAPA.nombres||{};
+    g.save();g.translate(ox,oy);g.scale(sc,sc);g.lineJoin='round';Object.keys(MAPA.deps).forEach(function(d){var pa=new Path2D(MAPA.deps[d]);g.fillStyle='#35596a';g.fill(pa);if(lv[d]){g.globalAlpha=alfa*(parp?0.78:1);g.fillStyle=lv[d];g.fill(pa);g.globalAlpha=1;}g.strokeStyle='#0b2530';g.lineWidth=3/sc;g.stroke(pa);});g.restore();
+    var kx=ox+MAPA.capital[0]*sc,ky=oy+MAPA.capital[1]*sc;g.beginPath();g.arc(kx,ky,11,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=4;g.strokeStyle='#0b2530';g.stroke();
+    g.textAlign='center';g.lineJoin='round';Object.keys(MAPA.deps).forEach(function(d){var c=C[d];if(!c)return;var on=!!lv[d],nm=NM[d]||d,cx=ox+c[0]*sc,cy=oy+c[1]*sc,ar=c[2]*sc*sc,fs=Math.max(17,Math.min(on?34:28,Math.sqrt(ar)/(on?5.2:6)));
+      if(d==='CAPITAL'){cx=kx+8;cy=ky-26;nm='Capital';}var pal=nm.split(' '),lin=pal.length>2||(nm.length>12&&pal.length>1)?[pal.slice(0,Math.ceil(pal.length/2)).join(' '),pal.slice(Math.ceil(pal.length/2)).join(' ')]:[nm];
+      g.font=(on?'900 ':'700 ')+Math.round(fs)+'px '+F;lin.forEach(function(t,i){var yy=cy+(i-(lin.length-1)/2)*fs*1.05+fs*0.35;g.lineWidth=Math.max(4,fs/4.5);g.strokeStyle='rgba(11,37,48,.92)';g.strokeText(t,cx,yy);g.fillStyle=on?'#fff':'#d6e6ec';g.fillText(t,cx,yy);});});g.textAlign='left';}
   function videoAlertas(){var btn=$('bale'),t0=btn.textContent;btn.disabled=true;btn.textContent='Armando el video de alertas…';
     Promise.all([j('/data/pron.json'),j('/data/avisos_feed.json'),j('/data/deptos_mapa.json')]).then(function(R){var MAPA=R[2];if(!MAPA||!MAPA.deps)throw 0;
       var AL=alertasVideo(R[0],R[1]),N=AL.length,AH=Date.now(),W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif';$('tx').value=textoAlertasVideo(AL);
-      var tI=4,tC=3,tA=N?Math.max(5,Math.ceil((20-tI-tC)/N)):20-tI-tC,ESC=[{t:'intro',s:tI}];AL.forEach(function(a,i){ESC.push({t:'al',a:a,i:i,s:tA});});if(!N)ESC.push({t:'sin',s:tA});ESC.push({t:'fin',s:tC});
+      var tI=N>4?5:4,tC=3,ESC=[{t:'intro',s:tI}];AL.forEach(function(a,i){ESC.push({t:'mapa',a:a,i:i,s:4});ESC.push({t:'al',a:a,i:i,s:5});});if(!N)ESC.push({t:'sin',s:13});ESC.push({t:'fin',s:tC});
       var tot=ESC.reduce(function(x,e){return x+e.s;},0),n=tot*FPS,OR={rojo:3,naranja:2,amarillo:1};
       function lvDe(lista){var lv={},mx={};lista.forEach(function(a){a.deps.forEach(function(d){var k=nrm(d);if(!MAPA.deps[k])return;if(!mx[k]||OR[a.nivel]>mx[k]){mx[k]=OR[a.nivel];lv[k]=colNivel(a.nivel);}});});return lv;}
       function pieV(g,frac){g.fillStyle='#1f6f8b';g.fillRect(0,H-150,W,150);g.fillStyle='#0b2530';g.fillRect(0,H-150,W,10);g.fillStyle='#ffd27a';g.fillRect(0,H-150,W*frac,10);
@@ -654,18 +660,24 @@ ol.s{padding-left:18px;margin:6px 0 0}
         if(e.t==='intro'){var mxn=0;AL.forEach(function(a){mxn=Math.max(mxn,OR[a.nivel]||0);});var cb=N?colNivel(['','amarillo','naranja','rojo'][mxn]):'#1f6f8b';
           g.fillStyle=cb;g.fillRect(0,0,W,200);g.fillStyle=mxn===1?'#2b2300':'#fff';fit(g,N?'ALERTAS EN CORRIENTES':'CORRIENTES SIN ALERTAS',W-100,72);g.fillText(N?'ALERTAS EN CORRIENTES':'CORRIENTES SIN ALERTAS',50,100);
           g.font='700 34px '+F;var ah=new Date(AH);g.fillText('Servicio Meteorológico Nacional, al '+ah.getDate()+'/'+(ah.getMonth()+1)+' a las '+hhmm(ah)+' h',50,160);
-          if(N){g.fillStyle='#fff';g.font='900 '+Math.round(150+10*Math.sin(tt*4))+'px '+F;g.textAlign='center';g.fillText(String(N),210,400);g.font='800 40px '+F;g.fillText(N>1?'ALERTAS':'ALERTA',210,460);g.textAlign='left';
-            var ly=290;AL.slice(0,6).forEach(function(a,i){var ap=Math.max(0,Math.min(1,(lt-0.3-i*0.35)/0.4));g.globalAlpha=ap;var d0=new Date(a.desde);g.fillStyle=colNivel(a.nivel);rrect(g,400,ly-38,36,36,6);g.fill();
-              g.fillStyle='#fff';fit(g,nomNivel(a.nivel).replace(/^./,function(c){return c.toUpperCase();})+', '+DIAS[d0.getDay()]+' '+d0.getDate()+', '+hhmm(d0)+' a '+hhmm(horaFin(a.hasta))+' h',W-500,34,800);g.fillText(nomNivel(a.nivel).replace(/^./,function(c){return c.toUpperCase();})+', '+DIAS[d0.getDay()]+' '+d0.getDate()+', '+hhmm(d0)+' a '+hhmm(horaFin(a.hasta))+' h',450,ly-8);
-              g.fillStyle='#bfe3ee';g.font='700 26px '+F;g.fillText(a.deps.length+' departamentos'+(a.deps.some(function(d){return nrm(d)==='CAPITAL';})?', incluye Capital':''),450,ly+26);g.globalAlpha=1;ly+=Math.min(86,300/Math.max(1,Math.min(N,6))+30);});}
+          if(N){var MX=Math.min(N,8),rh=Math.min(150,(H-150-560)/Math.max(1,MX)),ly=560;g.fillStyle='#fff';g.font='900 '+Math.round(140+8*Math.sin(tt*4))+'px '+F;g.textAlign='center';g.fillText(String(N),W/2,390);g.font='800 44px '+F;g.fillText(N>1?'ALERTAS OFICIALES DEL SMN':'ALERTA OFICIAL DEL SMN',W/2,460);g.font='700 30px '+F;g.fillStyle='#bfe3ee';g.fillText('En los videos siguientes: el mapa de cada una y su detalle',W/2,510);g.textAlign='left';
+            AL.slice(0,MX).forEach(function(a,i){var ap=Math.max(0,Math.min(1,(lt-0.3-i*0.3)/0.4));g.globalAlpha=ap;var d0=new Date(a.desde),t1=(i+1)+'. '+nomNivel(a.nivel).replace(/^./,function(c){return c.toUpperCase();})+', '+DIAS[d0.getDay()]+' '+d0.getDate()+', de '+hhmm(d0)+' a '+(function(f){return (f.toDateString()!==d0.toDateString()&&f.getHours()!==0?DIAS[f.getDay()]+' ':'')+hhmm(f);})(horaFin(a.hasta))+' h';
+              g.fillStyle=colNivel(a.nivel);rrect(g,50,ly+8,22,rh-24,6);g.fill();g.fillStyle='#fff';fit(g,t1,W-150,Math.min(42,rh*0.38),800);g.fillText(t1,92,ly+rh*0.42);
+              g.fillStyle='#bfe3ee';g.font='700 '+Math.round(Math.min(28,rh*0.26))+'px '+F;g.fillText(a.deps.length+' departamentos'+(a.deps.some(function(d){return nrm(d)==='CAPITAL';})?', incluye Capital':''),92,ly+rh*0.78);g.globalAlpha=1;ly+=rh;});
+            if(N>MX){g.fillStyle='#fff';g.font='700 28px '+F;g.fillText('y '+(N-MX)+' más.',92,ly+10);}}
           else{g.fillStyle='#fff';g.font='800 46px '+F;g.textAlign='center';g.fillText('Sin alertas del SMN para la provincia.',W/2,380);g.textAlign='left';}
-          dibujaMapa(g,MAPA,lvDe(AL),60,560,W-120,560,ent,false);g.fillStyle='#fff';g.font='800 30px '+F;g.textAlign='center';g.fillText(N?'Zonas con alerta en el mapa, la más alta en cada departamento':'',W/2,1165);g.textAlign='left';pieV(g,tt/tot);return;}
+          pieV(g,tt/tot);return;}
         if(e.t==='sin'){g.fillStyle='#2e7d32';g.fillRect(0,0,W,200);g.fillStyle='#fff';g.font='900 66px '+F;g.fillText('SIN ALERTAS VIGENTES',50,100);g.font='700 34px '+F;g.fillText('Provincia de Corrientes, fuente SMN',50,160);
-          dibujaMapa(g,MAPA,{},90,260,W-180,760,1,false);g.fillStyle='#fff';g.font='800 40px '+F;g.textAlign='center';g.fillText('Hoy no hay alertas del SMN para la provincia.',W/2,1090);g.textAlign='left';pieV(g,tt/tot);return;}
+          mapaGrande(g,MAPA,{},30,220,W-60,820,1,false,F);g.fillStyle='#fff';g.font='800 40px '+F;g.textAlign='center';g.fillText('Hoy no hay alertas del SMN para la provincia.',W/2,1090);g.textAlign='left';pieV(g,tt/tot);return;}
         if(e.t==='fin'){g.fillStyle='#0c3f52';g.fillRect(0,0,W,H);g.fillStyle='#c62828';g.fillRect(0,0,W,200);g.fillStyle='#fff';g.font='900 64px '+F;g.fillText('INFORMACIÓN OFICIAL',50,100);g.font='700 34px '+F;g.fillText('Sin alarmismo y con su fuente',50,160);
           var y=330;[['Alertas gratis en tu celular,','para tu localidad.'],['Canal de WhatsApp con las','novedades: enlace en el texto.'],['Fuente: Servicio Meteorológico','Nacional (SMN).']].forEach(function(b,i){var ap=Math.max(0,Math.min(1,(lt-i*0.4)/0.4));g.globalAlpha=ap;g.fillStyle='#ffd27a';g.font='900 54px '+F;g.fillText('▸',50,y);g.fillStyle='#fff';g.font='800 50px '+F;g.fillText(b[0],110,y);g.fillText(b[1],110,y+64);g.globalAlpha=1;y+=200;});
           var on=parp;g.fillStyle=on?'#ffd27a':'#f0b840';rrect(g,50,H-330,W-100,130,26);g.fill();g.fillStyle='#0b2530';g.font='900 52px '+F;g.textAlign='center';g.fillText('tablerocorrientes.github.io',W/2,H-247);g.textAlign='left';pieV(g,1);return;}
-        /* escena de una alerta */
+        if(e.t==='mapa'){var a=e.a,col=colNivel(a.nivel),txc=/amarill/.test(a.nivel)?'#2b2300':'#fff',lv={};a.deps.forEach(function(d){lv[nrm(d)]=col;});
+          g.fillStyle=col;g.fillRect(0,0,W,180);g.fillStyle=txc;fit(g,'ALERTA '+nomNivel(a.nivel).toUpperCase()+' POR '+String(a.fenomeno).toUpperCase(),W-300,70);g.fillText('ALERTA '+nomNivel(a.nivel).toUpperCase()+' POR '+String(a.fenomeno).toUpperCase(),50,90);g.font='700 34px '+F;g.fillText('Zonas alcanzadas, en color. Fuente: SMN',50,148);
+          g.fillStyle='rgba(0,0,0,.28)';rrect(g,W-230,40,180,70,14);g.fill();g.fillStyle='#fff';g.font='900 38px '+F;g.textAlign='center';g.fillText((e.i+1)+' de '+N,W-140,88);g.textAlign='left';
+          mapaGrande(g,MAPA,lv,20,190,W-40,H-150-190-70,Math.min(1,lt/0.8),vigencia(a,AH).on&&!parp,F);
+          g.fillStyle='#ffd27a';g.font='900 34px '+F;g.textAlign='center';g.fillText(a.deps.length+' departamentos'+(a.deps.some(function(d){return nrm(d)==='CAPITAL';})?', incluye Corrientes Capital':'')+'. Detalle a continuación',W/2,H-172);g.textAlign='left';pieV(g,tt/tot);return;}
+        /* escena del detalle de una alerta */
         var a=e.a,col=colNivel(a.nivel),txc=/amarill/.test(a.nivel)?'#2b2300':'#fff',d0=new Date(a.desde),d1=horaFin(a.hasta),mismo=d0.toDateString()===new Date(Date.parse(a.hasta)).toDateString(),vg=vigencia(a,AH);
         g.fillStyle=col;g.fillRect(0,0,W,200);if(!parp&&lt<3){g.fillStyle='rgba(0,0,0,.18)';g.fillRect(0,0,W,200);}
         g.fillStyle=txc;g.font='900 76px '+F;g.fillText('ALERTA '+nomNivel(a.nivel).toUpperCase(),50,100);g.font='700 34px '+F;g.fillText('por '+a.fenomeno+(a.subio?', subió de nivel':'')+', fuente SMN',50,160);
@@ -673,10 +685,9 @@ ol.s{padding-left:18px;margin:6px 0 0}
         var dx=(1-ent)*-120;g.globalAlpha=ent;g.fillStyle='#fff';var dia=(mismo?diaLargo(d0):'desde el '+diaLargo(d0)).toUpperCase();fit(g,dia,W-100,64);g.fillText(dia,W/2+dx,282);
         var esc=1+0.025*Math.sin(tt*6),bw=W-100,bh=120;g.save();g.translate(W/2,365);g.scale(esc,esc);g.fillStyle=col;rrect(g,-bw/2,-bh/2,bw,bh,22);g.fill();g.fillStyle=txc;var hr=mismo?'DE '+hhmm(d0)+' A '+hhmm(d1)+' H':'HASTA EL '+DIAS[d1.getDay()].toUpperCase()+' '+d1.getDate()+', '+hhmm(d1)+' H';fit(g,hr,bw-40,80);g.fillText(hr,0,28);g.restore();
         g.fillStyle=vg.on?(parp?'#ff8a80':'#ffffff'):'#ffd27a';g.font='900 40px '+F;g.fillText(vg.t.toUpperCase(),W/2,480);g.textAlign='left';g.globalAlpha=1;
-        var lv={};a.deps.forEach(function(d){lv[nrm(d)]=col;});dibujaMapa(g,MAPA,lv,180,500,W-360,470,Math.min(1,lt/1.2),vg.on&&!parp);
-        g.fillStyle='#ffd27a';g.font='900 30px '+F;g.fillText('ZONA, '+a.deps.length+' DEPARTAMENTOS'+(a.deps.some(function(d){return nrm(d)==='CAPITAL';})?', INCLUYE CORRIENTES CAPITAL':''),50,1010);
-        var zt=a.deps.join(', ')+'.',fz=34;do{g.font='800 '+fz+'px '+F;var pal=zt.split(' '),li=1,l='';pal.forEach(function(p){var z=l?l+' '+p:p;if(g.measureText(z).width>W-100&&l){li++;l=p;}else l=z;});fz-=2;}while(li>3&&fz>22);g.fillStyle='#fff';wrap(g,zt,50,1052,W-100,fz+10);
-        if(a.mm){g.fillStyle='#bfe3ee';g.font='800 32px '+F;g.fillText('Lluvia prevista: '+a.mm+(a.granizo?', posible granizo':''),50,1180);}
+        g.fillStyle='#ffd27a';g.font='900 40px '+F;g.fillText('ZONA: '+a.deps.length+' DEPARTAMENTOS'+(a.deps.some(function(d){return nrm(d)==='CAPITAL';})?', INCLUYE CAPITAL':''),50,580);
+        var zt=a.deps.join(', ')+'.',fz=54,li;do{g.font='800 '+fz+'px '+F;var pal=zt.split(' '),l='';li=1;pal.forEach(function(p){var z=l?l+' '+p:p;if(g.measureText(z).width>W-100&&l){li++;l=p;}else l=z;});fz-=2;}while(li*(fz+14)>H-150-640-(a.mm?90:20)&&fz>24);g.fillStyle='#fff';wrap(g,zt,50,650,W-100,fz+14);
+        if(a.mm){g.fillStyle='#bfe3ee';g.font='800 38px '+F;g.fillText('Lluvia prevista: '+a.mm+(a.granizo?', posible granizo':''),50,H-190);}
         pieV(g,tt/tot);}
       return grabarVideo(W,H,FPS,n,dibujar).then(function(r){var d=new Date(AH);listoDoble(btn,r.b,'alertas_corrientes_'+d.getDate()+'-'+(d.getMonth()+1)+'_'+d.getHours()+'h.'+r.ext,t0,videoAlertas);});
     }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
