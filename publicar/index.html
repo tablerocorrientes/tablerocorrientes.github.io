@@ -625,6 +625,8 @@ ol.s{padding-left:18px;margin:6px 0 0}
     Object.keys(MAPA.deps).forEach(function(d){var pa=new Path2D(MAPA.deps[d]);g.fillStyle='#2b4a56';g.fill(pa);if(lv[d]){g.globalAlpha=alfa*(parp?0.75:1);g.fillStyle=lv[d];g.fill(pa);g.globalAlpha=1;}g.strokeStyle='#0b2530';g.lineWidth=2/sc*1.6;g.stroke(pa);});g.restore();
     var kx=ox+MAPA.capital[0]*sc,ky=oy+MAPA.capital[1]*sc;g.beginPath();g.arc(kx,ky,10,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=4;g.strokeStyle='#0b2530';g.stroke();
     g.font='900 28px Archivo,Arial,sans-serif';g.textAlign='right';g.lineWidth=7;g.strokeStyle='#0b2530';g.strokeText('Capital',kx-16,ky+9);g.fillStyle='#fff';g.fillText('Capital',kx-16,ky+9);g.textAlign='left';}
+  var FUENTES_OF={"smn": "Servicio Meteorológico Nacional (SMN), alertas oficiales: https://www.smn.gob.ar/alertas", "smnp": "Servicio Meteorológico Nacional (SMN), pronóstico oficial: https://www.smn.gob.ar/pronostico", "smnc": "Servicio Meteorológico Nacional (SMN), avisos a muy corto plazo: https://www.smn.gob.ar/avisos_a_muy_corto_plazo", "pna": "Prefectura Naval Argentina, altura de los ríos: https://contenidosweb.prefecturanaval.gob.ar/alturas/", "ina": "Instituto Nacional del Agua (INA), sistema de alerta y pronóstico hidrológico: https://alerta.ina.gob.ar/a5/diario/reporte_diario", "sg": "Comisión Técnica Mixta de Salto Grande, caudales y niveles del río Uruguay: https://www.saltogrande.org/docs/hidrologia/CaudalesNiveles.pdf", "eby": "Entidad Binacional Yacyretá: https://www.eby.org.ar", "snih": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica: https://snih.hidricosargentina.gob.ar/Filtros.aspx", "inta": "INTA, red de estaciones meteorológicas automáticas (SIGA): https://siga.inta.gob.ar", "noaa": "NOAA, estimación satelital de lluvia CMORPH (solo donde no hay estación que publique, indicada como estimación): https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html", "om": "Open-Meteo, modelos meteorológicos GFS (NOAA), ICON (DWD) y ECMWF, como estimación complementaria, no oficial: https://open-meteo.com"},FUENTES_G={"al": ["smn", "smnc", "smnp", "om"], "rio": ["pna", "ina", "sg", "eby"], "ll": ["snih", "inta", "smn", "noaa"], "cl": ["smnp", "smn", "om"]};
+  function fuentesTxt(t){return 'FUENTES OFICIALES CONSULTADAS (cualquiera puede verificar cada dato):\n'+FUENTES_G[t].map(function(k){return '• '+FUENTES_OF[k];}).join('\n')+'\nTodos los datos del tablero se toman de estas fuentes y se publican con su hora de lectura. Las estimaciones se indican siempre como tales.';}
   function textoAlertasVideo(AL){var OR={rojo:3,naranja:2,amarillo:1},L=[];
     if(!AL.length){L.push('CORRIENTES SIN ALERTAS DEL SMN','','Hoy no hay alertas del Servicio Meteorológico Nacional vigentes ni anunciadas para la provincia.');}
     else{var mx=AL.slice().sort(function(a,b){return (OR[b.nivel]||0)-(OR[a.nivel]||0);})[0],cap=AL.some(function(a){return a.deps.some(function(d){return nrm(d)==='CAPITAL';});});
@@ -637,7 +639,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
       'Seguí el Tablero Ciudadano de Corrientes en tiempo real y activá las alertas gratis en tu celular:',SITIO,'',
       'Seguí el canal de WhatsApp con las novedades:',CANALWA,'',
       'Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
-      'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #AlertaSMN #ElNiño #TableroCiudadano');return L.join('\n');}
+      fuentesTxt('al'),'','Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #AlertaSMN #ElNiño #TableroCiudadano');return L.join('\n');}
   function videoAlertas(){var btn=$('bale'),t0=btn.textContent;btn.disabled=true;btn.textContent='Armando el video de alertas…';
     Promise.all([j('/data/pron.json'),j('/data/avisos_feed.json'),j('/data/deptos_mapa.json')]).then(function(R){var MAPA=R[2];if(!MAPA||!MAPA.deps)throw 0;
       var AL=alertasVideo(R[0],R[1]),N=AL.length,AH=Date.now(),W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif';$('tx').value=textoAlertasVideo(AL);
@@ -698,7 +700,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('Información oficial, sin alarmismo. Fuente de las alturas: Prefectura Naval Argentina.','',
       'Seguí la altura de cada puerto en tiempo real en el Tablero Ciudadano de Corrientes y activá las alertas gratis en tu celular:',SITIO,'',
       'Seguí el canal de WhatsApp con las novedades:',CANALWA,'','Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
-      'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #RíoParaná #RíoUruguay #ElNiño #TableroCiudadano');return L.join('\n');}
+      fuentesTxt('rio'),'','Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #RíoParaná #RíoUruguay #ElNiño #TableroCiudadano');return L.join('\n');}
   function videoRios(){var btn=$('brios2'),t0=btn.textContent;btn.disabled=true;btn.textContent='Leyendo las alturas de ahora y armando el video…';
     Promise.all([j('/data/puertos.json'),j('/data/ina_pico.json')]).then(function(Rr){var R=Rr[0]||{},I=Rr[1]||{};if(!(R.puertos||[]).length)throw 0;D.R=R;D.I=I;$('tx').value=textoRios(R,I);
       var Q=[];(R.puertos||[]).filter(reciente).forEach(function(p){Q.push({p:p,rio:'Paraná'});});(R.puertos_uruguay||[]).filter(reciente).forEach(function(p){Q.push({p:p,rio:'Uruguay'});});
@@ -754,10 +756,10 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L2.push('Período: de '+(C[0]||'')+' a '+String(C[23]||'').replace(' (en curso)','')+'.','');
     ll.slice(0,15).forEach(function(r){L2.push('▸ '+r.loc+': '+mmT(r.tot)+' mm'+(r.uv>0?' (última hora: '+mmT(r.uv)+' mm a las '+r.uh+')':'')+(r.sat?', estimación satelital, no medición':'')+'.');});
     if(ll.length)L2.push('');
-    L2.push('Fuentes: Sistema Nacional de Información Hídrica (SNIH), estaciones del INTA y, donde no hay estación que publique, estimación satelital de la NOAA, marcada como tal. Datos crudos de sensores, sin validar.','',
+    L2.push('Datos crudos de sensores, sin validar. Donde no hay estación que publique se usa la estimación satelital, marcada como tal.','',
       'Mirá la lluvia hora por hora de cada localidad en el Tablero Ciudadano de Corrientes y activá las alertas gratis en tu celular:',SITIO,'',
       'Seguí el canal de WhatsApp con las novedades:',CANALWA,'','Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
-      'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #Lluvia #Tormentas #ElNiño #TableroCiudadano');return L2.join('\n');}
+      fuentesTxt('ll'),'','Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #Lluvia #Tormentas #ElNiño #TableroCiudadano');return L2.join('\n');}
   function videoLluvia(){var btn=$('blluv'),t0=btn.textContent;btn.disabled=true;btn.textContent='Leyendo la lluvia caída y armando el video…';
     j('/data/lluvia.json').then(function(L){var T=datosLluvia(L||{});if(!T.length)throw 0;$('tx').value=textoLluvia(L,T);
       var C=L.columnas||[],ll=T.filter(function(r){return r.tot>=1;}).slice(0,10),W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif',AH=new Date(),ESC=[{t:'intro',s:5}];
@@ -803,7 +805,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('El pronóstico por día es una estimación de modelos meteorológicos (Open-Meteo), no el pronóstico oficial del SMN. Las alertas son las oficiales del Servicio Meteorológico Nacional.','',
       'Mirá el pronóstico de tu ciudad hora por hora en el Tablero Ciudadano de Corrientes y activá las alertas gratis en tu celular:',SITIO,'',
       'Seguí el canal de WhatsApp con las novedades:',CANALWA,'','Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
-      'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #Clima #Pronóstico #ElNiño #TableroCiudadano');return L.join('\n');}
+      fuentesTxt('cl'),'','Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','','#Corrientes #Clima #Pronóstico #ElNiño #TableroCiudadano');return L.join('\n');}
   function videoClima(){var btn=$('bclima'),t0=btn.textContent,sel=$('climaLoc').value;btn.disabled=true;btn.textContent='Leyendo el pronóstico y armando el video…';
     j('/data/pron.json').then(function(P){var CS=Object.keys(((P||{}).extendido||{}).ciudades||{}),LS=(sel&&sel!=='todas'?[sel]:CS).filter(function(c){return diasCiudad(P,c).length;});if(!LS.length)throw 0;$('tx').value=textoClima(P,LS);
       var W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif',AH=new Date(),uno=LS.length===1,ESC=[{t:'intro',s:uno?3:4}];LS.forEach(function(c,i){ESC.push({t:'c',c:c,i:i,s:uno?10:3.5});});ESC.push({t:'fin',s:4});
