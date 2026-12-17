@@ -456,6 +456,31 @@ def ev_lluvia(estado=None):
     return out
 
 
+def ev_synop():
+    """Lluvia, plan C: partes SYNOP del SMN (acumulados de 3 o 6 horas) para las zonas sin estación horaria que informe:
+    Goya (estación de Reconquista, enfrente), Ituzaingó, Paso de los Libres y Monte Caseros. Avisa con 20 mm o más."""
+    out, deps = [], deps_de_localidades()
+    S = (leer('data/lluvia_synop.json') or {}).get('estaciones') or {}
+    LOC = {'87270': 'Goya', '87173': 'Ituzaingó', '87289': 'Paso de los Libres', '87393': 'Monte Caseros'}
+    for cod, loc in LOC.items():
+        u = (S.get(cod) or {}).get('ultimo_acumulado') or {}
+        mm = num(u.get('mm')) or 0
+        try:
+            t = datetime.fromisoformat(str(u.get('hora')))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=AHORA.tzinfo)
+        except Exception:
+            continue
+        if mm < 20 or (AHORA - t).total_seconds() > 4 * 3600:
+            continue
+        out.append({'clave': 'synop|%s|%s' % (cod, t.strftime('%Y%m%d%H')), 'tipo': 'lluvia', 'deps': [deps.get(loc, loc)], 'grave': mm >= 50,
+                    'titulo': '🌧️ Lluvia fuerte en %s' % loc,
+                    'cuerpo': '%s mm en las %s horas previas a las %s h, según la estación del SMN %s. Evitá circular por calles anegadas. Emergencias: 103.'
+                              % (_mm(mm), u.get('periodo_h') or 6, t.strftime('%H'), (S.get(cod) or {}).get('estacion', '')),
+                    'url': SITIO + '#blkMed', 'tag': 'll-' + loc, 'urgente': True, 'ttl': 4 * 3600})
+    return out
+
+
 def ev_pron(estado):
     """Subida del pronóstico de lluvia de hoy en una ciudad: avisa al pasar de 20 mm y de 50 mm."""
     nuevo = 'pron' not in estado
@@ -1416,7 +1441,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
+    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_synop() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes

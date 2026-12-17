@@ -49,7 +49,7 @@ for rio, lista in (('Paraná', P.get('puertos') or []), ('Uruguay', P.get('puert
 # 2. lluvia caída
 Ll = leer('data/lluvia.json'); ta = fecha(Ll.get('actualizado'))
 if not ta or (AHORA - ta).total_seconds() > 3 * 3600:
-    marcar('lluvia', 'Lluvia caída (SNIH)', 'Sin actualización en las últimas 3 horas (última: %s).' % Ll.get('actualizado'), 'SNIH (snih.hidricosargentina.gob.ar), SMN, prensa')
+    marcar('lluvia', 'Lluvia caída (SNIH)', 'Sin actualización en las últimas 3 horas (última: %s).' % Ll.get('actualizado'), 'SNIH (plan A), INTA SIGA (plan B), SMN SYNOP (plan C), prensa')
 for e in Ll.get('estaciones') or []:
     for i, v in enumerate(e.get('valores') or []):
         if isinstance(v, (int, float)) and v > 80:
@@ -62,6 +62,16 @@ hoy = AHORA.strftime('%Y-%m-%d')
 cap = ((Pr.get('extendido') or {}).get('ciudades') or {}).get('Corrientes Capital') or {}
 if (cap.get('hoy') or {}).get('fecha') not in (hoy, None):
     marcar('pronostico', 'Pronóstico de hoy, Capital', 'El pronóstico de "hoy" corresponde a otra fecha: %s.' % (cap.get('hoy') or {}).get('fecha'), 'SMN, Open-Meteo')
+# pronóstico frente a la alerta oficial: si el SMN anuncia alerta y los modelos casi no prevén lluvia ese día, verificar
+for a in (leer('data/fuentes/smn_alertas_local.json').get('alertas') or []):
+    dia = str(a.get('desde_iso') or '')[:10]
+    if not dia:
+        continue
+    for ciu in ('Corrientes Capital', 'Goya', 'Mercedes', 'Paso de los Libres'):
+        dd = [x for x in (((Pr.get('extendido') or {}).get('ciudades') or {}).get(ciu) or {}).get('dias') or [] if x.get('fecha') == dia]
+        dep_ok = any(z in (a.get('departamentos') or []) for z in (('Capital',) if ciu == 'Corrientes Capital' else (ciu,)))
+        if dd and dep_ok and (dd[0].get('mm') or 0) < 5 and (dd[0].get('prob') or 0) < 50:
+            marcar('pronostico', 'Pronóstico de %s, %s' % (ciu, dia), 'El SMN anuncia alerta %s por %s, pero el pronóstico por modelos da %s mm y %s %% de probabilidad.' % (a.get('nivel'), a.get('fenomeno'), dd[0].get('mm'), dd[0].get('prob')), 'SMN (pronóstico por localidad), Open-Meteo, prensa con el parte del SMN')
 Sl = leer('data/fuentes/smn_alertas_local.json'); ts = fecha(Sl.get('consultado'))
 if not ts or (AHORA - ts).total_seconds() > 6 * 3600:
     marcar('alertas', 'Alertas del SMN', 'La lectura del canal oficial de alertas tiene más de 6 horas (última: %s).' % Sl.get('consultado'), 'SMN (smn.gob.ar/alertas), COE de Corrientes, prensa')

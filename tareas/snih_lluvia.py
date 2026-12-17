@@ -37,6 +37,83 @@ def guardar(nombre, obj):
         json.dump(obj, f, indent=1, ensure_ascii=False)
 
 
+
+SIGA = 'https://siga.inta.gob.ar/w8YqhCgyuxJ6zU2P.php?param_type=%s&param_value=%s'
+
+
+def _nrm(t):
+    import unicodedata
+    return ''.join(c for c in unicodedata.normalize('NFD', str(t or '').lower()) if unicodedata.category(c) != 'Mn').replace('  ', ' ').strip()
+
+
+def siga_respaldo(L, horas):
+    """Plan B de la lluvia: estaciones automáticas del INTA (SIGA) para las estaciones que el SNIH no publica.
+    El SIGA da los últimos registros cada 10 minutos; se suman por hora (la hora HH reúne lo caído hasta HH:00)
+    y se guardan en data/fuentes/siga_lluvia.json (el SIGA rotula sus horas con 'Z', pero son hora de Argentina) para ir completando las 24 horas aunque cada consulta traiga solo dos.
+    Solo completa horas sin dato del SNIH; nunca reemplaza un dato del SNIH."""
+    import urllib.request
+    cache_p = os.path.join(DATA, 'fuentes', 'siga_lluvia.json')
+    try:
+        cache = json.load(open(cache_p, encoding='utf-8'))
+    except Exception:
+        cache = {}
+    try:
+        req = urllib.request.Request(SIGA % ('estacionautomatica', ''), headers={'User-Agent': 'Mozilla/5.0 (TableroCiudadano/1.0)'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            todas = json.load(r)
+    except Exception as ex:
+        print('SIGA sin respuesta:', ex, file=sys.stderr)
+        return []
+    por_nombre = {_nrm(x.get('nombre')): x for x in todas if x.get('provincia') == 'Corrientes'}
+    ahora = datetime.datetime.now(AR)
+    usadas = []
+    for e in L['estaciones']:
+        x = por_nombre.get(_nrm(e.get('estacion')))
+        if not x or not x.get('ultimoRegistro'):
+            continue
+        vals = e.get('valores') or [None] * len(horas)
+        if all(v is not None for v in vals[-4:-1]):
+            continue   # el SNIH ya informa esta estación
+        try:
+            req = urllib.request.Request(SIGA % ('datohorario', x['id']), headers={'User-Agent': 'Mozilla/5.0 (TableroCiudadano/1.0)'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                regs = json.load(r)
+        except Exception:
+            continue
+        c = cache.setdefault(str(x['id']), {})
+        for g in regs:
+            try:
+                t = datetime.datetime.fromisoformat(str(g['fecha']).split('[')[0].replace('Z', '')).replace(tzinfo=AR)   # el SIGA marca 'Z' pero publica la hora local
+            except Exception:
+                continue
+            if g.get('precipitacion') is None:
+                continue
+            hb = (t.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=1 if (t.minute or t.second) else 0)).strftime('%Y-%m-%dT%H')
+            c.setdefault(hb, {})[t.strftime('%H:%M')] = float(g['precipitacion'])
+        for k in list(c):
+            if k < (ahora - datetime.timedelta(hours=30)).strftime('%Y-%m-%dT%H'):
+                del c[k]
+        nuevo = list(vals)
+        for i, h in enumerate(horas):
+            k = h.strftime('%Y-%m-%dT%H')
+            if nuevo[i] is None and k in c:
+                nuevo[i] = round(sum(c[k].values()), 2)
+        if nuevo != vals:
+            e['valores'] = nuevo
+            comp = [v for v in nuevo[:24] if v is not None]
+            e['total'] = round(sum(comp), 2) if comp else None
+            idx = [i for i, v in enumerate(nuevo) if v is not None]
+            e['ultimo'] = ('%s mm a las %02d h' % (num(nuevo[idx[-1]]), horas[idx[-1]].hour)) if idx else e.get('ultimo')
+            e['fuente_respaldo'] = 'INTA, estaciones automáticas (SIGA)'
+            usadas.append(e['localidad'])
+    try:
+        json.dump(cache, open(cache_p, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception:
+        pass
+    print('Lluvia, plan B (INTA SIGA):', ', '.join(usadas) or 'sin datos nuevos', file=sys.stderr)
+    return usadas
+
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -86,6 +163,7 @@ def main():
         e['total'] = round(sum(comp), 2) if comp else None
         idx = [i for i, v in enumerate(vals) if v is not None]
         e['ultimo'] = ('%s mm a las %02d h' % (num(vals[idx[-1]]), horas[idx[-1]].hour)) if idx else 'sin datos en las últimas 24 horas'
+    siga_respaldo(L, horas)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '
