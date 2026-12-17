@@ -118,7 +118,9 @@ CMORPH = 'https://ftp.cpc.ncep.noaa.gov/precip/CMORPH2/CMORPH2NRT/DATA/%Y/%Y%m/%
 PUNTOS = {'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53), 'Curuzú Cuatiá': (-29.79, -58.05), 'Santo Tomé': (-28.55, -56.04),
           'Monte Caseros': (-30.25, -57.64), 'Paso de los Libres': (-29.71, -57.09), 'Ituzaingó': (-27.59, -56.69), 'Itatí': (-27.27, -58.24),
           'Mercedes': (-29.18, -58.08), 'Bella Vista': (-28.51, -59.04), 'San Roque': (-28.57, -58.71), 'Santa Rosa': (-28.27, -58.12),
-          'La Cruz': (-29.17, -56.64), 'Paso de los Libres ': (-29.71, -57.09)}
+          'La Cruz': (-29.17, -56.64), 'La Palmira': (-27.33, -58.05), 'Herlitzka': (-27.57, -58.26), 'Estación Torrent': (-28.83, -56.47),
+          'Pueblo Libertador': (-30.22, -59.39), 'Caá Catí': (-27.75, -57.62), 'San Isidro': (-29.50, -59.32), 'Portal Galarza': (-28.10, -56.70),
+          'Corrientes Capital': (-27.47, -58.83), 'Saladas': (-28.25, -58.62), 'Santo Tomé ': (-28.55, -56.04)}
 
 
 def satelite_respaldo(L, horas):
@@ -195,6 +197,45 @@ def satelite_respaldo(L, horas):
     return usadas
 
 
+
+def cercana_respaldo(L, horas):
+    """Plan D de la lluvia: si una localidad no tiene ningún dato (ni estación, ni INTA, ni satélite), toma el de la
+    localidad con dato más cercana, hasta 70 km, y lo marca como APROXIMADO (≈), indicando de dónde sale y a qué distancia."""
+    import math
+    try:
+        C = dict(json.load(open(os.path.join(DATA, 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {})
+    except Exception:
+        C = {}
+    for k, v in PUNTOS.items():
+        C.setdefault(k.strip(), list(v))
+    def km(a, b):
+        return 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(b[0] - a[0]) / 2) ** 2 + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2))
+    def reciente(e):
+        v = e.get('valores') or []
+        return any(x is not None for x in v[-4:])
+    fuentes = [e for e in L['estaciones'] if reciente(e) and not e.get('aproximado') and C.get(e.get('localidad'))]
+    usadas = []
+    for e in L['estaciones']:
+        loc = e.get('localidad')
+        if reciente(e) and not e.get('aproximado'):
+            continue
+        if loc not in C or any(f.get('localidad') == loc for f in fuentes):
+            continue
+        cand = sorted(((km(C[loc], C[f['localidad']]), f) for f in fuentes), key=lambda x: (x[0], bool(x[1].get('estimado_satelital'))))
+        if not cand or cand[0][0] > 70:
+            continue
+        d, f = cand[0]
+        e['valores'] = list(f.get('valores') or [None] * len(horas))
+        comp = [x for x in e['valores'][:24] if x is not None]
+        e['total'] = round(sum(comp), 1) if comp else None
+        idx = [i for i, x in enumerate(e['valores']) if x is not None]
+        e['aproximado'] = {'de': f.get('localidad'), 'km': round(d)}
+        e['ultimo'] = ('≈ %s mm a las %02d h (aproximado, según %s, a %d km)' % (num(e['valores'][idx[-1]]), horas[idx[-1]].hour, f.get('localidad'), round(d))) if idx else e.get('ultimo')
+        e['fuente_respaldo'] = 'Dato aproximado: lluvia de %s, la localidad con dato más cercana (%d km)' % (f.get('localidad'), round(d))
+        usadas.append(loc)
+    print('Lluvia, plan D (localidad más cercana):', ', '.join(usadas) or 'no hizo falta', file=sys.stderr)
+    return usadas
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -246,6 +287,7 @@ def main():
         e['ultimo'] = ('%s mm a las %02d h' % (num(vals[idx[-1]]), horas[idx[-1]].hour)) if idx else 'sin datos en las últimas 24 horas'
     siga_respaldo(L, horas)
     satelite_respaldo(L, horas)
+    cercana_respaldo(L, horas)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '

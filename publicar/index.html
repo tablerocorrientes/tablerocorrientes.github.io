@@ -758,14 +758,14 @@ ol.s{padding-left:18px;margin:6px 0 0}
   /* ===== Video de lluvia caída: lo medido en las últimas 24 horas, localidad por localidad ===== */
   function datosLluvia(L){var C=L.columnas||[],M={};(L.estaciones||[]).forEach(function(e){var v=e.valores||[],h24=v.slice(0,24),ok=h24.filter(function(x){return x!=null;});if(!ok.length&&v[24]==null)return;
       var t=ok.reduce(function(s,x){return s+(+x||0);},0),u=-1;for(var i=v.length-1;i>=0;i--)if(v[i]!=null){u=i;break;}
-      var r={loc:e.localidad,est:e.estacion,tot:Math.round(t*10)/10,v:v,u:u,uv:u>=0?+v[u]||0:0,uh:u>=0?String(C[u]||'').replace(' (en curso)',''):'',sat:!!e.estimado_satelital,res:e.fuente_respaldo||''};
-      var k=e.localidad;if(!M[k]||r.tot>M[k].tot||(M[k].sat&&!r.sat&&r.tot>=M[k].tot))M[k]=r;});
+      var r={loc:e.localidad,est:e.estacion,tot:Math.round(t*10)/10,v:v,u:u,uv:u>=0?+v[u]||0:0,uh:u>=0?String(C[u]||'').replace(' (en curso)',''):'',sat:!!e.estimado_satelital,apx:e.aproximado||null,res:e.fuente_respaldo||''};
+      var k=e.localidad;if(!M[k]||(M[k].apx&&!r.apx)||(!r.apx&&(r.tot>M[k].tot||(M[k].sat&&!r.sat&&r.tot>=M[k].tot))))M[k]=r;});
     return Object.keys(M).map(function(k){return M[k];}).sort(function(a,b){return b.tot-a.tot||b.uv-a.uv;});}
   function mmT(x){return num((Math.round(x*10)/10).toFixed(1)).replace(',0','');}
   function textoLluvia(L,T){var C=L.columnas||[],ll=T.filter(function(r){return r.tot>=1;}),L2=[];
     L2.push(ll.length?'LLUVIA CAÍDA EN CORRIENTES: '+ll.length+(ll.length>1?' LOCALIDADES':' LOCALIDAD')+' CON LLUVIA EN LAS ÚLTIMAS 24 HORAS':'LLUVIA CAÍDA EN CORRIENTES: SIN LLUVIAS EN LAS ÚLTIMAS 24 HORAS','');
     L2.push('Período: de '+(C[0]||'')+' a '+String(C[23]||'').replace(' (en curso)','')+'.','');
-    ll.slice(0,15).forEach(function(r){L2.push('▸ '+r.loc+': '+mmT(r.tot)+' mm'+(r.uv>0?' (última hora: '+mmT(r.uv)+' mm a las '+r.uh+')':'')+(r.sat?', estimación satelital, no medición':'')+'.');});
+    ll.slice(0,15).forEach(function(r){L2.push('▸ '+r.loc+': '+(r.apx?'≈ ':'')+mmT(r.tot)+' mm'+(r.uv>0?' (última hora: '+mmT(r.uv)+' mm a las '+r.uh+')':'')+(r.apx?', aproximado según '+r.apx.de+' ('+r.apx.km+' km)':r.sat?', estimación satelital, no medición':'')+'.');});
     if(ll.length)L2.push('');
     L2.push('Datos crudos de sensores, sin validar. Donde no hay estación que publique se usa la estimación satelital, marcada como tal.','',
       'Mirá la lluvia hora por hora de cada localidad en el Tablero Ciudadano de Corrientes y activá las alertas gratis en tu celular:',SITIO,'',
@@ -782,16 +782,16 @@ ol.s{padding-left:18px;margin:6px 0 0}
         if(e.t==='intro'){g.fillStyle='#1565c0';g.fillRect(0,0,W,210);g.fillStyle='#fff';g.font='900 74px '+F;g.fillText('LLUVIA CAÍDA',50,100);g.font='700 34px '+F;g.fillText('Últimas 24 horas, hasta las '+String(C[23]||'').replace(' (en curso)','')+' del '+DIAS[AH.getDay()]+' '+AH.getDate()+'/'+(AH.getMonth()+1),50,165);
           if(!ll.length){g.fillStyle='#2e7d32';rrect(g,50,330,W-100,300,28);g.fill();g.fillStyle='#fff';g.font='900 64px '+F;g.textAlign='center';g.fillText('SIN LLUVIAS',W/2,450);g.font='800 40px '+F;g.fillText('en las estaciones de la provincia',W/2,520);g.textAlign='left';pie(g,tt/tot);return;}
           g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText('DONDE MÁS LLOVIÓ',50,290);var y=340;ll.slice(0,7).forEach(function(r,i){var ap=Math.max(0,Math.min(1,(lt-i*0.3)/0.5)),w=(W-680)*(r.tot/mx)*ap;g.fillStyle='#fff';g.font='800 36px '+F;var nm=r.loc.length>17?r.loc.slice(0,16)+'…':r.loc;g.fillText(nm,50,y+42);
-            g.fillStyle=colMM(r.tot);rrect(g,400,y+4,Math.max(20,w),52,12);g.fill();g.fillStyle='#fff';g.font='900 38px '+F;g.fillText(mmT(r.tot*ap)+' mm'+(r.sat?' *':''),410+Math.max(20,w),y+44);y+=100;});
-          if(ll.some(function(r){return r.sat;})){g.fillStyle='#cfd8dc';g.font='700 28px '+F;g.fillText('* estimación satelital, no medición',50,y+20);}pie(g,tt/tot);return;}
+            g.fillStyle=colMM(r.tot);rrect(g,400,y+4,Math.max(20,w),52,12);g.fill();g.fillStyle='#fff';g.font='900 38px '+F;g.fillText((r.apx?'≈ ':'')+mmT(r.tot*ap)+' mm'+(r.sat||r.apx?' *':''),410+Math.max(20,w),y+44);y+=100;});
+          if(ll.some(function(r){return r.sat||r.apx;})){g.fillStyle='#cfd8dc';g.font='700 28px '+F;g.fillText('* estimación satelital o ≈ aproximado de la localidad más cercana',50,y+20);}pie(g,tt/tot);return;}
         if(e.t==='fin'){g.fillStyle='#0c3f52';g.fillRect(0,0,W,H);g.fillStyle='#1565c0';g.fillRect(0,0,W,200);g.fillStyle='#fff';g.font='900 64px '+F;g.fillText('DATOS OFICIALES',50,100);g.font='700 32px '+F;g.fillText('SNIH, INTA y estimación satelital donde falta',50,160);
           var y=330;[['Lluvia hora por hora','de cada localidad, en el tablero.'],['Alertas gratis en tu celular','y canal de WhatsApp.'],['Enlaces en el texto','de esta publicación.']].forEach(function(b,i){var ap=Math.max(0,Math.min(1,(lt-i*0.4)/0.4));g.globalAlpha=ap;g.fillStyle='#ffd27a';g.font='900 54px '+F;g.fillText('▸',50,y);g.fillStyle='#fff';g.font='800 50px '+F;g.fillText(b[0],110,y);g.fillText(b[1],110,y+64);g.globalAlpha=1;y+=200;});
           g.fillStyle=parp?'#ffd27a':'#f0b840';rrect(g,50,H-330,W-100,130,26);g.fill();g.fillStyle='#0b2530';g.font='900 52px '+F;g.textAlign='center';g.fillText('tablerocorrientes.github.io',W/2,H-247);g.textAlign='left';pie(g,1);return;}
         var r=e.r,c=colMM(r.tot);g.fillStyle=c;g.fillRect(0,0,W,220);g.fillStyle='rgba(255,255,255,.9)';g.font='800 34px '+F;g.fillText('LLUVIA CAÍDA EN 24 HORAS',50,62);g.fillStyle='#fff';var fs=84;do{g.font='900 '+fs+'px '+F;fs-=2;}while(g.measureText(r.loc.toUpperCase()).width>W-300&&fs>30);g.fillText(r.loc.toUpperCase(),50,160);
         g.fillStyle='rgba(0,0,0,.25)';rrect(g,W-230,36,180,64,14);g.fill();g.fillStyle='#fff';g.font='900 34px '+F;g.textAlign='center';g.fillText((e.i+1)+' de '+ll.length,W-140,80);
-        g.globalAlpha=ent;var nt=mmT(r.tot*Math.min(1,lt/1.2));g.font='900 200px '+F;var w1=g.measureText(nt).width;g.font='900 80px '+F;var w2=g.measureText(' mm').width,xm=(W-w1-w2)/2;g.textAlign='left';g.font='900 200px '+F;g.fillText(nt,xm,450);g.font='900 80px '+F;g.fillText(' mm',xm+w1,450);g.textAlign='center';
+        g.globalAlpha=ent;var nt=(r.apx?'≈':'')+mmT(r.tot*Math.min(1,lt/1.2));g.font='900 200px '+F;var w1=g.measureText(nt).width;g.font='900 80px '+F;var w2=g.measureText(' mm').width,xm=(W-w1-w2)/2;g.textAlign='left';g.font='900 200px '+F;g.fillText(nt,xm,450);g.font='900 80px '+F;g.fillText(' mm',xm+w1,450);g.textAlign='center';
         g.fillStyle='#cfd8dc';g.font='800 38px '+F;g.fillText(r.uv>0?'Última hora: '+mmT(r.uv)+' mm, a las '+r.uh:'Sin lluvia en la última hora',W/2,530);g.globalAlpha=1;
-        if(r.sat){g.fillStyle=parp?'#ffd27a':'#f0b840';rrect(g,90,565,W-180,70,16);g.fill();g.fillStyle='#0b2530';g.font='900 34px '+F;g.fillText('ESTIMACIÓN SATELITAL, NO MEDICIÓN',W/2,612);}
+        if(r.sat||r.apx){var tq=r.apx?'≈ APROXIMADO, SEGÚN '+r.apx.de.toUpperCase()+' ('+r.apx.km+' KM)':'ESTIMACIÓN SATELITAL, NO MEDICIÓN';g.fillStyle=parp?'#ffd27a':'#f0b840';rrect(g,60,565,W-120,70,16);g.fill();g.fillStyle='#0b2530';var qf=34;do{g.font='900 '+qf+'px '+F;qf--;}while(g.measureText(tq).width>W-160&&qf>18);g.fillText(tq,W/2,612);}
         /* barras hora por hora */
         var v=r.v.slice(0,24),bm=Math.max(5,Math.max.apply(null,v.map(function(x){return +x||0;}))),x0=70,x1=W-70,y0=1110,hh=380,bw=(x1-x0)/24;
         g.strokeStyle='#2b4a56';g.lineWidth=2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.stroke();
