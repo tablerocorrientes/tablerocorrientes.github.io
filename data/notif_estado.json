@@ -705,7 +705,11 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T18|2026-12-18T20": "2026-12-18T17:40-03:00",
   "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T15|2026-12-18T17": "2026-12-18T17:40-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T18|2026-12-18T20": "2026-12-18T17:55-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T20|2026-12-18T21": "2026-12-18T17:55-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T20|2026-12-18T21": "2026-12-18T17:55-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261218|t": "2026-12-18T18:02-03:00",
+  "rio-ev|Paraná|Itatí|20261218|t": "2026-12-18T18:02-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261218|t": "2026-12-18T18:02-03:00",
+  "rio-ev|Paraná|Corrientes|20261218|t": "2026-12-18T18:02-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -726,7 +730,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 17:55 h",
+ "actualizado": "18/12/2026, 18:02 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -754,6 +758,7 @@
   "4bcf23e4b3f7740b",
   "4eb9d2c4c21c9874",
   "4f490e2a7cc12462",
+  "4fd67cd53d01378e",
   "52d5137d00005366",
   "535a1b4dc4cddbe7",
   "56d9f2b5ea4df1a1",
@@ -998,10 +1003,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 17:55 h",
+  "fecha": "18/12/2026, 18:02 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 6 dispositivos",
-   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: 44 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,98 m: 6 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,51 m: 6 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,00 m: 7 dispositivos",
+   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 7,55 m: 36 dispositivos"
   ]
  },
  "pron": {
@@ -1021,18 +1029,14 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T17:55-03:00",
- "subs_n": 46,
+ "subs_ok": "2026-12-18T18:02-03:00",
+ "subs_n": 47,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
   "4f8086a8180362a7": 1796654645106,
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612170254|a": {
-   "hora": "2026-12-17T02:54-03:00",
-   "dispositivos": 8
-  },
   "202612170736|a": {
    "hora": "2026-12-17T07:36-03:00",
    "dispositivos": 40
@@ -1268,6 +1272,10 @@
   "202612181755|a": {
    "hora": "2026-12-18T17:55-03:00",
    "dispositivos": 44
+  },
+  "202612181802|a": {
+   "hora": "2026-12-18T18:02-03:00",
+   "dispositivos": 55
   }
  },
  "pend": {
@@ -1286,8 +1294,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T17:46-03:00"
+     "n": 3,
+     "ult": "2026-12-18T18:02-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1300,8 +1308,8 @@
       "dev": "88d7319b9a8199ba"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T17:46-03:00"
+     "n": 3,
+     "ult": "2026-12-18T18:02-03:00"
     }
    }
   },
@@ -1548,20 +1556,6 @@
       "grave": false,
       "envio": "202612181740|a",
       "dev": "222c33b6d6adc22c"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T17:55-03:00"
-    },
-    "74456c2490de87eb": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Finalizó a las 17:40 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 18:40 h hasta las 20:40 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612181740|a",
-      "dev": "74456c2490de87eb"
      },
      "max": 3,
      "n": 1,
