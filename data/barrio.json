@@ -1,5 +1,5 @@
 {
- "actualizado": "17/12/2026, 20:52 h",
+ "actualizado": "18/12/2026, 00:20 h",
  "dias": {
   "2026-11-02": [
    0,
@@ -1579,14 +1579,28 @@
    "incluye_capital": true,
    "zonas": "Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar y San Miguel",
    "desde": "18/12/2026, 15:00 h",
-   "hasta": "18/12/2026, 20:59 h",
+   "hasta": "19/12/2026, 08:59 h",
    "desde_iso": "2026-12-18T15:00:00-03:00",
-   "hasta_iso": "2026-12-18T20:59:59-03:00",
-   "emision": "17/12/2026, 09:30 h",
-   "emision_iso": "2026-12-17T09:30:00-03:00",
+   "hasta_iso": "2026-12-19T08:59:59-03:00",
+   "emision": "17/12/2026, 21:09 h",
+   "emision_iso": "2026-12-17T21:09:00-03:00",
    "min": 60,
-   "max": 90,
-   "texto": "Alerta naranja por tormentas del Servicio Meteorológico Nacional, para la Capital y otros 10 departamentos, el viernes 18/12/2026 de 15:00 a 20:59 h, con 60 a 90 mm posibles, granizo, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Antes, de 09:00 a 14:59 h, rige una alerta amarilla (30 a 60 mm), y después, de 21:00 h a 02:59 h del 19/12, otra amarilla (30 a 60 mm). Emitida el 17/12/2026 (09:30 h). Todavía no rigen."
+   "max": 100,
+   "texto": "Alerta naranja por tormentas del Servicio Meteorológico Nacional, para la Capital y otros 10 departamentos, desde las 15:00 h del viernes 18/12/2026 hasta las 08:59 h del sábado 19/12, con 60 a 100 mm posibles, granizo, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Antes, de 09:00 a 14:59 h del 18/12, rige una alerta amarilla (30 a 60 mm). Emitida el 17/12/2026 (21:09 h). Todavía no rigen."
+  },
+  "2026-12-19": {
+   "nivel": "naranja",
+   "incluye_capital": true,
+   "zonas": "Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar y San Miguel",
+   "desde": "18/12/2026, 15:00 h",
+   "hasta": "19/12/2026, 08:59 h",
+   "desde_iso": "2026-12-18T15:00:00-03:00",
+   "hasta_iso": "2026-12-19T08:59:59-03:00",
+   "emision": "17/12/2026, 21:09 h",
+   "emision_iso": "2026-12-17T21:09:00-03:00",
+   "min": 60,
+   "max": 100,
+   "texto": "Alerta naranja por tormentas del Servicio Meteorológico Nacional, para la Capital y otros 10 departamentos, desde las 15:00 h del viernes 18/12/2026 hasta las 08:59 h del sábado 19/12, con 60 a 100 mm posibles, granizo, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Antes, de 09:00 a 14:59 h del 18/12, rige una alerta amarilla (30 a 60 mm). Emitida el 17/12/2026 (21:09 h). Todavía no rigen."
   }
  },
  "rio": {
@@ -2350,32 +2364,32 @@
   },
   "2026-12-18": {
    "smn": {
-    "texto": "Parte del SMN difundido por La Nación (08:03 h del 17/12): mañana viernes tormentas fuertes por la mañana (70 %), la tarde (100 %) y la noche (70 %). Alerta naranja por tormentas para la Capital el 18/12 de 15:00 a 20:59 h (60 a 90 mm posibles) y amarilla de 09:00 a 14:59 h (30 a 60 mm), según el SMN.",
+    "texto": "Parte del SMN difundido por La Nación (08:03 h del 17/12): mañana viernes tormentas fuertes por la mañana (70 %), la tarde (100 %) y la noche (70 %). Alerta naranja por tormentas para la Capital desde las 15:00 h del 18/12 hasta las 08:59 h del 19/12 (60 a 100 mm posibles) y amarilla de 09:00 a 14:59 h (30 a 60 mm), según el SMN (emisión del 17/12, 21:09 h).",
     "mm": [
      60,
-     90
+     100
     ],
     "u": "https://www.lanacion.com.ar/clima/corrientes/"
    },
    "modelos": [
     {
      "n": "GFS (NOAA)",
-     "mm": 39.4,
-     "act": "17/12, 08:40 h"
+     "mm": 18.7,
+     "act": "17/12, 20:52 h"
     },
     {
      "n": "ICON (DWD)",
-     "mm": 23.4,
-     "act": "17/12, 08:40 h"
+     "mm": 31.6,
+     "act": "17/12, 20:52 h"
     },
     {
      "n": "ECMWF",
-     "mm": 47.5,
-     "act": "17/12, 08:40 h"
+     "mm": 17.3,
+     "act": "17/12, 20:52 h"
     }
    ],
-   "usado": 47.5,
-   "criterio": "Mañana el SMN prevé tormentas fuertes con 70 % o más: se usa el modelo más alto, ECMWF, con 47,5 mm (el promedio de los modelos es 36,8 mm). El rango de la alerta (60 a 90 mm) se guarda aparte como escenario severo."
+   "usado": 31.6,
+   "criterio": "Mañana el SMN prevé tormentas fuertes con 70 % o más: se usa el modelo más alto, ICON, con 31,6 mm (el promedio de los modelos es 22,5 mm). El rango de la alerta (60 a 100 mm) se guarda aparte como escenario severo."
   },
   "2026-12-17": {
    "smn": {
@@ -2405,5 +2419,5 @@
   }
  },
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
- "nota_alertas": "Alertas del SMN por tormentas para el viernes 18/12/2026: amarilla para la Capital y otros 10 departamentos de 09:00 a 14:59 h, naranja de 15:00 a 20:59 h (60 a 90 mm posibles, con granizo y ráfagas que pueden superar los 90 km/h) y amarilla de 21:00 h a 02:59 h del sábado 19/12 (30 a 60 mm); amarilla de 09:00 a 20:59 h para Goya, Esquina, Lavalle, Monte Caseros, Paso de los Libres y otros 9 departamentos. Todavía no rigen: hoy no hay alertas vigentes. Fuente: SMN, emisión del 17/12/2026 (09:30 h), y COE de Corrientes."
+ "nota_alertas": "Alertas del SMN por tormentas, emitidas el 17/12/2026 a las 21:09 h. Para la Capital y otros 10 departamentos: amarilla el viernes 18/12 de 09:00 a 14:59 h (30 a 60 mm) y naranja desde las 15:00 h del 18/12 hasta las 08:59 h del sábado 19/12 (60 a 100 mm posibles, con granizo y ráfagas que pueden superar los 90 km/h). Naranja de 09:00 a 20:59 h del 18/12 para Bella Vista, Esquina, Goya y Lavalle; naranja de 15:00 a 20:59 h para Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé y Sauce, seguida de amarilla hasta las 02:59 h del 19/12; amarilla de 09:00 a 20:59 h para Monte Caseros. Todavía no rigen: hoy no hay alertas vigentes. Fuente: SMN, canal oficial de alertas, consulta del 17/12/2026, 20:59 h."
 }
