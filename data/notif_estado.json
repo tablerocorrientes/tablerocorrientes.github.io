@@ -609,7 +609,9 @@
   "riesgo|Ituzaingó|2026121815": "2026-12-18T09:07-03:00",
   "riesgo|Mburucuyá|2026121815": "2026-12-18T09:08-03:00",
   "riesgo|Monte Caseros|2026121815": "2026-12-18T09:08-03:00",
-  "riesgo|Santo Tomé|2026121815": "2026-12-18T09:08-03:00"
+  "riesgo|Santo Tomé|2026121815": "2026-12-18T09:08-03:00",
+  "smn|alerta|roja|tormentas|2026-12-18T08|2026-12-18T10": "2026-12-18T09:30-03:00",
+  "inicio|smn|alerta|roja|tormentas|2026-12-18T08|2026-12-18T10": "2026-12-18T09:30-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -630,7 +632,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 09:28 h",
+ "actualizado": "18/12/2026, 09:30 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0942a5c40dfa733e",
@@ -683,6 +685,7 @@
   "a3cee1eef73b49e2",
   "aac95c8982445658",
   "b3edca9ad10d6010",
+  "b5a75610c5a2f4d2",
   "b5f9888b679a531a",
   "b8458c71aa12fad7",
   "b86e805fde023bb0",
@@ -858,14 +861,29 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|roja|tormentas|2026-12-18T08|2026-12-18T10": {
+   "nivel": "roja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-18T08:51:00-03:00",
+   "hasta": "2026-12-18T10:51:00-03:00",
+   "deps": [
+    "Esquina",
+    "Goya",
+    "Sauce"
+   ],
+   "titulo": "🚨 Alerta roja por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 09:08 h",
+  "fecha": "18/12/2026, 09:30 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Mburucuyá, de 15 a 09 h: 7 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 03 h: 7 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 15 a 21 h: 8 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "🚨 Alerta roja por tormentas: 9 dispositivos",
+   "⏰ Comienza la alerta roja por tormentas: 9 dispositivos"
   ]
  },
  "pron": {
@@ -885,18 +903,14 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T09:28-03:00",
- "subs_n": 47,
+ "subs_ok": "2026-12-18T09:30-03:00",
+ "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
   "4f8086a8180362a7": 1796654645106,
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612140827|a": {
-   "hora": "2026-12-14T08:27-03:00",
-   "dispositivos": 37
-  },
   "202612140839|a": {
    "hora": "2026-12-14T08:39-03:00",
    "dispositivos": 17
@@ -1132,6 +1146,10 @@
   "202612180908|a": {
    "hora": "2026-12-18T09:08-03:00",
    "dispositivos": 22
+  },
+  "202612180930|a": {
+   "hora": "2026-12-18T09:30-03:00",
+   "dispositivos": 9
   }
  },
  "pend": {
@@ -1150,8 +1168,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T09:14-03:00"
+     "n": 2,
+     "ult": "2026-12-18T09:30-03:00"
     },
     "1e6179e25b1ea219": {
      "d": {
@@ -1164,8 +1182,8 @@
       "dev": "1e6179e25b1ea219"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T09:14-03:00"
+     "n": 2,
+     "ult": "2026-12-18T09:30-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1178,8 +1196,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T09:14-03:00"
+     "n": 2,
+     "ult": "2026-12-18T09:30-03:00"
     }
    }
   },
@@ -1403,20 +1421,6 @@
      "n": 1,
      "ult": "2026-12-18T09:28-03:00"
     },
-    "1e6179e25b1ea219": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Mburucuyá, de 15 a 09 h",
-      "cuerpo": "Con hasta 100 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Mburucuyá",
-      "grave": true,
-      "envio": "202612180908|a",
-      "dev": "1e6179e25b1ea219"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T09:28-03:00"
-    },
     "3414c409342b283c": {
      "d": {
       "titulo": "🏘️ Zonas que podrían anegarse en Mburucuyá, de 15 a 09 h",
@@ -1444,6 +1448,129 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-18T09:28-03:00"
+    }
+   }
+  },
+  "202612180930|a": {
+   "hora": "2026-12-18T09:30-03:00",
+   "vence": "2026-12-18T15:30-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "1e6179e25b1ea219": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "1e6179e25b1ea219",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "f31523ceaadc8b79": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "f31523ceaadc8b79",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 08:51 h hasta 10:51 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 08:51 h (ya comenzó) hasta las 10:51 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612180930|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
     }
    }
   }

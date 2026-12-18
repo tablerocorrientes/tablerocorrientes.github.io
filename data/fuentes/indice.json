@@ -1,6 +1,6 @@
 {
- "consultado": "18/12/2026, 08:57 h",
- "consultado_iso": "2026-12-18T08:57-03:00",
+ "consultado": "18/12/2026, 09:28 h",
+ "consultado_iso": "2026-12-18T09:28-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0219-CP",
     "https://coe.corrientes.gob.ar/a/2026-0218-CP",
     "https://coe.corrientes.gob.ar/a/2026-0217-CP",
     "https://coe.corrientes.gob.ar/a/2026-0134-AT",
@@ -33,7 +34,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0003-RT"
    ],
    "estado": 200,
-   "caracteres": 4914,
+   "caracteres": 5029,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -45,7 +46,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11374,
+   "caracteres": 11376,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -98,6 +99,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0219_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0219-CP",
+   "estado": 200,
+   "caracteres": 2062,
+   "archivo": "data/fuentes/coe_a_2026_0219_CP.txt"
+  },
   "coe_a_2026_0218_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0218-CP",
    "estado": 200,
@@ -127,12 +134,6 @@
    "estado": 200,
    "caracteres": 1886,
    "archivo": "data/fuentes/coe_a_2026_0132_AT.txt"
-  },
-  "coe_a_2026_0131_AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0131-AT",
-   "estado": 200,
-   "caracteres": 1914,
-   "archivo": "data/fuentes/coe_a_2026_0131_AT.txt"
   }
  },
  "portales": {
@@ -162,9 +163,8 @@
   },
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/eby_noticias.txt"
+   "estado": "error",
+   "detalle": "The read operation timed out"
   }
  },
  "pedidas": {
