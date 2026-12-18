@@ -1,6 +1,6 @@
 {
- "consultado": "18/12/2026, 13:41 h",
- "consultado_iso": "2026-12-18T13:41-03:00",
+ "consultado": "18/12/2026, 14:12 h",
+ "consultado_iso": "2026-12-18T14:12-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -20,7 +20,6 @@
     "https://coe.corrientes.gob.ar/a/2026-0220-CP",
     "https://coe.corrientes.gob.ar/a/2026-0219-CP",
     "https://coe.corrientes.gob.ar/a/2026-0218-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0217-CP",
     "https://coe.corrientes.gob.ar/a/2026-0134-AT",
     "https://coe.corrientes.gob.ar/a/2026-0133-AT",
     "https://coe.corrientes.gob.ar/a/2026-0132-AT",
@@ -37,13 +36,13 @@
     "https://coe.corrientes.gob.ar/a/2026-0003-RT"
    ],
    "estado": 200,
-   "caracteres": 5736,
+   "caracteres": 5562,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
    "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
    "estado": 200,
-   "caracteres": 18245,
+   "caracteres": 18868,
    "archivo": "data/fuentes/ina_reporte_diario.txt"
   },
   "rioparana_alturas": {
@@ -60,7 +59,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8144,
+   "caracteres": 8165,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -111,7 +110,7 @@
   "coe_a_2026_0221_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0221-CP",
    "estado": 200,
-   "caracteres": 2374,
+   "caracteres": 2370,
    "archivo": "data/fuentes/coe_a_2026_0221_CP.txt"
   },
   "coe_a_2026_0220_CP": {
@@ -132,11 +131,11 @@
    "caracteres": 2126,
    "archivo": "data/fuentes/coe_a_2026_0218_CP.txt"
   },
-  "coe_a_2026_0217_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0217-CP",
+  "coe_a_2026_0134_AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0134-AT",
    "estado": 200,
-   "caracteres": 2115,
-   "archivo": "data/fuentes/coe_a_2026_0217_CP.txt"
+   "caracteres": 1787,
+   "archivo": "data/fuentes/coe_a_2026_0134_AT.txt"
   }
  },
  "portales": {
@@ -160,8 +159,9 @@
   },
   "senado_corrientes": {
    "url": "https://www.senadoctes.gov.ar/",
-   "estado": "error",
-   "detalle": "The read operation timed out"
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/senado_corrientes.txt"
   },
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
