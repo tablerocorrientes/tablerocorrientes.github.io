@@ -746,7 +746,9 @@
   "inicio|smn|alerta|roja|tormentas|2026-12-18T21|2026-12-19T08": "2026-12-18T20:03-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-18T13|2026-12-18T20": "2026-12-18T20:03-03:00",
   "peor|Santo Tomé|2026121821": "2026-12-18T20:15-03:00",
-  "peor|Ituzaingó|2026121821": "2026-12-18T20:15-03:00"
+  "peor|Ituzaingó|2026121821": "2026-12-18T20:15-03:00",
+  "ll-sigue|Itatí|20261218-20": "2026-12-18T20:34-03:00",
+  "ll-sigue|Paso de los Libres|20261218-20": "2026-12-18T20:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -767,7 +769,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 20:28 h",
+ "actualizado": "18/12/2026, 20:34 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -987,9 +989,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 20:15 h",
+  "fecha": "18/12/2026, 20:34 h",
   "detalle": [
-   "🔴 URGENTE: en 40 minutos, lo más intenso de la lluvia en Santo Tomé: 1 dispositivos"
+   "🌧️ Sigue lloviendo fuerte en Itatí: 5 dispositivos",
+   "🌧️ Sigue lloviendo fuerte en Paso de los Libres: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1009,7 +1012,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T20:28-03:00",
+ "subs_ok": "2026-12-18T20:34-03:00",
  "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1017,10 +1020,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612180559|a": {
-   "hora": "2026-12-18T05:59-03:00",
-   "dispositivos": 9
-  },
   "202612180607|a": {
    "hora": "2026-12-18T06:07-03:00",
    "dispositivos": 7
@@ -1256,6 +1255,10 @@
   "202612182015|a": {
    "hora": "2026-12-18T20:15-03:00",
    "dispositivos": 1
+  },
+  "202612182034|a": {
+   "hora": "2026-12-18T20:34-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -1427,21 +1430,72 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-18T20:22-03:00"
+    }
+   }
+  },
+  "202612182034|a": {
+   "hora": "2026-12-18T20:34-03:00",
+   "vence": "2026-12-18T22:34-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Itatí",
+      "cuerpo": "+151 mm en la hora de las 20 h. Acumulado desde que empezó la lluvia intensa: 267 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182034|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Itatí",
+      "cuerpo": "+151 mm en la hora de las 20 h. Acumulado desde que empezó la lluvia intensa: 267 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182034|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Itatí",
+      "cuerpo": "+151 mm en la hora de las 20 h. Acumulado desde que empezó la lluvia intensa: 267 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182034|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Itatí",
+      "cuerpo": "+151 mm en la hora de las 20 h. Acumulado desde que empezó la lluvia intensa: 267 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182034|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
     },
     "88d7319b9a8199ba": {
      "d": {
-      "titulo": "⚠️ 5 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta roja por tormentas: Rige desde las 21:00 h hasta mañana 19/12, 08:59 h. ✅ Terminó: alerta naranja por tormentas: Finalizó a las 20:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 21:00 h hasta mañana 19/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas:  Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612182003|a",
-      "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+      "titulo": "🌧️ Sigue lloviendo fuerte en Itatí",
+      "cuerpo": "+151 mm en la hora de las 20 h. Acumulado desde que empezó la lluvia intensa: 267 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182034|a",
+      "dev": "88d7319b9a8199ba"
      },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T20:22-03:00"
+     "max": 3
     }
    }
   }
@@ -1579,13 +1633,6 @@
    "marca": "20261218-18",
    "t": "2026-12-18T18:32-03:00"
   },
-  "Monte Caseros": {
-   "inicio": "2026-12-18T12:33-03:00",
-   "acum": 100.5,
-   "n": 1,
-   "marca": "20261218-12",
-   "t": "2026-12-18T12:33-03:00"
-  },
   "San Roque": {
    "inicio": "2026-12-18T13:34-03:00",
    "acum": 17.0,
@@ -1595,17 +1642,17 @@
   },
   "Paso de los Libres": {
    "inicio": "2026-12-18T14:34-03:00",
-   "acum": 343.0,
-   "n": 4,
-   "marca": "20261218-17",
-   "t": "2026-12-18T17:33-03:00"
+   "acum": 354.5,
+   "n": 5,
+   "marca": "20261218-20",
+   "t": "2026-12-18T20:34-03:00"
   },
   "Itatí": {
    "inicio": "2026-12-18T18:32-03:00",
-   "acum": 116.0,
-   "n": 1,
-   "marca": "20261218-18",
-   "t": "2026-12-18T18:32-03:00"
+   "acum": 267.0,
+   "n": 2,
+   "marca": "20261218-20",
+   "t": "2026-12-18T20:34-03:00"
   },
   "Ituzaingó": {
    "inicio": "2026-12-18T18:32-03:00",
