@@ -1,6 +1,6 @@
 {
- "consultado": "18/12/2026, 17:47 h",
- "consultado_iso": "2026-12-18T17:47-03:00",
+ "consultado": "18/12/2026, 18:23 h",
+ "consultado_iso": "2026-12-18T18:23-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0228-CP",
     "https://coe.corrientes.gob.ar/a/2026-0227-CP",
     "https://coe.corrientes.gob.ar/a/2026-0226-CP",
     "https://coe.corrientes.gob.ar/a/2026-0225-CP",
@@ -35,7 +36,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0004-RT"
    ],
    "estado": 200,
-   "caracteres": 5476,
+   "caracteres": 5580,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -100,6 +101,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0228_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0228-CP",
+   "estado": 200,
+   "caracteres": 2051,
+   "archivo": "data/fuentes/coe_a_2026_0228_CP.txt"
+  },
   "coe_a_2026_0227_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0227-CP",
    "estado": 200,
@@ -129,12 +136,6 @@
    "estado": 200,
    "caracteres": 2379,
    "archivo": "data/fuentes/coe_a_2026_0223_CP.txt"
-  },
-  "coe_a_2026_0222_CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0222-CP",
-   "estado": 200,
-   "caracteres": 2169,
-   "archivo": "data/fuentes/coe_a_2026_0222_CP.txt"
   }
  },
  "portales": {
@@ -164,9 +165,8 @@
   },
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/eby_noticias.txt"
+   "estado": "error",
+   "detalle": "The read operation timed out"
   }
  },
  "pedidas": {

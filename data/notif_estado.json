@@ -720,7 +720,9 @@
   "riesgo|Goya|2026121821": "2026-12-18T18:16-03:00",
   "riesgo|Monte Caseros|2026121821": "2026-12-18T18:16-03:00",
   "fin|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-18T15|2026-12-18T20": "2026-12-18T18:23-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-19T02": "2026-12-18T18:23-03:00"
+  "fin|smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-19T02": "2026-12-18T18:23-03:00",
+  "smn|alerta|roja|tormentas|2026-12-18T17|2026-12-18T18": "2026-12-18T18:25-03:00",
+  "inicio|smn|alerta|roja|tormentas|2026-12-18T17|2026-12-18T18": "2026-12-18T18:25-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -741,7 +743,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 18:23 h",
+ "actualizado": "18/12/2026, 18:25 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -926,6 +928,19 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|roja|tormentas|2026-12-18T17|2026-12-18T18": {
+   "nivel": "roja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-18T17:47:00-03:00",
+   "hasta": "2026-12-18T18:47:00-03:00",
+   "deps": [
+    "Ituzaingó"
+   ],
+   "titulo": "🚨 Alerta roja por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-19T00|2026-12-19T07": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1000,10 +1015,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 18:23 h",
+  "fecha": "18/12/2026, 18:25 h",
   "detalle": [
-   "✅ Se levantó: alerta naranja por tormentas (no incluye Capital): 6 dispositivos",
-   "✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): 8 dispositivos"
+   "🚨 Alerta roja por tormentas: 6 dispositivos",
+   "⏰ Comienza la alerta roja por tormentas: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1023,7 +1038,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T18:23-03:00",
+ "subs_ok": "2026-12-18T18:25-03:00",
  "subs_n": 46,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1031,10 +1046,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612170915|a": {
-   "hora": "2026-12-17T09:15-03:00",
-   "dispositivos": 8
-  },
   "202612171346|a": {
    "hora": "2026-12-17T13:46-03:00",
    "dispositivos": 16
@@ -1270,6 +1281,10 @@
   "202612181823|a": {
    "hora": "2026-12-18T18:23-03:00",
    "dispositivos": 8
+  },
+  "202612181825|a": {
+   "hora": "2026-12-18T18:25-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1288,8 +1303,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T18:09-03:00"
+     "n": 3,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1302,8 +1317,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T18:09-03:00"
+     "n": 3,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1316,8 +1331,8 @@
       "dev": "88d7319b9a8199ba"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T18:09-03:00"
+     "n": 3,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1330,8 +1345,8 @@
       "dev": "4aac95389e15c63d"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T18:09-03:00"
+     "n": 3,
+     "ult": "2026-12-18T18:25-03:00"
     }
    }
   },
@@ -1585,7 +1600,9 @@
       "envio": "202612181809|a",
       "dev": "77a425e2f2c44bc3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1597,7 +1614,9 @@
       "envio": "202612181809|a",
       "dev": "bee6c500fb590a20"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1609,7 +1628,9 @@
       "envio": "202612181809|a",
       "dev": "f71956aadaa5f73b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1621,7 +1642,9 @@
       "envio": "202612181809|a",
       "dev": "503baf9c81fc0e3a"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1633,7 +1656,9 @@
       "envio": "202612181809|a",
       "dev": "4f8086a8180362a7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1645,7 +1670,9 @@
       "envio": "202612181809|a",
       "dev": "fe3e16abd0c12495"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1657,7 +1684,9 @@
       "envio": "202612181809|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1669,7 +1698,9 @@
       "envio": "202612181809|a",
       "dev": "d1e71c2db5bd16ac"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1681,7 +1712,9 @@
       "envio": "202612181809|a",
       "dev": "5cc76b79ee5247f8"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1693,7 +1726,9 @@
       "envio": "202612181809|a",
       "dev": "117c6fb2f8e2ee30"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1705,7 +1740,9 @@
       "envio": "202612181809|a",
       "dev": "3414c409342b283c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -1717,7 +1754,9 @@
       "envio": "202612181809|a",
       "dev": "222c33b6d6adc22c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "74456c2490de87eb": {
      "d": {
@@ -1729,7 +1768,9 @@
       "envio": "202612181809|a",
       "dev": "74456c2490de87eb"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1741,7 +1782,9 @@
       "envio": "202612181809|a",
       "dev": "fe31d8da3d9c5c17"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "913121e2c3f59b50": {
      "d": {
@@ -1753,7 +1796,9 @@
       "envio": "202612181809|a",
       "dev": "913121e2c3f59b50"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -1765,7 +1810,9 @@
       "envio": "202612181809|a",
       "dev": "05feb3c02feddf34"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1777,7 +1824,9 @@
       "envio": "202612181809|a",
       "dev": "88d7319b9a8199ba"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     },
     "051a9758e5ceb068": {
      "d": {
@@ -1789,7 +1838,9 @@
       "envio": "202612181809|a",
       "dev": "051a9758e5ceb068"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T18:25-03:00"
     }
    }
   },
@@ -1845,19 +1896,6 @@
       "grave": false,
       "envio": "202612181816|a",
       "dev": "503baf9c81fc0e3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "be42062553499c7e": {
-     "d": {
-      "titulo": "⚠️ Alerta naranja por tormentas",
-      "cuerpo": "Desde mañana 19/12, 00:00 h hasta 07:00 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-19",
-      "grave": false,
-      "envio": "202612181816|a",
-      "dev": "be42062553499c7e",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -1923,19 +1961,6 @@
       "grave": false,
       "envio": "202612181816|a",
       "dev": "d1e71c2db5bd16ac",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "51d8e10d4ee3cb93": {
-     "d": {
-      "titulo": "⚠️ Alerta naranja por tormentas",
-      "cuerpo": "Desde mañana 19/12, 00:00 h hasta 07:00 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-19",
-      "grave": false,
-      "envio": "202612181816|a",
-      "dev": "51d8e10d4ee3cb93",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -2100,30 +2125,6 @@
      },
      "max": 3
     },
-    "be42062553499c7e": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Se levantó: alerta naranja por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612181823|a",
-      "dev": "be42062553499c7e"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "✅ Se levantó: alerta naranja por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. ✅ Se levantó: aviso a muy corto plazo por tormentas (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612181823|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
     "11dddce8f477af37": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -2157,6 +2158,90 @@
       "grave": false,
       "envio": "202612181823|a",
       "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612181825|a": {
+   "hora": "2026-12-18T18:25-03:00",
+   "vence": "2026-12-19T00:25-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 17:47 h hasta 18:47 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 17:47 h (ya comenzó) hasta las 18:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181825|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 17:47 h hasta 18:47 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 17:47 h (ya comenzó) hasta las 18:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181825|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 17:47 h hasta 18:47 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 17:47 h (ya comenzó) hasta las 18:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181825|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 17:47 h hasta 18:47 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 17:47 h (ya comenzó) hasta las 18:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181825|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 17:47 h hasta 18:47 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 17:47 h (ya comenzó) hasta las 18:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181825|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por tormentas: Desde hoy 18/12, 17:47 h hasta 18:47 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 17:47 h (ya comenzó) hasta las 18:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181825|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3
     }
