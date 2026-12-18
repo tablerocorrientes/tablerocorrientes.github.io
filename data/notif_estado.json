@@ -733,7 +733,8 @@
   "peor-todos|2026121819": "2026-12-18T19:08-03:00",
   "ll-cede|Corrientes Capital|20261218-19": "2026-12-18T19:08-03:00",
   "ll-cede|La Palmira|20261218-19": "2026-12-18T19:08-03:00",
-  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T20|2026-12-18T21": "2026-12-18T19:17-03:00"
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T20|2026-12-18T21": "2026-12-18T19:23-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T22|2026-12-19T00": "2026-12-18T19:23-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -754,7 +755,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 19:17 h",
+ "actualizado": "18/12/2026, 19:23 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -764,6 +765,7 @@
   "1184eabd769fdaa1",
   "1685ba43d960c022",
   "1778f7f1f8c4cee5",
+  "1d6496fbd975a13f",
   "1e1a09d658ac3098",
   "210892944dedeb5f",
   "21cbb449e0b23ac5",
@@ -843,6 +845,67 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|alerta|naranja|tormentas|2026-12-19T00|2026-12-19T07": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-19T00:00:00-03:00",
+   "hasta": "2026-12-19T07:00:00-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "COE",
+   "faltas": 1,
+   "falta_en": "2026-12-18T19:23:42-03:00"
+  },
+  "smn|alerta|naranja|tormentas|2026-12-18T07|2026-12-18T23": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-18T07:00:00-03:00",
+   "hasta": "2026-12-18T23:50:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "COE",
+   "faltas": 1,
+   "falta_en": "2026-12-18T19:23:42-03:00"
+  },
   "smn|alerta|roja|tormentas|2026-12-18T21|2026-12-19T08": {
    "nivel": "roja",
    "fen": "tormentas",
@@ -904,6 +967,22 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T22|2026-12-19T00": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-18T22:17:00-03:00",
+   "hasta": "2026-12-19T00:17:00-03:00",
+   "deps": [
+    "Capital",
+    "Empedrado",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-19T09|2026-12-19T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -945,65 +1024,6 @@
     "Monte Caseros",
     "Paso de los Libres",
     "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
-  "smn|alerta|naranja|tormentas|2026-12-19T00|2026-12-19T07": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-19T00:00:00-03:00",
-   "hasta": "2026-12-19T07:00:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
-  "smn|alerta|naranja|tormentas|2026-12-18T07|2026-12-18T23": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-18T07:00:00-03:00",
-   "hasta": "2026-12-18T23:50:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
-    "Esquina",
-    "General Alvear",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Ituzaingó",
-    "Lavalle",
-    "Mburucuyá",
-    "Mercedes",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
     "San Roque",
     "Santo Tomé",
     "Sauce"
@@ -1063,12 +1083,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 19:08 h",
+  "fecha": "18/12/2026, 19:23 h",
   "detalle": [
-   "⚠️ Alerta naranja por tormentas: 103 dispositivos",
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 5 ciudades: 6 dispositivos",
-   "✅ Cede la lluvia en Corrientes Capital: 39 dispositivos",
-   "✅ Cede la lluvia en La Palmira: 6 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 42 dispositivos",
+   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): 6 dispositivos"
   ]
  },
  "pron": {
@@ -1088,18 +1107,14 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T19:17-03:00",
- "subs_n": 47,
+ "subs_ok": "2026-12-18T19:23-03:00",
+ "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
   "4f8086a8180362a7": 1796654645106,
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612171905|d": {
-   "hora": "2026-12-17T19:05-03:00",
-   "dispositivos": 44
-  },
   "202612180003|a": {
    "hora": "2026-12-18T00:03-03:00",
    "dispositivos": 73
@@ -1335,6 +1350,10 @@
   "202612181908|a": {
    "hora": "2026-12-18T19:08-03:00",
    "dispositivos": 92
+  },
+  "202612181923|a": {
+   "hora": "2026-12-18T19:23-03:00",
+   "dispositivos": 42
   }
  },
  "pend": {
@@ -1353,8 +1372,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T19:08-03:00"
+     "n": 3,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1367,8 +1386,8 @@
       "dev": "88d7319b9a8199ba"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T19:08-03:00"
+     "n": 3,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1381,8 +1400,8 @@
       "dev": "4aac95389e15c63d"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T19:08-03:00"
+     "n": 3,
+     "ult": "2026-12-18T19:23-03:00"
     }
    }
   },
@@ -1401,7 +1420,9 @@
       "dev": "77a425e2f2c44bc3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1414,7 +1435,9 @@
       "dev": "bee6c500fb590a20",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1427,7 +1450,9 @@
       "dev": "f71956aadaa5f73b",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1440,7 +1465,9 @@
       "dev": "503baf9c81fc0e3a",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1453,7 +1480,9 @@
       "dev": "4f8086a8180362a7",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1466,7 +1495,9 @@
       "dev": "f566ba44fca9e563",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1479,7 +1510,9 @@
       "dev": "b11183d09b222852",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1492,7 +1525,9 @@
       "dev": "4fed04d8501ad783",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1505,7 +1540,9 @@
       "dev": "fe3e16abd0c12495",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1518,7 +1555,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1531,7 +1570,9 @@
       "dev": "d1e71c2db5bd16ac",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1544,7 +1585,9 @@
       "dev": "117c6fb2f8e2ee30",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1557,7 +1600,9 @@
       "dev": "46df3a631943fdbf",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1570,7 +1615,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -1583,7 +1630,9 @@
       "dev": "08f238c0e333e014",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "f31523ceaadc8b79": {
      "d": {
@@ -1596,7 +1645,9 @@
       "dev": "f31523ceaadc8b79",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "913121e2c3f59b50": {
      "d": {
@@ -1609,7 +1660,9 @@
       "dev": "913121e2c3f59b50",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -1622,20 +1675,9 @@
       "dev": "b52dc9103157fcb3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Alerta naranja por tormentas: Desde hoy 18/12, 07:00 h hasta 23:55 h. Alerta naranja por tormentas: Desde hoy 18/12, 07:00 h hasta 23:50 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612181908|a",
-      "dev": "2288f81221c35ada",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1648,7 +1690,9 @@
       "dev": "88d7319b9a8199ba",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "051a9758e5ceb068": {
      "d": {
@@ -1661,7 +1705,9 @@
       "dev": "051a9758e5ceb068",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "10874cdd9bbe0833": {
      "d": {
@@ -1674,7 +1720,9 @@
       "dev": "10874cdd9bbe0833",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "f40692cd5d896590": {
      "d": {
@@ -1687,7 +1735,9 @@
       "dev": "f40692cd5d896590",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
     },
     "af6dfde40be905b0": {
      "d": {
@@ -1699,6 +1749,518 @@
       "envio": "202612181908|a",
       "dev": "af6dfde40be905b0",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T19:23-03:00"
+    }
+   }
+  },
+  "202612181923|a": {
+   "hora": "2026-12-18T19:23-03:00",
+   "vence": "2026-12-19T01:23-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "117c6fb2f8e2ee30"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "a4e2e2d725e60784"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "ba79ffda146c80c6"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "913121e2c3f59b50"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "19d948eb2ae9f782"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "b52dc9103157fcb3"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "05feb3c02feddf34"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "2288f81221c35ada"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "267b021b637fd03d"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ 2 alertas del SMN para su zona",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. ✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): El SMN ya no la incluye entre sus alertas vigentes. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "d6dcff051fe84d23"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "051a9758e5ceb068"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "f40692cd5d896590"
+     },
+     "max": 3
+    },
+    "af6dfde40be905b0": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "af6dfde40be905b0"
+     },
+     "max": 3
+    },
+    "d9d51fa0fd577f0f": {
+     "d": {
+      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+      "cuerpo": "Desde hoy 18/12, 22:17 h hasta mañana 19/12, 00:17 h. Departamentos: Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-2026-12-18",
+      "grave": false,
+      "envio": "202612181923|a",
+      "dev": "d9d51fa0fd577f0f"
      },
      "max": 3
     }
@@ -1803,22 +2365,7 @@
   }
  },
  "peor_todos": "2026-12-18T19:08-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T20|2026-12-18T21",
-   "tipo": "alertas",
-   "deps": [
-    "Ituzaingó"
-   ],
-   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital)",
-   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Ituzaingó. Siguen vigentes o previstas: en Capital está prevista la alerta roja desde las 21 h hasta las 8 h del sáb 19/12; alerta roja en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más; alerta naranja en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-18T20",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-18T19:17-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-18 08",
  "lluvia_epis": {
   "Esquina": {
