@@ -664,7 +664,9 @@
   "ll|La Palmira|20261218-15": "2026-12-18T15:04-03:00",
   "riesgo|Capital|2026121821|3232": "2026-12-18T15:04-03:00",
   "riesgo|Ituzaingó|2026121821": "2026-12-18T15:04-03:00",
-  "riesgo|Mburucuyá|2026121821": "2026-12-18T15:04-03:00"
+  "riesgo|Mburucuyá|2026121821": "2026-12-18T15:04-03:00",
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T14|2026-12-18T15": "2026-12-18T15:11-03:00",
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T14|2026-12-18T15": "2026-12-18T15:11-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -685,7 +687,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 15:08 h",
+ "actualizado": "18/12/2026, 15:11 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0942a5c40dfa733e",
@@ -949,6 +951,24 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T14|2026-12-18T15": {
+   "nivel": "roja",
+   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
+   "corto": false,
+   "desde": "2026-12-18T14:47:00-03:00",
+   "hasta": "2026-12-18T15:47:00-03:00",
+   "deps": [
+    "Concepción",
+    "General Alvear",
+    "Ituzaingó",
+    "Mercedes",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T14|2026-12-18T16": {
    "nivel": "roja",
    "fen": "granizo · lluvias intensas · ráfagas · tormentas",
@@ -1005,24 +1025,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 15:04 h",
+  "fecha": "18/12/2026, 15:11 h",
   "detalle": [
-   "⚠️ Alerta amarilla por tormentas: 9 dispositivos",
-   "🌧️ Lluvia intensa en La Palmira ahora: 6 dispositivos",
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 21 a 09 h: 23 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 21 a 09 h: 6 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Mburucuyá, de 21 a 09 h: 6 dispositivos",
-   "🚨 Pirayui: Calle anegada, de 21 a 09 h: 2 dispositivos",
-   "🚨 San Marcelo: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Luz y Fuerza: El agua puede entrar a las casas bajas, de 21 a 09 h: 1 dispositivos",
-   "🚨 Anahi: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Sol de Mayo: Calle anegada, de 21 a 09 h: 2 dispositivos",
-   "🚨 9 de Julio: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Santa Teresita: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Pujol: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Serantes: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Primera Junta: Calle anegada, de 21 a 09 h: 1 dispositivos",
-   "🚨 Belgrano: Calle anegada, de 21 a 09 h: 1 dispositivos"
+   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 7 dispositivos",
+   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 7 dispositivos"
   ]
  },
  "pron": {
@@ -1042,7 +1048,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T15:08-03:00",
+ "subs_ok": "2026-12-18T15:11-03:00",
  "subs_n": 45,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1050,10 +1056,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612141854|a": {
-   "hora": "2026-12-14T18:54-03:00",
-   "dispositivos": 38
-  },
   "202612141900|d": {
    "hora": "2026-12-14T19:00-03:00",
    "dispositivos": 39
@@ -1289,6 +1291,10 @@
   "202612181504|a": {
    "hora": "2026-12-18T15:04-03:00",
    "dispositivos": 63
+  },
+  "202612181511|a": {
+   "hora": "2026-12-18T15:11-03:00",
+   "dispositivos": 7
   }
  },
  "pend": {
@@ -2049,18 +2055,6 @@
      },
      "max": 3
     },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "🚨 Primera Junta: Calle anegada, de 21 a 09 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona sur): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap",
-      "grave": true,
-      "envio": "202612181504|a",
-      "dev": "05feb3c02feddf34"
-     },
-     "max": 3
-    },
     "267b021b637fd03d": {
      "d": {
       "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 21 a 09 h",
@@ -2120,16 +2114,101 @@
       "dev": "10874cdd9bbe0833"
      },
      "max": 3
-    },
-    "f40692cd5d896590": {
+    }
+   }
+  },
+  "202612181511|a": {
+   "hora": "2026-12-18T15:11-03:00",
+   "vence": "2026-12-18T21:11-03:00",
+   "items": {
+    "0d535c099192e786": {
      "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 21 a 09 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap",
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
       "grave": true,
-      "envio": "202612181504|a",
-      "dev": "f40692cd5d896590"
+      "envio": "202612181511|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181511|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181511|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181511|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181511|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181511|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181511|a",
+      "dev": "10874cdd9bbe0833",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3
     }
