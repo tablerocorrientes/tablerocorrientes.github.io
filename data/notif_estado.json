@@ -650,7 +650,10 @@
   "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-18T15|2026-12-18T14": "2026-12-18T14:21-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-18T20": "2026-12-18T14:21-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-19T02": "2026-12-18T14:21-03:00",
-  "ll|Parque Nacional Iberá|20261218-14": "2026-12-18T14:28-03:00"
+  "ll|Parque Nacional Iberá|20261218-14": "2026-12-18T14:28-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T16|2026-12-18T17": "2026-12-18T14:34-03:00",
+  "ll-sigue|Goya|20261218-14": "2026-12-18T14:34-03:00",
+  "ll|Paso de los Libres|20261218-14": "2026-12-18T14:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -671,7 +674,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 14:28 h",
+ "actualizado": "18/12/2026, 14:34 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0942a5c40dfa733e",
@@ -756,30 +759,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T16|2026-12-18T17": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-18T16:19:00-03:00",
-   "hasta": "2026-12-18T17:19:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Capital",
-    "Concepción",
-    "Empedrado",
-    "General Paz",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-18T14:21:45-03:00"
-  },
   "smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-18T20": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -878,25 +857,14 @@
    "nivel": "naranja",
    "fen": "tormentas fuertes",
    "corto": true,
-   "desde": "2026-12-18T17:02:00-03:00",
-   "hasta": "2026-12-18T19:02:00-03:00",
+   "desde": "2026-12-18T17:19:00-03:00",
+   "hasta": "2026-12-18T19:19:00-03:00",
    "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
+    "General Alvear",
     "Ituzaingó",
-    "Mburucuyá",
-    "Mercedes",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
     "San Martín",
     "San Miguel",
-    "San Roque"
+    "Santo Tomé"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
@@ -987,9 +955,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 14:28 h",
+  "fecha": "18/12/2026, 14:34 h",
   "detalle": [
-   "🌧️ Lluvia intensa en Parque Nacional Iberá ahora: 6 dispositivos"
+   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes: 42 dispositivos",
+   "🌧️ Sigue lloviendo fuerte en Goya: 8 dispositivos",
+   "🌧️ Lluvia intensa en Paso de los Libres ahora: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1009,7 +979,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T14:28-03:00",
+ "subs_ok": "2026-12-18T14:34-03:00",
  "subs_n": 45,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1017,10 +987,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612141604|a": {
-   "hora": "2026-12-14T16:04-03:00",
-   "dispositivos": 52
-  },
   "202612141610|a": {
    "hora": "2026-12-14T16:10-03:00",
    "dispositivos": 37
@@ -1256,6 +1222,10 @@
   "202612181428|a": {
    "hora": "2026-12-18T14:28-03:00",
    "dispositivos": 6
+  },
+  "202612181434|a": {
+   "hora": "2026-12-18T14:34-03:00",
+   "dispositivos": 56
   }
  },
  "pend": {
@@ -1908,19 +1878,6 @@
      },
      "max": 3
     },
-    "46df3a631943fdbf": {
-     "d": {
-      "titulo": "⚠️ 3 alertas del SMN para su zona",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 15:20 h hasta las 20:59 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 15:20 h hasta las 20:59 h. ⏰ Comienza el aviso por tormentas: Rige desde las 15:20 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612181421|a",
-      "dev": "46df3a631943fdbf",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "08f238c0e333e014": {
      "d": {
       "titulo": "⚠️ 3 alertas del SMN para su zona",
@@ -2054,6 +2011,108 @@
      "max": 3
     }
    }
+  },
+  "202612181434|a": {
+   "hora": "2026-12-18T14:34-03:00",
+   "vence": "2026-12-18T16:34-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "be42062553499c7e"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "f31523ceaadc8b79": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "f31523ceaadc8b79"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Goya",
+      "cuerpo": "+99,5 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 160 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya",
+      "grave": true,
+      "envio": "202612181434|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    }
+   }
   }
  },
  "dev_ack": [
@@ -2138,10 +2197,10 @@
   },
   "Goya": {
    "inicio": "2026-12-18T12:33-03:00",
-   "acum": 60.5,
-   "n": 1,
-   "marca": "20261218-12",
-   "t": "2026-12-18T12:33-03:00"
+   "acum": 160.0,
+   "n": 2,
+   "marca": "20261218-14",
+   "t": "2026-12-18T14:34-03:00"
   },
   "Monte Caseros": {
    "inicio": "2026-12-18T12:33-03:00",
@@ -2163,6 +2222,13 @@
    "n": 1,
    "marca": "20261218-14",
    "t": "2026-12-18T14:28-03:00"
+  },
+  "Paso de los Libres": {
+   "inicio": "2026-12-18T14:34-03:00",
+   "acum": 99.0,
+   "n": 1,
+   "marca": "20261218-14",
+   "t": "2026-12-18T14:34-03:00"
   }
  }
 }
