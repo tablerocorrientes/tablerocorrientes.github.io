@@ -624,7 +624,8 @@
   "ll|Goya|20261218-12": "2026-12-18T12:33-03:00",
   "ll|Monte Caseros|20261218-12": "2026-12-18T12:33-03:00",
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T12|2026-12-18T14": "2026-12-18T12:35-03:00",
-  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T12|2026-12-18T14": "2026-12-18T12:35-03:00"
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T12|2026-12-18T14": "2026-12-18T12:35-03:00",
+  "peor-todos|2026121813": "2026-12-18T13:03-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -645,7 +646,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 12:56 h",
+ "actualizado": "18/12/2026, 13:03 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0942a5c40dfa733e",
@@ -919,11 +920,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 12:35 h",
+  "fecha": "18/12/2026, 13:03 h",
   "detalle": [
-   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 9 dispositivos",
-   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 9 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: 6 dispositivos"
   ]
  },
  "pron": {
@@ -943,7 +942,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T12:56-03:00",
+ "subs_ok": "2026-12-18T13:03-03:00",
  "subs_n": 47,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -951,10 +950,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612141003|a": {
-   "hora": "2026-12-14T10:03-03:00",
-   "dispositivos": 8
-  },
   "202612141010|a": {
    "hora": "2026-12-14T10:10-03:00",
    "dispositivos": 37
@@ -1190,6 +1185,10 @@
   "202612181235|a": {
    "hora": "2026-12-18T12:35-03:00",
    "dispositivos": 9
+  },
+  "202612181303|a": {
+   "hora": "2026-12-18T13:03-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1208,8 +1207,8 @@
       "dev": "be42062553499c7e"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T12:43-03:00"
+     "n": 2,
+     "ult": "2026-12-18T13:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1222,8 +1221,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T12:43-03:00"
+     "n": 2,
+     "ult": "2026-12-18T13:03-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1236,8 +1235,8 @@
       "dev": "4aac95389e15c63d"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T12:43-03:00"
+     "n": 2,
+     "ult": "2026-12-18T13:03-03:00"
     }
    }
   },
@@ -1339,6 +1338,90 @@
      "ult": "2026-12-18T12:50-03:00"
     }
    }
+  },
+  "202612181303|a": {
+   "hora": "2026-12-18T13:03-03:00",
+   "vence": "2026-12-18T16:03-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
+      "cuerpo": "Lo más intenso se espera cerca de las 16 h en Esquina. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612181303|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
+      "cuerpo": "Lo más intenso se espera cerca de las 16 h en Esquina. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612181303|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
+      "cuerpo": "Lo más intenso se espera cerca de las 16 h en Esquina. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612181303|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
+      "cuerpo": "Lo más intenso se espera cerca de las 16 h en Esquina. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612181303|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
+      "cuerpo": "Lo más intenso se espera cerca de las 16 h en Esquina. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612181303|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
+      "cuerpo": "Lo más intenso se espera cerca de las 16 h en Esquina. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612181303|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
   }
  },
  "dev_ack": [
@@ -1410,7 +1493,7 @@
  ],
  "diario_noche": "2026-12-17",
  "peor_hechos": {},
- "peor_todos": "2026-12-14T12:57-03:00",
+ "peor_todos": "2026-12-18T13:03-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-18 08",
  "lluvia_epis": {
