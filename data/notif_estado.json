@@ -677,7 +677,9 @@
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T15|2026-12-18T16": "2026-12-18T15:41-03:00",
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T15|2026-12-18T16": "2026-12-18T15:41-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T18|2026-12-18T20": "2026-12-18T15:48-03:00",
-  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T14|2026-12-18T15": "2026-12-18T15:48-03:00"
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-18T14|2026-12-18T15": "2026-12-18T15:48-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T17|2026-12-18T19": "2026-12-18T16:03-03:00",
+  "peor-todos|2026121816": "2026-12-18T16:03-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -698,7 +700,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 15:55 h",
+ "actualizado": "18/12/2026, 16:03 h",
  "conocidas": [
   "04ceef57d719e1b4",
   "0942a5c40dfa733e",
@@ -783,6 +785,25 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-18T17|2026-12-18T18": {
+   "nivel": "naranja",
+   "fen": "tormentas severas",
+   "corto": true,
+   "desde": "2026-12-18T17:54:00-03:00",
+   "hasta": "2026-12-18T18:54:00-03:00",
+   "deps": [
+    "Concepción",
+    "Empedrado",
+    "General Paz",
+    "Mburucuyá",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
+   "origen": "SMN",
+   "faltas": 1,
+   "falta_en": "2026-12-18T16:03:51-03:00"
+  },
   "smn|alerta|naranja|tormentas|2026-12-18T15|2026-12-18T20": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -858,24 +879,6 @@
     "Santo Tomé"
    ],
    "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-18T17|2026-12-18T18": {
-   "nivel": "naranja",
-   "fen": "tormentas severas",
-   "corto": true,
-   "desde": "2026-12-18T17:54:00-03:00",
-   "hasta": "2026-12-18T18:54:00-03:00",
-   "deps": [
-    "Concepción",
-    "Empedrado",
-    "General Paz",
-    "Mburucuyá",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1022,25 +1025,14 @@
    "nivel": "roja",
    "fen": "granizo · lluvias intensas · ráfagas · tormentas",
    "corto": false,
-   "desde": "2026-12-18T14:02:00-03:00",
-   "hasta": "2026-12-18T16:02:00-03:00",
+   "desde": "2026-12-18T14:19:00-03:00",
+   "hasta": "2026-12-18T16:19:00-03:00",
    "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
+    "General Alvear",
     "Ituzaingó",
-    "Mburucuyá",
-    "Mercedes",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
     "San Martín",
     "San Miguel",
-    "San Roque"
+    "Santo Tomé"
    ],
    "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
    "origen": "COE",
@@ -1074,10 +1066,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 15:48 h",
+  "fecha": "18/12/2026, 16:03 h",
   "detalle": [
-   "✅ Terminó: 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas (no incluye Capital): 7 dispositivos",
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 43 dispositivos"
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: 6 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 42 dispositivos"
   ]
  },
  "pron": {
@@ -1097,7 +1089,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T15:55-03:00",
+ "subs_ok": "2026-12-18T16:03-03:00",
  "subs_n": 45,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1105,10 +1097,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612150001|a": {
-   "hora": "2026-12-15T00:01-03:00",
-   "dispositivos": 70
-  },
   "202612150200|a": {
    "hora": "2026-12-15T02:00-03:00",
    "dispositivos": 7
@@ -1344,6 +1332,10 @@
   "202612181548|a": {
    "hora": "2026-12-18T15:48-03:00",
    "dispositivos": 43
+  },
+  "202612181603|a": {
+   "hora": "2026-12-18T16:03-03:00",
+   "dispositivos": 42
   }
  },
  "pend": {
@@ -1362,8 +1354,8 @@
       "dev": "77a425e2f2c44bc3"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1376,8 +1368,8 @@
       "dev": "bee6c500fb590a20"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1390,8 +1382,8 @@
       "dev": "f71956aadaa5f73b"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1404,8 +1396,8 @@
       "dev": "be42062553499c7e"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1418,22 +1410,8 @@
       "dev": "4f8086a8180362a7"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Desde hoy 18/12, 08:00 h hasta 20:00 h. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: COE de la Provincia de Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-18",
-      "grave": false,
-      "envio": "202612181504|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1446,8 +1424,8 @@
       "dev": "fe3e16abd0c12495"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1460,8 +1438,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1474,8 +1452,8 @@
       "dev": "d1e71c2db5bd16ac"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "913121e2c3f59b50": {
      "d": {
@@ -1488,8 +1466,8 @@
       "dev": "913121e2c3f59b50"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1502,8 +1480,8 @@
       "dev": "4aac95389e15c63d"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     }
    }
   },
@@ -1523,23 +1501,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:48-03:00"
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🚨 2 alertas del SMN para su zona",
-      "cuerpo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Desde hoy 18/12, 14:47 h hasta 15:47 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 14:47 h (ya comenzó) hasta las 15:47 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": true,
-      "envio": "202612181511|a",
-      "dev": "faaba79ae3e53270",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1553,8 +1516,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1568,8 +1531,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     }
    }
   },
@@ -1577,20 +1540,6 @@
    "hora": "2026-12-18T15:18-03:00",
    "vence": "2026-12-18T18:18-03:00",
    "items": {
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Caá Catí ahora",
-      "cuerpo": "12,4 mm en la hora de las 15 h y 12,4 mm en las últimas tres horas, según la estación Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Caá Catí",
-      "grave": false,
-      "envio": "202612181518|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:48-03:00"
-    },
     "11dddce8f477af37": {
      "d": {
       "titulo": "🌧️ Lluvia intensa en Caá Catí ahora",
@@ -1602,8 +1551,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 3,
+     "ult": "2026-12-18T16:03-03:00"
     }
    }
   },
@@ -1622,22 +1571,8 @@
       "dev": "be42062553499c7e"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:41-03:00"
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Parque Nacional Iberá",
-      "cuerpo": "+10 mm en la hora de las 15 h. Acumulado desde que empezó la lluvia intensa: 20,2 mm (estación RMA08_PNI - Parque Nacional Iberá, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Parque Nacional Iberá",
-      "grave": false,
-      "envio": "202612181525|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1650,8 +1585,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1664,8 +1599,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:41-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     }
    }
   },
@@ -1684,8 +1619,8 @@
       "dev": "be42062553499c7e"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -1698,8 +1633,8 @@
       "dev": "faaba79ae3e53270"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1712,8 +1647,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1727,8 +1662,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T15:48-03:00"
+     "n": 2,
+     "ult": "2026-12-18T16:03-03:00"
     }
    }
   },
@@ -1747,7 +1682,9 @@
       "dev": "0d535c099192e786",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "be42062553499c7e": {
      "d": {
@@ -1760,7 +1697,9 @@
       "dev": "be42062553499c7e",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -1773,7 +1712,9 @@
       "dev": "faaba79ae3e53270",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1786,7 +1727,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1799,7 +1742,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     }
    }
   },
@@ -1817,7 +1762,9 @@
       "envio": "202612181548|a",
       "dev": "77a425e2f2c44bc3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1829,7 +1776,9 @@
       "envio": "202612181548|a",
       "dev": "bee6c500fb590a20"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1841,7 +1790,9 @@
       "envio": "202612181548|a",
       "dev": "f71956aadaa5f73b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1853,7 +1804,9 @@
       "envio": "202612181548|a",
       "dev": "503baf9c81fc0e3a"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1865,7 +1818,9 @@
       "envio": "202612181548|a",
       "dev": "3918cf82abb1fe91"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1877,7 +1832,9 @@
       "envio": "202612181548|a",
       "dev": "4f8086a8180362a7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1889,7 +1846,9 @@
       "envio": "202612181548|a",
       "dev": "f566ba44fca9e563"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1901,7 +1860,9 @@
       "envio": "202612181548|a",
       "dev": "b11183d09b222852"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "faaba79ae3e53270": {
      "d": {
@@ -1913,7 +1874,9 @@
       "envio": "202612181548|a",
       "dev": "faaba79ae3e53270"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1925,7 +1888,9 @@
       "envio": "202612181548|a",
       "dev": "fe3e16abd0c12495"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1937,7 +1902,9 @@
       "envio": "202612181548|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1949,7 +1916,9 @@
       "envio": "202612181548|a",
       "dev": "d1e71c2db5bd16ac"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "51d8e10d4ee3cb93": {
      "d": {
@@ -1961,7 +1930,9 @@
       "envio": "202612181548|a",
       "dev": "51d8e10d4ee3cb93"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1973,7 +1944,9 @@
       "envio": "202612181548|a",
       "dev": "5cc76b79ee5247f8"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "117c6fb2f8e2ee30": {
      "d": {
@@ -1985,19 +1958,9 @@
       "envio": "202612181548|a",
       "dev": "117c6fb2f8e2ee30"
      },
-     "max": 3
-    },
-    "46df3a631943fdbf": {
-     "d": {
-      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-      "cuerpo": "Posible granizo. Desde hoy 18/12, 18:40 h hasta 20:40 h. Departamentos: Berón de Astrada, Capital, Concepción, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-18",
-      "grave": false,
-      "envio": "202612181548|a",
-      "dev": "46df3a631943fdbf"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -2009,7 +1972,9 @@
       "envio": "202612181548|a",
       "dev": "08f238c0e333e014"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "913121e2c3f59b50": {
      "d": {
@@ -2021,19 +1986,9 @@
       "envio": "202612181548|a",
       "dev": "913121e2c3f59b50"
      },
-     "max": 3
-    },
-    "19d948eb2ae9f782": {
-     "d": {
-      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-      "cuerpo": "Posible granizo. Desde hoy 18/12, 18:40 h hasta 20:40 h. Departamentos: Berón de Astrada, Capital, Concepción, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-18",
-      "grave": false,
-      "envio": "202612181548|a",
-      "dev": "19d948eb2ae9f782"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -2045,19 +2000,9 @@
       "envio": "202612181548|a",
       "dev": "b52dc9103157fcb3"
      },
-     "max": 3
-    },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-      "cuerpo": "Posible granizo. Desde hoy 18/12, 18:40 h hasta 20:40 h. Departamentos: Berón de Astrada, Capital, Concepción, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN). Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-18",
-      "grave": false,
-      "envio": "202612181548|a",
-      "dev": "2288f81221c35ada"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
     },
     "d6dcff051fe84d23": {
      "d": {
@@ -2068,6 +2013,524 @@
       "grave": false,
       "envio": "202612181548|a",
       "dev": "d6dcff051fe84d23"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T16:03-03:00"
+    }
+   }
+  },
+  "202612181603|a": {
+   "hora": "2026-12-18T16:03-03:00",
+   "vence": "2026-12-18T18:03-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 17 y las 19 h en Goya, Saladas y Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 17:02 h hasta las 19:02 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181603|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "3a8299fa0c9120d2": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "3a8299fa0c9120d2"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "be42062553499c7e": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 17 y las 19 h en Goya, Saladas y Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 17:02 h hasta las 19:02 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181603|a",
+      "dev": "be42062553499c7e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 17 y las 19 h en Goya, Saladas y Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 17:02 h hasta las 19:02 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181603|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 17 y las 19 h en Goya, Saladas y Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 17:02 h hasta las 19:02 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181603|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "117c6fb2f8e2ee30": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "117c6fb2f8e2ee30"
+     },
+     "max": 3
+    },
+    "a4e2e2d725e60784": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "a4e2e2d725e60784"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 17 y las 19 h en Goya, Saladas y Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 17:02 h hasta las 19:02 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181603|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "ba79ffda146c80c6"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "913121e2c3f59b50"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "19d948eb2ae9f782"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "b52dc9103157fcb3"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "05feb3c02feddf34"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "2288f81221c35ada"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "267b021b637fd03d"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 2 alertas del SMN para su zona",
+      "cuerpo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 17 y las 19 h en Goya, Saladas y Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 17:02 h hasta las 19:02 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo",
+      "grave": true,
+      "envio": "202612181603|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "06a88c90b1ad699d": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "06a88c90b1ad699d"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "d6dcff051fe84d23"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "051a9758e5ceb068"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "f40692cd5d896590"
+     },
+     "max": 3
+    },
+    "18ffc988b8ec495d": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 17:02 h hasta las 19:02 h. Bella Vista, Berón de Astrada, Capital, Concepción, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2026-12-18T17",
+      "grave": false,
+      "envio": "202612181603|a",
+      "dev": "18ffc988b8ec495d"
      },
      "max": 3
     }
@@ -2156,7 +2619,7 @@
    "t": "2026-12-18T17:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-18T13:03-03:00",
+ "peor_todos": "2026-12-18T16:03-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-18 08",
  "lluvia_epis": {
