@@ -798,7 +798,8 @@
   "rio-ev|Paraná|Corrientes|20261219|m": "2026-12-19T09:01-03:00",
   "synop|87393|2026121909": "2026-12-19T09:16-03:00",
   "synop|87270|2026121909": "2026-12-19T09:33-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-19T06|2026-12-19T14": "2026-12-19T14:11-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-19T06|2026-12-19T14": "2026-12-19T14:27-03:00",
+  "rio|Uruguay|Garruchos|1|20261219": "2026-12-19T14:27-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -810,7 +811,7 @@
   "Paraná|Bella Vista": 1,
   "Paraná|Goya": 1,
   "Paraná|Esquina": 1,
-  "Uruguay|Garruchos": 0,
+  "Uruguay|Garruchos": 1,
   "Uruguay|Santo Tomé": 0,
   "Uruguay|Alvear": 0,
   "Uruguay|La Cruz": 0,
@@ -819,7 +820,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "19/12/2026, 14:11 h",
+ "actualizado": "19/12/2026, 14:27 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -915,9 +916,10 @@
  ],
  "vig": {},
  "ultimo_envio": {
-  "fecha": "19/12/2026, 11:12 h",
+  "fecha": "19/12/2026, 14:27 h",
   "detalle": [
-   "Resumen diario del tiempo: 47 dispositivos"
+   "✅ Terminó: alerta amarilla por tormentas (no incluye Capital): 6 dispositivos",
+   "⚠️ Uruguay en Garruchos superó la cota de alerta: 6 dispositivos"
   ]
  },
  "pron": {
@@ -937,7 +939,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-19",
  "diario": "2026-12-19",
- "subs_ok": "2026-12-19T14:11-03:00",
+ "subs_ok": "2026-12-19T14:27-03:00",
  "subs_n": 49,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -945,10 +947,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612181341|a": {
-   "hora": "2026-12-18T13:41-03:00",
-   "dispositivos": 45
-  },
   "202612181344|a": {
    "hora": "2026-12-18T13:44-03:00",
    "dispositivos": 42
@@ -1184,9 +1182,92 @@
   "202612191112|d": {
    "hora": "2026-12-19T11:12-03:00",
    "dispositivos": 47
+  },
+  "202612191427|a": {
+   "hora": "2026-12-19T14:27-03:00",
+   "dispositivos": 12
   }
  },
- "pend": {},
+ "pend": {
+  "202612191427|a": {
+   "hora": "2026-12-19T14:27-03:00",
+   "vence": "2026-12-20T02:27-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "⚠️ Uruguay en Garruchos superó la cota de alerta",
+      "cuerpo": "Altura: 12,93 m (+3,33 m en el último parte), 93 cm sobre la alerta (12,00 m). Faltan 1,07 m para la evacuación (14,00 m). Registro de Prefectura: 19/12/2026, 12:00 h.",
+      "url": "https://tablerocorrientes.github.io/#capRio",
+      "tag": "rio-Garruchos",
+      "grave": false,
+      "envio": "202612191427|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "⚠️ Uruguay en Garruchos superó la cota de alerta",
+      "cuerpo": "Altura: 12,93 m (+3,33 m en el último parte), 93 cm sobre la alerta (12,00 m). Faltan 1,07 m para la evacuación (14,00 m). Registro de Prefectura: 19/12/2026, 12:00 h.",
+      "url": "https://tablerocorrientes.github.io/#capRio",
+      "tag": "rio-Garruchos",
+      "grave": false,
+      "envio": "202612191427|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Uruguay en Garruchos superó la cota de alerta",
+      "cuerpo": "Altura: 12,93 m (+3,33 m en el último parte), 93 cm sobre la alerta (12,00 m). Faltan 1,07 m para la evacuación (14,00 m). Registro de Prefectura: 19/12/2026, 12:00 h.",
+      "url": "https://tablerocorrientes.github.io/#capRio",
+      "tag": "rio-Garruchos",
+      "grave": false,
+      "envio": "202612191427|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Uruguay en Garruchos superó la cota de alerta",
+      "cuerpo": "Altura: 12,93 m (+3,33 m en el último parte), 93 cm sobre la alerta (12,00 m). Faltan 1,07 m para la evacuación (14,00 m). Registro de Prefectura: 19/12/2026, 12:00 h.",
+      "url": "https://tablerocorrientes.github.io/#capRio",
+      "tag": "rio-Garruchos",
+      "grave": false,
+      "envio": "202612191427|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Uruguay en Garruchos superó la cota de alerta",
+      "cuerpo": "Altura: 12,93 m (+3,33 m en el último parte), 93 cm sobre la alerta (12,00 m). Faltan 1,07 m para la evacuación (14,00 m). Registro de Prefectura: 19/12/2026, 12:00 h.",
+      "url": "https://tablerocorrientes.github.io/#capRio",
+      "tag": "rio-Garruchos",
+      "grave": false,
+      "envio": "202612191427|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⚠️ Uruguay en Garruchos superó la cota de alerta",
+      "cuerpo": "Altura: 12,93 m (+3,33 m en el último parte), 93 cm sobre la alerta (12,00 m). Faltan 1,07 m para la evacuación (14,00 m). Registro de Prefectura: 19/12/2026, 12:00 h.",
+      "url": "https://tablerocorrientes.github.io/#capRio",
+      "tag": "rio-Garruchos",
+      "grave": false,
+      "envio": "202612191427|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1271,25 +1352,7 @@
   }
  },
  "peor_todos": "2026-12-19T02:05-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-19T06|2026-12-19T14",
-   "tipo": "alertas",
-   "deps": [
-    "General Alvear",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "✅ Terminó: alerta amarilla por tormentas (no incluye Capital)",
-   "cuerpo": "Finalizó a las 14:00 h. Departamentos: General Alvear, Paso de los Libres, San Martín, Santo Tomé. No queda ninguna alerta vigente en la provincia.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-19T06",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-19T14:11-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-19 08",
  "lluvia_epis": {}
 }
