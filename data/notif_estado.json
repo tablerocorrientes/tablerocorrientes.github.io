@@ -751,7 +751,10 @@
   "ll-sigue|Paso de los Libres|20261218-20": "2026-12-18T20:34-03:00",
   "ll|Corrientes Capital|20261218-21": "2026-12-18T21:04-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T22|2026-12-19T00": "2026-12-18T21:25-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02": "2026-12-18T21:25-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02": "2026-12-18T21:25-03:00",
+  "ll-sost|Itatí|20261218-21": "2026-12-18T21:32-03:00",
+  "ll-sigue|Paso de los Libres|20261218-21": "2026-12-18T21:32-03:00",
+  "synop|87173|2026121821": "2026-12-18T21:32-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -772,7 +775,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 21:26 h",
+ "actualizado": "18/12/2026, 21:32 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -865,6 +868,23 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T22|2026-12-19T00": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-18T22:23:00-03:00",
+   "hasta": "2026-12-19T00:23:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Empedrado",
+    "Saladas",
+    "San Roque"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 1,
+   "falta_en": "2026-12-18T21:32:17-03:00"
+  },
   "smn|alerta|amarilla|tormentas|2026-12-18T21|2026-12-19T14": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -923,22 +943,6 @@
     "San Miguel"
    ],
    "titulo": "🚨 Alerta roja por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-18T22|2026-12-19T00": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-18T22:23:00-03:00",
-   "hasta": "2026-12-19T00:23:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Empedrado",
-    "Saladas",
-    "San Roque"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1009,13 +1013,50 @@
    "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "COE",
    "faltas": 0
+  },
+  "smn|alerta|naranja|tormentas|2026-12-18T07|2026-12-18T23": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-18T07:00:00-03:00",
+   "hasta": "2026-12-18T23:50:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "18/12/2026, 21:25 h",
+  "fecha": "18/12/2026, 21:32 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 5 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 43 dispositivos"
+   "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento: 5 dispositivos",
+   "🌧️ Sigue lloviendo fuerte en Paso de los Libres: 5 dispositivos",
+   "🌧️ Lluvia fuerte en Ituzaingó: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1035,7 +1076,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T21:26-03:00",
+ "subs_ok": "2026-12-18T21:32-03:00",
  "subs_n": 49,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1043,10 +1084,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612180805|a": {
-   "hora": "2026-12-18T08:05-03:00",
-   "dispositivos": 47
-  },
   "202612180857|a": {
    "hora": "2026-12-18T08:57-03:00",
    "dispositivos": 9
@@ -1282,6 +1319,10 @@
   "202612182125|a": {
    "hora": "2026-12-18T21:25-03:00",
    "dispositivos": 43
+  },
+  "202612182132|a": {
+   "hora": "2026-12-18T21:32-03:00",
+   "dispositivos": 15
   }
  },
  "pend": {
@@ -1561,30 +1602,6 @@
      },
      "max": 3
     },
-    "4fed04d8501ad783": {
-     "d": {
-      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
-      "cuerpo": "Rige desde las 22:17 h hasta mañana 19/12, 00:17 h. Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-18T22",
-      "grave": false,
-      "envio": "202612182125|a",
-      "dev": "4fed04d8501ad783"
-     },
-     "max": 3
-    },
-    "faaba79ae3e53270": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde mañana 19/12, 00:19 h hasta 02:19 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 22:17 h hasta mañana 19/12, 00:17 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612182125|a",
-      "dev": "faaba79ae3e53270"
-     },
-     "max": 3
-    },
     "fe3e16abd0c12495": {
      "d": {
       "titulo": "⏰ Comienza el aviso por tormentas fuertes",
@@ -1594,18 +1611,6 @@
       "grave": false,
       "envio": "202612182125|a",
       "dev": "fe3e16abd0c12495"
-     },
-     "max": 3
-    },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ 2 alertas del SMN para su zona",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes: Desde mañana 19/12, 00:19 h hasta 02:19 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 22:17 h hasta mañana 19/12, 00:17 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo",
-      "grave": false,
-      "envio": "202612182125|a",
-      "dev": "11dddce8f477af37"
      },
      "max": 3
     },
@@ -1669,30 +1674,6 @@
      },
      "max": 3
     },
-    "19d948eb2ae9f782": {
-     "d": {
-      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
-      "cuerpo": "Rige desde las 22:17 h hasta mañana 19/12, 00:17 h. Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-18T22",
-      "grave": false,
-      "envio": "202612182125|a",
-      "dev": "19d948eb2ae9f782"
-     },
-     "max": 3
-    },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
-      "cuerpo": "Rige desde las 22:17 h hasta mañana 19/12, 00:17 h. Capital, Empedrado, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-18T22",
-      "grave": false,
-      "envio": "202612182125|a",
-      "dev": "2288f81221c35ada"
-     },
-     "max": 3
-    },
     "88d7319b9a8199ba": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1752,6 +1733,72 @@
       "dev": "7aa46790206b6c47"
      },
      "max": 1
+    }
+   }
+  },
+  "202612182132|a": {
+   "hora": "2026-12-18T21:32-03:00",
+   "vence": "2026-12-18T23:32-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
+      "cuerpo": "Dos horas seguidas con más de 20 mm: 151 mm y 149 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 416 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182132|a",
+      "dev": "0d535c099192e786"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
+      "cuerpo": "Dos horas seguidas con más de 20 mm: 151 mm y 149 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 416 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182132|a",
+      "dev": "faaba79ae3e53270"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
+      "cuerpo": "Dos horas seguidas con más de 20 mm: 151 mm y 149 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 416 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182132|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
+      "cuerpo": "Dos horas seguidas con más de 20 mm: 151 mm y 149 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 416 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182132|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
+      "cuerpo": "Dos horas seguidas con más de 20 mm: 151 mm y 149 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 416 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Itatí",
+      "grave": true,
+      "envio": "202612182132|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
     }
    }
   }
@@ -1899,17 +1946,17 @@
   },
   "Paso de los Libres": {
    "inicio": "2026-12-18T14:34-03:00",
-   "acum": 354.5,
-   "n": 5,
-   "marca": "20261218-20",
-   "t": "2026-12-18T20:34-03:00"
+   "acum": 371.5,
+   "n": 6,
+   "marca": "20261218-21",
+   "t": "2026-12-18T21:32-03:00"
   },
   "Itatí": {
    "inicio": "2026-12-18T18:32-03:00",
-   "acum": 267.0,
-   "n": 2,
-   "marca": "20261218-20",
-   "t": "2026-12-18T20:34-03:00"
+   "acum": 416.0,
+   "n": 3,
+   "marca": "20261218-21",
+   "t": "2026-12-18T21:32-03:00"
   },
   "Ituzaingó": {
    "inicio": "2026-12-18T18:32-03:00",
