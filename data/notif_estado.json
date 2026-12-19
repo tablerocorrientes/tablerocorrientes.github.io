@@ -782,7 +782,8 @@
   "riesgo|Capital|2026121903|3232": "2026-12-19T01:03-03:00",
   "riesgo|Ituzaingó|2026121903": "2026-12-19T01:03-03:00",
   "riesgo|Mburucuyá|2026121903": "2026-12-19T01:03-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-18T21|2026-12-19T02": "2026-12-19T01:39-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-18T21|2026-12-19T02": "2026-12-19T01:39-03:00",
+  "peor-todos|2026121902": "2026-12-19T02:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -803,7 +804,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "19/12/2026, 01:59 h",
+ "actualizado": "19/12/2026, 02:05 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -1004,9 +1005,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "19/12/2026, 01:39 h",
+  "fecha": "19/12/2026, 02:05 h",
   "detalle": [
-   "✅ Se levantó: alerta amarilla por tormentas (no incluye Capital): 8 dispositivos"
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en Ituzaingó: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1026,7 +1027,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-19T01:59-03:00",
+ "subs_ok": "2026-12-19T02:05-03:00",
  "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1034,10 +1035,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612181225|a": {
-   "hora": "2026-12-18T12:25-03:00",
-   "dispositivos": 9
-  },
   "202612181233|a": {
    "hora": "2026-12-18T12:33-03:00",
    "dispositivos": 14
@@ -1273,9 +1270,85 @@
   "202612190139|a": {
    "hora": "2026-12-19T01:39-03:00",
    "dispositivos": 8
+  },
+  "202612190205|a": {
+   "hora": "2026-12-19T02:05-03:00",
+   "dispositivos": 5
   }
  },
- "pend": {},
+ "pend": {
+  "202612190205|a": {
+   "hora": "2026-12-19T02:05-03:00",
+   "vence": "2026-12-19T05:05-03:00",
+   "items": {
+    "0d535c099192e786": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Ituzaingó. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612190205|a",
+      "dev": "0d535c099192e786",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "faaba79ae3e53270": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Ituzaingó. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612190205|a",
+      "dev": "faaba79ae3e53270",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Ituzaingó. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612190205|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Ituzaingó. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612190205|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Ituzaingó",
+      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Ituzaingó. Rige alerta roja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos",
+      "grave": true,
+      "envio": "202612190205|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1401,7 +1474,7 @@
    "t": "2026-12-19T02:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-18T23:04-03:00",
+ "peor_todos": "2026-12-19T02:05-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-18 08",
  "lluvia_epis": {
