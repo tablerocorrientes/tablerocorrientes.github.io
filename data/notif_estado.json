@@ -762,7 +762,8 @@
   "ll-sost|Itatí|20261218-22": "2026-12-18T22:34-03:00",
   "ll-sigue|Paso de los Libres|20261218-22": "2026-12-18T22:34-03:00",
   "peor-todos|2026121823": "2026-12-18T23:04-03:00",
-  "ll-cede|Corrientes Capital|20261218-23": "2026-12-18T23:04-03:00"
+  "ll-cede|Corrientes Capital|20261218-23": "2026-12-18T23:04-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02": "2026-12-18T23:20-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -783,7 +784,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 23:12 h",
+ "actualizado": "18/12/2026, 23:20 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -1040,7 +1041,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T23:12-03:00",
+ "subs_ok": "2026-12-18T23:20-03:00",
  "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1339,7 +1340,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T23:20-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1352,7 +1355,9 @@
       "dev": "3414c409342b283c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T23:20-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1365,7 +1370,9 @@
       "dev": "88d7319b9a8199ba",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-18T23:20-03:00"
     }
    }
   }
@@ -1488,7 +1495,29 @@
   }
  },
  "peor_todos": "2026-12-18T23:04-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "General Alvear",
+    "Ituzaingó",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+   "cuerpo": "Rige desde las 00:19 h hasta las 02:19 h. Concepción, General Alvear, Ituzaingó, Mercedes, Paso de los Libres, San Martín, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-19T00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-18T23:20-03:00"
+  }
+ ],
  "informe_intento": "2026-12-18 08",
  "lluvia_epis": {
   "Esquina": {
