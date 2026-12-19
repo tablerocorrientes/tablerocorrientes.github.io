@@ -771,7 +771,9 @@
   "pron|Santo Tomé|20261219|1": "2026-12-19T00:02-03:00",
   "pron|Gobernador Virasoro|20261219|1": "2026-12-19T00:02-03:00",
   "pron|Ituzaingó|20261219|1": "2026-12-19T00:02-03:00",
-  "pron|Saladas|20261219|2": "2026-12-19T00:02-03:00"
+  "pron|Saladas|20261219|2": "2026-12-19T00:02-03:00",
+  "peor|Santo Tomé|2026121902": "2026-12-19T00:33-03:00",
+  "peor|Ituzaingó|2026121902": "2026-12-19T00:33-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -792,7 +794,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "19/12/2026, 00:27 h",
+ "actualizado": "19/12/2026, 00:33 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -994,15 +996,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "19/12/2026, 00:02 h",
+  "fecha": "19/12/2026, 00:33 h",
   "detalle": [
-   "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital): 5 dispositivos",
-   "📈 Subió el pronóstico de lluvia para Corrientes Capital: 39 dispositivos",
-   "📈 Subió el pronóstico de lluvia para Bella Vista: 5 dispositivos",
-   "📈 Subió el pronóstico de lluvia para Santo Tomé: 6 dispositivos",
-   "📈 Subió el pronóstico de lluvia para Gobernador Virasoro: 6 dispositivos",
-   "📈 Subió el pronóstico de lluvia para Ituzaingó: 5 dispositivos",
-   "🚨 Subió el pronóstico de lluvia para Saladas: 6 dispositivos"
+   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Santo Tomé: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1022,7 +1018,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-19T00:27-03:00",
+ "subs_ok": "2026-12-19T00:33-03:00",
  "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1030,10 +1026,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612181043|a": {
-   "hora": "2026-12-18T10:43-03:00",
-   "dispositivos": 9
-  },
   "202612181056|a": {
    "hora": "2026-12-18T10:56-03:00",
    "dispositivos": 9
@@ -1269,6 +1261,10 @@
   "202612190002|a": {
    "hora": "2026-12-19T00:02-03:00",
    "dispositivos": 72
+  },
+  "202612190033|a": {
+   "hora": "2026-12-19T00:33-03:00",
+   "dispositivos": 1
   }
  },
  "pend": {
@@ -1317,6 +1313,25 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-19T00:20-03:00"
+    }
+   }
+  },
+  "202612190033|a": {
+   "hora": "2026-12-19T00:33-03:00",
+   "vence": "2026-12-19T02:33-03:00",
+   "items": {
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Santo Tomé",
+      "cuerpo": "En 1 h y 30 min, cerca de las 2 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 25,3 mm en una hora). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Santo Tomé",
+      "grave": true,
+      "envio": "202612190033|a",
+      "dev": "10874cdd9bbe0833",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     }
    }
   }
@@ -1434,8 +1449,12 @@
    "t": "2026-12-18T21:00:00-03:00"
   },
   "Ituzaingó|roja|2026-12-18T21|2026-12-19T08": {
-   "mm": 7.0,
-   "t": "2026-12-18T21:00:00-03:00"
+   "mm": 10.2,
+   "t": "2026-12-19T02:00:00-03:00"
+  },
+  "Santo Tomé|amarilla|2026-12-18T21|2026-12-19T14": {
+   "mm": 25.3,
+   "t": "2026-12-19T02:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-18T23:04-03:00",
