@@ -764,7 +764,8 @@
   "peor-todos|2026121823": "2026-12-18T23:04-03:00",
   "ll-cede|Corrientes Capital|20261218-23": "2026-12-18T23:04-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02": "2026-12-18T23:26-03:00",
-  "inicio|smn|alerta|naranja|tormentas|2026-12-19T00|2026-12-19T07": "2026-12-18T23:26-03:00"
+  "inicio|smn|alerta|naranja|tormentas|2026-12-19T00|2026-12-19T07": "2026-12-18T23:26-03:00",
+  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02": "2026-12-18T23:35-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -785,7 +786,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "18/12/2026, 23:29 h",
+ "actualizado": "18/12/2026, 23:35 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -878,26 +879,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-19T00:19:00-03:00",
-   "hasta": "2026-12-19T02:19:00-03:00",
-   "deps": [
-    "Concepción",
-    "General Alvear",
-    "Ituzaingó",
-    "Mercedes",
-    "Paso de los Libres",
-    "San Martín",
-    "San Miguel"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-18T23:26:46-03:00"
-  },
   "smn|alerta|roja|tormentas|2026-12-18T21|2026-12-19T08": {
    "nivel": "roja",
    "fen": "tormentas",
@@ -1066,7 +1047,7 @@
  "planilla": {},
  "informe_usuarios": "2026-12-18",
  "diario": "2026-12-18",
- "subs_ok": "2026-12-18T23:29-03:00",
+ "subs_ok": "2026-12-18T23:35-03:00",
  "subs_n": 48,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1316,40 +1297,6 @@
   }
  },
  "pend": {
-  "202612182234|a": {
-   "hora": "2026-12-18T22:34-03:00",
-   "vence": "2026-12-19T00:34-03:00",
-   "items": {
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
-      "cuerpo": "Dos horas seguidas con más de 20 mm: 149 mm y 190,5 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 606,5 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Itatí",
-      "grave": true,
-      "envio": "202612182234|a",
-      "dev": "3414c409342b283c"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-18T23:29-03:00"
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🚨 Lluvia intensa sostenida en Itatí: posible anegamiento",
-      "cuerpo": "Dos horas seguidas con más de 20 mm: 149 mm y 190,5 mm (estación estimación satelital de la NOAA, no medición; dato a confirmar, SNIH). Acumulado del episodio: 606,5 mm. Evitá circular por calles anegadas y quedate en un lugar seguro. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Itatí",
-      "grave": true,
-      "envio": "202612182234|a",
-      "dev": "88d7319b9a8199ba"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-18T23:29-03:00"
-    }
-   }
-  },
   "202612182304|a": {
    "hora": "2026-12-18T23:04-03:00",
    "vence": "2026-12-19T02:04-03:00",
@@ -1366,8 +1313,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T23:20-03:00"
+     "n": 2,
+     "ult": "2026-12-18T23:35-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1381,8 +1328,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-18T23:20-03:00"
+     "n": 2,
+     "ult": "2026-12-18T23:35-03:00"
     }
    }
   },
@@ -1650,19 +1597,6 @@
      },
      "max": 3
     },
-    "267b021b637fd03d": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 00:00 h hasta las 07:00 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-19T00",
-      "grave": false,
-      "envio": "202612182326|a",
-      "dev": "267b021b637fd03d",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "88d7319b9a8199ba": {
      "d": {
       "titulo": "⚠️ 2 alertas del SMN para su zona",
@@ -1672,19 +1606,6 @@
       "grave": false,
       "envio": "202612182326|a",
       "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "06a88c90b1ad699d": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 00:00 h hasta las 07:00 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-19T00",
-      "grave": false,
-      "envio": "202612182326|a",
-      "dev": "06a88c90b1ad699d",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -1875,7 +1796,28 @@
   }
  },
  "peor_todos": "2026-12-18T23:04-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-19T00|2026-12-19T02",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "General Alvear",
+    "Ituzaingó",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Miguel"
+   ],
+   "titulo": "✅ Se levantó: aviso a muy corto plazo por tormentas fuertes (no incluye Capital)",
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Concepción, General Alvear, Ituzaingó, Mercedes, Paso de los Libres, San Martín, San Miguel. Siguen vigentes o previstas: en Capital sigue la alerta roja hasta las 8 h del sáb 19/12; alerta roja en Berón de Astrada, Empedrado, General Paz, Itatí y 6 departamentos más; alerta naranja en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 19 departamentos más; alerta amarilla en Bella Vista, Berón de Astrada, Concepción, Curuzú Cuatiá y 20 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-19T00",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-18T23:35-03:00"
+  }
+ ],
  "informe_intento": "2026-12-18 08",
  "lluvia_epis": {
   "Esquina": {
