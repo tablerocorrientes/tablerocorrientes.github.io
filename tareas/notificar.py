@@ -177,6 +177,8 @@ def ev_alertas():
         except Exception:
             continue
         deps = a.get('departamentos') or [z.strip() for z in (a.get('zonas') or '').split(' - ') if z.strip()]
+        if a.get('incluye_capital') and 'Capital' not in deps:
+            deps = ['Capital'] + list(deps)   # la alerta alcanza a la Capital aunque la lista no la nombre
         nivel = (a.get('nivel') or '').replace('amarillo', 'amarilla').replace('rojo', 'roja')
         corto = 'corto plazo' in (a.get('tipo') or '')
         titulo = ('⛈️ Aviso a muy corto plazo por ' if corto else '⚠️ Alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas')
@@ -1388,12 +1390,23 @@ def corresponde(sub, ev):
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
         return False
-    deps = [x.strip() for x in (sub.get('deptos') or 'todos').split(',') if x.strip()]
+    deps = {_ndep(x) for x in (sub.get('deptos') or 'todos').split(',') if x.strip()}
     if ev.get('solo_todos'):
         return 'todos' in deps
     if ev.get('solo_deps') and 'todos' in deps:
         return False   # quien sigue toda la provincia recibe el aviso urgente agrupado
-    return 'todos' in deps or any(d and d in deps for d in ev['deps'])
+    return 'todos' in deps or any(d and _ndep(d) in deps for d in ev['deps'])
+
+
+def _ndep(x):
+    """Nombre de departamento normalizado (sin tildes ni mayúsculas; 'Corrientes Capital' y 'Corrientes' = Capital),
+    para que una diferencia de escritura nunca deje a nadie sin el aviso de su zona."""
+    import unicodedata
+    t = unicodedata.normalize('NFD', str(x or '')).encode('ascii', 'ignore').decode().lower().strip()
+    t = re.sub(r'^(departamento|depto\.?)\s+', '', t)
+    if t in ('corrientes capital', 'corrientes', 'capital', 'ciudad de corrientes'):
+        return 'capital'
+    return 'todos' if t in ('todos', 'toda la provincia') else t
 
 
 def main():

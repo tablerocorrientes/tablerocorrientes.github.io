@@ -215,7 +215,7 @@ def satelite_respaldo(L, horas):
 
 def cercana_respaldo(L, horas):
     """Plan D de la lluvia: si una localidad no tiene ningún dato (ni estación, ni INTA, ni satélite), toma el de la
-    localidad con dato más cercana, hasta 70 km, y lo marca como APROXIMADO (≈), indicando de dónde sale y a qué distancia."""
+    localidad con dato más cercana, hasta 25 km, y lo marca como APROXIMADO (≈), indicando de dónde sale y a qué distancia."""
     import math
     try:
         C = dict(json.load(open(os.path.join(DATA, 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {})
@@ -228,16 +228,20 @@ def cercana_respaldo(L, horas):
     def reciente(e):
         v = e.get('valores') or []
         return any(x is not None for x in v[-4:])
+    for e in L['estaciones']:   # se recalcula siempre desde cero
+        if e.get('aproximado'):
+            e['valores'] = [None] * len(horas); e['total'] = None; e['ultimo'] = 'sin datos'
+            for k in ('aproximado', 'fuente_respaldo', 'sat_version'): e.pop(k, None)
     fuentes = [e for e in L['estaciones'] if reciente(e) and not e.get('aproximado') and not e.get('estimado_satelital') and C.get(e.get('localidad'))]
     usadas = []
     for e in L['estaciones']:
         loc = e.get('localidad')
-        if reciente(e) and not e.get('aproximado'):
+        if (reciente(e) and not e.get('aproximado')) or e.get('smn') and e.get('total') is not None and not e.get('aproximado'):
             continue
         if loc not in C or any(f.get('localidad') == loc for f in fuentes):
             continue
         cand = sorted(((km(C[loc], C[f['localidad']]), f) for f in fuentes), key=lambda x: (x[0], bool(x[1].get('estimado_satelital'))))
-        if not cand or cand[0][0] > 70:
+        if not cand or cand[0][0] > 25:
             continue
         d, f = cand[0]
         e['valores'] = list(f.get('valores') or [None] * len(horas))
@@ -250,6 +254,49 @@ def cercana_respaldo(L, horas):
         e['fuente_respaldo'] = 'Dato aproximado: lluvia de %s, la localidad con dato más cercana (%d km)' % (f.get('localidad'), round(d))
         usadas.append(loc)
     print('Lluvia, plan D (localidad más cercana):', ', '.join(usadas) or 'no hizo falta', file=sys.stderr)
+    return usadas
+
+
+def smn_respaldo(L):
+    """Localidades sin estación del SNIH/INTA que publique, pero con estación oficial del SMN (partes SYNOP cada 6 o 24 h):
+    se informa la lluvia oficial de las últimas 24 horas según esos partes (no hay dato hora por hora)."""
+    try:
+        S = json.load(open(os.path.join(DATA, 'lluvia_synop.json'), encoding='utf-8')).get('estaciones') or {}
+    except Exception:
+        return []
+    ahora = datetime.datetime.now(AR)
+    usadas = []
+    for cod, st in S.items():
+        loc = st.get('localidad')
+        partes = sorted(st.get('partes') or [], key=lambda x: x.get('hora') or '', reverse=True)
+        hs, mm, desde = 0, 0.0, None
+        for pt in partes:
+            try:
+                t = datetime.datetime.fromisoformat(pt['hora']).replace(tzinfo=AR)
+            except Exception:
+                continue
+            if (ahora - t).total_seconds() > 30 * 3600:
+                break
+            ph = int(pt.get('periodo_h') or 0)
+            if hs and hs + ph > 24:
+                break
+            hs += ph; mm += float(pt.get('mm') or 0); desde = t
+            if hs >= 24:
+                break
+        if not hs:
+            continue
+        hasta = datetime.datetime.fromisoformat(partes[0]['hora']).replace(tzinfo=AR)
+        for e in L['estaciones']:
+            if e.get('localidad') != loc:
+                continue
+            e['smn'] = {'mm': round(mm, 1), 'horas': hs, 'hasta': hasta.strftime('%d/%m %H h'), 'estacion': st.get('estacion')}
+            if not any(v is not None for v in (e.get('valores') or [])[-6:]) or e.get('aproximado'):
+                e['total'] = round(mm, 1)
+                e['ultimo'] = '%s mm en %d h hasta las %s (parte oficial del SMN, %s)' % (num(round(mm, 1)), hs, hasta.strftime('%H h del %d/%m'), st.get('estacion'))
+                e['fuente_respaldo'] = 'Servicio Meteorológico Nacional, parte oficial de %s' % st.get('estacion')
+                e.pop('aproximado', None)
+                usadas.append(loc)
+    print('Lluvia, plan C (partes oficiales del SMN):', ', '.join(sorted(set(usadas))) or 'no hizo falta', file=sys.stderr)
     return usadas
 
 def main():
@@ -307,6 +354,7 @@ def main():
         if e.get('estimado_satelital'):
             e['valores'] = [None] * len(horas); e['total'] = None; e['ultimo'] = 'sin datos'
             for k in ('estimado_satelital', 'fuente_respaldo', 'sat_version'): e.pop(k, None)
+    smn_respaldo(L)
     cercana_respaldo(L, horas)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
