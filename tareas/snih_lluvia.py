@@ -38,7 +38,23 @@ def guardar(nombre, obj):
 
 
 
-SIGA = 'https://siga.inta.gob.ar/w8YqhCgyuxJ6zU2P.php?param_type=%s&param_value=%s'
+SIGA = 'https://siga.inta.gob.ar/U0K386s4tagzibpP.php?param_type=%s&param_value=%s'
+
+
+def siga_base():
+    """El INTA cambia cada tanto el nombre del archivo de su servicio de datos: se lee el nombre vigente de su propio
+    script (js/urlserver.js), así el tablero sigue funcionando sin intervención."""
+    global SIGA
+    import urllib.request
+    try:
+        req = urllib.request.Request('https://siga.inta.gob.ar/js/urlserver.js', headers={'User-Agent': 'Mozilla/5.0 (TableroCiudadano/1.0)'})
+        js = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
+        m = re.search(r"([A-Za-z0-9]{10,}\.php)\?param_type=estacionautomatica", js)
+        if m:
+            SIGA = 'https://siga.inta.gob.ar/' + m.group(1) + '?param_type=%s&param_value=%s'
+    except Exception as ex:
+        print('SIGA: no se pudo leer el nombre del servicio:', ex, file=sys.stderr)
+    return SIGA
 
 
 def _nrm(t):
@@ -58,6 +74,7 @@ def siga_respaldo(L, horas):
     except Exception:
         cache = {}
     try:
+        siga_base()
         req = urllib.request.Request(SIGA % ('estacionautomatica', ''), headers={'User-Agent': 'Mozilla/5.0 (TableroCiudadano/1.0)'})
         with urllib.request.urlopen(req, timeout=30) as r:
             todas = json.load(r)
