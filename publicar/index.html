@@ -265,16 +265,17 @@ ol.s{padding-left:18px;margin:6px 0 0}
     '#Corrientes #WhatsApp #ElNiño #TableroCiudadano'].join('\n');}
   /* graba un video cuadro por cuadro: dibujar(g,i) para i de 0 a n-1 */
   function grabarVideo(W,H,FPS,n,dibujar){if(window.tcVivo){var vv=window.tcVivo;return vv(W,H,FPS,n,dibujar);}var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+    function mr(){return new Promise(function(ok){var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t);})[0];
+      var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:18e5}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
+      rec.onstop=function(){var t=rec.mimeType||'video/webm';ok({b:new Blob(P,{type:t}),ext:/mp4/.test(t)?'mp4':'webm'});};rec.start();var i=0;(function sig(){if(i>=n){rec.stop();return;}dibujar(g,i);i++;if(window.tcProg)try{window.tcProg(i/n);}catch(x){}setTimeout(sig,1e3/FPS);})();});}
     if(window.VideoEncoder&&window.VideoFrame)return cargarMuxer().then(function(){var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
-      return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
+      return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:18e5,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
         var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
-        var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:4e6,framerate:FPS});
+        var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:18e5,framerate:FPS});
         /* de a pocos cuadros: si se encolan todos juntos, un video largo agota la memoria del celular */
-        return new Promise(function(ok,no){var i=0;(function paso(){try{while(i<n&&enc.encodeQueueSize<6){dibujar(g,i);var vf=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(vf,{keyFrame:i%(FPS*2)===0});vf.close();i++;}
-          if(window.tcProg)try{window.tcProg(i/n);}catch(x){}if(i<n){setTimeout(paso,4);return;}enc.flush().then(function(){mux.finalize();ok({b:new Blob([mux.target.buffer],{type:'video/mp4'}),ext:'mp4'});},no);}catch(err){no(err);}})();});});});
-    return new Promise(function(ok){var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t);})[0];
-      var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:4e6}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
-      rec.onstop=function(){var t=rec.mimeType||'video/webm';ok({b:new Blob(P,{type:t}),ext:/mp4/.test(t)?'mp4':'webm'});};rec.start();var i=0;(function sig(){if(i>=n){rec.stop();return;}dibujar(g,i);i++;setTimeout(sig,1e3/FPS);})();});}
+        return new Promise(function(ok,no){var i=0;(function paso(){try{while(i<n&&enc.encodeQueueSize<6){dibujar(g,i);var vf=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(vf,{keyFrame:i%(FPS*5)===0});vf.close();i++;}
+          if(window.tcProg)try{window.tcProg(i/n);}catch(x){}if(i<n){setTimeout(paso,4);return;}enc.flush().then(function(){mux.finalize();ok({b:new Blob([mux.target.buffer],{type:'video/mp4'}),ext:'mp4'});},no);}catch(err){no(err);}})();});});}).catch(function(){return mr();});
+    return mr();}
   /* anuncio del canal: la imagen del logo del canal con el texto debajo; también video para reel */
   function anuncioCanal(){var b=$('banu'),t0=b.textContent;b.disabled=true;b.textContent='Armando el anuncio…';$('tx').value=textoAnuncio();
     cargarImg('/icons/foto-canal.png?v=2').then(function(ic){var pv=$('anuPrev');if(!pv){pv=document.createElement('div');pv.id='anuPrev';b.parentNode.insertBefore(pv,b);}
@@ -590,13 +591,13 @@ ol.s{padding-left:18px;margin:6px 0 0}
           if((RR.puertos_uruguay||[]).length)E.push({n:SEG,f:function(r,gi){tablaRio(g,W,H,'Uruguay',RR.puertos_uruguay,(RR.puertos_uruguay||[]).some(function(p){return !reciente(p);})?'s/d: el puerto no tiene una lectura oficial de los últimos 3 días.':'',gi);}});
           E.push({n:SEG,f:function(r){tarjetaResumen(g,W,H,r);}});}
         if(window.VideoEncoder&&window.VideoFrame)return cargarMuxer().then(function(){var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
-          return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
+          return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:18e5,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
             var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
-            var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:4e6,framerate:FPS});
+            var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:18e5,framerate:FPS});
             var n=0;E.forEach(function(e){for(var r=0;r<e.n;r++){e.f(r,n);var vf=new VideoFrame(cv,{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(vf,{keyFrame:r===0});vf.close();n++;}});
             return enc.flush().then(function(){mux.finalize();listo(new Blob([mux.target.buffer],{type:'video/mp4'}),'mp4');});});});
         var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t);})[0];
-        var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:4e6}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
+        var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:18e5}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
         rec.onstop=function(){var t=rec.mimeType||'video/webm';listo(new Blob(P,{type:t}),/mp4/.test(t)?'mp4':'webm');};rec.start();var Q=[];E.forEach(function(e){for(var r=0;r<e.n;r++)Q.push([e,r]);});var i=0;
         (function sig(){if(i>=Q.length){rec.stop();return;}Q[i][0].f(Q[i][1],i);i++;setTimeout(sig,1e3/FPS);})();});
     }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
