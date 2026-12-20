@@ -100,7 +100,7 @@ def siga_respaldo(L, horas):
             except Exception:
                 pass
         for e in L['estaciones']:
-            if _nrm(e.get('estacion')) in por_nombre or any(v is not None for v in (e.get('valores') or [])[-6:]):
+            if _nrm(e.get('estacion')) in por_nombre or any(v is not None for v in (e.get('valores') or [])[-8:]):
                 continue
             p0 = C.get(e.get('localidad'))
             if not p0:
@@ -280,7 +280,7 @@ def cercana_respaldo(L, horas):
         return 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(b[0] - a[0]) / 2) ** 2 + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2))
     def reciente(e):
         v = e.get('valores') or []
-        return any(x is not None for x in v[-4:])
+        return any(x is not None for x in v[-8:])
     for e in L['estaciones']:   # se recalcula siempre desde cero
         if e.get('aproximado'):
             e['valores'] = [None] * len(horas); e['total'] = None; e['ultimo'] = 'sin datos'
@@ -343,7 +343,7 @@ def smn_respaldo(L):
             if e.get('localidad') != loc:
                 continue
             e['smn'] = {'mm': round(mm, 1), 'horas': hs, 'hasta': hasta.strftime('%d/%m %H h'), 'estacion': st.get('estacion')}
-            if not any(v is not None for v in (e.get('valores') or [])[-6:]) or e.get('aproximado'):
+            if not any(v is not None for v in (e.get('valores') or [])[-8:]) or e.get('aproximado'):
                 e['total'] = round(mm, 1)
                 e['ultimo'] = '%s mm en %d h hasta las %s (parte oficial del SMN, %s)' % (num(round(mm, 1)), hs, hasta.strftime('%H h del %d/%m'), st.get('estacion'))
                 e['fuente_respaldo'] = 'Servicio Meteorológico Nacional, parte oficial de %s' % st.get('estacion')
