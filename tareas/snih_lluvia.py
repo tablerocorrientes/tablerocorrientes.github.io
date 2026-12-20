@@ -82,6 +82,39 @@ def siga_respaldo(L, horas):
         print('SIGA sin respuesta:', ex, file=sys.stderr)
         return []
     por_nombre = {_nrm(x.get('nombre')): x for x in todas if x.get('provincia') == 'Corrientes'}
+    # Localidades sin dato: si hay una estación del SIGA (INTA o Ministerio de Producción) que publique a menos de 25 km
+    # (40 km en las ciudades con radio ampliado), se usa esa, indicando su nombre. Así, si una estación nueva empieza a
+    # publicar, el tablero la toma sola.
+    try:
+        import math
+        C = dict(json.load(open(os.path.join(DATA, 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {})
+        for k, v in PUNTOS.items():
+            C.setdefault(k.strip(), list(v))
+        vivas = []
+        for x in todas:
+            u = str(x.get('ultimoRegistro') or '')[:16]
+            try:
+                t = datetime.datetime.fromisoformat(u).replace(tzinfo=AR)
+                if (datetime.datetime.now(AR) - t).total_seconds() < 6 * 3600:
+                    vivas.append((float(x['latitud']), float(x['longitud']), x))
+            except Exception:
+                pass
+        for e in L['estaciones']:
+            if _nrm(e.get('estacion')) in por_nombre or any(v is not None for v in (e.get('valores') or [])[-6:]):
+                continue
+            p0 = C.get(e.get('localidad'))
+            if not p0:
+                continue
+            best = None
+            for la, lo, x in vivas:
+                d = 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(la - p0[0]) / 2) ** 2 + math.cos(math.radians(p0[0])) * math.cos(math.radians(la)) * math.sin(math.radians(lo - p0[1]) / 2) ** 2))
+                if d <= LIMITE_KM.get(e.get('localidad'), 25) and (best is None or d < best[0]):
+                    best = (d, x)
+            if best:
+                por_nombre[_nrm(e.get('estacion'))] = best[1]
+                e['siga_cercana'] = {'nombre': best[1].get('nombre'), 'km': round(best[0])}
+    except Exception as ex:
+        print('SIGA cercanas:', ex, file=sys.stderr)
     ahora = datetime.datetime.now(AR)
     usadas = []
     for e in L['estaciones']:
