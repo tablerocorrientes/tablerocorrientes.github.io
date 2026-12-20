@@ -271,7 +271,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
         var enc=new VideoEncoder({output:function(ch,m){mux.addVideoChunk(ch,m);},error:function(){}});enc.configure({codec:cod,width:W,height:H,bitrate:4e6,framerate:FPS});
         /* de a pocos cuadros: si se encolan todos juntos, un video largo agota la memoria del celular */
         return new Promise(function(ok,no){var i=0;(function paso(){try{while(i<n&&enc.encodeQueueSize<6){dibujar(g,i);var vf=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(vf,{keyFrame:i%(FPS*2)===0});vf.close();i++;}
-          if(i<n){setTimeout(paso,4);return;}enc.flush().then(function(){mux.finalize();ok({b:new Blob([mux.target.buffer],{type:'video/mp4'}),ext:'mp4'});},no);}catch(err){no(err);}})();});});});
+          if(window.tcProg)try{window.tcProg(i/n);}catch(x){}if(i<n){setTimeout(paso,4);return;}enc.flush().then(function(){mux.finalize();ok({b:new Blob([mux.target.buffer],{type:'video/mp4'}),ext:'mp4'});},no);}catch(err){no(err);}})();});});});
     return new Promise(function(ok){var tipo=['video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(t){return window.MediaRecorder&&MediaRecorder.isTypeSupported(t);})[0];
       var rec=new MediaRecorder(cv.captureStream(FPS),tipo?{mimeType:tipo,videoBitsPerSecond:4e6}:{}),P=[];rec.ondataavailable=function(e){if(e.data.size)P.push(e.data);};
       rec.onstop=function(){var t=rec.mimeType||'video/webm';ok({b:new Blob(P,{type:t}),ext:/mp4/.test(t)?'mp4':'webm'});};rec.start();var i=0;(function sig(){if(i>=n){rec.stop();return;}dibujar(g,i);i++;setTimeout(sig,1e3/FPS);})();});}
@@ -869,7 +869,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){RED=b.dataset.r;[].forEach.call(document.querySelectorAll('.tabs button'),function(z){z.classList.toggle('on',z===b);});$('tx').value=texto();$('bfb').textContent=RED==='ig'?'Abrir Instagram':'Abrir Facebook';$('bfb').href=RED==='ig'?'https://www.instagram.com/':'https://www.facebook.com/';};});
   Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/ina_pico.json'),j('/data/capturas/capturas.json'),j('/data/lluvia.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],I:r[3],L:r[5]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';j('/data/avisos_feed.json?v='+Date.now()).then(function(A){sumarFeed(A);try{$('tx').value=texto();}catch(e){}});$('tx').value=texto();imagen();var adm=false;try{adm=localStorage.getItem('tc-admin')==='1';}catch(e){}if(adm){$('canal').hidden=false;recargarTodo().then(armarCanal);}else{recargarTodo().then(function(){POOL=[];armarPool();});}if(adm&&/canal/.test(location.hash))setTimeout(function(){$('canal').scrollIntoView();},300);
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
-  var cargado=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-cargado>5*6e4)location.reload();});
+  var cargado=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-cargado>5*6e4&&!/[?&]embed=/.test(location.search))location.reload();});
   /* ===== Modo reproductor para la portada del tablero (?embed=alertas|rios|lluvia|clima) =====
      Dibuja el mismo micro video en vivo, con los datos del momento, sin codificarlo; se puede pausar, descargar
      (se codifica recién al pedirlo) y compartir. Se actualiza solo con la frecuencia de cada tema. */
@@ -904,15 +904,18 @@ ol.s{padding-left:18px;margin:6px 0 0}
     setInterval(function(){if(V&&!pausa&&document.activeElement!==$('eS'))$('eS').value=actual();},500);
     $('eP').onclick=function(){pausa=!pausa;this.textContent=pausa?'▶️ Seguir':'⏸ Pausar';if(!pausa)play();};
     var ARCH=null,ARCHt=0,armando=false,espera=[];
-    function msg(t){$('eM').textContent=t;avisaAlto();}
+    function msg(t){$('eM').textContent=t;avisaAlto();ocup();}
+    function ocup(){try{parent.postMessage({tcOcupado:!!(armando||ARCH)},'*');}catch(e){}}
     /* El video se arma una sola vez y queda listo; compartir necesita un toque del usuario, por eso, si hubo que
        armarlo, el botón pide un segundo toque ("tocá de nuevo"). */
-    function armarArchivo(cb){if(ARCH&&Date.now()-ARCHt<REFR*60000){cb(true);return;}espera.push(cb);if(armando)return;armando=true;
+    function armarArchivo(cb){if(ARCH){cb(true);return;}espera.push(cb);if(armando)return;armando=true;
       msg('Armando el video para guardar o compartir… puede tardar hasta un minuto. No cierres esta pantalla.');var viejo=window.tcVivo;window.tcVivo=null;
-      var fin=function(ok){armando=false;window.tcVivo=viejo;var e2=espera;espera=[];e2.forEach(function(f){f(ok);});};
+      var fin=function(ok){armando=false;ocup();window.tcVivo=viejo;var e2=espera;espera=[];e2.forEach(function(f){f(ok);});};
       window.tcRecibe=function(blob,nom){try{ARCH=new File([blob],nom,{type:blob.type});}catch(e){ARCH=blob;ARCH.name=nom;}ARCHt=Date.now();msg('✅ Video listo. Tocá de nuevo el botón para guardarlo o compartirlo.');fin(true);};
+      window.tcProg=function(x){if(armando)msg('Armando el video: '+Math.round(x*100)+' %. No cierres esta pantalla.');};
       try{F();}catch(e){window.tcRecibe=null;msg('No se pudo armar el video en este celular. Probá desde otra aplicación o computadora.');fin(false);}
-      setTimeout(function(){if(armando){window.tcRecibe=null;msg('No se pudo armar el video en este celular. Probá desde otra aplicación o computadora.');fin(false);}},150000);}
+      setTimeout(function(){if(armando)msg('El video es largo y tu celular está tardando; seguí esperando con esta pantalla abierta.');},120000);
+      setTimeout(function(){if(armando){window.tcRecibe=null;msg('No se pudo armar el video en este celular. Probá desde otra aplicación o computadora.');fin(false);}},600000);}
     function guardar(){var u=URL.createObjectURL(ARCH),a=document.createElement('a');a.href=u;a.download=ARCH.name||('tablero_'+q+'.mp4');document.body.appendChild(a);a.click();
       setTimeout(function(){a.remove();},1000);setTimeout(function(){URL.revokeObjectURL(u);},60000);msg('⬇️ Video guardado en Descargas. Si no aparece, usá el botón de WhatsApp o Facebook y elegí "Guardar".');}
     function compartir(red){var ok=ARCH&&navigator.canShare&&navigator.canShare({files:[ARCH]});
@@ -920,10 +923,10 @@ ol.s{padding-left:18px;margin:6px 0 0}
       if(red==='w'){location.href='https://wa.me/?text='+encodeURIComponent(txt);return;}
       guardar();setTimeout(function(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITIO)+'&quote='+encodeURIComponent(txt),'_blank');},800);}
     function boton(id,accion,etq){var b=$(id);b.onclick=function(){if(armando){msg('Todavía se está armando el video, esperá unos segundos.');return;}
-      if(ARCH&&Date.now()-ARCHt<REFR*60000){b.textContent=etq;accion();return;}b.textContent='Armando…';armarArchivo(function(ok){b.textContent=ok?'✅ Tocá de nuevo':etq;});};}
+      if(ARCH){b.textContent=etq;accion();return;}b.textContent='Armando…';armarArchivo(function(ok){b.textContent=ok?'✅ Tocá de nuevo':etq;});};}
     boton('eD',guardar,'⬇️ Guardar video');boton('eW',function(){compartir('w');},'WhatsApp');boton('eF',function(){compartir('f');},'Facebook');
     window.addEventListener('message',function(e){var d=e.data||{};if(d.tcVis==null)return;visible=!!d.tcVis;if(visible)play();});
-    armar();setInterval(function(){if(!armando){ARCH=null;armar();}},REFR*60000);
+    armar();setInterval(function(){if(!armando&&Date.now()-ARCHt>15*60000){ARCH=null;ocup();armar();}},REFR*60000);
   })();
 })();
 
