@@ -123,6 +123,8 @@ def de_lluvia(T, D):
         t = datetime(anio, dia[1], dia[0], h) - timedelta(hours=1)  # el dato de las h es la lluvia entre h-1 y h
         fechas.append(t)
     for e in L.get('estaciones') or []:
+        if e.get('estimado_satelital') or e.get('aproximado'):
+            continue   # el registro guarda solo mediciones reales de estaciones
         for i, v in enumerate(e.get('valores') or []):
             if v is None or i >= len(fechas) or fechas[i] is None:
                 continue

@@ -44,6 +44,8 @@ def observado_por_dia(path='data/lluvia.json'):
         fechas.append((t.strftime('%Y-%m-%d'), t.hour))
     out = {}
     for est in L.get('estaciones') or []:
+        if est.get('estimado_satelital') or est.get('aproximado'):
+            continue   # solo mediciones reales de estaciones
         loc = _base(est.get('localidad'))
         for i, v in enumerate(est.get('valores') or []):
             if v is None or i >= len(fechas) or fechas[i] is None:

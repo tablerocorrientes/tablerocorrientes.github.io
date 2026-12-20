@@ -114,6 +114,7 @@ def siga_respaldo(L, horas):
     return usadas
 
 
+SAT_VERSION = 2   # v2: aplica scale_factor del archivo
 CMORPH = 'https://ftp.cpc.ncep.noaa.gov/precip/CMORPH2/CMORPH2NRT/DATA/%Y/%Y%m/%Y%m%d/CMORPH2_0.25deg-30min_%Y%m%d%H%M.RT.nc'
 PUNTOS = {'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53), 'Curuzú Cuatiá': (-29.79, -58.05), 'Santo Tomé': (-28.55, -56.04),
           'Monte Caseros': (-30.25, -57.64), 'Paso de los Libres': (-29.71, -57.09), 'Ituzaingó': (-27.59, -56.69), 'Itatí': (-27.27, -58.24),
@@ -137,6 +138,8 @@ def satelite_respaldo(L, horas):
         cache = json.load(open(cache_p, encoding='utf-8'))
     except Exception:
         cache = {}
+    if cache.get('_version') != SAT_VERSION:
+        cache = {'_version': SAT_VERSION}   # descarta lo calculado con la versión anterior
     ahora = datetime.datetime.now(datetime.timezone.utc)
     t0 = ahora.replace(minute=0 if ahora.minute < 30 else 30, second=0, microsecond=0)
     for k in range(2, 9):   # las últimas 3 a 4 horas, de a media hora
@@ -149,13 +152,19 @@ def satelite_respaldo(L, horas):
                 f = h5py.File(io.BytesIO(r.read()), 'r')
         except Exception:
             continue
-        lat, lon, cm = f['lat'][:], f['lon'][:], f['cmorph'][0]
+        var = f['cmorph']
+        esc = float(var.attrs.get('scale_factor', [1.0])[0]) if 'scale_factor' in var.attrs else 1.0
+        off = float(var.attrs.get('add_offset', [0.0])[0]) if 'add_offset' in var.attrs else 0.0
+        lat, lon, cm = f['lat'][:], f['lon'][:], var[0]
         for loc, (la, lo) in PUNTOS.items():
             i = int(round((la - lat[0]) / (lat[1] - lat[0])))
             j = int(round(((lo + 360) % 360 - lon[0]) / (lon[1] - lon[0])))
-            v = float(cm[i, j])
-            if not (0 <= v < 300):
-                continue
+            raw = int(cm[i, j])
+            if raw < 0:
+                continue   # sin dato (-999)
+            v = raw * esc + off   # el archivo guarda enteros: hay que aplicar el factor de escala (0,01) para obtener mm/h
+            if not (0 <= v <= 120):
+                continue   # valor físicamente imposible: se descarta
             hl = (t.astimezone(AR) + datetime.timedelta(minutes=30)).replace(minute=0)   # la media hora termina dentro de la hora HH
             hk = (hl if (t.astimezone(AR) + datetime.timedelta(minutes=30)).minute == 0 else hl + datetime.timedelta(hours=1)).strftime('%Y-%m-%dT%H')
             cache.setdefault(loc.strip(), {}).setdefault(hk, {})[clave] = round(v * 0.5, 2)
@@ -167,6 +176,11 @@ def satelite_respaldo(L, horas):
             if hk < limite:
                 del cache[loc][hk]
     usadas = []
+    for e in L['estaciones']:
+        if e.get('estimado_satelital') and e.get('sat_version') != SAT_VERSION:
+            e['valores'] = [None] * len(horas); e['total'] = None; e.pop('estimado_satelital', None); e.pop('fuente_respaldo', None)
+        if e.get('aproximado') and e.get('sat_version') != SAT_VERSION:
+            e['valores'] = [None] * len(horas); e['total'] = None; e.pop('aproximado', None); e.pop('fuente_respaldo', None)
     for e in L['estaciones']:
         loc = e.get('localidad')
         c = cache.get(loc)
@@ -187,6 +201,7 @@ def satelite_respaldo(L, horas):
             idx = [i for i, v in enumerate(nuevo) if v is not None]
             e['ultimo'] = ('%s mm a las %02d h (estimación satelital)' % (num(nuevo[idx[-1]]), horas[idx[-1]].hour)) if idx else e.get('ultimo')
             e['estimado_satelital'] = True
+            e['sat_version'] = SAT_VERSION
             e['fuente_respaldo'] = 'Estimación satelital de la NOAA (CMORPH2), no es una medición'
             usadas.append(loc)
     try:
@@ -230,6 +245,7 @@ def cercana_respaldo(L, horas):
         e['total'] = round(sum(comp), 1) if comp else None
         idx = [i for i, x in enumerate(e['valores']) if x is not None]
         e['aproximado'] = {'de': f.get('localidad'), 'km': round(d)}
+        e['sat_version'] = SAT_VERSION
         e['ultimo'] = ('≈ %s mm a las %02d h (aproximado, según %s, a %d km)' % (num(e['valores'][idx[-1]]), horas[idx[-1]].hour, f.get('localidad'), round(d))) if idx else e.get('ultimo')
         e['fuente_respaldo'] = 'Dato aproximado: lluvia de %s, la localidad con dato más cercana (%d km)' % (f.get('localidad'), round(d))
         usadas.append(loc)
