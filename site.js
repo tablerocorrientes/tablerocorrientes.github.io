@@ -1568,14 +1568,20 @@ window.tcEstadoAlerta=function(P,loc){
   cargar();setInterval(cargar,10*60*1000);setInterval(function(){if(window.__tcCrecR)pintar(window.__tcCrecR);},5000);
 })();
 
-/* Micro videos en la portada: se cargan al acercarse al recuadro y se reproducen solo mientras se ven. */
+/* Micro videos en la portada: un solo reproductor con pestañas (alertas, ríos, lluvia caída, clima); se carga al
+   acercarse y se reproduce solo mientras se ve. */
 (function(){
-  function init(){var cajas=[].slice.call(document.querySelectorAll('.tc-vid'));if(!cajas.length||!('IntersectionObserver' in window))return;
-    var st=document.createElement('style');st.textContent='.tc-vid{margin:12px 0;border-radius:16px;overflow:hidden;background:#0b2530;box-shadow:0 2px 10px rgba(0,0,0,.18)}.tc-vid-t{padding:8px 12px;font-weight:900;color:#fff;background:#1f6f8b;font-size:.95rem}.tc-vid iframe{display:block;width:100%;border:0;aspect-ratio:1080/1460;background:#0b2530}';document.head.appendChild(st);
-    var vis=new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target.querySelector('iframe');if(f&&f.contentWindow)try{f.contentWindow.postMessage({tcVis:e.isIntersecting},'*');}catch(x){}});},{threshold:0.25});
-    var cerca=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;cerca.unobserve(c);if(c.querySelector('iframe'))return;
-      var f=document.createElement('iframe');f.src='/publicar/?embed='+c.getAttribute('data-v');f.title=c.querySelector('.tc-vid-t').textContent;f.setAttribute('loading','lazy');f.setAttribute('allow','web-share');c.appendChild(f);vis.observe(c);});},{rootMargin:'500px 0px'});
-    cajas.forEach(function(c){cerca.observe(c);});
-    window.addEventListener('message',function(e){var d=e.data||{};if(!d.tcVid||!d.alto)return;cajas.forEach(function(c){var f=c.querySelector('iframe');if(f&&f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.alto+'px';}});});}
+  function init(){var cont=document.querySelector('.tc-vids');if(!cont)return;var cv0=document.getElementById('capVid'),ca0=document.getElementById('capAle');function mover(){var rf=document.getElementById('alertasDet')||ca0;if(cv0&&rf&&rf.nextElementSibling!==cv0)rf.parentNode.insertBefore(cv0,rf.nextElementSibling);}mover();setTimeout(mover,1500);setTimeout(mover,4000);var caja=cont.querySelector('.tc-vid'),tabs=[].slice.call(cont.querySelectorAll('.tc-vtabs button'));
+    var st=document.createElement('style');st.textContent='.tc-vtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.tc-vtabs button{flex:1;min-width:70px;border:2px solid #1f6f8b;background:#fff;color:#0c3f52;border-radius:999px;padding:8px 6px;font:800 .9rem inherit;cursor:pointer}.tc-vtabs button[aria-selected=true]{background:#1f6f8b;color:#fff}.tc-vnota{font-size:.82rem;margin:0 0 6px;color:#3b4e54}.tc-vid{border-radius:16px;overflow:hidden;background:#0b2530;min-height:200px}.tc-vid iframe{display:block;width:100%;border:0;aspect-ratio:1080/1560;background:#0b2530}';document.head.appendChild(st);
+    var actual=null,cargar=false,visto=false;
+    function poner(v){actual=v;tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-v')===v?'true':'false');});if(!cargar)return;
+      caja.innerHTML='';var f=document.createElement('iframe');f.src='/publicar/?embed='+v;f.title='Resumen en video';f.setAttribute('allow','web-share');caja.appendChild(f);
+      f.addEventListener('load',function(){try{f.contentWindow.postMessage({tcVis:visto},'*');}catch(x){}});}
+    tabs.forEach(function(b){b.onclick=function(){poner(b.getAttribute('data-v'));};});
+    fetch('data/pron.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(P){var n=(P.smn||[]).filter(function(a){return a.incluye_corrientes!==false&&(!a.hasta_iso||Date.parse(a.hasta_iso)>Date.now());}).length;if(!actual)poner(n?'alertas':'rios');}).catch(function(){if(!actual)poner('alertas');});
+    if(!('IntersectionObserver' in window)){cargar=true;visto=true;poner(actual||'alertas');return;}
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!cargar){cargar=true;poner(actual||'alertas');}});},{rootMargin:'500px 0px'}).observe(caja);
+    new IntersectionObserver(function(es){es.forEach(function(e){visto=e.isIntersecting;var f=caja.querySelector('iframe');if(f&&f.contentWindow)try{f.contentWindow.postMessage({tcVis:visto},'*');}catch(x){}});},{threshold:0.25}).observe(caja);
+    window.addEventListener('message',function(e){var d=e.data||{};if(!d.tcVid||!d.alto)return;var f=caja.querySelector('iframe');if(f&&f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.alto+'px';}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
