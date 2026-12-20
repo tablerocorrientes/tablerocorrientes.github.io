@@ -102,6 +102,37 @@ for c, (lat, lon) in CIUDADES.items():
     cs[c] = {'fuente': 'Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)',
              'url': 'https://open-meteo.com', 'emision': sello, 'dias': dias[:7], 'hoy': dia_hoy(d), 'actual': d.get('_actual')}
     hechas += 1
+# Todas las demás localidades de la provincia (para el video y la tabla del clima): mismo modelo, pedidas de a 25
+try:
+    LOC = json.load(open(os.path.join(RAIZ, 'data', 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {}
+except Exception:
+    LOC = {}
+otras = [(k, v) for k, v in sorted(LOC.items()) if k not in CIUDADES and isinstance(v, (list, tuple)) and len(v) >= 2]
+lo = ext.setdefault('localidades', {})
+for k0 in range(0, len(otras), 25):
+    grupo = otras[k0:k0 + 25]
+    u = ('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=America%%2FArgentina%%2FBuenos_Aires'
+         '&forecast_days=4&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum') % (
+        ','.join(str(v[0]) for _, v in grupo), ','.join(str(v[1]) for _, v in grupo))
+    try:
+        res = json.load(urllib.request.urlopen(u, timeout=60))
+    except Exception as e:
+        print('localidades: error', e)
+        continue
+    if isinstance(res, dict):
+        res = [res]
+    for (nom, _), j in zip(grupo, res):
+        d = j.get('daily') or {}
+        dias = []
+        for i, f in enumerate(d.get('time') or []):
+            if f <= hoy:
+                continue
+            dias.append({'fecha': f, 'resumen': resumen_dia(d['weather_code'][i], d['precipitation_sum'][i], d['precipitation_probability_max'][i]),
+                         'prob': r(d['precipitation_probability_max'][i]), 'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
+                         'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i])})
+        if dias:
+            lo[nom] = {'fuente': 'Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)', 'emision': sello, 'dias': dias[:3]}
+    time.sleep(2)
 ext['actualizado'] = sello
 json.dump(p, open(PRON, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(json.dumps({'ciudades_actualizadas': hechas, 'hora': sello}, ensure_ascii=False))
