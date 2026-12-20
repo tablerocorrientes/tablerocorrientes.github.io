@@ -168,6 +168,31 @@ def fuente_txt(a):
     return 'Fuente oficial: ' + ('COE de la Provincia de Corrientes' if a.get('origen') == 'COE' else 'Servicio Meteorológico Nacional (SMN)') + '.'
 
 
+def resumen_grupo(al):
+    """Une varias alertas del mismo nivel y fenómeno en una sola frase, con el horario total y cuánto falta."""
+    G = {}
+    for e in al:
+        m = e.get('meta') or {}
+        k = (m.get('nivel') or '', m.get('fen') or 'tormentas', bool(m.get('corto')))
+        if not m.get('desde'):
+            G.setdefault(('', e['titulo'], False), []).append(e)
+            continue
+        G.setdefault(k, []).append(e)
+    partes, titulos = [], []
+    for (niv, fen, corto), es in sorted(G.items(), key=lambda x: -NIVEL_N.get(x[0][0], 0)):
+        if not niv:
+            partes += [es[0]['titulo'].replace('⚠️ ', '') + ': ' + es[0]['cuerpo'].split('. ')[0] + '.']
+            continue
+        d0 = min(datetime.fromisoformat(e['meta']['desde']) for e in es)
+        d1 = max(datetime.fromisoformat(e['meta']['hasta']) for e in es)
+        mf = int((d0 - AHORA).total_seconds() // 60)
+        falta = ('comienza en %d h y %d min' % (mf // 60, mf % 60) if mf >= 60 else 'comienza en %d min' % mf) if mf > 0 else 'en curso'
+        nom = ('aviso a muy corto plazo' if corto else 'alerta ' + niv) + ' por ' + fen
+        titulos.append(('aviso' if corto else niv))
+        partes.append('%s: %s, desde %s hasta %s.' % (nom[0].upper() + nom[1:], falta, dia_txt(d0.isoformat()), dia_txt(d1.isoformat())))
+    return (', '.join(dict.fromkeys(titulos)) or 'varias', ' '.join(partes))
+
+
 def ev_alertas():
     out = []
     for a in alertas_fuente():
@@ -199,6 +224,12 @@ def ev_alertas():
         clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], (a.get('hasta_iso') or '')[:13])
         if nivel == 'roja' and not corto:
             titulo = '🚨 Alerta roja por ' + (a.get('fenomeno') or 'tormentas')
+        try:
+            _d0 = datetime.fromisoformat(a.get('desde_iso'))
+            _mf = int((_d0 - AHORA).total_seconds() // 60)
+            cuerpo = (('Comienza en %d h y %d min. ' % (_mf // 60, _mf % 60) if _mf >= 60 else 'Comienza en %d min. ' % _mf) if _mf > 0 else 'En curso. ') + cuerpo
+        except Exception:
+            pass
         cuerpo += ' ' + fuente_txt(a) + (' ' + DIFUSION if nivel in ('naranja', 'roja') else '')
         out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja' and not corto, 'imagen': IMG.get(nivel) if not corto else None,
                     'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
@@ -286,13 +317,29 @@ def ev_cambios(estado, actuales):
         tit = (p.get('titulo') or 'Alerta').replace('⚠️ ', '').replace('⛈️ ', '')
         if vencida and not empezo:
             continue
+        # solo se avisa el fin a las zonas que quedan sin ninguna alerta: si otra alerta sigue cubriendo la zona,
+        # el aviso de "se levantó" confunde (la gente entiende que ya no hay peligro)
+        cubiertas = set()
+        for e2 in cur.values():
+            try:
+                if datetime.fromisoformat(e2['meta']['hasta']) > AHORA:
+                    cubiertas |= set(e2['meta']['deps'])
+            except Exception:
+                pass
+        libres = [d for d in (p.get('deps') or []) if d not in cubiertas]
+        if not libres:
+            continue
+        p = dict(p, deps=libres)
         eventos.append({'clave': 'fin|' + kp, 'tipo': 'alertas', 'deps': p.get('deps') or [],
-                        'titulo': ('✅ Terminó: ' if vencida else '✅ Se levantó: ') + tit[0].lower() + tit[1:] + ('' if 'Capital' in (p.get('deps') or []) else ' (no incluye Capital)'),
+                        'titulo': '✅ Tu zona ya no tiene alerta: ' + ('terminó la ' if vencida else 'se levantó la ') + tit[0].lower() + tit[1:], 'solo_deps': bool(cubiertas),
                         'cuerpo': ('Finalizó a las %s h.' % datetime.fromisoformat(p['hasta']).strftime('%H:%M') if vencida else 'El SMN ya no la incluye entre sus alertas vigentes.') + ' Departamentos: %s. ' % deps_txt(p.get('deps') or []) + vigentes_txt([e['meta'] for e in cur.values()]),
                         'url': SITIO + '#capAle', 'tag': 'smn-fin-' + (p.get('desde') or '')[:13], 'urgente': False, 'ttl': 3 * 3600})
     for k, e in cur.items():
         nuevo_vig[k] = dict(e['meta'], faltas=0)
     estado['vig'] = nuevo_vig
+    zd = estado.get('zona_dia') or {}
+    for k in sorted(zd)[:-8]:
+        zd.pop(k, None)
     return eventos, silenciar
 
 
@@ -1173,6 +1220,26 @@ def ev_peor_hora(alertas, estado=None):
         out.append({'clave': 'peor|%s|%s' % (ciudad, pk[0].strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': deps, 'grave': True, 'solo_deps': True,
                     'titulo': ('🔴 URGENTE' if m['nivel'] != 'amarilla' else '⚠️ CUIDADO') + ': en %s, lo más intenso de la lluvia en %s' % (en, ciudad), 'cuerpo': cuerpo,
                     'url': SITIO + '#capAle', 'tag': 'peor-' + ciudad, 'urgente': True, 'ttl': 2 * 3600, 'imagen': IMG['urgente']})
+    # cuando ya pasó el horario más intenso avisado: se informa si la alerta sigue o si el peligro pasó
+    for k, v in list(hechos.items()):
+        try:
+            ciudad, nivel, _d, hasta = k.split('|')
+            tp = datetime.fromisoformat(v.get('t'))
+        except Exception:
+            continue
+        if v.get('paso') or not (tp + timedelta(minutes=60) <= AHORA <= tp + timedelta(hours=4)):
+            continue
+        v['paso'] = True
+        try:
+            fin = datetime.fromisoformat(hasta + ':00:00-03:00')
+        except Exception:
+            fin = None
+        sigue = fin and fin > AHORA + timedelta(minutes=30)
+        cuerpo = 'Pasó el horario de lluvia más intensa previsto para %s (cerca de las %d h). ' % (ciudad, tp.hour)
+        cuerpo += ('La alerta %s sigue vigente hasta las %d h: puede volver a llover fuerte, seguí atento.' % (nivel, fin.hour) if sigue else 'La alerta ya no rige para tu zona. Si hay calles anegadas, no circules por ellas.')
+        out.append({'clave': 'peorpaso|%s|%s' % (ciudad, tp.strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': CIUDAD_DEPS.get(ciudad) or [], 'grave': False, 'solo_deps': True,
+                    'titulo': ('🟠 Sigue la alerta en ' if sigue else '✅ Pasó lo más intenso en ') + ciudad, 'cuerpo': cuerpo + ' Fuente oficial: SMN.',
+                    'url': SITIO + '#capAle', 'tag': 'peorpaso-' + ciudad, 'urgente': False, 'ttl': 3 * 3600})
     # aviso agrupado para quienes siguen toda la provincia
     ult = estado.get('peor_todos')
     try:
@@ -1558,10 +1625,10 @@ def main():
                 otros = [ev for ev in mios if ev['tipo'] != 'alertas']
                 if len(al) > 1:
                     al.sort(key=lambda e: min([ORDEN[n] for n in ORDEN if n in e['titulo']] or [3]))
-                    otros.insert(0, {'titulo': ('🚨' if any(e.get('grave') for e in al) else '⚠️') + ' %d alertas del SMN para su zona' % len(al),
-                                     'cuerpo': ' '.join('%s: %s' % (e['titulo'].replace('⚠️ ', '').replace('⛈️ ', ''), e['cuerpo'].split('. ')[0]) + '.' for e in al)[:300] +
+                    otros.insert(0, {'titulo': ('🚨' if any(e.get('grave') for e in al) else '⚠️') + ' Alertas para tu zona: ' + resumen_grupo(al)[0],
+                                     'cuerpo': resumen_grupo(al)[1][:330] +
                                                ' Fuente oficial: SMN' + (' y COE Corrientes' if any('COE' in e['cuerpo'] for e in al) else '') + '.' + (' ' + DIFUSION if any(e.get('imagen') for e in al) else ''),
-                                     'url': SITIO + '#capAle', 'tag': 'smn-grupo', 'urgente': True, 'ttl': 6 * 3600, 'grupo': al, 'grave': any(e.get('grave') for e in al),
+                                     'url': SITIO + '#capAle', 'tag': 'smn-grupo-' + ENVIO, 'urgente': True, 'ttl': 6 * 3600, 'grupo': al, 'grave': any(e.get('grave') for e in al),
                                      'imagen': next((e.get('imagen') for e in al if e.get('imagen') and 'roja' in e['imagen']), None) or next((e.get('imagen') for e in al if e.get('imagen')), None)})
                 else:
                     otros = al + otros
@@ -1595,7 +1662,8 @@ def main():
             for s in subs:
                 for ev in paquetes(s):
                     hk = hashlib.sha256((s.get('endpoint') or '').encode()).hexdigest()[:16]
-                    base_d = {'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': ev['tag'], 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a', 'dev': hk}
+                    tag_u = (ev.get('tag') or 'tc') + '-' + hashlib.sha1((ev['titulo'] + ev['cuerpo']).encode()).hexdigest()[:6]
+                    base_d = {'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': tag_u, 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a', 'dev': hk}
                     if ev.get('imagen'):
                         base_d['imagen'] = ev['imagen']
                     datos = json.dumps(base_d, ensure_ascii=False)
@@ -1605,6 +1673,9 @@ def main():
                                 ttl=ev['ttl'], headers={'Urgency': 'high'}, timeout=20)
                         for e in ev.get('grupo') or [ev]:
                             cuenta[e['titulo']] = cuenta.get(e['titulo'], 0) + 1
+                        zd = estado.setdefault('zona_dia', {}).setdefault(AHORA.strftime('%Y-%m-%d'), {})
+                        zk = (s.get('deptos') or 'todos')[:40]
+                        zd[zk] = zd.get(zk, 0) + 1
                         por_envio[ENVIO + '|a'] = por_envio.get(ENVIO + '|a', 0) + 1
                         if ev.get('urgente'):   # alertas: se reenvían si el celular no confirma (1 vez a los que nunca confirmaron, 3 a los que sí)
                             pe = PEND.setdefault(ENVIO + '|a', {'hora': AHORA.isoformat(timespec='minutes'), 'vence': (AHORA + timedelta(seconds=ev['ttl'])).isoformat(timespec='minutes'), 'items': {}})
