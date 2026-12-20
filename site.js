@@ -1571,7 +1571,7 @@ window.tcEstadoAlerta=function(P,loc){
 /* Micro videos en la portada: un solo reproductor con pestañas (alertas, ríos, lluvia caída, clima); se carga al
    acercarse y se reproduce solo mientras se ve. */
 (function(){
-  function init(){var cont=document.querySelector('.tc-vids');if(!cont)return;var cv0=document.getElementById('capVid'),ca0=document.getElementById('capAle');function mover(){var rf=document.getElementById('alertasDet')||ca0;if(cv0&&rf&&rf.nextElementSibling!==cv0)rf.parentNode.insertBefore(cv0,rf.nextElementSibling);}mover();setTimeout(mover,1500);setTimeout(mover,4000);var caja=cont.querySelector('.tc-vid'),tabs=[].slice.call(cont.querySelectorAll('.tc-vtabs button'));
+  function init(){var cont=document.querySelector('.tc-vids');if(!cont)return;var cv0=document.getElementById('capVid'),ca0=document.getElementById('capAle');function mover(){}   /* el orden lo fija el bloque 'Orden de la portada' */mover();setTimeout(mover,1500);setTimeout(mover,4000);var caja=cont.querySelector('.tc-vid'),tabs=[].slice.call(cont.querySelectorAll('.tc-vtabs button'));
     var st=document.createElement('style');st.textContent='.tc-vtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 6px}.tc-vtabs button{flex:1;min-width:70px;border:2px solid #1f6f8b;background:#fff;color:#0c3f52;border-radius:999px;padding:8px 6px;font:800 .9rem inherit;cursor:pointer}.tc-vtabs button[aria-selected=true]{background:#1f6f8b;color:#fff}.tc-vnota{font-size:.82rem;margin:0 0 6px;color:#3b4e54}.tc-vid{border-radius:16px;overflow:hidden;background:#0b2530;min-height:200px}.tc-vid iframe{display:block;width:100%;border:0;aspect-ratio:1080/1560;background:#0b2530}';document.head.appendChild(st);
     var actual=null,cargar=false,visto=false;
     function poner(v){actual=v;tabs.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-v')===v?'true':'false');});if(!cargar)return;
@@ -1584,4 +1584,28 @@ window.tcEstadoAlerta=function(P,loc){
     new IntersectionObserver(function(es){es.forEach(function(e){visto=e.isIntersecting;var f=caja.querySelector('iframe');if(f&&f.contentWindow)try{f.contentWindow.postMessage({tcVis:visto},'*');}catch(x){}});},{threshold:0.25}).observe(caja);
     window.addEventListener('message',function(e){var d=e.data||{};if(!d.tcVid||!d.alto)return;var f=caja.querySelector('iframe');if(f&&f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.alto+'px';}});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* Orden de la portada (20/12/2026): menú arriba; luego alertas, ríos (todos los puertos), clima, lluvia caída y
+   pronóstico; después el resumen en video, el menú completo, novedades y publicaciones. Se reaplica unos segundos,
+   porque otras partes de la página insertan sus recuadros al cargar los datos. */
+(function(){
+  function ordenar(){var top=document.getElementById('inicioTop');if(!top)return;
+    var tb=document.getElementById('temabar');if(tb&&!tb.dataset.arriba){tb.dataset.arriba='1';tb.classList.add('tc-menu-top');}
+    var rt=document.getElementById('tcRiosTop');
+    if(!rt){rt=document.createElement('section');rt.id='tcRiosTop';rt.className='tc-bloque';rt.innerHTML='<h2 class="tc-bt">🌊 Altura de los ríos, todos los puertos</h2>';
+      var gz=document.querySelector('.hero .gauge');if(gz)rt.appendChild(gz);var inn=document.createElement('div');inn.className='tc-rios-in';rt.appendChild(inn);
+      ['.tc-2f','#rPasoB','#rPaso','#verGraf'].forEach(function(q){var e=document.querySelector(q);if(e)inn.appendChild(e);});var y0=window.scrollY;setTimeout(function(){var rp=document.getElementById('rPaso'),b0=document.querySelector('#rPasoB button');if(b0&&rp&&!rp.children.length){var sT=window.scrollTo,sI=Element.prototype.scrollIntoView,sB=window.scrollBy;window.scrollTo=function(){};window.scrollBy=function(){};Element.prototype.scrollIntoView=function(){};try{b0.click();}catch(x){}setTimeout(function(){window.scrollTo=sT;window.scrollBy=sB;Element.prototype.scrollIntoView=sI;},1500);}},1200);}
+    var ag=[].filter.call(top.children,function(c){return c.classList&&c.classList.contains('ag');})[0];
+    var nav=document.getElementById('tc-nav'),hero=document.querySelector('.hero');if(tb&&nav&&nav.parentNode&&nav.nextElementSibling!==tb)nav.parentNode.insertBefore(tb,nav.nextElementSibling);else if(tb&&!nav&&hero&&tb.nextElementSibling!==hero)hero.parentNode.insertBefore(tb,hero);
+    var L=[ag,document.getElementById('alertasDet'),rt,document.getElementById('tc-hoy'),document.getElementById('satTop'),document.getElementById('capVid'),
+           document.getElementById('temas'),document.getElementById('novPub'),document.getElementById('tcc-2'),document.getElementById('tc-regTop')].filter(Boolean);
+    var act=[].filter.call(top.children,function(c){return L.indexOf(c)>=0;});var igual=act.length===L.length&&act.every(function(c,i){return c===L[i];});
+    if(!igual){ORD=true;L.forEach(function(e){top.appendChild(e);});ORD=false;}
+    var tbx=document.getElementById('tcMenuSt');if(!tbx){tbx=document.createElement('style');tbx.id='tcMenuSt';tbx.textContent='.tc-menu-top[hidden]{display:flex!important}.tc-menu-top{position:sticky;top:0;z-index:40;background:#0c3f52;padding:6px;border-radius:0 0 14px 14px;margin:0 0 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tc-menu-top::-webkit-scrollbar{display:none}.tc-menu-top a,.tc-menu-top button{flex:0 0 auto}.tc-bloque{margin:12px 0;padding:10px 12px;border-radius:16px;background:#fff;border:2px solid #1f6f8b}.tc-bt{margin:0 0 6px;font-size:1.1rem;color:#0c3f52}#tcRiosTop{background:linear-gradient(180deg,#1b2a31 0%,#29424c 55%,#1f6f8b 100%);border:0;color:#fff}#tcRiosTop .tc-bt{color:#fff}#tcRiosTop .gauge{margin-top:4px}.tc-rios-in{background:#fff;color:#13262d;border-radius:14px;padding:8px 10px;margin-top:10px}#tcRiosTop #rPaso{margin-top:6px}';document.head.appendChild(tbx);}}
+  var ORD=false,tmo=0;
+  var obs=null,int0=0;
+  function correr(){var n=0;int0=setInterval(function(){n++;var top=document.getElementById('inicioTop');if(top){ordenar();if(!obs&&window.MutationObserver){obs=new MutationObserver(function(){if(ORD)return;clearTimeout(tmo);tmo=setTimeout(ordenar,60);});obs.observe(top,{childList:true});}}if(n>40)clearInterval(int0);},500);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',correr);else correr();
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#verGraf');if(!b)return;var t=document.querySelector('#temabar button[data-t="capRio"]');if(t)t.click();},true);
 })();
