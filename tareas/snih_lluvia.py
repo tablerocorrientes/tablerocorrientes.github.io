@@ -180,7 +180,8 @@ PUNTOS = {'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53), 'Curuzú Cuati�
           'Mercedes': (-29.18, -58.08), 'Bella Vista': (-28.51, -59.04), 'San Roque': (-28.57, -58.71), 'Santa Rosa': (-28.27, -58.12),
           'La Cruz': (-29.17, -56.64), 'La Palmira': (-27.33, -58.05), 'Herlitzka': (-27.57, -58.26), 'Estación Torrent': (-28.83, -56.47),
           'Pueblo Libertador': (-30.22, -59.39), 'Caá Catí': (-27.75, -57.62), 'San Isidro': (-29.50, -59.32), 'Portal Galarza': (-28.10, -56.70),
-          'Corrientes Capital': (-27.47, -58.83), 'Saladas': (-28.25, -58.62), 'Santo Tomé ': (-28.55, -56.04)}
+          'Corrientes Capital': (-27.47, -58.83), 'Saladas': (-28.25, -58.62), 'Santo Tomé ': (-28.55, -56.04),
+          'Mburucuyá': (-28.05, -58.23), 'Garruchos': (-28.17, -55.65), 'Gobernador Virasoro': (-28.05, -56.02)}
 
 
 def satelite_respaldo(L, horas):
@@ -422,6 +423,40 @@ def smn_cercana(L):
     print('Lluvia, paso 6 (SMN cercano):', ', '.join(usadas) or 'no hizo falta', file=sys.stderr)
     return usadas
 
+
+RANGOS_SAT = [(5, 'entre 0 y 5'), (20, 'entre 5 y 20'), (50, 'entre 20 y 50'), (100, 'entre 50 y 100'), (10 ** 9, 'más de 100')]
+
+
+def satelite_rango(L, horas):
+    """Paso 7 (provisorio): localidades que siguen sin ningún dato reciben la estimación satelital de la NOAA (CMORPH2)
+    de las últimas 24 horas, expresada SOLO como rango (0 a 5, 5 a 20, 20 a 50, 50 a 100, más de 100 mm), porque el
+    satélite puede errar mucho en tormentas localizadas. No llena el dato hora por hora, no dispara avisos ni entra al
+    registro de aciertos. Se exige al menos 18 de las 24 horas cubiertas por el satélite."""
+    import copy
+    try:
+        satelite_respaldo(copy.deepcopy(L), horas)   # solo para actualizar la memoria de archivos satelitales
+        cache = json.load(open(os.path.join(DATA, 'fuentes', 'satelite_lluvia.json'), encoding='utf-8'))
+    except Exception as ex:
+        print('Satélite (rango):', ex, file=sys.stderr)
+        return []
+    corte = (datetime.datetime.now(AR) - datetime.timedelta(hours=24)).strftime('%Y-%m-%dT%H')
+    usadas = []
+    for e in L['estaciones']:
+        e.pop('sat_rango', None)
+        if any(v is not None for v in (e.get('valores') or [])[-8:]) or e.get('total') is not None:
+            continue
+        c = cache.get(e.get('localidad')) or {}
+        medias = [mm for hk, d in c.items() if hk > corte for mm in d.values()]
+        if len(medias) < 36:
+            continue
+        mm = sum(medias)
+        rg = next(t for lim, t in RANGOS_SAT if mm < lim)
+        e['sat_rango'] = {'mm': round(mm, 1), 'rango': rg, 'horas': len(medias) // 2}
+        e['ultimo'] = 'estimación satelital: %s mm en 24 h (NOAA, no es medición)' % rg
+        usadas.append(e.get('localidad'))
+    print('Lluvia, paso 7 (satélite, en rangos):', ', '.join(usadas) or 'sin datos del satélite', file=sys.stderr)
+    return usadas
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -484,6 +519,7 @@ def main():
     cercana_respaldo(L, horas)
     siga_respaldo(L, horas, cercanas=True)
     smn_cercana(L)
+    satelite_rango(L, horas)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '
