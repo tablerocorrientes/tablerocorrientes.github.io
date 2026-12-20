@@ -228,7 +228,7 @@ def cercana_respaldo(L, horas):
     def reciente(e):
         v = e.get('valores') or []
         return any(x is not None for x in v[-4:])
-    fuentes = [e for e in L['estaciones'] if reciente(e) and not e.get('aproximado') and C.get(e.get('localidad'))]
+    fuentes = [e for e in L['estaciones'] if reciente(e) and not e.get('aproximado') and not e.get('estimado_satelital') and C.get(e.get('localidad'))]
     usadas = []
     for e in L['estaciones']:
         loc = e.get('localidad')
@@ -302,7 +302,11 @@ def main():
         idx = [i for i, v in enumerate(vals) if v is not None]
         e['ultimo'] = ('%s mm a las %02d h' % (num(vals[idx[-1]]), horas[idx[-1]].hour)) if idx else 'sin datos en las últimas 24 horas'
     siga_respaldo(L, horas)
-    satelite_respaldo(L, horas)
+    # satelite_respaldo(L, horas)   # DESACTIVADO 20/12/2026: la estimación satelital subestima mucho la lluvia real (ej. Caá Catí 18/12: 4 mm satélite frente a 65 mm medidos). Solo estaciones oficiales.
+    for e in L['estaciones']:
+        if e.get('estimado_satelital'):
+            e['valores'] = [None] * len(horas); e['total'] = None; e['ultimo'] = 'sin datos'
+            for k in ('estimado_satelital', 'fuente_respaldo', 'sat_version'): e.pop(k, None)
     cercana_respaldo(L, horas)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
