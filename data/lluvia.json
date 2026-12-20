@@ -1,10 +1,9 @@
 {
- "actualizado": "19/12/2026, 21:22 h",
+ "actualizado": "19/12/2026, 22:08 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "18/12 22 h",
-  "23 h",
+  "18/12 23 h",
   "19/12 00 h",
   "01 h",
   "02 h",
@@ -27,18 +26,19 @@
   "19 h",
   "20 h",
   "21 h",
-  "22 h (en curso)"
+  "22 h",
+  "23 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 22 h del 18/12 a 21 h del 19/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 23 h del 18/12 a 22 h del 19/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
    "estacion": "ICAA",
    "codigo": 283906,
    "valores": [
-    9.4,
+    0,
     0,
     0,
     0,
@@ -64,15 +64,14 @@
     0,
     null
    ],
-   "total": 9.4,
-   "ultimo": "0 mm a las 21 h"
+   "total": 0,
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "Corrientes Capital (estación 13805)",
    "estacion": "Corrientes",
    "codigo": 13805,
    "valores": [
-    3.5,
     0,
     0,
     0,
@@ -96,9 +95,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 3.5,
+   "total": 0,
    "ultimo": "0 mm a las 21 h"
   },
   {
@@ -126,10 +126,10 @@
     0,
     0,
     0,
-    0,
     null,
     0,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -145,7 +145,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     null,
     2.25,
     null,
@@ -168,6 +167,7 @@
     null,
     null,
     0,
+    null,
     null,
     null
    ],
@@ -199,10 +199,10 @@
     0,
     0,
     0,
-    0,
     null,
     0,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -213,7 +213,6 @@
    "estacion": "Santa Lucia",
    "codigo": 13836,
    "valores": [
-    0,
     0,
     0.25,
     0,
@@ -237,6 +236,7 @@
     null,
     0,
     0,
+    null,
     null
    ],
    "total": 0.25,
@@ -247,7 +247,6 @@
    "estacion": "Estación La Palmira - Escuela N° 70",
    "codigo": 283902,
    "valores": [
-    1.6,
     0,
     0,
     0,
@@ -271,10 +270,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 1.8,
-   "ultimo": "0 mm a las 21 h"
+   "total": 0.2,
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "Bella Vista",
@@ -414,7 +414,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según Mercedes, a 68 km)",
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según Mercedes, a 68 km)",
    "estimado_satelital": true,
    "fuente_respaldo": "Dato aproximado: lluvia de Mercedes, la localidad con dato más cercana (68 km)",
    "aproximado": {
@@ -463,8 +463,8 @@
    "estacion": "Est. Torrent - EEA Mercedes",
    "codigo": 111919,
    "valores": [
-    0,
     0.8,
+    0,
     0,
     0,
     0,
@@ -490,7 +490,7 @@
     null
    ],
    "total": 0.8,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según La Cruz, a 42 km)",
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según La Cruz, a 42 km)",
    "aproximado": {
     "de": "La Cruz",
     "km": 42
@@ -503,7 +503,6 @@
    "estacion": "Goya - EEA Bella Vista",
    "codigo": 111950,
    "valores": [
-    0,
     0,
     0.25,
     0,
@@ -527,6 +526,7 @@
     null,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -543,7 +543,6 @@
    "estacion": "Herliszka - EEA Corrientes",
    "codigo": 111952,
    "valores": [
-    1.6,
     0,
     0,
     0,
@@ -567,10 +566,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 1.8,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según La Palmira, a 33 km)",
+   "total": 0.2,
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según La Palmira, a 33 km)",
    "aproximado": {
     "de": "La Palmira",
     "km": 33
@@ -583,7 +583,6 @@
    "estacion": "Itati",
    "codigo": 13862,
    "valores": [
-    1.6,
     0,
     0,
     0,
@@ -607,10 +606,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 1.8,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según La Palmira, a 20 km)",
+   "total": 0.2,
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según La Palmira, a 20 km)",
    "estimado_satelital": true,
    "fuente_respaldo": "Dato aproximado: lluvia de La Palmira, la localidad con dato más cercana (20 km)",
    "aproximado": {
@@ -623,7 +623,6 @@
    "estacion": "Ituzaingo - EEA Corrientes",
    "codigo": 111922,
    "valores": [
-    6.8,
     9.6,
     0,
     0,
@@ -647,10 +646,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 16.6,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según Itá Ibaté, a 67 km)",
+   "total": 9.8,
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según Itá Ibaté, a 67 km)",
    "estimado_satelital": true,
    "fuente_respaldo": "Dato aproximado: lluvia de Itá Ibaté, la localidad con dato más cercana (67 km)",
    "aproximado": {
@@ -663,7 +663,6 @@
    "estacion": "Ituzaingo II - EEA Corrientes",
    "codigo": 111971,
    "valores": [
-    6.8,
     9.6,
     0,
     0,
@@ -687,10 +686,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 16.6,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según Itá Ibaté, a 67 km)",
+   "total": 9.8,
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según Itá Ibaté, a 67 km)",
    "estimado_satelital": true,
    "fuente_respaldo": "Dato aproximado: lluvia de Itá Ibaté, la localidad con dato más cercana (67 km)",
    "aproximado": {
@@ -703,8 +703,8 @@
    "estacion": "La Cruz - Corrientes",
    "codigo": 283909,
    "valores": [
-    0,
     0.8,
+    0,
     0,
     0,
     0,
@@ -730,7 +730,7 @@
     null
    ],
    "total": 0.8,
-   "ultimo": "0 mm a las 21 h",
+   "ultimo": "0 mm a las 22 h",
    "estimado_satelital": true,
    "fuente_respaldo": "Estimación satelital de la NOAA (CMORPH2), no es una medición"
   },
@@ -759,10 +759,10 @@
     0,
     0,
     0,
-    0,
     null,
     0,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -839,14 +839,14 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 21 h"
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "Mercedes",
    "estacion": "Mercedes - EEA Mercedes",
    "codigo": 111915,
    "valores": [
-    14.5,
+    null,
     null,
     null,
     null,
@@ -872,8 +872,8 @@
     null,
     null
    ],
-   "total": 14.5,
-   "ultimo": "14,5 mm a las 22 h (estimación satelital)",
+   "total": null,
+   "ultimo": "sin datos en las últimas 24 horas",
    "fuente_respaldo": "Estimación satelital de la NOAA (CMORPH2), no es una medición",
    "estimado_satelital": true
   },
@@ -882,7 +882,7 @@
    "estacion": "Monte Caseros",
    "codigo": 13856,
    "valores": [
-    105.5,
+    null,
     null,
     null,
     null,
@@ -908,8 +908,8 @@
     null,
     null
    ],
-   "total": 105.5,
-   "ultimo": "105,5 mm a las 22 h (estimación satelital)",
+   "total": null,
+   "ultimo": "sin datos en las últimas 24 horas",
    "estimado_satelital": true,
    "fuente_respaldo": "Estimación satelital de la NOAA (CMORPH2), no es una medición",
    "aproximado": {
@@ -922,7 +922,6 @@
    "estacion": "Paso Cerrito",
    "codigo": 13849,
    "valores": [
-    null,
     null,
     4.25,
     null,
@@ -946,6 +945,7 @@
     null,
     0,
     null,
+    null,
     null
    ],
    "total": 4.25,
@@ -956,7 +956,7 @@
    "estacion": "Paso de los Libres",
    "codigo": 13802,
    "valores": [
-    8.5,
+    null,
     null,
     null,
     null,
@@ -982,8 +982,8 @@
     null,
     null
    ],
-   "total": 8.5,
-   "ultimo": "8,5 mm a las 22 h (estimación satelital)",
+   "total": null,
+   "ultimo": "sin datos en las últimas 24 horas",
    "estimado_satelital": true,
    "fuente_respaldo": "Estimación satelital de la NOAA (CMORPH2), no es una medición"
   },
@@ -1131,7 +1131,6 @@
    "codigo": 283904,
    "valores": [
     null,
-    null,
     2.25,
     null,
     null,
@@ -1154,6 +1153,7 @@
     null,
     0,
     null,
+    null,
     null
    ],
    "total": 2.2,
@@ -1170,7 +1170,6 @@
    "estacion": "Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï",
    "codigo": 283903,
    "valores": [
-    9.6,
     1.8,
     0,
     0,
@@ -1194,10 +1193,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 11.4,
-   "ultimo": "0 mm a las 21 h"
+   "total": 1.8,
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "Pueblo Libertador",
@@ -1244,7 +1244,6 @@
    "estacion": "Puerto Ita Ibate",
    "codigo": 283905,
    "valores": [
-    6.8,
     9.6,
     0,
     0,
@@ -1268,17 +1267,17 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 16.6,
-   "ultimo": "0 mm a las 21 h"
+   "total": 9.8,
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "Mburucuyá",
    "estacion": "RMA04_PMB - Parque Nacional Mburucuyá",
    "codigo": 220246,
    "valores": [
-    9.6,
     1.8,
     0,
     0,
@@ -1302,10 +1301,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
-   "total": 11.4,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según Caá Catí, a 68 km)",
+   "total": 1.8,
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según Caá Catí, a 68 km)",
    "aproximado": {
     "de": "Caá Catí",
     "km": 68
@@ -1317,7 +1317,6 @@
    "estacion": "RMA08_BPL - Bonpland",
    "codigo": 220261,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1341,10 +1340,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
    "total": 0.2,
-   "ultimo": "0 mm a las 21 h",
+   "ultimo": "0 mm a las 22 h",
    "aproximado": {
     "de": "Curuzú Cuatiá",
     "km": 60
@@ -1383,7 +1383,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 21 h"
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "Curuzú Cuatiá",
@@ -1417,7 +1417,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según Mercedes, a 68 km)",
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según Mercedes, a 68 km)",
    "estimado_satelital": true,
    "fuente_respaldo": "Dato aproximado: lluvia de Mercedes, la localidad con dato más cercana (68 km)",
    "aproximado": {
@@ -1430,7 +1430,6 @@
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0.6,
     1.4,
     0,
     0,
@@ -1454,9 +1453,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 2.2,
+   "total": 1.6,
    "ultimo": "0 mm a las 21 h"
   },
   {
@@ -1464,7 +1464,6 @@
    "estacion": "San Isidro - EEA Bella Vista",
    "codigo": 111918,
    "valores": [
-    0,
     0,
     0.25,
     0,
@@ -1488,6 +1487,7 @@
     null,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -1531,7 +1531,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "≈ 0 mm a las 21 h (aproximado, según Bella Vista, a 33 km)",
+   "ultimo": "≈ 0 mm a las 22 h (aproximado, según Bella Vista, a 33 km)",
    "estimado_satelital": true,
    "fuente_respaldo": "Dato aproximado: lluvia de Bella Vista, la localidad con dato más cercana (33 km)",
    "aproximado": {
@@ -1544,7 +1544,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     null,
     1.25,
     null,
@@ -1568,6 +1567,7 @@
     null,
     0,
     null,
+    null,
     null
    ],
    "total": 1.5,
@@ -1578,7 +1578,7 @@
    "estacion": "Santa Rosa - EEA Bella Vista",
    "codigo": 111917,
    "valores": [
-    54.5,
+    null,
     null,
     null,
     null,
@@ -1604,8 +1604,8 @@
     null,
     null
    ],
-   "total": 54.5,
-   "ultimo": "54,5 mm a las 22 h (estimación satelital)",
+   "total": null,
+   "ultimo": "sin datos en las últimas 24 horas",
    "estimado_satelital": true,
    "fuente_respaldo": "Estimación satelital de la NOAA (CMORPH2), no es una medición",
    "aproximado": {
@@ -1655,7 +1655,6 @@
    "codigo": 283907,
    "valores": [
     0,
-    0,
     1.2,
     0.6,
     0,
@@ -1678,10 +1677,11 @@
     null,
     0,
     0,
+    0,
     null
    ],
    "total": 1.8,
-   "ultimo": "0 mm a las 21 h"
+   "ultimo": "0 mm a las 22 h"
   },
   {
    "localidad": "El Sombrerito",
@@ -1723,7 +1723,7 @@
    "estacion": "Tres Cerros - EEA Mercedes",
    "codigo": 111897,
    "valores": [
-    6.0,
+    null,
     null,
     null,
     null,
@@ -1749,12 +1749,12 @@
     null,
     null
    ],
-   "total": 6.0,
-   "ultimo": "6 mm a las 22 h (estimación satelital)",
+   "total": null,
+   "ultimo": "sin datos en las últimas 24 horas",
    "estimado_satelital": true,
    "fuente_respaldo": "Estimación satelital de la NOAA (CMORPH2), no es una medición"
   }
  ],
- "consultado": "19/12/2026, 21:59 h",
- "consulta_resultado": "sin cambios"
+ "consultado": "19/12/2026, 22:08 h",
+ "consulta_resultado": "datos nuevos"
 }
