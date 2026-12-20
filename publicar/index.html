@@ -236,7 +236,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     [3,2,1,0].forEach(function(n){if(!cnt[n])return;g.fillStyle=COL[n];g.fillRect(lx,ly-26,34,34);g.fillStyle='#fff';var t=NOM[n]+' ('+cnt[n]+')';g.fillText(t,lx+44,ly);lx+=44+g.measureText(t).width+36;});
     g.fillStyle='#1f6f8b';g.fillRect(0,H-170,W,170);g.fillStyle='#fff';g.font='900 46px '+F;g.fillText('Alertas oficiales en tu celular',56,H-100);g.fillStyle='#ffd27a';g.font='900 48px '+F;g.fillText('tablerocorrientes.github.io',56,H-40);}
   /* al terminar un video o imagen: el botón descarga al celular; al lado, compartir o volver a armar */
-  function listoDoble(btn,b,nom,t0,rehacer){var f=null;try{f=new File([b],nom,{type:b.type});}catch(e){}
+  function listoDoble(btn,b,nom,t0,rehacer){if(window.tcRecibe){var cb=window.tcRecibe;window.tcRecibe=null;btn.disabled=false;btn.textContent=t0;cb(b,nom);return;}var f=null;try{f=new File([b],nom,{type:b.type});}catch(e){}
     function bajar(){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},60000);copiar();aviso('Guardado en Descargas y texto copiado');}
     btn.disabled=false;btn.textContent='⬇️ Listo: descargar al celular';btn.onclick=bajar;
     var id=btn.id+'-x',x=$(id);if(x)x.remove();x=document.createElement('div');x.id=id;x.className='row';x.style.margin='-4px 0 12px';
@@ -264,7 +264,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     'Mag. Ing. Marcelo Cerdán, Analista Científico y Político Independiente','',
     '#Corrientes #WhatsApp #ElNiño #TableroCiudadano'].join('\n');}
   /* graba un video cuadro por cuadro: dibujar(g,i) para i de 0 a n-1 */
-  function grabarVideo(W,H,FPS,n,dibujar){var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+  function grabarVideo(W,H,FPS,n,dibujar){if(window.tcVivo){var vv=window.tcVivo;return vv(W,H,FPS,n,dibujar);}var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
     if(window.VideoEncoder&&window.VideoFrame)return cargarMuxer().then(function(){var cods=['avc1.640028','avc1.4d0028','avc1.42e028'];
       return (function pr(i){if(i>=cods.length)throw 0;return VideoEncoder.isConfigSupported({codec:cods[i],width:W,height:H,bitrate:4e6,framerate:FPS}).then(function(r){return r.supported?cods[i]:pr(i+1);});})(0).then(function(cod){
         var mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
@@ -856,5 +856,37 @@ ol.s{padding-left:18px;margin:6px 0 0}
   Promise.all([j('/data/pron.json'),j('/data/puertos.json'),j('/data/sat.json'),j('/data/ina_pico.json'),j('/data/capturas/capturas.json'),j('/data/lluvia.json')]).then(function(r){D={P:r[0],R:r[1],S:r[2],I:r[3],L:r[5]};CAPS=((r[4]||{}).capturas||[]).filter(function(c){return !/sat|publicac/i.test(c.archivo+c.titulo);});CAPT=(r[4]||{}).actualizado||'';j('/data/avisos_feed.json?v='+Date.now()).then(function(A){sumarFeed(A);try{$('tx').value=texto();}catch(e){}});$('tx').value=texto();imagen();var adm=false;try{adm=localStorage.getItem('tc-admin')==='1';}catch(e){}if(adm){$('canal').hidden=false;recargarTodo().then(armarCanal);}else{recargarTodo().then(function(){POOL=[];armarPool();});}if(adm&&/canal/.test(location.hash))setTimeout(function(){$('canal').scrollIntoView();},300);
     var ex=(((r[0].extendido||{}).ciudades||{})['Corrientes Capital']||{}).hoy||{};$('fu').textContent='pronóstico '+(ex.emision||'')+', satélite '+((r[2]||{}).captura||'')+', río '+((((r[1].puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0])||{}).registro||'')+'.';});
   var cargado=Date.now();document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-cargado>5*6e4)location.reload();});
+  /* ===== Modo reproductor para la portada del tablero (?embed=alertas|rios|lluvia|clima) =====
+     Dibuja el mismo micro video en vivo, con los datos del momento, sin codificarlo; se puede pausar, descargar
+     (se codifica recién al pedirlo) y compartir. Se actualiza solo con la frecuencia de cada tema. */
+  (function(){var q=(location.search.match(/[?&]embed=([a-z]+)/)||[])[1];if(!q)return;
+    var F={alertas:videoAlertas,rios:videoRios,lluvia:videoLluvia,clima:videoClima}[q];if(!F)return;
+    var NOM={alertas:'las alertas del SMN',rios:'la altura de los ríos',lluvia:'la lluvia caída',clima:'el pronóstico por ciudad'}[q];
+    var REFR={alertas:10,rios:120,lluvia:60,clima:60}[q];
+    var st=document.createElement('style');st.textContent='html,body{margin:0;padding:0;background:#0b2530;overflow:hidden}body>*:not(#tcEmb){display:none!important}#tcEmb{font-family:Archivo,Arial,sans-serif;color:#fff}#tcEmb canvas{display:block;width:100%;height:auto;background:#0b2530}#tcEmb .bar{display:flex;gap:6px;padding:6px;flex-wrap:wrap}#tcEmb button,#tcEmb a{flex:1;min-width:84px;border:0;border-radius:10px;padding:10px 6px;font:800 14px Archivo,Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none;color:#fff}#tcEmb .p{background:#1f6f8b}#tcEmb .d{background:#f0a020;color:#0b2530}#tcEmb .w{background:#25d366;color:#0b2530}#tcEmb .f{background:#1877f2}#tcEmb .m{font-size:12px;color:#bfe3ee;padding:0 8px 6px}';document.head.appendChild(st);
+    var box=document.createElement('div');box.id='tcEmb';var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var g=cv.getContext('2d');box.appendChild(cv);
+    var txt='Mirá '+NOM+' en el Tablero Ciudadano de Corrientes, con datos oficiales y alertas gratis en tu celular: '+SITIO+' . Canal de WhatsApp: '+CANALWA;
+    box.insertAdjacentHTML('beforeend','<div class="bar"><button class="p" id="eP">⏸ Pausar</button><button class="d" id="eD">⬇️ Bajar video</button><a class="w" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">WhatsApp</a><a class="f" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITIO)+'&quote='+encodeURIComponent(txt)+'">Facebook</a></div><div class="m" id="eM">Cargando datos…</div>');
+    document.body.appendChild(box);
+    var V=null,t0=0,pausa=false,tp=0,visible=true,raf=0;
+    function cuadro(ts){raf=0;if(!V)return;if(!pausa&&visible){var f=Math.floor(((ts-t0)/1000)*V.FPS)%V.n;try{V.d(g,f);}catch(e){}tp=ts-t0;raf=requestAnimationFrame(cuadro);}}
+    function play(){if(!raf&&V&&!pausa&&visible){t0=performance.now()-tp;raf=requestAnimationFrame(cuadro);}}
+    function avisaAlto(){setTimeout(function(){try{parent.postMessage({tcVid:q,alto:box.getBoundingClientRect().height+2},'*');}catch(e){}},80);}
+    window.addEventListener('resize',avisaAlto);
+    function armar(){window.tcVivo=function(W,H,FPS,n,dibujar){V={FPS:FPS,n:n,d:dibujar};cv.width=W;cv.height=H;tp=0;t0=performance.now();play();
+        var ah=new Date();$('eM').textContent='Datos oficiales del '+ah.getDate()+'/'+(ah.getMonth()+1)+' a las '+ah.getHours()+':'+String(ah.getMinutes()).padStart(2,'0')+' h. Se actualiza solo cada '+(REFR>=60?REFR/60+' h':REFR+' min')+'.';
+        avisaAlto();return new Promise(function(){});};
+      try{F();}catch(e){$('eM').textContent='No se pudo armar el resumen en este momento.';}}
+    $('eP').onclick=function(){pausa=!pausa;this.textContent=pausa?'▶️ Seguir':'⏸ Pausar';if(!pausa)play();};
+    $('eD').onclick=function(){var b=this,tx=b.textContent;b.disabled=true;b.textContent='Armando el video…';var viejo=window.tcVivo;window.tcVivo=null;
+      window.tcRecibe=function(blob,nom){window.tcVivo=viejo;b.disabled=false;b.textContent=tx;var fi=null;try{fi=new File([blob],nom,{type:blob.type});}catch(e){}
+        if(fi&&navigator.canShare&&navigator.canShare({files:[fi]})){navigator.share({files:[fi],text:txt}).catch(function(){});return;}
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);};
+      try{F();}catch(e){window.tcVivo=viejo;b.disabled=false;b.textContent='No se pudo armar en este celular';}
+      setTimeout(function(){if(window.tcRecibe){window.tcRecibe=null;window.tcVivo=viejo;b.disabled=false;b.textContent=tx;}},180000);};
+    window.addEventListener('message',function(e){var d=e.data||{};if(d.tcVis==null)return;visible=!!d.tcVis;if(visible)play();});
+    armar();setInterval(function(){if(!window.tcRecibe)armar();},REFR*60000);
+  })();
 })();
+
 </script></body></html>

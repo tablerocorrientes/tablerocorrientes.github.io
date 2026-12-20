@@ -1567,3 +1567,15 @@ window.tcEstadoAlerta=function(P,loc){
   function cargar(){fetch('/data/puertos.json?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(R){var n=0,iv=setInterval(function(){if(document.getElementById('tc-nav')||++n>30){clearInterval(iv);pintar(R);}},400);window.__tcCrecR=R;}).catch(function(){});}
   cargar();setInterval(cargar,10*60*1000);setInterval(function(){if(window.__tcCrecR)pintar(window.__tcCrecR);},5000);
 })();
+
+/* Micro videos en la portada: se cargan al acercarse al recuadro y se reproducen solo mientras se ven. */
+(function(){
+  function init(){var cajas=[].slice.call(document.querySelectorAll('.tc-vid'));if(!cajas.length||!('IntersectionObserver' in window))return;
+    var st=document.createElement('style');st.textContent='.tc-vid{margin:12px 0;border-radius:16px;overflow:hidden;background:#0b2530;box-shadow:0 2px 10px rgba(0,0,0,.18)}.tc-vid-t{padding:8px 12px;font-weight:900;color:#fff;background:#1f6f8b;font-size:.95rem}.tc-vid iframe{display:block;width:100%;border:0;aspect-ratio:1080/1460;background:#0b2530}';document.head.appendChild(st);
+    var vis=new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target.querySelector('iframe');if(f&&f.contentWindow)try{f.contentWindow.postMessage({tcVis:e.isIntersecting},'*');}catch(x){}});},{threshold:0.25});
+    var cerca=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;cerca.unobserve(c);if(c.querySelector('iframe'))return;
+      var f=document.createElement('iframe');f.src='/publicar/?embed='+c.getAttribute('data-v');f.title=c.querySelector('.tc-vid-t').textContent;f.setAttribute('loading','lazy');f.setAttribute('allow','web-share');c.appendChild(f);vis.observe(c);});},{rootMargin:'500px 0px'});
+    cajas.forEach(function(c){cerca.observe(c);});
+    window.addEventListener('message',function(e){var d=e.data||{};if(!d.tcVid||!d.alto)return;cajas.forEach(function(c){var f=c.querySelector('iframe');if(f&&f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.alto+'px';}});});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
