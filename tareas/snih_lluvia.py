@@ -62,7 +62,7 @@ def _nrm(t):
     return ''.join(c for c in unicodedata.normalize('NFD', str(t or '').lower()) if unicodedata.category(c) != 'Mn').replace('  ', ' ').strip()
 
 
-def siga_respaldo(L, horas):
+def siga_respaldo(L, horas, cercanas=False):
     """Plan B de la lluvia: estaciones automáticas del INTA (SIGA) para las estaciones que el SNIH no publica.
     El SIGA da los últimos registros cada 10 minutos; se suman por hora (la hora HH reúne lo caído hasta HH:00)
     y se guardan en data/fuentes/siga_lluvia.json (el SIGA rotula sus horas con 'Z', pero son hora de Argentina) para ir completando las 24 horas aunque cada consulta traiga solo dos.
@@ -86,6 +86,8 @@ def siga_respaldo(L, horas):
     # (40 km en las ciudades con radio ampliado), se usa esa, indicando su nombre. Así, si una estación nueva empieza a
     # publicar, el tablero la toma sola.
     try:
+        if not cercanas:
+            raise StopIteration   # las estaciones cercanas del INTA se usan recién en el paso 5 (después del SNIH cercano)
         import math
         C = dict(json.load(open(os.path.join(DATA, 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {})
         for k, v in PUNTOS.items():
@@ -100,7 +102,7 @@ def siga_respaldo(L, horas):
             except Exception:
                 pass
         for e in L['estaciones']:
-            if _nrm(e.get('estacion')) in por_nombre or any(v is not None for v in (e.get('valores') or [])[-8:]):
+            if _nrm(e.get('estacion')) in por_nombre or any(v is not None for v in (e.get('valores') or [])[-8:]) or (e.get('smn') and e.get('total') is not None):
                 continue
             p0 = C.get(e.get('localidad'))
             if not p0:
@@ -113,6 +115,8 @@ def siga_respaldo(L, horas):
             if best:
                 por_nombre[_nrm(e.get('estacion'))] = best[1]
                 e['siga_cercana'] = {'nombre': best[1].get('nombre'), 'km': round(best[0])}
+    except StopIteration:
+        pass
     except Exception as ex:
         print('SIGA cercanas:', ex, file=sys.stderr)
     ahora = datetime.datetime.now(AR)
@@ -155,6 +159,11 @@ def siga_respaldo(L, horas):
             idx = [i for i, v in enumerate(nuevo) if v is not None]
             e['ultimo'] = ('%s mm a las %02d h' % (num(nuevo[idx[-1]]), horas[idx[-1]].hour)) if idx else e.get('ultimo')
             e['fuente_respaldo'] = 'INTA, estaciones automáticas (SIGA)'
+            if e.get('siga_cercana'):
+                sc = e['siga_cercana']
+                e['aproximado'] = {'de': 'estación INTA ' + str(sc['nombre']).strip(), 'km': sc['km']}
+                e['ultimo'] = '≈ ' + e['ultimo'] + ' (aproximado, según estación INTA %s, a %d km)' % (str(sc['nombre']).strip(), sc['km'])
+                e['fuente_respaldo'] = 'Dato aproximado: estación INTA %s (%d km)' % (str(sc['nombre']).strip(), sc['km'])
             usadas.append(e['localidad'])
     try:
         json.dump(cache, open(cache_p, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -284,8 +293,8 @@ def cercana_respaldo(L, horas):
     for e in L['estaciones']:   # se recalcula siempre desde cero
         if e.get('aproximado'):
             e['valores'] = [None] * len(horas); e['total'] = None; e['ultimo'] = 'sin datos'
-            for k in ('aproximado', 'fuente_respaldo', 'sat_version'): e.pop(k, None)
-    fuentes = [e for e in L['estaciones'] if reciente(e) and not e.get('aproximado') and not e.get('estimado_satelital') and C.get(e.get('localidad'))]
+            for k in ('aproximado', 'fuente_respaldo', 'sat_version', 'siga_cercana'): e.pop(k, None)
+    fuentes = [e for e in L['estaciones'] if reciente(e) and not e.get('aproximado') and not e.get('estimado_satelital') and not e.get('fuente_respaldo') and C.get(e.get('localidad'))]   # paso 4: solo estaciones del SNIH (la fuente más confiable)
     usadas = []
     for e in L['estaciones']:
         loc = e.get('localidad')
@@ -352,6 +361,67 @@ def smn_respaldo(L):
     print('Lluvia, plan C (partes oficiales del SMN):', ', '.join(sorted(set(usadas))) or 'no hizo falta', file=sys.stderr)
     return usadas
 
+
+SYNOP_COORD = {'87166': (-27.45, -58.76), '87155': (-27.45, -59.05), '87173': (-27.56, -56.70), '87178': (-27.39, -55.97),
+               '87270': (-29.21, -59.70), '87289': (-29.69, -57.15), '87393': (-30.27, -57.65)}
+
+
+def smn_cercana(L):
+    """Paso 6: localidades todavía sin dato toman, como aproximado (≈), la lluvia de 24 h del parte oficial del SMN
+    de la estación más cercana, dentro del mismo radio (25 km, o 40 km en las ciudades con radio ampliado)."""
+    import math
+    try:
+        S = json.load(open(os.path.join(DATA, 'lluvia_synop.json'), encoding='utf-8')).get('estaciones') or {}
+        C = dict(json.load(open(os.path.join(DATA, 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {})
+    except Exception:
+        return []
+    for k, v in PUNTOS.items():
+        C.setdefault(k.strip(), list(v))
+    tmp = {'estaciones': [{'localidad': '__' + cod} for cod in S]}
+    S2 = {cod: dict(st, localidad='__' + cod) for cod, st in S.items()}
+    json_tmp = os.path.join(DATA, 'fuentes', '_synop_tmp.json')
+    usadas = []
+    tot = {}
+    ahora = datetime.datetime.now(AR)
+    for cod, st in S.items():
+        hs, mm = 0, 0.0
+        for pt in sorted(st.get('partes') or [], key=lambda x: x.get('hora') or '', reverse=True):
+            try:
+                t = datetime.datetime.fromisoformat(pt['hora']).replace(tzinfo=AR)
+            except Exception:
+                continue
+            if (ahora - t).total_seconds() > 30 * 3600:
+                break
+            ph = int(pt.get('periodo_h') or 0)
+            if hs and hs + ph > 24:
+                break
+            hs += ph; mm += float(pt.get('mm') or 0)
+            if hs >= 24:
+                break
+        if hs and cod in SYNOP_COORD:
+            tot[cod] = (round(mm, 1), hs, st.get('estacion'))
+    for e in L['estaciones']:
+        if any(v is not None for v in (e.get('valores') or [])[-8:]) or e.get('total') is not None:
+            continue
+        p0 = C.get(e.get('localidad'))
+        if not p0:
+            continue
+        best = None
+        for cod, (mm, hs, nom) in tot.items():
+            la, lo = SYNOP_COORD[cod]
+            d = 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(la - p0[0]) / 2) ** 2 + math.cos(math.radians(p0[0])) * math.cos(math.radians(la)) * math.sin(math.radians(lo - p0[1]) / 2) ** 2))
+            if d <= LIMITE_KM.get(e.get('localidad'), 25) and (best is None or d < best[0]):
+                best = (d, mm, hs, nom)
+        if best:
+            d, mm, hs, nom = best
+            e['total'] = mm
+            e['aproximado'] = {'de': 'SMN ' + str(nom), 'km': round(d)}
+            e['ultimo'] = '≈ %s mm en %d h (aproximado, según el parte oficial del SMN de %s, a %d km)' % (num(mm), hs, nom, round(d))
+            e['fuente_respaldo'] = 'Dato aproximado: parte oficial del SMN de %s (%d km)' % (nom, round(d))
+            usadas.append(e.get('localidad'))
+    print('Lluvia, paso 6 (SMN cercano):', ', '.join(usadas) or 'no hizo falta', file=sys.stderr)
+    return usadas
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -407,8 +477,13 @@ def main():
         if e.get('estimado_satelital'):
             e['valores'] = [None] * len(horas); e['total'] = None; e['ultimo'] = 'sin datos'
             for k in ('estimado_satelital', 'fuente_respaldo', 'sat_version'): e.pop(k, None)
+    # Orden de fuentes por localidad: 1) SNIH propio, 2) INTA propio, 3) SMN propio,
+    # 4) SNIH más cercano, 5) INTA más cercano, 6) SMN más cercano (los tres últimos como aproximado ≈, hasta 25 km;
+    # 40 km en Virasoro y San Roque), 7) sin datos.
     smn_respaldo(L)
     cercana_respaldo(L, horas)
+    siga_respaldo(L, horas, cercanas=True)
+    smn_cercana(L)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '
