@@ -880,7 +880,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var st=document.createElement('style');st.textContent='html,body{margin:0;padding:0;background:#0b2530;overflow:hidden}body>*:not(#tcEmb){display:none!important}#tcEmb{font-family:Archivo,Arial,sans-serif;color:#fff}#tcEmb canvas{display:block;width:100%;height:auto;background:#0b2530}#tcEmb .bar{display:flex;gap:6px;padding:6px;flex-wrap:wrap}#tcEmb button,#tcEmb a{flex:1;min-width:84px;border:0;border-radius:10px;padding:10px 6px;font:800 14px Archivo,Arial,sans-serif;cursor:pointer;text-align:center;text-decoration:none;color:#fff}#tcEmb .p{background:#1f6f8b}#tcEmb .d{background:#f0a020;color:#0b2530}#tcEmb .w{background:#25d366;color:#0b2530}#tcEmb .f{background:#1877f2}#tcEmb .m{font-size:12px;color:#bfe3ee;padding:0 8px 6px}';document.head.appendChild(st);
     var box=document.createElement('div');box.id='tcEmb';var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var g=cv.getContext('2d');box.appendChild(cv);
     var txt='Mirá '+NOM+' en el Tablero Ciudadano de Corrientes, con datos oficiales y alertas gratis en tu celular: '+SITIO+' . Canal de WhatsApp: '+CANALWA;
-    box.insertAdjacentHTML('beforeend','<div class="bar"><button class="p" id="eA" aria-label="Anterior">⏮</button><select id="eS" aria-label="Ir a una zona" style="flex:3;min-width:140px;border-radius:10px;font:700 14px Arial;padding:8px"></select><button class="p" id="eN" aria-label="Siguiente">⏭</button></div><div class="bar"><button class="p" id="eP">⏸ Pausar</button><button class="d" id="eD">⬇️ Bajar video</button><a class="w" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">WhatsApp</a><a class="f" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITIO)+'&quote='+encodeURIComponent(txt)+'">Facebook</a></div><div class="m" id="eM">Cargando datos…</div>');
+    box.insertAdjacentHTML('beforeend','<div class="bar"><button class="p" id="eA" aria-label="Anterior">⏮</button><select id="eS" aria-label="Ir a una zona" style="flex:3;min-width:140px;border-radius:10px;font:700 14px Arial;padding:8px"></select><button class="p" id="eN" aria-label="Siguiente">⏭</button></div><div class="bar"><button class="p" id="eP">⏸ Pausar</button><button class="d" id="eD">⬇️ Guardar video</button><button class="w" id="eW">WhatsApp</button><button class="f" id="eF">Facebook</button></div><div class="m" id="eM">Cargando datos…</div>');
     document.body.appendChild(box);
     var V=null,t0=0,pausa=false,tp=0,visible=true,raf=0;
     function cuadro(ts){raf=0;if(!V)return;if(!pausa&&visible){var f=Math.floor(((ts-t0)/1000)*V.FPS)%V.n;try{V.d(g,f);}catch(e){}tp=ts-t0;raf=requestAnimationFrame(cuadro);}}
@@ -903,14 +903,27 @@ ol.s{padding-left:18px;margin:6px 0 0}
     $('eA').onclick=function(){ir(actual()-1);};$('eN').onclick=function(){ir(actual()+1);};$('eS').onchange=function(){ir(+this.value);};
     setInterval(function(){if(V&&!pausa&&document.activeElement!==$('eS'))$('eS').value=actual();},500);
     $('eP').onclick=function(){pausa=!pausa;this.textContent=pausa?'▶️ Seguir':'⏸ Pausar';if(!pausa)play();};
-    $('eD').onclick=function(){var b=this,tx=b.textContent;b.disabled=true;b.textContent='Armando el video…';var viejo=window.tcVivo;window.tcVivo=null;
-      window.tcRecibe=function(blob,nom){window.tcVivo=viejo;b.disabled=false;b.textContent=tx;var fi=null;try{fi=new File([blob],nom,{type:blob.type});}catch(e){}
-        if(fi&&navigator.canShare&&navigator.canShare({files:[fi]})){navigator.share({files:[fi],text:txt}).catch(function(){});return;}
-        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},3000);};
-      try{F();}catch(e){window.tcVivo=viejo;b.disabled=false;b.textContent='No se pudo armar en este celular';}
-      setTimeout(function(){if(window.tcRecibe){window.tcRecibe=null;window.tcVivo=viejo;b.disabled=false;b.textContent=tx;}},180000);};
+    var ARCH=null,ARCHt=0,armando=false,espera=[];
+    function msg(t){$('eM').textContent=t;avisaAlto();}
+    /* El video se arma una sola vez y queda listo; compartir necesita un toque del usuario, por eso, si hubo que
+       armarlo, el botón pide un segundo toque ("tocá de nuevo"). */
+    function armarArchivo(cb){if(ARCH&&Date.now()-ARCHt<REFR*60000){cb(true);return;}espera.push(cb);if(armando)return;armando=true;
+      msg('Armando el video para guardar o compartir… puede tardar hasta un minuto. No cierres esta pantalla.');var viejo=window.tcVivo;window.tcVivo=null;
+      var fin=function(ok){armando=false;window.tcVivo=viejo;var e2=espera;espera=[];e2.forEach(function(f){f(ok);});};
+      window.tcRecibe=function(blob,nom){try{ARCH=new File([blob],nom,{type:blob.type});}catch(e){ARCH=blob;ARCH.name=nom;}ARCHt=Date.now();msg('✅ Video listo. Tocá de nuevo el botón para guardarlo o compartirlo.');fin(true);};
+      try{F();}catch(e){window.tcRecibe=null;msg('No se pudo armar el video en este celular. Probá desde otra aplicación o computadora.');fin(false);}
+      setTimeout(function(){if(armando){window.tcRecibe=null;msg('No se pudo armar el video en este celular. Probá desde otra aplicación o computadora.');fin(false);}},150000);}
+    function guardar(){var u=URL.createObjectURL(ARCH),a=document.createElement('a');a.href=u;a.download=ARCH.name||('tablero_'+q+'.mp4');document.body.appendChild(a);a.click();
+      setTimeout(function(){a.remove();},1000);setTimeout(function(){URL.revokeObjectURL(u);},60000);msg('⬇️ Video guardado en Descargas. Si no aparece, usá el botón de WhatsApp o Facebook y elegí "Guardar".');}
+    function compartir(red){var ok=ARCH&&navigator.canShare&&navigator.canShare({files:[ARCH]});
+      if(ok){navigator.share({files:[ARCH],text:txt}).then(function(){msg('Compartido. ¡Gracias por difundir el tablero!');}).catch(function(e){if(e&&e.name==='AbortError')return;guardar();});return;}
+      if(red==='w'){location.href='https://wa.me/?text='+encodeURIComponent(txt);return;}
+      guardar();setTimeout(function(){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(SITIO)+'&quote='+encodeURIComponent(txt),'_blank');},800);}
+    function boton(id,accion,etq){var b=$(id);b.onclick=function(){if(armando){msg('Todavía se está armando el video, esperá unos segundos.');return;}
+      if(ARCH&&Date.now()-ARCHt<REFR*60000){b.textContent=etq;accion();return;}b.textContent='Armando…';armarArchivo(function(ok){b.textContent=ok?'✅ Tocá de nuevo':etq;});};}
+    boton('eD',guardar,'⬇️ Guardar video');boton('eW',function(){compartir('w');},'WhatsApp');boton('eF',function(){compartir('f');},'Facebook');
     window.addEventListener('message',function(e){var d=e.data||{};if(d.tcVis==null)return;visible=!!d.tcVis;if(visible)play();});
-    armar();setInterval(function(){if(!window.tcRecibe)armar();},REFR*60000);
+    armar();setInterval(function(){if(!armando){ARCH=null;armar();}},REFR*60000);
   })();
 })();
 
