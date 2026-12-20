@@ -1136,10 +1136,11 @@ def ev_peor_hora(alertas, estado=None):
         if not H:
             continue
         pk = max(H, key=lambda x: (x[1], x[2]))
-        if pk[1] < 5 and pk[2] < 60:
+        m = max(vig, key=lambda v: NIVEL_N.get(v[2]['nivel'], 0))[2]
+        umbral = 1 if m.get('nivel') in ('naranja', 'roja') else 5   # con alerta naranja o roja se avisa aunque los modelos subestimen la lluvia
+        if pk[1] < umbral and pk[2] < 60:
             continue  # los modelos no muestran un pico marcado
         falta = (pk[0] - AHORA).total_seconds() / 60
-        m = max(vig, key=lambda v: NIVEL_N.get(v[2]['nivel'], 0))[2]
         if 30 <= falta <= 180:
             proximos.append((ciudad, pk, m))
         if not (30 <= falta <= 90):
