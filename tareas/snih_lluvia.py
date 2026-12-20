@@ -202,13 +202,13 @@ def satelite_respaldo(L, horas):
         cache = {'_version': SAT_VERSION}   # descarta lo calculado con la versión anterior
     ahora = datetime.datetime.now(datetime.timezone.utc)
     t0 = ahora.replace(minute=0 if ahora.minute < 30 else 30, second=0, microsecond=0)
-    for k in range(2, 9):   # las últimas 3 a 4 horas, de a media hora
+    for k in range(2, 50):   # las últimas 24 horas, de a media hora (solo baja lo que falta)
         t = t0 - datetime.timedelta(minutes=30 * k)
         clave = t.strftime('%Y%m%d%H%M')
         if clave in cache.get('_leidos', []):
             continue
         try:
-            with urllib.request.urlopen(urllib.request.Request(t.strftime(CMORPH), headers={'User-Agent': 'TableroCiudadano/1.0'}), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(t.strftime(CMORPH), headers={'User-Agent': 'TableroCiudadano/1.0'}), timeout=20) as r:
                 f = h5py.File(io.BytesIO(r.read()), 'r')
         except Exception:
             continue
