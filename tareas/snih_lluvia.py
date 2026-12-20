@@ -213,6 +213,9 @@ def satelite_respaldo(L, horas):
 
 
 
+LIMITE_KM = {'Gobernador Virasoro': 40, 'San Roque': 40}   # ciudades importantes sin estación: radio ampliado, siempre marcado con ≈
+
+
 def cercana_respaldo(L, horas):
     """Plan D de la lluvia: si una localidad no tiene ningún dato (ni estación, ni INTA, ni satélite), toma el de la
     localidad con dato más cercana, hasta 25 km, y lo marca como APROXIMADO (≈), indicando de dónde sale y a qué distancia."""
@@ -241,7 +244,7 @@ def cercana_respaldo(L, horas):
         if loc not in C or any(f.get('localidad') == loc for f in fuentes):
             continue
         cand = sorted(((km(C[loc], C[f['localidad']]), f) for f in fuentes), key=lambda x: (x[0], bool(x[1].get('estimado_satelital'))))
-        if not cand or cand[0][0] > 25:
+        if not cand or cand[0][0] > LIMITE_KM.get(loc, 25):
             continue
         d, f = cand[0]
         e['valores'] = list(f.get('valores') or [None] * len(horas))
