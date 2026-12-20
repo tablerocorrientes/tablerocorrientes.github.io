@@ -826,7 +826,8 @@
   "riesgo|Mburucuyá|2026122015": "2026-12-20T09:03-03:00",
   "an|2026-12-18|10:02|Corrientes Capital|Calle Aguapey, entre Río Chico y Los Mal": "2026-12-20T09:10-03:00",
   "zr|Paso de la Patria|20/12/2026|El agua llegó hasta el casino y cubre lo": "2026-12-20T09:10-03:00",
-  "zr|Itatí|19/12/2026|Con el Paraná en 8,80 m, el agua cubrió ": "2026-12-20T09:10-03:00"
+  "zr|Itatí|19/12/2026|Con el Paraná en 8,80 m, el agua cubrió ": "2026-12-20T09:10-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-20T15|2026-12-20T20": "2026-12-20T14:14-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -847,7 +848,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "20/12/2026, 13:55 h",
+ "actualizado": "20/12/2026, 14:14 h",
  "conocidas": [
   "0486801281f39350",
   "04ceef57d719e1b4",
@@ -1002,7 +1003,7 @@
  },
  "informe_usuarios": "2026-12-20",
  "diario": "2026-12-20",
- "subs_ok": "2026-12-20T13:55-03:00",
+ "subs_ok": "2026-12-20T14:14-03:00",
  "subs_n": 53,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1333,7 +1334,33 @@
  "diario_noche": "2026-12-19",
  "peor_hechos": {},
  "peor_todos": "2026-12-19T02:05-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-20T15|2026-12-20T20",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2026-12-20T15",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-20T14:14-03:00"
+  }
+ ],
  "informe_intento": "2026-12-20 08",
  "lluvia_epis": {}
 }
