@@ -837,7 +837,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function nfm(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
   function evPers(s){return s.total!=null?s.total:((s.evac||0)+(s.auto||0));}
   function evacRes(){var E=D.EV||{},T=E.total||{};if(T.valor==null)return null;var S=E.serie||[],prev=S.length>1?S[S.length-2]:null;
-    var locs=(E.situacion||[]).map(function(s){return {n:s.n,p:evPers(s),fam:s.familias,f:s.f||'',zonas:s.zonas||[],nota:s.nota_total||''};}).filter(function(x){return x.p>0||x.fam;}).sort(function(a,b){return (b.p||0)-(a.p||0)||(b.fam||0)-(a.fam||0);});
+    var locs=(E.situacion||[]).map(function(s){return {n:s.n+(/lluv/i.test(s.causa||'')?(/r[ií]o/i.test(s.causa)?' (río y lluvia)':' (lluvia)'):''),p:evPers(s),fam:s.familias,f:s.f||'',zonas:s.zonas||[],nota:s.nota_total||''};}).filter(function(x){return x.p>0||x.fam;}).sort(function(a,b){return (b.p||0)-(a.p||0)||(b.fam||0)-(a.fam||0);});
     return {v:T.valor,f:T.fecha||'',prev:prev,locs:locs,serie:S.slice(-12),E:E};}
   function evacLinea(r){var t=nfm(r.v)+' personas evacuadas y autoevacuadas en la provincia, según el último parte de Defensa Civil ('+r.f+')';
     if(r.prev&&r.prev.v){var dv=r.v-r.prev.v;t+=', '+(dv>=0?nfm(dv)+' más':nfm(-dv)+' menos')+' que en el parte del '+r.prev.f+' ('+(dv>=0?'+':'')+Math.round(dv/r.prev.v*100)+' %)';}return t+'.';}
