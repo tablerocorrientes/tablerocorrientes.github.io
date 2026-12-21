@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Total provincial de evacuados, automático y sin intervención de las tareas de Claude.
+
+Defensa Civil de Corrientes no publica un parte propio: el total llega a través de la prensa. Este script busca
+las notas de las últimas 48 horas, toma el número de "personas evacuadas y autoevacuadas" de la provincia de
+Corrientes y, si es un informe más nuevo que el publicado en data/evac.json, lo actualiza (total, serie y fuente).
+
+Para no publicar un número equivocado exige una de estas dos condiciones:
+  a) dos medios distintos dan el mismo número, o
+  b) un medio da el número atribuyéndolo a Defensa Civil (o a su director) y el valor es razonable frente al
+     anterior (entre 70 % y 300 %).
+Descarta las notas del Chaco y de otras provincias. No hace commit.
+"""
+import json, os, re, sys, unicodedata
+from datetime import datetime, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eby_auto as E   # reutiliza la búsqueda de noticias (Bing y Google Noticias)
+
+P = os.path.join(E.RAIZ, 'data', 'evac.json')
+CONSULTAS = ['Corrientes evacuados autoevacuados Defensa Civil', 'Corrientes evacuados crecida Paraná provincia',
+             'Lovinson evacuados Corrientes']
+NUM = re.compile(r'(\d{1,2}(?:[.\s]\d{3})|\d{3,5})\s+(?:los\s+|las\s+)?(?:personas\s+)?(?:entre\s+)?(?:evacuad|autoevacuad|desplazad|afectad)', re.I)
+
+
+def norm(s):
+    return unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
+
+
+def candidatos():
+    E.CONSULTAS = CONSULTAS
+    E.ES_EBY = re.compile(r'corrientes', re.I)
+    E.ES_INFORME = re.compile(r'evacuad|autoevacuad', re.I)
+    out = []
+    for n in E.notas():
+        t = n['titulo'] + ' . ' + n['desc']
+        tn = norm(t)
+        if 'chaco' in norm(n['titulo']) or 'formosa' in norm(n['titulo']) or 'misiones' in norm(n['titulo']):
+            continue   # nota de otra provincia
+        if not re.search(r'provincia|municipios|toda corrientes|en corrientes', tn):
+            continue   # sin señal de que sea el total provincial
+        for m in NUM.finditer(t):
+            v = int(re.sub(r'\D', '', m.group(1)))
+            ctx = norm(t[max(0, m.start() - 120): m.end() + 120])
+            if v < 100 or v > 50000:
+                continue
+            if re.search(r'capital|itati|paso de la patria|ituzaingo|goya|san luis|chaco|resistencia|familias', ctx) and 'provincia' not in ctx:
+                continue   # número de una localidad, no del total provincial
+            out.append({'v': v, 'medio': n['medio'] or n['fuente'], 'enlace': n['enlace'], 'fecha': n['fecha'],
+                        'dc': bool(re.search(r'defensa civil|lovinson|lovison|coe\b', ctx + ' ' + tn))})
+    return out
+
+
+def main():
+    try:
+        D = json.load(open(P, encoding='utf-8'))
+    except Exception as e:
+        print('evacuados: no se pudo leer evac.json', e); return
+    tot = D.get('total') or {}
+    try:
+        f_act = datetime.strptime(tot.get('fecha', '01/01/2000'), '%d/%m/%Y').replace(tzinfo=E.ART)
+    except Exception:
+        f_act = datetime(2000, 1, 1, tzinfo=E.ART)
+    v_act = tot.get('valor') or 0
+    C = [c for c in candidatos() if c['fecha'].date() >= f_act.date() and c['v'] != v_act]
+    if not C:
+        print('evacuados: sin un total provincial nuevo en la prensa'); return
+    por = {}
+    for c in C:
+        por.setdefault(c['v'], []).append(c)
+    elegido = None
+    for v, L in sorted(por.items(), key=lambda kv: max(x['fecha'] for x in kv[1]), reverse=True):
+        medios = {norm(x['medio']) for x in L}
+        if len(medios) >= 2 or (any(x['dc'] for x in L) and (not v_act or 0.7 * v_act <= v <= 3 * v_act)):
+            elegido = (v, sorted(L, key=lambda x: x['fecha'], reverse=True)); break
+    if not elegido:
+        print('evacuados: candidatos sin confirmar', {v: len(L) for v, L in por.items()}); return
+    v, L = elegido
+    f = L[0]['fecha']
+    if f.date() < f_act.date() or (f.date() == f_act.date() and v < v_act and len({norm(x['medio']) for x in L}) < 2):
+        print('evacuados: el candidato no es más nuevo que el publicado'); return
+    medios = []
+    for x in L:
+        if x['medio'] not in medios:
+            medios.append(x['medio'])
+    fs = f.strftime('%d/%m/%Y')
+    D['total'] = {'fecha': fs, 'valor': v,
+                  'texto': '%s personas evacuadas y autoevacuadas en la provincia, según Defensa Civil de Corrientes (%s), dato difundido por %s'
+                           % (format(v, ',').replace(',', '.'), f.strftime('%d/%m'), ', '.join(medios[:3])),
+                  'enlace': L[0]['enlace'], 'automatico': True}
+    serie = [x for x in D.get('serie', []) if x.get('f') != f.strftime('%d/%m')]
+    serie.append({'f': f.strftime('%d/%m'), 'v': v})
+    D['serie'] = serie
+    prev = '%s (%s personas)' % (tot.get('fecha', ''), format(v_act, ',').replace(',', '.')) if v_act else ''
+    D['fuente'] = ('Defensa Civil de Corrientes. Último informe: %s (%s personas evacuadas y autoevacuadas), difundido por %s. '
+                   'Informe anterior: %s. Historial completo en la tabla de localidades.') % (fs, format(v, ',').replace(',', '.'), ', '.join(medios[:3]), prev)
+    D['actualizado'] = datetime.now(E.ART).strftime('%d/%m/%Y, %H:%M h')
+    json.dump(D, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('evacuados: nuevo total provincial %d (%s), fuentes: %s' % (v, fs, ', '.join(medios)))
+
+
+if __name__ == '__main__':
+    main()
