@@ -3,6 +3,19 @@
  "puertos": {
   "Corrientes": [
    {
+    "h": 6.62,
+    "zonas": [
+     "Santa Marta",
+     "Quilmes",
+     "Sol de Mayo",
+     "Bonpland",
+     "Lomas del Mirador"
+    ],
+    "tipo": "documentado",
+    "fecha": "17/10/2026",
+    "fuente": "Defensa Civil de Corrientes y Municipalidad (relevamientos difundidos por El Litoral y otros medios)"
+   },
+   {
     "h": 6.78,
     "zonas": [
      "Quinta Ferré",
@@ -40,48 +53,56 @@
     ]
    },
    {
-    "h": 7.44,
+    "h": 7.07,
     "zonas": [
-     "Acceso a Punta San Sebastián, cerrado en forma preventiva",
-     "687 personas afectadas en la Capital (relevamiento del 12/11/2026)"
+     "Zona norte y zona sur, incluida La Tosquera",
+     "Puerto Italia",
+     "Bajo Galván",
+     "Esperanza"
     ],
     "tipo": "documentado",
-    "fecha": "octubre y noviembre de 2026",
-    "fuente": "Municipalidad y COE"
+    "fecha": "19/10/2026",
+    "fuente": "Defensa Civil de Corrientes y Municipalidad (relevamientos difundidos por El Litoral y otros medios)"
    },
    {
-    "h": 7.7,
+    "h": 7.21,
     "zonas": [
-     "3 de Abril",
-     "Arazati",
-     "Bancario",
-     "Bañado Norte",
-     "Camba Cua",
-     "Ciudad de Arequipa",
-     "Codepro",
-     "Galvan",
-     "Juan de Vera",
-     "Juan XXIII",
-     "Luz y Fuerza",
-     "Paraje Perichon",
-     "Parque Balneario Molina Punta",
-     "Pedro Ferre",
-     "Pio X",
-     "Placido Martinez",
-     "Rio Parana",
-     "San Benito",
-     "San Martin",
-     "Santa Maria",
-     "Sargento Cabral",
-     "Sor Maria Assunta Pittaro",
-     "Villa Patono",
-     "Virgen de los Dolores",
-     "Yapeyu"
+     "Tatay",
+     "Plácido Martínez",
+     "Las Tomateras",
+     "Caridi",
+     "Bajo Caridi",
+     "Zona norte, de Puerto Italia a Punta Taitalo"
     ],
-    "tipo": "estimado",
-    "fecha": "",
-    "fuente": "Sector costero del simulador por barrio",
-    "nota": "Barrios de la franja costera del Paraná. No se encontró un relevamiento oficial por barrio para esta altura."
+    "tipo": "documentado",
+    "fecha": "20/10/2026",
+    "fuente": "Defensa Civil de Corrientes y Municipalidad (relevamientos difundidos por El Litoral y otros medios)"
+   },
+   {
+    "h": 7.35,
+    "zonas": [
+     "La Tosquera zona baja (Estrella del Mar)",
+     "Bañado Norte",
+     "Anahí",
+     "Itatí",
+     "Río Paraná",
+     "Pujol"
+    ],
+    "tipo": "documentado",
+    "fecha": "21 al 27/10/2026",
+    "fuente": "Defensa Civil de Corrientes y Municipalidad (relevamientos difundidos por El Litoral y otros medios)"
+   },
+   {
+    "h": 7.44,
+    "zonas": [
+     "Virgen de los Dolores",
+     "Quinta Ferré",
+     "Santa Rita",
+     "Acceso a Punta San Sebastián, cerrado en forma preventiva"
+    ],
+    "tipo": "documentado",
+    "fecha": "23/10/2026",
+    "fuente": "Defensa Civil de Corrientes y Municipalidad (relevamientos difundidos por El Litoral y otros medios)"
    },
    {
     "h": 8.02,
@@ -114,21 +135,45 @@
     "tipo": "documentado",
     "fecha": "21/12/2026",
     "fuente": "Defensa Civil de Corrientes y Municipalidad (relevamiento acumulado de la crecida, 534 personas afectadas)",
-    "nota": "Primera vez desde 1998 que el río supera los 8 metros en la Capital. Zonas con evacuados o autoevacuados registradas hasta el 21/12/2026."
+    "nota": "Primera vez desde 1998 que el río supera los 8 metros en la Capital. Zonas con evacuados o autoevacuados registradas hasta el 21/12/2026. Todas estas zonas ya habían sido informadas en octubre de 2026, con el río entre 6,62 y 7,44 m.",
+    "con_lluvia": [
+     "Centro, dentro de las cuatro avenidas (desagües de la avenida 3 de Abril y de los arroyos Salamanca y Poncho Verde ahogados por el río)",
+     "La Rosada (arroyo Poncho Verde)",
+     "Parque Cambá Cuá",
+     "Barrio Jardín, calles Aguapey y Los Malvones (18/12/2026: 57 mm con el río en 7,51 m)",
+     "Molina Punta, San Ignacio y Santa Rita Sur (3/3/2024: 300 mm en 5 horas)",
+     "Ciudades Correntinas, Costa Esperanza y Santa Rosa (lluvias de diciembre de 2025)"
+    ]
    },
    {
     "h": 8.4,
     "zonas": [
      "3 de Abril",
-     "Cambá Cuá",
-     "Anahí",
-     "Bañado Norte",
+     "Arazati",
+     "Bancario",
+     "Camba Cua",
+     "Ciudad de Arequipa",
+     "Codepro",
+     "Juan de Vera",
+     "Juan XXIII",
+     "Luz y Fuerza",
+     "Paraje Perichon",
+     "Parque Balneario Molina Punta",
+     "Pedro Ferre",
+     "Pio X",
+     "San Benito",
+     "San Martin",
+     "Santa Maria",
+     "Sargento Cabral",
+     "Sor Maria Assunta Pittaro",
+     "Villa Patono",
+     "Yapeyu",
      "Molina Punta"
     ],
     "tipo": "estimado",
     "fecha": "",
-    "fuente": "Comparación con 1992 y 1998",
-    "nota": "Altura comparable con las crecidas de 1992 y 1998; no se encontró un relevamiento público por barrio de esas crecidas.",
+    "fuente": "Estimación del tablero, recalibrada el 21/12/2026",
+    "nota": "Con 8,02 m (21/12/2026) estos barrios todavía no figuraban con evacuados: podrían sumarse si el río sigue subiendo hacia 8,40 m, altura comparable con 1998. No hay relevamiento público por barrio de 1992 ni de 1998.",
     "con_lluvia": [
      "Centro",
      "La Rosada (arroyo Poncho Verde)"
@@ -340,5 +385,9 @@
     "nota": "Con 80 a 110 mm; creció el arroyo Picardía por alcantarillas obstruidas."
    }
   ]
+ },
+ "calibracion": {
+  "fecha": "21/12/2026",
+  "texto": "La tabla de la Capital se recalibró con los relevamientos oficiales por barrio de octubre y diciembre de 2026. Antes, para 7,70 m se usaba una estimación por la franja costera del simulador, que anticipaba 14 de las 24 zonas afectadas el 21/12/2026 (58 %). Con la tabla recalibrada, a 8,02 m sin lluvia la coincidencia es 24 de 24. Las zonas que dependen de la lluvia, por el efecto tapón de los desagües con el río sobre los 7 m, figuran aparte."
  }
 }
