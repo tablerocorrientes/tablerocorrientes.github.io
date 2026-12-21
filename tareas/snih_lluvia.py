@@ -427,6 +427,97 @@ def smn_cercana(L):
 RANGOS_SAT = [(5, 'entre 0 y 5'), (20, 'entre 5 y 20'), (50, 'entre 20 y 50'), (100, 'entre 50 y 100'), (10 ** 9, 'más de 100')]
 
 
+VALID_P = os.path.join(DATA, 'fuentes', 'satelite_validacion.json')
+
+def _coords():
+    try:
+        C = dict(json.load(open(os.path.join(DATA, 'coordenadas_lugares.json'), encoding='utf-8')).get('localidades') or {})
+    except Exception:
+        C = {}
+    for k, v in PUNTOS.items():
+        C.setdefault(k.strip(), list(v))
+    return C
+
+def ampliar_puntos(L):
+    """Suma al satélite las localidades CON estación, para poder comparar lo que estima con lo que se mide."""
+    C = _coords()
+    for e in L['estaciones']:
+        loc = e.get('localidad')
+        if loc and loc not in PUNTOS and C.get(loc):
+            PUNTOS[loc] = tuple(C[loc])
+
+def _medida(e):
+    f = str(e.get('fuente_respaldo') or '')
+    return (e.get('total') is not None and not e.get('aproximado') and not e.get('estimado_satelital')
+            and (not f or 'INTA' in f or 'Meteorol' in f))
+
+def validacion():
+    try:
+        return json.load(open(VALID_P, encoding='utf-8'))
+    except Exception:
+        return {}
+
+def validar_satelite(L):
+    """Compara cada día la lluvia de 24 h estimada por el satélite con la MEDIDA por las estaciones oficiales, y también
+    con la aproximación por proximidad (la estación medida más cercana). Con al menos 6 días-localidad con lluvia
+    (5 mm o más) en las últimas dos semanas, el satélite pasa a ser fuente confiable si su error mediano es de 30 % o
+    menos; y se usa antes que la proximidad si además erra menos que ella."""
+    import math, statistics
+    try:
+        cache = json.load(open(os.path.join(DATA, 'fuentes', 'satelite_lluvia.json'), encoding='utf-8'))
+    except Exception:
+        return {}
+    C = _coords()
+    km = lambda a, b: 6371 * 2 * math.asin(math.sqrt(math.sin(math.radians(b[0] - a[0]) / 2) ** 2 + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(math.radians(b[1] - a[1]) / 2) ** 2))
+    ahora = datetime.datetime.now(AR)
+    corte = (ahora - datetime.timedelta(hours=24)).strftime('%Y-%m-%dT%H')
+    def sat24(loc):
+        c = cache.get(loc) or {}
+        med = [mm for hk, d in c.items() if hk > corte for mm in d.values()]
+        return round(sum(med), 1) if len(med) >= 36 else None
+    med = {e['localidad']: e['total'] for e in L['estaciones'] if _medida(e) and C.get(e.get('localidad'))}
+    V = validacion()
+    dia = ahora.strftime('%Y-%m-%d')
+    hoy = {}
+    for loc, est in med.items():
+        sat = sat24(loc)
+        if sat is None:
+            continue
+        cand = sorted((km(C[loc], C[o]), o) for o in med if o != loc and km(C[loc], C[o]) <= 40)
+        prox = [med[cand[0][1]], cand[0][1], round(cand[0][0])] if cand else None
+        hoy[loc] = {'medido': est, 'satelite': sat, 'proximidad': prox}
+    if hoy:
+        V.setdefault('dias', {})[dia] = hoy
+    V['dias'] = {k: v for k, v in sorted(V.get('dias', {}).items())[-30:]}
+    desde = (ahora - datetime.timedelta(days=14)).strftime('%Y-%m-%d')
+    es, ep, seco, nseco = [], [], 0, 0
+    for d, locs in V['dias'].items():
+        if d < desde:
+            continue
+        for loc, r in locs.items():
+            m, s_ = r['medido'], r['satelite']
+            if max(m, s_) >= 5:
+                es.append(abs(s_ - m) / max(m, 5))
+            elif m < 1:
+                nseco += 1; seco += 1 if s_ < 2 else 0
+            p = (r.get('proximidad') or [None])[0]
+            if p is not None and max(m, p) >= 5:
+                ep.append(abs(p - m) / max(m, 5))
+    ms = round(statistics.median(es), 2) if es else None
+    mp = round(statistics.median(ep), 2) if ep else None
+    conf = len(es) >= 6 and ms is not None and ms <= 0.30
+    V['resumen'] = {'pares_con_lluvia': len(es), 'error_satelite_mediana': ms, 'error_proximidad_mediana': mp,
+                    'aciertos_en_seco': '%d de %d' % (seco, nseco), 'confiable': conf,
+                    'antes_que_proximidad': bool(conf and (mp is None or ms <= mp)),
+                    'criterio': 'confiable con 6 o más casos con lluvia en 14 días y error mediano de 30 % o menos',
+                    'actualizado': ahora.strftime('%d/%m/%Y, %H:%M h')}
+    try:
+        json.dump(V, open(VALID_P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    print('Satélite NOAA, validación contra estaciones:', json.dumps(V['resumen'], ensure_ascii=False), file=sys.stderr)
+    return V['resumen']
+
 def satelite_rango(L, horas):
     """Paso 7 (provisorio): localidades que siguen sin ningún dato reciben la estimación satelital de la NOAA (CMORPH2)
     de las últimas 24 horas, expresada SOLO como rango (0 a 5, 5 a 20, 20 a 50, 50 a 100, más de 100 mm), porque el
@@ -450,6 +541,14 @@ def satelite_rango(L, horas):
         if len(medias) < 36:
             continue
         mm = sum(medias)
+        if (validacion().get('resumen') or {}).get('confiable'):
+            e['sat_rango'] = {'mm': round(mm, 1), 'rango': num(round(mm, 1)), 'horas': len(medias) // 2, 'validado': True}
+            e['total'] = round(mm, 1)
+            e['estimado_satelital'] = True
+            e['fuente_respaldo'] = 'Estimación satelital de la NOAA (CMORPH2), validada contra las estaciones oficiales; no es una medición'
+            e['ultimo'] = '≈ %s mm en 24 h (satélite NOAA, validado)' % num(round(mm, 1))
+            usadas.append(e.get('localidad'))
+            continue
         rg = next(t for lim, t in RANGOS_SAT if mm < lim)
         e['sat_rango'] = {'mm': round(mm, 1), 'rango': rg, 'horas': len(medias) // 2}
         e['ultimo'] = 'estimación satelital: %s mm en 24 h (NOAA, no es medición)' % rg
@@ -464,6 +563,7 @@ def main():
     ult = ahora.replace(minute=0, second=0, microsecond=0)
     horas = [ult - datetime.timedelta(hours=23 - i) for i in range(24)] + [ult + datetime.timedelta(hours=1)]
     L = json.load(open(os.path.join(DATA, 'lluvia.json'), encoding='utf-8'))
+    ampliar_puntos(L)   # el satélite también lee las localidades con estación, para validarse contra ellas
     d1 = (ahora - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
     d2 = (ahora + datetime.timedelta(days=1)).strftime('%Y-%m-%d')
     series, fallas = {}, []
@@ -516,10 +616,13 @@ def main():
     # 4) SNIH más cercano, 5) INTA más cercano, 6) SMN más cercano (los tres últimos como aproximado ≈, hasta 25 km;
     # 40 km en Virasoro y San Roque), 7) sin datos.
     smn_respaldo(L)
+    if (validacion().get('resumen') or {}).get('antes_que_proximidad'):
+        satelite_respaldo(L, horas)   # el satélite ya demostró errar menos que la proximidad: va antes que ella
     cercana_respaldo(L, horas)
     siga_respaldo(L, horas, cercanas=True)
     smn_cercana(L)
-    satelite_rango(L, horas)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
+    satelite_rango(L, horas)
+    validar_satelite(L)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '
