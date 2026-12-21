@@ -871,7 +871,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "21/12/2026, 02:09 h",
+ "actualizado": "21/12/2026, 02:16 h",
  "conocidas": [
   "021fdaa858b0495d",
   "0486801281f39350",
@@ -1004,6 +1004,19 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|naranja|tormentas|2026-12-22T03|2026-12-22T08": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-22T03:00:00-03:00",
+   "hasta": "2026-12-22T08:59:59-03:00",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-22T03|2026-12-22T08": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1017,19 +1030,6 @@
     "Lavalle"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|naranja|tormentas|2026-12-22T03|2026-12-22T08": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-22T03:00:00-03:00",
-   "hasta": "2026-12-22T08:59:59-03:00",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1093,7 +1093,7 @@
  },
  "informe_usuarios": "2026-12-20",
  "diario": "2026-12-20",
- "subs_ok": "2026-12-21T02:09-03:00",
+ "subs_ok": "2026-12-21T02:16-03:00",
  "subs_n": 58,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1357,7 +1357,9 @@
       "envio": "202612210200|a",
       "dev": "88d7319b9a8199ba"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-21T02:16-03:00"
     }
    }
   }
