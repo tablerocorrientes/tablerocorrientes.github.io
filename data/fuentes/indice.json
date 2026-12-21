@@ -1,6 +1,6 @@
 {
- "consultado": "21/12/2026, 09:39 h",
- "consultado_iso": "2026-12-21T09:39-03:00",
+ "consultado": "21/12/2026, 10:11 h",
+ "consultado_iso": "2026-12-21T10:11-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -54,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8270,
+   "caracteres": 8269,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -154,8 +154,9 @@
   },
   "senado_corrientes": {
    "url": "https://www.senadoctes.gov.ar/",
-   "estado": "error",
-   "detalle": "<urlopen error [Errno 111] Connection refused>"
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/senado_corrientes.txt"
   },
   "eby_noticias": {
    "url": "https://www.eby.gov.py/",
