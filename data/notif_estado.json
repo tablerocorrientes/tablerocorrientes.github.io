@@ -848,7 +848,8 @@
   "riesgo|Ituzaingó|2026122022": "2026-12-20T20:09-03:00",
   "riesgo|Mburucuyá|2026122022": "2026-12-20T20:09-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-20T21:46-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-21T00:00-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-21T00:16-03:00",
+  "an|2026-12-21|00:02|Paso de la Patria|Sin precisar (según el título de la nota": "2026-12-21T00:16-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -869,7 +870,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "21/12/2026, 00:10 h",
+ "actualizado": "21/12/2026, 00:16 h",
  "conocidas": [
   "021fdaa858b0495d",
   "0486801281f39350",
@@ -1064,9 +1065,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "20/12/2026, 23:43 h",
+  "fecha": "21/12/2026, 00:16 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🏘️ Anegamiento en Sin precisar (según el título de la nota): 6 dispositivos",
+   "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas: 42 dispositivos"
   ]
  },
  "pron": {
@@ -1088,7 +1090,7 @@
  },
  "informe_usuarios": "2026-12-20",
  "diario": "2026-12-20",
- "subs_ok": "2026-12-21T00:10-03:00",
+ "subs_ok": "2026-12-21T00:16-03:00",
  "subs_n": 55,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1096,10 +1098,6 @@
   "bee6c500fb590a20": 1796754030909
  },
  "envios": {
-  "202612181622|a": {
-   "hora": "2026-12-18T16:22-03:00",
-   "dispositivos": 7
-  },
   "202612181628|a": {
    "hora": "2026-12-18T16:28-03:00",
    "dispositivos": 13
@@ -1335,6 +1333,10 @@
   "202612202146|a": {
    "hora": "2026-12-20T21:46-03:00",
    "dispositivos": 47
+  },
+  "202612210016|a": {
+   "hora": "2026-12-21T00:16-03:00",
+   "dispositivos": 48
   }
  },
  "pend": {},
@@ -1427,33 +1429,7 @@
  "diario_noche": "2026-12-20",
  "peor_hechos": {},
  "peor_todos": "2026-12-19T02:05-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23",
-   "tipo": "alertas",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas",
-   "solo_deps": true,
-   "cuerpo": "Finalizó a las 23:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Siguen vigentes o previstas: Capital ya no tiene alerta; alerta naranja en Monte Caseros; alerta amarilla en Bella Vista, Concepción, Curuzú Cuatiá, Esquina y 10 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-20T17",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-21T00:00-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-20 08",
  "lluvia_epis": {},
  "zona_dia": {
@@ -1467,6 +1443,14 @@
    "Santo Tomé": 2,
    "San Roque": 1,
    "Mburucuyá": 5
+  },
+  "2026-12-21": {
+   "todos": 5,
+   "Capital": 36,
+   "San Luis del Palmar": 3,
+   "San Cosme": 2,
+   "General Paz": 1,
+   "Mburucuyá": 1
   }
  }
 }
