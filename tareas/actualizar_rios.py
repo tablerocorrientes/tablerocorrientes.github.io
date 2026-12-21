@@ -228,6 +228,7 @@ def ejecutar(dry_run=False,archivo=None):
         if not dry_run:
             guardar('puertos.json',p)
             if novedades:
+                sin_picos(h)
                 for nombre,obj in [('hist.json',h),('prov.json',v),('barrio.json',b)]: guardar(nombre,obj)
         return 0
     except (OSError,ValueError,KeyError,TypeError,json.JSONDecodeError) as exc:
@@ -237,6 +238,21 @@ def ejecutar(dry_run=False,archivo=None):
         p['consulta_resultado']='fuente sin respuesta'
         if not dry_run: guardar('puertos.json',p)
         return 0  # Mantener último dato y registrar fallo sin romper otras tareas.
+
+
+def sin_picos(h):
+    """Quita lecturas aisladas imposibles (un salto de más de 1 m que vuelve enseguida): error de carga de la fuente."""
+    quit=[]
+    for se in (h.get('series') or []):
+        L=se.get('lecturas') or []
+        for i in range(1,len(L)-1):
+            a,x,c=L[i-1][1],L[i][1],L[i+1][1]
+            if None in (a,x,c): continue
+            if abs(x-a)>1.0 and abs(x-c)>1.0 and (x-a)*(x-c)>0 and abs(x-a)>3*abs(c-a):
+                quit.append((se.get('puerto'),L[i][0],x))
+        se['lecturas']=[le for le in L if (se.get('puerto'),le[0],le[1]) not in quit]
+    for q in quit: print('Lectura descartada por salto aislado:',q)
+    return quit
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()

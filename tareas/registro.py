@@ -85,6 +85,14 @@ def fecha_ddmmaaaa(t):
 
 def de_rios(T, D):
     H = D.get('hist') or {}
+    # lecturas aisladas imposibles (salto de más de 1 m que vuelve enseguida): se registran como descartadas
+    malas = set()
+    for se in (H.get('series') or []) + ((D.get('hist_propio') or {}).get('series') or []):
+        L = [le for le in (se.get('lecturas') or []) if len(le) >= 2 and le[1] is not None]
+        for i in range(1, len(L) - 1):
+            a_, x, c = L[i-1][1], L[i][1], L[i+1][1]
+            if abs(x-a_) > 1.0 and abs(x-c) > 1.0 and (x-a_)*(x-c) > 0 and abs(x-a_) > 3*abs(c-a_):
+                malas.add((se.get('puerto'), str(L[i][0])[:16]))
     for se in (H.get('series') or []):
         for le in se.get('lecturas') or []:
             if len(le) >= 2 and le[1] is not None:
@@ -105,6 +113,9 @@ def de_rios(T, D):
         if fh and p.get('altura') is not None:
             poner(T, 'rios.csv', {'fecha_hora': fh[:16], 'rio': p.get('rio') or RIO.get(p.get('puerto'), ''), 'puerto': p.get('puerto'), 'altura_m': float(p['altura']), 'alerta_m': p.get('alerta'), 'evacuacion_m': p.get('evacuacion'), 'estado': 'verificado', 'fuente': p.get('fuente')})
 
+    for (pu, fh) in malas:
+        f = T['rios.csv'].get((s(pu), s(fh)))
+        if f: f['estado'] = 'descartado (salto aislado, error de la fuente)'
 
 def de_lluvia(T, D):
     L = D.get('lluvia') or {}
