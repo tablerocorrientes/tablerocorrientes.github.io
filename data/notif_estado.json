@@ -847,7 +847,8 @@
   "riesgo|Capital|2026122022|3221": "2026-12-20T20:09-03:00",
   "riesgo|Ituzaingó|2026122022": "2026-12-20T20:09-03:00",
   "riesgo|Mburucuyá|2026122022": "2026-12-20T20:09-03:00",
-  "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-20T21:46-03:00"
+  "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-20T21:46-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-21T00:00-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -868,7 +869,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "20/12/2026, 23:55 h",
+ "actualizado": "21/12/2026, 00:00 h",
  "conocidas": [
   "021fdaa858b0495d",
   "0486801281f39350",
@@ -1060,29 +1061,6 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-20T17:36:00-03:00",
-   "hasta": "2026-12-20T23:59:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
@@ -1092,25 +1070,25 @@
   ]
  },
  "pron": {
-  "Corrientes Capital|20261220": 0,
-  "Goya|20261220": 0,
-  "Esquina|20261220": 0,
-  "Bella Vista|20261220": 0,
-  "Mercedes|20261220": 0,
-  "Curuzú Cuatiá|20261220": 0,
-  "Paso de los Libres|20261220": 0,
-  "Santo Tomé|20261220": 0,
-  "Gobernador Virasoro|20261220": 0,
-  "Ituzaingó|20261220": 0,
-  "Monte Caseros|20261220": 0,
-  "Saladas|20261220": 0
+  "Corrientes Capital|20261221": 0,
+  "Goya|20261221": 0,
+  "Esquina|20261221": 0,
+  "Bella Vista|20261221": 0,
+  "Mercedes|20261221": 0,
+  "Curuzú Cuatiá|20261221": 0,
+  "Paso de los Libres|20261221": 0,
+  "Santo Tomé|20261221": 0,
+  "Gobernador Virasoro|20261221": 0,
+  "Ituzaingó|20261221": 0,
+  "Monte Caseros|20261221": 0,
+  "Saladas|20261221": 0
  },
  "planilla": {
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
  "informe_usuarios": "2026-12-20",
  "diario": "2026-12-20",
- "subs_ok": "2026-12-20T23:55-03:00",
+ "subs_ok": "2026-12-21T00:00-03:00",
  "subs_n": 55,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1449,7 +1427,33 @@
  "diario_noche": "2026-12-20",
  "peor_hechos": {},
  "peor_todos": "2026-12-19T02:05-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas",
+   "solo_deps": true,
+   "cuerpo": "Finalizó a las 23:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Siguen vigentes o previstas: Capital ya no tiene alerta; alerta naranja en Monte Caseros; alerta amarilla en Bella Vista, Concepción, Curuzú Cuatiá, Esquina y 10 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-20T17",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-21T00:00-03:00"
+  }
+ ],
  "informe_intento": "2026-12-20 08",
  "lluvia_epis": {},
  "zona_dia": {
