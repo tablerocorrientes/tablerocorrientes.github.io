@@ -855,7 +855,10 @@
   "rio-ev|Paraná|Bella Vista|20261221|m": "2026-12-21T09:05-03:00",
   "rio-hito|Paraná|Corrientes|8,00": "2026-12-21T12:09-03:00",
   "rio|Paraná|Goya|2|20261221": "2026-12-21T12:09-03:00",
-  "rio-ev|Paraná|Goya|20261221|m": "2026-12-21T12:16-03:00"
+  "rio-ev|Paraná|Goya|20261221|m": "2026-12-21T12:16-03:00",
+  "riesgo|Goya|2026122121": "2026-12-21T15:02-03:00",
+  "riesgo|Monte Caseros|2026122121": "2026-12-21T15:02-03:00",
+  "riesgo|Santo Tomé|2026122121": "2026-12-21T15:02-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -876,7 +879,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "21/12/2026, 14:55 h",
+ "actualizado": "21/12/2026, 15:02 h",
  "conocidas": [
   "021fdaa858b0495d",
   "0486801281f39350",
@@ -1077,10 +1080,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "21/12/2026, 14:32 h",
+  "fecha": "21/12/2026, 15:02 h",
   "detalle": [
-   "Prueba pedida desde el celular: 1 dispositivos",
-   "bienvenida: 2 dispositivos"
+   "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 21 a 03 h: 4 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 15 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1102,7 +1106,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-21T14:55-03:00",
+ "subs_ok": "2026-12-21T15:02-03:00",
  "subs_n": 58,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1111,10 +1115,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612181740|a": {
-   "hora": "2026-12-18T17:40-03:00",
-   "dispositivos": 44
-  },
   "202612181755|a": {
    "hora": "2026-12-18T17:55-03:00",
    "dispositivos": 44
@@ -1350,9 +1350,116 @@
   "202612211216|a": {
    "hora": "2026-12-21T12:16-03:00",
    "dispositivos": 7
+  },
+  "202612211502|a": {
+   "hora": "2026-12-21T15:02-03:00",
+   "dispositivos": 16
   }
  },
- "pend": {},
+ "pend": {
+  "202612211502|a": {
+   "hora": "2026-12-21T15:02-03:00",
+   "vence": "2026-12-21T23:02-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-6e9a79",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-6e9a79",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-6e9a79",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-6e9a79",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 15 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-d23e2f",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 21 a 15 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-d23e2f",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-6e9a79",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 21 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-6e9a79",
+      "grave": true,
+      "envio": "202612211502|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1465,14 +1572,14 @@
    "Mburucuyá": 5
   },
   "2026-12-21": {
-   "todos": 50,
+   "todos": 62,
    "Capital": 110,
    "San Luis del Palmar": 7,
    "San Cosme": 4,
    "General Paz": 2,
    "Mburucuyá": 2,
-   "Goya": 6,
-   "Santo Tomé": 2,
+   "Goya": 8,
+   "Santo Tomé": 4,
    "San Roque": 1,
    "General Alvear": 1
   }
