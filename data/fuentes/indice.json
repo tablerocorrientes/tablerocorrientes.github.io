@@ -1,6 +1,6 @@
 {
- "consultado": "21/12/2026, 08:57 h",
- "consultado_iso": "2026-12-21T08:57-03:00",
+ "consultado": "21/12/2026, 09:07 h",
+ "consultado_iso": "2026-12-21T09:07-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -133,6 +133,37 @@
    "archivo": "data/fuentes/coe_a_2026_0142_AT.txt"
   }
  },
+ "portales": {
+  "munired_municipio_corrientes": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
+  },
+  "munired_municipio_corrientes_p2": {
+   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
+   "estado": 200,
+   "notas": 8,
+   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
+  },
+  "diputados_corrientes": {
+   "url": "https://hcdcorrientes.gov.ar/",
+   "estado": 200,
+   "notas": 9,
+   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
+  },
+  "senado_corrientes": {
+   "url": "https://www.senadoctes.gov.ar/",
+   "estado": "error",
+   "detalle": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "eby_noticias": {
+   "url": "https://www.eby.gov.py/",
+   "estado": 200,
+   "notas": 6,
+   "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
  "pedidas": {
   "https://www.elonce.com/sociedad/crecida-del-rio-parana-preven-evacuar-a-unas-200-familias.htm": {
    "url": "https://www.elonce.com/sociedad/crecida-del-rio-parana-preven-evacuar-a-unas-200-familias.htm",
@@ -185,37 +216,6 @@
    "estado": 200,
    "caracteres": 6077,
    "archivo": "data/fuentes/web/ellitoral_com_ar_sociedad_2026_12_19_15_56_0_el_rio_parana_no_da_tregua_hay_1_552_evacuada.txt"
-  }
- },
- "portales": {
-  "munired_municipio_corrientes": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
-  },
-  "munired_municipio_corrientes_p2": {
-   "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
-  },
-  "diputados_corrientes": {
-   "url": "https://hcdcorrientes.gov.ar/",
-   "estado": 200,
-   "notas": 9,
-   "archivo": "data/fuentes/portales/diputados_corrientes.txt"
-  },
-  "senado_corrientes": {
-   "url": "https://www.senadoctes.gov.ar/",
-   "estado": "error",
-   "detalle": "<urlopen error [Errno 111] Connection refused>"
-  },
-  "eby_noticias": {
-   "url": "https://www.eby.gov.py/",
-   "estado": 200,
-   "notas": 6,
-   "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
  "pedidas_consultado": "21/12/2026, 08:57 h"
