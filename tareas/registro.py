@@ -23,7 +23,7 @@ TABLAS = {
     'pronostico_extendido.csv': (['emitido', 'ciudad', 'fecha', 'resumen', 'prob_lluvia', 'tmin', 'tmax', 'fuente'], ['emitido', 'ciudad', 'fecha']),
     'alertas.csv': (['nivel', 'fenomeno', 'desde', 'hasta', 'zonas', 'rango_min_mm', 'rango_max_mm', 'incluye_capital', 'origen', 'vista_por_primera_vez'], ['nivel', 'desde', 'hasta', 'zonas']),
     'pronosticos_rio.csv': (['organismo', 'emision', 'rio', 'horizonte_dias', 'tipo', 'tendencia', 'url'], ['organismo', 'emision', 'rio']),
-    'evacuados_localidad.csv': (['fecha', 'localidad', 'evacuados', 'autoevacuados', 'fuente', 'enlace'], ['fecha', 'localidad']),
+    'evacuados_localidad.csv': (['fecha', 'localidad', 'causa', 'evacuados', 'autoevacuados', 'familias', 'personas', 'zonas', 'centros', 'fuente', 'enlace'], ['fecha', 'localidad', 'causa']),
     'evacuados_total.csv': (['fecha', 'personas', 'texto'], ['fecha']),
     'reportes_vecinos.csv': (['id', 'fecha', 'localidad', 'zona', 'tipo', 'causa', 'verificacion', 'fotos', 'breve', 'analisis'], ['id']),
     'anegamientos.csv': (['fecha', 'hora', 'localidad', 'zona', 'causa', 'descripcion', 'lluvia', 'fuente', 'enlace'], ['fecha', 'localidad', 'zona']),
@@ -179,11 +179,22 @@ def alerta(T, a, visto):
     poner(T, 'alertas.csv', {'nivel': a.get('nivel'), 'fenomeno': a.get('fenomeno'), 'desde': a.get('desde_iso'), 'hasta': a.get('hasta_iso'), 'zonas': '; '.join(z) if isinstance(z, list) else z, 'rango_min_mm': rg[0], 'rango_max_mm': rg[1], 'incluye_capital': a.get('incluye_capital'), 'origen': a.get('origen'), 'vista_por_primera_vez': visto})
 
 
+def causa_de(x):
+    c = (x.get('causa') or '').lower()
+    return 'río y lluvia' if ('lluv' in c and 'r' in c.replace('lluvia', '')) else 'lluvia' if 'lluv' in c else 'río'
+
 def de_evacuados(T, D):
     E = D.get('evac') or {}
+    tab = T['evacuados_localidad.csv']   # migración: filas viejas sin causa = crecida del río
+    for k in [k for k in tab if len(k) == 3 and k[2] == '']:
+        r = tab.pop(k); r['causa'] = 'río'; tab[(k[0], k[1], 'río')] = r
     for h in E.get('historial') or []:
         f = fecha_ddmmaaaa(h.get('f')) or h.get('f')
-        poner(T, 'evacuados_localidad.csv', {'fecha': f, 'localidad': h.get('n'), 'evacuados': h.get('evac'), 'autoevacuados': h.get('auto'), 'fuente': h.get('fuente'), 'enlace': h.get('u')})
+        poner(T, 'evacuados_localidad.csv', {'fecha': f, 'localidad': h.get('n'), 'causa': causa_de(h), 'evacuados': h.get('evac'), 'autoevacuados': h.get('auto'), 'familias': h.get('familias'), 'personas': h.get('total'), 'zonas': '; '.join(h.get('zonas') or []), 'fuente': h.get('fuente'), 'enlace': h.get('u')})
+    for h in E.get('situacion') or []:   # foto de cada localidad con sus zonas, para la estadística final
+        f = fecha_ddmmaaaa(h.get('f')) or h.get('f')
+        if f:
+            poner(T, 'evacuados_localidad.csv', {'fecha': f, 'localidad': h.get('n'), 'causa': causa_de(h), 'evacuados': h.get('evac'), 'autoevacuados': h.get('auto'), 'familias': h.get('familias'), 'personas': h.get('total'), 'zonas': '; '.join(h.get('zonas') or []), 'centros': '; '.join(c if isinstance(c, str) else str(c.get('n', c)) for c in (h.get('centros') or [])), 'fuente': h.get('fuente'), 'enlace': h.get('u')})
     tot = E.get('total') or {}
     if tot.get('fecha'):
         poner(T, 'evacuados_total.csv', {'fecha': fecha_ddmmaaaa(tot['fecha']) or tot['fecha'], 'personas': tot.get('valor'), 'texto': tot.get('texto')})

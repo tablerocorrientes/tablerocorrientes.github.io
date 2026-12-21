@@ -99,5 +99,40 @@ def main():
     print('evacuados: nuevo total provincial %d (%s), fuentes: %s' % (v, fs, ', '.join(medios)))
 
 
+def lluvia_candidatos():
+    """Evacuados por LLUVIA (temporal, tormenta, anegamientos): el código no puede atribuir con seguridad cifras a
+    localidades y barrios, así que solo junta las notas candidatas de las últimas 48 horas en
+    data/fuentes/evacuados_lluvia.json, para que las tareas D y A las lean, las verifiquen y las carguen por
+    localidad y zona con "causa": "lluvia" (o "río y lluvia")."""
+    E.CONSULTAS = ['Corrientes evacuados lluvia', 'Corrientes familias evacuadas temporal', 'Corrientes anegamientos evacuados tormenta',
+                   'Corrientes familias asistidas lluvia Defensa Civil']
+    E.ES_EBY = re.compile(r'corrientes', re.I)
+    E.ES_INFORME = re.compile(r'evacuad|asistid|anegad|inundad', re.I)
+    out, vistos = [], set()
+    for n in E.notas():
+        t = n['titulo'] + ' . ' + n['desc']
+        tn = norm(t)
+        if not re.search(r'lluvia|temporal|tormenta|precipitac|agua caida|chaparr', tn):
+            continue
+        if re.search(r'chaco|formosa|misiones|entre rios|santa fe', norm(n['titulo'])):
+            continue
+        k = n['enlace'].split('?')[0]
+        if k in vistos:
+            continue
+        vistos.add(k)
+        nums = sorted({int(re.sub(r'\D', '', m.group(1))) for m in re.finditer(r'(\d{1,2}(?:[.\s]\d{3})|\d{1,5})\s+(?:las\s+|los\s+)?(?:personas|familias|vecinos|evacuad|autoevacuad)', t, re.I)})
+        out.append({'fecha': n['fecha'].strftime('%d/%m/%Y, %H:%M h'), 'medio': n['medio'], 'titulo': n['titulo'], 'enlace': n['enlace'], 'cifras': nums, 'extracto': n['desc'][:400]})
+    D = {'actualizado': datetime.now(E.ART).strftime('%d/%m/%Y, %H:%M h'), 'nota': 'Notas candidatas sobre evacuados o asistidos por lluvia, sin verificar. Las tareas D y A las verifican y cargan por localidad y zona.', 'notas': out}
+    try:
+        json.dump(D, open(os.path.join(E.RAIZ, 'data', 'fuentes', 'evacuados_lluvia.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except Exception as e:
+        print('evacuados por lluvia: no se pudo guardar', e)
+    print('evacuados por lluvia: %d notas candidatas' % len(out))
+
+
 if __name__ == '__main__':
     main()
+    try:
+        lluvia_candidatos()
+    except Exception as e:
+        print('evacuados por lluvia: error', e)
