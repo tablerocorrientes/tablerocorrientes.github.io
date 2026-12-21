@@ -486,6 +486,20 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
           var t=document.createElement('div');t.textContent='🔔 Listo: los avisos a tu celular ahora son de '+(dep==='todos'?'toda la provincia':dep==='Capital'?'Corrientes Capital':'el departamento '+dep)+'.';
           t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1002;background:#13262d;color:#fff;padding:12px 16px;border-radius:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:90vw;text-align:center';
           document.body.appendChild(t);setTimeout(function(){t.remove();},5000);});}).catch(function(){try{lsS('tc-push',JSON.parse(prev));pintarEstado(true);document.dispatchEvent(new CustomEvent('tc-zona',{detail:window.tcZonaAlertas()}));}catch(e){}});});
+    /* autorreparación: si este celular no recibió ningún aviso del servidor en 26 horas (hay al menos dos resúmenes diarios),
+       la conexión de notificaciones quedó colgada; se renueva sola, en silencio y con la misma zona y tipos de aviso */
+    (function(){try{var pr=lsG('tc-push');if(!pr||!window.Notification||Notification.permission!=='granted'||!('serviceWorker' in navigator)||!('caches' in window))return;
+      var H=36e5,ahora=Date.now(),ult=+localStorage.getItem('tc-renov')||0;if(ahora-ult<12*H||ahora-(pr.t||0)<26*H)return;
+      caches.open('tc-avisos').then(function(c){return c.match('/ultimo_push.json');}).then(function(r){return r?r.text():'';}).catch(function(){return '';}).then(function(tx){
+        var ultimo=+tx||0;if(!ultimo){if(!localStorage.getItem('tc-renov0')){localStorage.setItem('tc-renov0',String(ahora));}if(ahora-(+localStorage.getItem('tc-renov0'))<26*H)return;}
+        if(ahora-ultimo<26*H)return;
+        localStorage.setItem('tc-renov',String(ahora));
+        return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(viejo){
+          var vj=viejo?viejo.toJSON():null;
+          return (viejo?viejo.unsubscribe():Promise.resolve()).then(function(){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CLAVE)});}).then(function(nuevo){
+            return enviar({accion:'suscribir',sub:nuevo.toJSON(),deptos:pr.deptos||'todos',barrio:pr.barrio||'',tipos:pr.tipos||'alertas,rio,lluvia,aneg',plataforma:plataforma(),disp:{renovada:1}}).then(function(){
+              pr.t=Date.now();lsS('tc-push',pr);if(vj)return enviar({accion:'desuscribir',sub:vj}).catch(function(){});});});});});
+      }).catch(function(){});}catch(e){}})();
     function reactivar(recien){try{localStorage.setItem('tc-rev-vis',String(Date.now()));localStorage.setItem('tc-rev-n',String((+localStorage.getItem('tc-rev-n')||0)+1));}catch(e){}
       var m=document.createElement('div');m.id='tc-rev';m.style.cssText='position:fixed;inset:0;z-index:1000;background:rgba(5,20,28,.6);display:flex;align-items:center;justify-content:center;padding:18px';
       m.innerHTML='<div style="background:#fff;color:#13262d;max-width:400px;width:100%;border-radius:18px;padding:22px 20px;box-shadow:0 10px 40px rgba(0,0,0,.4);text-align:center;font-family:inherit">'+
