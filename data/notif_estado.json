@@ -846,7 +846,8 @@
   "smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-20T22|2026-12-20T20": "2026-12-20T20:09-03:00",
   "riesgo|Capital|2026122022|3221": "2026-12-20T20:09-03:00",
   "riesgo|Ituzaingó|2026122022": "2026-12-20T20:09-03:00",
-  "riesgo|Mburucuyá|2026122022": "2026-12-20T20:09-03:00"
+  "riesgo|Mburucuyá|2026122022": "2026-12-20T20:09-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": "2026-12-20T21:14-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -867,7 +868,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "20/12/2026, 21:08 h",
+ "actualizado": "20/12/2026, 21:14 h",
  "conocidas": [
   "021fdaa858b0495d",
   "0486801281f39350",
@@ -1056,6 +1057,29 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-20T17:36:00-03:00",
+   "hasta": "2026-12-20T23:59:00-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
@@ -1104,7 +1128,7 @@
  },
  "informe_usuarios": "2026-12-20",
  "diario": "2026-12-20",
- "subs_ok": "2026-12-20T21:08-03:00",
+ "subs_ok": "2026-12-20T21:14-03:00",
  "subs_n": 53,
  "pruebas": {
   "0d535c099192e786": 1796654572672,
@@ -1443,7 +1467,56 @@
  "diario_noche": "2026-12-20",
  "peor_hechos": {},
  "peor_todos": "2026-12-19T02:05-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-20T17|2026-12-20T23",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "En curso. Desde hoy 20/12, 17:36 h hasta 23:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes.",
+   "grave": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2026-12-20",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-20T17:36:00-03:00",
+    "hasta": "2026-12-20T23:59:00-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Miguel"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "COE"
+   },
+   "_t": "2026-12-20T21:14-03:00"
+  }
+ ],
  "informe_intento": "2026-12-20 08",
  "lluvia_epis": {},
  "zona_dia": {
