@@ -116,8 +116,22 @@ ol.s{padding-left:18px;margin:6px 0 0}
   /* qué está en alerta hoy: el clima (SMN), los ríos (puertos de Corrientes sobre la alerta), ambos o nada */
   function enfoque(){var R=D.R||{},AL=alertasProv(),PA=(R.puertos||[]).filter(reciente),UR=(R.puertos_uruguay||[]).filter(reciente),ct=(R.puertos||[]).filter(function(x){return x.puerto==='Corrientes';})[0];
     var rios=PA.concat(UR).filter(function(x){return estado(x)>0;});return {clima:AL.length>0,al:AL[0]||null,rio:rios.length>0,rios:rios,ct:ct};}
+  /* titular de alertas: cada nivel con su zona real (nunca "Corrientes" si no incluye a la Capital) y aclaración de la Capital */
+  function zonaCorta(D){if(D.tod)return 'TODA LA PROVINCIA';var a=D.l,cap=a.indexOf('Capital')>=0,o=a.filter(function(x){return x!=='Capital';});
+    if(cap&&!o.length)return 'CORRIENTES CAPITAL';
+    if(a.length<=3)return (cap?['CORRIENTES CAPITAL']:[]).concat(o.map(function(x){return x.toUpperCase();})).join(', ').replace(/, ([^,]*)$/,' Y $1');
+    return (cap?'CORRIENTES CAPITAL Y OTROS '+o.length:a.length)+' DEPARTAMENTOS, ENTRE ELLOS '+o.slice(0,3).join(', ').toUpperCase().replace(/, ([^,]*)$/,' Y $1');}
+  function titularAlertas(){var AL=alertasProv(),G=[],ix={},cap=false,tod=false;
+    AL.forEach(function(x){var k=x.niv+'|'+(x.a.fenomeno||'tormentas');if(ix[k]==null){ix[k]=G.length;G.push({niv:x.niv,fen:x.a.fenomeno||'tormentas',l:[],tod:false,a:x.a});}var g=G[ix[k]];
+      if(/toda la provincia/i.test(x.a.zonas||'')){g.tod=true;tod=true;}
+      String(x.a.zonas||'').split(/\s*,\s*|\s+-\s+/).map(function(z){return z.trim();}).filter(Boolean).forEach(function(z){if(g.l.indexOf(z)<0)g.l.push(z);if(z==='Capital')cap=true;});
+      if(Date.parse(x.a.desde_iso||'')<Date.parse(g.a.desde_iso||''))g.a=x.a;});
+    G.forEach(function(g){if(g.l.length>=25)g.tod=true;});
+    var p=G.map(function(g,n){var cu=hastaTxt(g.a);return 'ALERTA '+g.niv.toUpperCase()+(n&&g.fen===G[0].fen?'':' POR '+String(g.fen).toUpperCase())+' EN '+zonaCorta(g)+(n===0?', '+cu.toUpperCase():'');});
+    var t='ATENCIÓN: '+(p.length>1?p.slice(0,-1).join('; ')+'; Y '+p[p.length-1]:p[0]);
+    if(!cap&&!tod)t+='. CORRIENTES CAPITAL NO ESTÁ INCLUIDA EN LAS ALERTAS';return t;}
   function titular(){var e=enfoque(),c=e.ct,t=[];
-    if(e.clima){var a=e.al,cu=hastaTxt(a.a);t.push('ATENCIÓN: ALERTA '+a.niv.toUpperCase()+' POR '+String(a.a.fenomeno||'tormentas').toUpperCase()+' EN '+(/toda la provincia/.test(zonasTxt(a.a.zonas))?'TODA LA PROVINCIA':'CORRIENTES')+(/^para /.test(cu)?', '+cu.toUpperCase():''));}
+    if(e.clima){t.push(titularAlertas());}
     if(e.rio){if(c&&estado(c)===2)t.push('EL RÍO PARANÁ EN CORRIENTES CAPITAL ESTÁ SOBRE LA EVACUACIÓN: '+m2(c.altura).toUpperCase());
       else if(c&&estado(c)===1)t.push('EL RÍO PARANÁ EN CORRIENTES CAPITAL ESTÁ EN ALERTA, A '+Math.round((c.evacuacion-c.altura)*100)+' CM DE LA EVACUACIÓN');
       else t.push(e.rios.length+' PUERTOS DE CORRIENTES EN ALERTA O EVACUACIÓN');}
