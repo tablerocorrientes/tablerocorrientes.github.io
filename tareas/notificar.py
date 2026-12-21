@@ -398,6 +398,19 @@ def ev_rio(estado):
                 out.append({'clave': 'rio|%s|%d|%s' % (k, c, AHORA.strftime('%Y%m%d')), 'tipo': 'rio', 'deps': dep, 'grave': c == 2, 'titulo': tit, 'cuerpo': cue,
                             'url': SITIO + '#capRio', 'tag': 'rio-' + nom, 'urgente': True, 'ttl': 12 * 3600})
                 continue
+            # hitos de Corrientes Capital (8 m y cada 25 cm más): aviso urgente a todos los suscriptos, sin importar su zona
+            if nom == 'Corrientes' and rio == 'Paraná':
+                hitos = [8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5]
+                prev = estado.setdefault('rio_hito', {}).get(k, 0)
+                cruz = [x for x in hitos if h >= x - 1e-9 and x > prev]
+                if cruz:
+                    x = max(cruz)
+                    estado['rio_hito'][k] = x
+                    extra = ' Es la primera vez desde 1998 que el río supera los 8 metros en la Capital (récord: 8,39 m en mayo de 1998).' if x == 8.0 else ''
+                    out.append({'clave': 'rio-hito|%s|%s' % (k, fmt(x)), 'tipo': 'rio', 'deps': dep, 'a_todos': True, 'grave': True,
+                                'titulo': '🚨 El Paraná en Corrientes Capital superó los %s m' % fmt(x),
+                                'cuerpo': 'Altura: %s m%s, %s sobre la evacuación (%s m).%s Si vivís en la zona costera, seguí las indicaciones de Defensa Civil. Emergencias: 103. Registro de Prefectura: %s.' % (fmt(h), vtx, _cm(h - ev), fmt(ev), extra, reg),
+                                'url': SITIO + '#capRio', 'tag': 'rio-hito-' + nom, 'urgente': True, 'ttl': 12 * 3600})
             # sigue sobre la evacuación: parte dos veces por día, a la mañana (desde las 9) y a la tarde (desde las 18)
             if c == 2 and antes == 2 and AHORA.hour >= 9:
                 turno = 't' if AHORA.hour >= 18 else 'm'
@@ -1454,6 +1467,8 @@ def reenviar(estado, subs, vapid, fuente, webpush):
 
 
 def corresponde(sub, ev):
+    if ev.get('a_todos'):
+        return True   # aviso excepcional para todos los suscriptos (hito del río en la Capital)
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
         return False
