@@ -155,15 +155,17 @@ def alertas_fuente():
     cap = leer('data/fuentes/smn_alertas_local.json').get('alertas') or []
     todas = list(cap)
     for c in leer_coe():
-        dup = False
+        dc = {_ndep(x) for x in (c.get('departamentos') or [])}
+        union = set()
         for a in cap:
             try:
                 if (a.get('nivel') or '')[:4] == c['nivel'][:4] and (a.get('fenomeno') or '').lower()[:6] == c['fenomeno'][:6] and \
                         datetime.fromisoformat(a['desde_iso']) < datetime.fromisoformat(c['hasta_iso']) and datetime.fromisoformat(c['desde_iso']) < datetime.fromisoformat(a['hasta_iso']):
-                    dup = True
-                    break
+                    union |= {_ndep(x) for x in (a.get('departamentos') or [z.strip() for z in (a.get('zonas') or '').split(' - ') if z.strip()])}
             except Exception:
                 continue
+        # es la misma alerta si el canal del SMN ya cubre todos sus departamentos con el mismo nivel y horario
+        dup = bool(dc) and dc <= union
         if not dup:
             todas.append(c)
     return todas
@@ -243,6 +245,9 @@ def ev_alertas():
             cuerpo = cuerpo.replace('Desde ', '', 1)
             cuerpo = extra[0][0].upper() + extra[0][1:] + (', ' + ', '.join(extra[1:]) if len(extra) > 1 else '') + '. Desde ' + cuerpo
         clave = 'smn|%s|%s|%s|%s|%s' % (a.get('tipo'), nivel, a.get('fenomeno'), (a.get('desde_iso') or '')[:13], (a.get('hasta_iso') or '')[:13])
+        # dos alertas del mismo nivel que empiezan y terminan en la misma hora pero con otros departamentos son avisos distintos
+        clave_vieja = clave
+        clave += '|' + hashlib.md5(','.join(sorted(_ndep(x) for x in deps)).encode('utf-8')).hexdigest()[:8] + '|' + (a.get('desde_iso') or '')[14:16]
         if nivel == 'roja' and not corto:
             titulo = '🚨 Alerta roja por ' + (a.get('fenomeno') or 'tormentas')
         try:
@@ -252,7 +257,7 @@ def ev_alertas():
         except Exception:
             pass
         cuerpo += ' ' + fuente_txt(a) + (' ' + DIFUSION if nivel in ('naranja', 'roja') else '')
-        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja', 'a_todos': nivel == 'roja', 'imagen': IMG.get(nivel) if (nivel == 'roja' or not corto) else None,
+        out.append({'clave': clave, 'clave_vieja': clave_vieja, 'orden': a.get('desde_iso') or '', 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja', 'a_todos': nivel == 'roja', 'imagen': IMG.get(nivel) if (nivel == 'roja' or not corto) else None,
                     'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
                     'meta': {'nivel': nivel, 'fen': a.get('fenomeno') or 'tormentas', 'corto': corto, 'desde': a.get('desde_iso'),
                              'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo, 'origen': a.get('origen') or 'SMN'}})
@@ -262,7 +267,7 @@ def ev_alertas():
         except Exception:
             ini = None
         if ini and ini - timedelta(minutes=60) <= AHORA <= ini + timedelta(minutes=90):
-            out.append({'clave': 'inicio|' + clave, 'tipo': 'alertas', 'deps': deps,
+            out.append({'clave': 'inicio|' + clave, 'clave_vieja': 'inicio|' + clave_vieja, 'orden': a.get('desde_iso') or '', 'tipo': 'alertas', 'deps': deps,
                         'titulo': ('⏰ Comienza el aviso por ' if corto else '⏰ Comienza la alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas'),
                         'cuerpo': 'Rige %s hasta %s. %s.' % ('desde las ' + ini.strftime('%H:%M') + ' h' if AHORA < ini else 'desde las ' + ini.strftime('%H:%M') + ' h (ya comenzó)',
                                                                  (_hasta_txt(a) if ',' in _hasta_txt(a) else 'las ' + _hasta_txt(a)), ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else '')),
@@ -1602,6 +1607,16 @@ def main():
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
     eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_synop() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg() + ev_manual()
+    # paso a las claves nuevas: de las alertas que compartían la clave vieja, la que se avisó fue la que empezaba antes
+    grupos = {}
+    for e in eventos:
+        cv = e.get('clave_vieja')
+        if cv and cv in enviados and e['clave'] not in enviados:
+            grupos.setdefault(cv, []).append(e)
+    for cv, L in grupos.items():
+        L.sort(key=lambda e: (e.get('orden') or '', e['clave']))
+        if not any(x['clave'] in enviados for x in eventos if x.get('clave_vieja') == cv):
+            enviados[L[0]['clave']] = enviados[cv]
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
