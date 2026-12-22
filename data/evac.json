@@ -1,5 +1,5 @@
 {
- "actualizado": "21/12/2026, 19:50 h",
+ "actualizado": "21/12/2026, 21:45 h",
  "total": {
   "fecha": "21/12/2026",
   "texto": "2.660 personas evacuadas y autoevacuadas en los municipios declarados en emergencia, según la actualización del director de Defensa Civil, Bruno Lovinson (21/12). Las localidades más afectadas son Paso de la Patria, Itatí, San Luis del Palmar y la Capital. En la Capital hay 534 personas afectadas y en Itatí 642",
@@ -633,7 +633,8 @@
    "auto": null,
    "total": 534,
    "fuente": "Gobierno de Corrientes (República de Corrientes)",
-   "u": "https://www.republicadecorrientes.com/77467-el-parana-alcanzo-los-797-metros-en-corrientes-capital-y-hay-534-evacuados"
+   "u": "https://www.republicadecorrientes.com/77467-el-parana-alcanzo-los-797-metros-en-corrientes-capital-y-hay-534-evacuados",
+   "causa": "río"
   },
   {
    "f": "21/12/2026",
@@ -642,7 +643,8 @@
    "auto": null,
    "total": 642,
    "fuente": "DataChaco",
-   "u": "https://www.datachaco.com/656152-la-crecida-del-parana-mantiene-en-alerta-a-corrientes-itati-supero-un-record-y-paso-de-la-patria-podria-quedar-aislada"
+   "u": "https://www.datachaco.com/656152-la-crecida-del-parana-mantiene-en-alerta-a-corrientes-itati-supero-un-record-y-paso-de-la-patria-podria-quedar-aislada",
+   "causa": "río"
   },
   {
    "f": "21/12/2026",
@@ -653,6 +655,26 @@
    "causa": "río",
    "fuente": "Municipalidad de Corrientes (Momarandu)",
    "u": "https://www.momarandu.com/notix/noticia/70716_la-ciudad-de-corrientes-registra-980-autoevacuados-y-97-personas-alojadas-en-escuelas.htm"
+  },
+  {
+   "f": "21/12/2026",
+   "n": "Paso de la Patria",
+   "evac": null,
+   "auto": null,
+   "total": 424,
+   "causa": "río y lluvia",
+   "fuente": "Defensa Civil de Corrientes, director Bruno Lovinson (NEA Hoy)",
+   "u": "https://neahoy.com/2026/12/21/crecida-del-parana-en-corrientes-paso-de-la-patria-itati-y-san-luis-del-palmar-entre-las-localidades-mas-afectadas/"
+  },
+  {
+   "f": "21/12/2026",
+   "n": "San Luis del Palmar",
+   "evac": null,
+   "auto": null,
+   "total": 581,
+   "causa": "río y lluvia",
+   "fuente": "COE de Corrientes (NEA Hoy)",
+   "u": "https://neahoy.com/2026/12/21/crecida-del-parana-en-corrientes-paso-de-la-patria-itati-y-san-luis-del-palmar-entre-las-localidades-mas-afectadas/"
   }
  ],
  "centros": [
@@ -1058,7 +1080,8 @@
     }
    ],
    "total": 1077,
-   "nota_total": "Municipalidad, 21/12: 980 autoevacuadas y 97 alojadas en escuelas (1.077 personas). El Gobierno provincial informaba 534 personas afectadas la noche del 20/12."
+   "nota_total": "Municipalidad, 21/12: 980 autoevacuadas y 97 alojadas en escuelas (1.077 personas). El Gobierno provincial informaba 534 personas afectadas la noche del 20/12.",
+   "causa": "río"
   },
   {
    "n": "Itatí",
@@ -1238,14 +1261,15 @@
     }
    ],
    "total": 642,
-   "nota_total": "642 personas afectadas (21/12); el río superó la marca de 1998"
+   "nota_total": "642 personas afectadas (21/12); el río superó la marca de 1998",
+   "causa": "río"
   },
   {
    "n": "Paso de la Patria",
    "estado": "con evacuados",
-   "evac": 15,
-   "auto": 288,
-   "familias": 89,
+   "evac": null,
+   "auto": null,
+   "familias": null,
    "zonas": [
     "Don Julián",
     "La Isla",
@@ -1260,20 +1284,27 @@
     "Barrio Chacra",
     "Sectores de 20, 30, 40 y 50 viviendas",
     "Zona del casino",
-    "Barrio Punta Iglesia"
+    "Barrio Punta Iglesia",
+    "Judiciales",
+    "Contadores",
+    "Chacra 42",
+    "440 Viviendas (familias reubicadas)",
+    "Barrio Chaqueño (parte)"
    ],
    "centros": [
     "Escuela Secundaria",
-    "Polideportivo municipal"
+    "Polideportivo municipal",
+    "Chacra 42 (centro de evacuados)",
+    "Establecimiento educativo local"
    ],
-   "detalle": "Con el Paraná en 8,35 m, Defensa Civil informó 15 evacuados y 288 autoevacuados, de 89 familias. El 20/12 se preveía evacuar a unas 200 familias más; el intendente advirtió que el río podría llegar a 8,70 a 8,80 m hacia el 29/12. Fuente: Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026. Bomberos Voluntarios realizó 70 asistencias el 19/12 y el río alcanzó 8,50 m el 20/12 (Elonce, 21/12).",
-   "breve": "Con el Paraná en 8,35 m, Defensa Civil informó 15 evacuados y 288 autoevacuados, de 89 familias.",
-   "f": "19/12/2026",
-   "f_iso": "2026-12-19",
-   "fuente": "Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026",
-   "u": "https://www.ellitoral.com.ar/sociedad/2026-12-19-15-56-0-el-rio-parana-no-da-tregua-hay-1-552-evacuadas-por-la-crecida-en-corrientes",
+   "detalle": "El director de Defensa Civil informó el 21/12 que unas 424 personas dejaron sus hogares, entre evacuadas y autoevacuadas, cerca de la mitad de la población. El avance del Paraná se agravó por la lluvia. El Gobierno provincial asiste en Rincón, Pescadores (La Isla), Chacra 42 y 440 Viviendas, y la Prefectura asistió a 11 familias autoevacuadas.",
+   "breve": "Defensa Civil informó el 21/12 que unas 424 personas dejaron sus hogares, entre evacuadas y autoevacuadas; cerca de la mitad de la población.",
+   "f": "21/12/2026",
+   "f_iso": "2026-12-21",
+   "fuente": "Defensa Civil de Corrientes, director Bruno Lovinson (COE), difundido por NEA Hoy, 21/12/2026",
+   "u": "https://neahoy.com/2026/12/21/crecida-del-parana-en-corrientes-paso-de-la-patria-itati-y-san-luis-del-palmar-entre-las-localidades-mas-afectadas/",
    "tipo": "oficial",
-   "personas": 303,
+   "personas": 424,
    "linea": [
     {
      "f": "18/10/2026",
@@ -1366,6 +1397,16 @@
      "familias": 89,
      "fuente": "Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026",
      "u": "https://www.ellitoral.com.ar/sociedad/2026-12-19-15-56-0-el-rio-parana-no-da-tregua-hay-1-552-evacuadas-por-la-crecida-en-corrientes"
+    },
+    {
+     "f": "21/12/2026",
+     "f_iso": "2026-12-21",
+     "personas": 424,
+     "evac": null,
+     "auto": null,
+     "familias": null,
+     "fuente": "Defensa Civil de Corrientes, director Bruno Lovinson (COE), difundido por NEA Hoy, 21/12/2026",
+     "u": "https://neahoy.com/2026/12/21/crecida-del-parana-en-corrientes-paso-de-la-patria-itati-y-san-luis-del-palmar-entre-las-localidades-mas-afectadas/"
     }
    ],
    "fuentes_zonas": [
@@ -1434,8 +1475,39 @@
      "fuente": "Diario El Libertador de Corrientes",
      "f": "21/12/2026",
      "u": "https://www.diarioellibertador.com.ar/itati-y-paso-de-la-patria-en-dias-vertiginosos-y-agobio-por-evacuados/"
+    },
+    {
+     "zona": "Judiciales",
+     "fuente": "Gobierno de Corrientes, Ministerio de Desarrollo Social (El Litoral) y COE (NEA Hoy)",
+     "f": "21/12/2026",
+     "u": "https://www.ellitoral.com.ar/sociedad/2026-12-21-18-55-0-el-gobierno-de-corrientes-refuerza-la-asistencia-en-paso-de-la-patria-por-la-crecida-del-parana"
+    },
+    {
+     "zona": "Contadores",
+     "fuente": "Gobierno de Corrientes, Ministerio de Desarrollo Social (El Litoral) y COE (NEA Hoy)",
+     "f": "21/12/2026",
+     "u": "https://www.ellitoral.com.ar/sociedad/2026-12-21-18-55-0-el-gobierno-de-corrientes-refuerza-la-asistencia-en-paso-de-la-patria-por-la-crecida-del-parana"
+    },
+    {
+     "zona": "Chacra 42",
+     "fuente": "Gobierno de Corrientes, Ministerio de Desarrollo Social (El Litoral) y COE (NEA Hoy)",
+     "f": "21/12/2026",
+     "u": "https://www.ellitoral.com.ar/sociedad/2026-12-21-18-55-0-el-gobierno-de-corrientes-refuerza-la-asistencia-en-paso-de-la-patria-por-la-crecida-del-parana"
+    },
+    {
+     "zona": "440 Viviendas (familias reubicadas)",
+     "fuente": "Gobierno de Corrientes, Ministerio de Desarrollo Social (El Litoral) y COE (NEA Hoy)",
+     "f": "21/12/2026",
+     "u": "https://www.ellitoral.com.ar/sociedad/2026-12-21-18-55-0-el-gobierno-de-corrientes-refuerza-la-asistencia-en-paso-de-la-patria-por-la-crecida-del-parana"
+    },
+    {
+     "zona": "Barrio Chaqueño (parte)",
+     "fuente": "Gobierno de Corrientes, Ministerio de Desarrollo Social (El Litoral) y COE (NEA Hoy)",
+     "f": "21/12/2026",
+     "u": "https://www.ellitoral.com.ar/sociedad/2026-12-21-18-55-0-el-gobierno-de-corrientes-refuerza-la-asistencia-en-paso-de-la-patria-por-la-crecida-del-parana"
     }
-   ]
+   ],
+   "causa": "río y lluvia"
   },
   {
    "n": "Isla Apipé",
@@ -1451,7 +1523,7 @@
     "Viviendas municipales",
     "Capilla de Isla Apipé Chico"
    ],
-   "detalle": "Defensa Civil informó 127 evacuados de 67 familias; el intendente informó el 18/12 que cerca de la mitad de la isla está bajo agua y hay un tramo de 11 km de camino interrumpido. Fuente: Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026.",
+   "detalle": "Defensa Civil informó 127 evacuados de 67 familias; el intendente informó el 18/12 que cerca de la mitad de la isla está bajo agua y hay un tramo de 11 km de camino interrumpido. Fuente: Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026. El 21/12 la Prefectura Naval trasladó a Ituzaingó a una familia de cinco integrantes (tres menores) evacuada de Isla Apipé Chico, a pedido de Acción Social de Ituzaingó.",
    "breve": "Defensa Civil informó 127 evacuados de 67 familias; el intendente informó el 18/12 que cerca de la mitad de la isla está bajo agua y hay un tramo de 11 km de camino interrumpido.",
    "f": "19/12/2026",
    "f_iso": "2026-12-19",
@@ -1573,7 +1645,12 @@
      "f": "18/10/2026",
      "u": "https://itunet.com.ar/2026-10-18-la-crecida-del-parana-obliga-a-evacuar-familias-en-itati-e-ituzaingo"
     }
-   ]
+   ],
+   "causa": "río",
+   "nota_21_12": {
+    "fuente": "Prefectura Naval Argentina, 21/12/2026",
+    "u": "https://www.argentina.gob.ar/noticias/ituzaingo-prefectura-colaboro-en-la-evacuacion-de-una-familia-afectada-por-la-crecida-del"
+   }
   },
   {
    "n": "Goya",
@@ -2418,9 +2495,9 @@
   {
    "n": "San Luis del Palmar",
    "estado": "con evacuados",
-   "evac": 113,
+   "evac": null,
    "auto": null,
-   "familias": 100,
+   "familias": null,
    "zonas": [
     "Zonas ribereñas del Riachuelo",
     "Zona ribereña del Riachuelo"
@@ -2429,12 +2506,12 @@
     "Salón de Usos Múltiples (SUM)",
     "Salón de Usos Múltiples del Centro Cultural"
    ],
-   "detalle": "Por la creciente del Riachuelo y más de 200 mm de lluvia en un día, Defensa Civil informó 113 evacuados de 31 familias, alojados en el Salón de Usos Múltiples del Centro Cultural. Fuente: Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026.",
-   "breve": "Por la creciente del Riachuelo y más de 200 mm de lluvia en un día, Defensa Civil informó 113 evacuados de 31 familias, alojados en el Salón de Usos Múltiples del Centro Cultural.",
+   "detalle": "Según el COE, el 21/12 unas 581 personas dejaron sus viviendas, entre evacuadas y autoevacuadas, por la lluvia y la creciente del Riachuelo.",
+   "breve": "Según el COE, el 21/12 unas 581 personas dejaron sus viviendas, entre evacuadas y autoevacuadas, por la lluvia y la creciente del Riachuelo.",
    "f": "21/12/2026",
-   "f_iso": "2026-12-19",
-   "fuente": "Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026",
-   "u": "https://www.ellitoral.com.ar/sociedad/2026-12-19-15-56-0-el-rio-parana-no-da-tregua-hay-1-552-evacuadas-por-la-crecida-en-corrientes",
+   "f_iso": "2026-12-21",
+   "fuente": "COE de Corrientes, difundido por NEA Hoy, 21/12/2026",
+   "u": "https://neahoy.com/2026/12/21/crecida-del-parana-en-corrientes-paso-de-la-patria-itati-y-san-luis-del-palmar-entre-las-localidades-mas-afectadas/",
    "tipo": "oficial",
    "fuentes_zonas": [
     {
@@ -2450,7 +2527,7 @@
      "u": "https://www.ellitoral.com.ar/sociedad/2026-12-19-15-56-0-el-rio-parana-no-da-tregua-hay-1-552-evacuadas-por-la-crecida-en-corrientes"
     }
    ],
-   "personas": 113,
+   "personas": 581,
    "linea": [
     {
      "f": "19/12/2026",
@@ -2460,9 +2537,20 @@
      "familias": 31,
      "fuente": "Defensa Civil de Corrientes, informe difundido por El Litoral, 19/12/2026",
      "u": "https://www.ellitoral.com.ar/sociedad/2026-12-19-15-56-0-el-rio-parana-no-da-tregua-hay-1-552-evacuadas-por-la-crecida-en-corrientes"
+    },
+    {
+     "f": "21/12/2026",
+     "f_iso": "2026-12-21",
+     "personas": 581,
+     "evac": null,
+     "auto": null,
+     "familias": null,
+     "fuente": "COE de Corrientes, difundido por NEA Hoy, 21/12/2026",
+     "u": "https://neahoy.com/2026/12/21/crecida-del-parana-en-corrientes-paso-de-la-patria-itati-y-san-luis-del-palmar-entre-las-localidades-mas-afectadas/"
     }
    ],
-   "nota_total": "más de 100 familias desplazadas por la crecida del Riachuelo (21/12, La Nación)"
+   "nota_total": "más de 100 familias desplazadas por la crecida del Riachuelo (21/12, La Nación)",
+   "causa": "río y lluvia"
   },
   {
    "n": "Itá Ibaté",
