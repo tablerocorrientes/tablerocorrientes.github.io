@@ -914,7 +914,11 @@
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T03|2026-12-22T04|a7fe2820|22": "2026-12-22T03:36-03:00",
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T02|2026-12-22T04|95fabdab|37": "2026-12-22T03:36-03:00",
   "smn|alerta|naranja|tormentas|2026-12-22T03|2026-12-22T08|10a8adfa|03": "2026-12-22T03:36-03:00",
-  "inicio|smn|alerta|naranja|tormentas|2026-12-22T03|2026-12-22T08|10a8adfa|03": "2026-12-22T03:36-03:00"
+  "inicio|smn|alerta|naranja|tormentas|2026-12-22T03|2026-12-22T08|10a8adfa|03": "2026-12-22T03:36-03:00",
+  "peorpaso|Esquina|2026122203": "2026-12-22T04:09-03:00",
+  "peorpaso|Mercedes|2026122203": "2026-12-22T04:09-03:00",
+  "peorpaso|Curuzú Cuatiá|2026122203": "2026-12-22T04:09-03:00",
+  "ll|Mercedes|20261222-04": "2026-12-22T04:09-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -935,7 +939,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 03:59 h",
+ "actualizado": "22/12/2026, 04:09 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1193,22 +1197,6 @@
    "origen": "COE",
    "faltas": 0
   },
-  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T02|2026-12-22T04|cabb9966|01": {
-   "nivel": "roja",
-   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
-   "corto": false,
-   "desde": "2026-12-22T02:01:00-03:00",
-   "hasta": "2026-12-22T04:01:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres"
-   ],
-   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-22T00|2026-12-22T13|1f89747d|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1237,13 +1225,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 03:36 h",
+  "fecha": "22/12/2026, 04:09 h",
   "detalle": [
-   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 67 dispositivos",
-   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 6 dispositivos",
-   "⚠️ Alerta naranja por tormentas: 10 dispositivos",
-   "⏰ Comienza la alerta naranja por tormentas: 10 dispositivos",
-   "⚠️ Alerta amarilla por tormentas: 13 dispositivos"
+   "🌧️ Lluvia intensa en Mercedes ahora: 5 dispositivos",
+   "🟠 Sigue la alerta en Curuzú Cuatiá: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1265,7 +1250,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T03:59-03:00",
+ "subs_ok": "2026-12-22T04:09-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1274,10 +1259,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612182222|a": {
-   "hora": "2026-12-18T22:22-03:00",
-   "dispositivos": 6
-  },
   "202612182234|a": {
    "hora": "2026-12-18T22:34-03:00",
    "dispositivos": 10
@@ -1513,6 +1494,10 @@
   "202612220336|a": {
    "hora": "2026-12-22T03:36-03:00",
    "dispositivos": 67
+  },
+  "202612220409|a": {
+   "hora": "2026-12-22T04:09-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1531,8 +1516,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T03:49-03:00"
+     "n": 3,
+     "ult": "2026-12-22T04:09-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1545,8 +1530,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T03:49-03:00"
+     "n": 3,
+     "ult": "2026-12-22T04:09-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1559,8 +1544,8 @@
       "dev": "ab38108d05f815b7"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T03:49-03:00"
+     "n": 3,
+     "ult": "2026-12-22T04:09-03:00"
     }
    }
   },
@@ -1579,8 +1564,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T03:49-03:00"
+     "n": 2,
+     "ult": "2026-12-22T04:09-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1593,8 +1578,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T03:49-03:00"
+     "n": 2,
+     "ult": "2026-12-22T04:09-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1607,8 +1592,8 @@
       "dev": "ab38108d05f815b7"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T03:49-03:00"
+     "n": 2,
+     "ult": "2026-12-22T04:09-03:00"
     }
    }
   },
@@ -2232,6 +2217,84 @@
      "ult": "2026-12-22T03:59-03:00"
     }
    }
+  },
+  "202612220409|a": {
+   "hora": "2026-12-22T04:09-03:00",
+   "vence": "2026-12-22T07:09-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
+      "cuerpo": "47,8 mm en la hora de las 04 h y 47,8 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Mercedes-5bdad5",
+      "grave": true,
+      "envio": "202612220409|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
+      "cuerpo": "47,8 mm en la hora de las 04 h y 47,8 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Mercedes-5bdad5",
+      "grave": true,
+      "envio": "202612220409|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
+      "cuerpo": "47,8 mm en la hora de las 04 h y 47,8 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Mercedes-5bdad5",
+      "grave": true,
+      "envio": "202612220409|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
+      "cuerpo": "47,8 mm en la hora de las 04 h y 47,8 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Mercedes-5bdad5",
+      "grave": true,
+      "envio": "202612220409|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "6d79a624fe2f7ca0": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
+      "cuerpo": "47,8 mm en la hora de las 04 h y 47,8 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Mercedes-5bdad5",
+      "grave": true,
+      "envio": "202612220409|a",
+      "dev": "6d79a624fe2f7ca0"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "🟠 Sigue la alerta en Curuzú Cuatiá: Pasó el horario de lluvia más intensa previsto para Curuzú Cuatiá (cerca de las 3 h). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220409-5d02ef",
+      "grave": false,
+      "envio": "202612220409|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    }
+   }
   }
  },
  "dev_ack": [
@@ -2374,23 +2437,28 @@
   },
   "Esquina|roja|2026-12-22T00|2026-12-22T02": {
    "mm": 18.4,
-   "t": "2026-12-22T03:00:00-03:00"
+   "t": "2026-12-22T03:00:00-03:00",
+   "paso": true
   },
   "Mercedes|roja|2026-12-22T00|2026-12-22T02": {
    "mm": 1.3,
-   "t": "2026-12-22T03:00:00-03:00"
+   "t": "2026-12-22T03:00:00-03:00",
+   "paso": true
   },
   "Curuzú Cuatiá|roja|2026-12-22T00|2026-12-22T02": {
    "mm": 4.7,
-   "t": "2026-12-22T03:00:00-03:00"
+   "t": "2026-12-22T03:00:00-03:00",
+   "paso": true
   },
   "Mercedes|roja|2026-12-22T02|2026-12-22T04": {
    "mm": 1.3,
-   "t": "2026-12-22T03:00:00-03:00"
+   "t": "2026-12-22T03:00:00-03:00",
+   "paso": true
   },
   "Curuzú Cuatiá|roja|2026-12-22T02|2026-12-22T04": {
    "mm": 4.7,
-   "t": "2026-12-22T03:00:00-03:00"
+   "t": "2026-12-22T03:00:00-03:00",
+   "paso": true
   },
   "Esquina|roja|2026-12-22T02|2026-12-22T04": {
    "mm": 13.2,
@@ -2404,7 +2472,15 @@
  "peor_todos": "2026-12-22T02:13-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-21 08",
- "lluvia_epis": {},
+ "lluvia_epis": {
+  "Mercedes": {
+   "inicio": "2026-12-22T04:09-03:00",
+   "acum": 47.8,
+   "n": 1,
+   "marca": "20261222-04",
+   "t": "2026-12-22T04:09-03:00"
+  }
+ },
  "zona_dia": {
   "2026-12-20": {
    "todos": 61,
@@ -2431,7 +2507,7 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 55,
+   "todos": 60,
    "Capital": 188,
    "San Luis del Palmar": 16,
    "San Cosme": 4,
@@ -2442,7 +2518,7 @@
    "Mburucuyá": 4,
    "General Alvear": 4,
    "Mercedes": 1,
-   "Sauce": 4
+   "Sauce": 5
   }
  },
  "rio_hito": {
