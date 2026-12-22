@@ -1,15 +1,31 @@
 {
- "actualizado": "21/12/2026, 09:20 h",
+ "actualizado": "22/12/2026, 09:10 h",
  "aviso": "Inferencias propias del tablero, elaboradas con procesamiento lógico a partir de sus registros y de fuentes oficiales. No son avisos oficiales: ante una emergencia, siga las indicaciones de Defensa Civil y del SMN.",
  "vigentes": [
   {
+   "id": "alerta-roja-capital",
+   "tema": "🌧️ Lluvia",
+   "titulo": "Alerta roja por tormentas en la Capital con el Paraná sobre la evacuación",
+   "texto": "El SMN, a través del COE, emitió una alerta roja por granizo, lluvias intensas y ráfagas para la Capital entre las 08:34 y las 10:34 h del 22/12. El Paraná marca 8,07 m en Corrientes, 1,07 m sobre la cota de evacuación (7,00 m), y las obras de bombeo de la Costanera buscan evitar que el río entre al desagüe pluvial. Una lluvia fuerte puede generar anegamientos en barrios bajos.",
+   "base": [
+    "COE de Corrientes, alerta 2026-0239-CP, 22/12/2026",
+    "Prefectura Naval Argentina, Corrientes 8,07 m, 22/12/2026, 06:00 h",
+    "El Litoral, 21/12/2026"
+   ],
+   "confianza": "media",
+   "horizonte": "hoy",
+   "ambito": "local",
+   "localidad": "Corrientes Capital"
+  },
+  {
    "id": "rio-parana-suba",
    "tema": "🌊 Río Paraná",
-   "titulo": "El Paraná en la Capital marca 7,99 m, casi un metro sobre la evacuación",
-   "texto": "Corrientes marcó 7,99 m el 21/12 a las 06:00 h, 6 cm más que el 20/12 (7,93 m) y 99 cm sobre la evacuación (7,00 m). El INA (18/12) prevé que siga en franco ascenso durante 7 días y que en los próximos 15 días alcance marcas parecidas o mayores a las de octubre.",
+   "titulo": "El Paraná en la Capital marca 8,07 m, más de un metro sobre la evacuación",
+   "texto": "Prefectura registró 8,07 m en Corrientes el 22/12 a las 06:00 h, con subida casi nula en el día (0,01 m). El INA prevé ascenso atenuado durante 7 días y estima 8,38 m hacia el 29/12, con marcas luego por encima de las de octubre. Yacyretá tendría su pico de afluencia (39.000 m³/s) el 23/12.",
    "base": [
-    "Prefectura Naval Argentina (rioparana.com.ar), 20/12/2026, 09:00 h",
-    "INA, reporte diario del 18/12/2026"
+    "Prefectura Naval Argentina, 22/12/2026",
+    "INA, reporte diario del 21/12/2026",
+    "El Litoral, 21/12/2026"
    ],
    "confianza": "alta",
    "horizonte": "próximas semanas",
@@ -31,22 +47,6 @@
    "horizonte": "próximas semanas",
    "ambito": "global",
    "localidad": "Provincia",
-   "fecha": "2026-12-20"
-  },
-  {
-   "id": "riesgo-combinado-monte-caseros",
-   "tema": "🌧️ Lluvia",
-   "titulo": "Alerta naranja por tormentas en Monte Caseros con el río Uruguay alto",
-   "texto": "El SMN prevé tormentas en Monte Caseros desde las 21:00 h de hoy hasta las 14:59 h del 22/12, con un tramo naranja de 03:00 a 08:59 h (rango de la alerta amarilla: 40 a 70 mm). El río Uruguay marcó 5,95 m en Monte Caseros el 21/12 y el 13/12 el arroyo Mamangá ya desbordó con 105 mm. Una lluvia fuerte puede repetir los anegamientos.",
-   "base": [
-    "SMN, canal oficial de alertas, 21/12/2026, 08:48 h",
-    "Prefectura Naval, altura en Monte Caseros, 21/12/2026",
-    "Municipalidad de Monte Caseros (El Litoral, 14/12/2026)"
-   ],
-   "confianza": "media",
-   "horizonte": "hoy",
-   "ambito": "local",
-   "localidad": "Monte Caseros",
    "fecha": "2026-12-20"
   },
   {
@@ -97,6 +97,38 @@
   }
  ],
  "historial": [
+  {
+   "id": "rio-parana-suba",
+   "tema": "🌊 Río Paraná",
+   "titulo": "El Paraná en la Capital marca 8,07 m, más de un metro sobre la evacuación",
+   "texto": "Prefectura registró 8,07 m en Corrientes el 22/12 a las 06:00 h, con subida casi nula en el día (0,01 m). El INA prevé ascenso atenuado durante 7 días y estima 8,38 m hacia el 29/12, con marcas luego por encima de las de octubre. Yacyretá tendría su pico de afluencia (39.000 m³/s) el 23/12.",
+   "base": [
+    "Prefectura Naval Argentina, 22/12/2026",
+    "INA, reporte diario del 21/12/2026",
+    "El Litoral, 21/12/2026"
+   ],
+   "confianza": "alta",
+   "horizonte": "próximas semanas",
+   "ambito": "global",
+   "localidad": "Corrientes Capital",
+   "fecha": "22/12/2026"
+  },
+  {
+   "id": "alerta-roja-capital",
+   "tema": "🌧️ Lluvia",
+   "titulo": "Alerta roja por tormentas en la Capital con el Paraná sobre la evacuación",
+   "texto": "El SMN, a través del COE, emitió una alerta roja por granizo, lluvias intensas y ráfagas para la Capital entre las 08:34 y las 10:34 h del 22/12. El Paraná marca 8,07 m en Corrientes, 1,07 m sobre la cota de evacuación (7,00 m), y las obras de bombeo de la Costanera buscan evitar que el río entre al desagüe pluvial. Una lluvia fuerte puede generar anegamientos en barrios bajos.",
+   "base": [
+    "COE de Corrientes, alerta 2026-0239-CP, 22/12/2026",
+    "Prefectura Naval Argentina, Corrientes 8,07 m, 22/12/2026, 06:00 h",
+    "El Litoral, 21/12/2026"
+   ],
+   "confianza": "media",
+   "horizonte": "hoy",
+   "ambito": "local",
+   "localidad": "Corrientes Capital",
+   "fecha": "22/12/2026"
+  },
   {
    "id": "riesgo-combinado-monte-caseros",
    "tema": "🌧️ Lluvia",
