@@ -1269,6 +1269,20 @@ def ev_peor_hora(alertas, estado=None):
         except Exception:
             fin = None
         sigue = fin and fin > AHORA + timedelta(minutes=30)
+        # nunca se da por pasado el peligro si en la zona rige (o empieza en las próximas 3 horas) cualquier otra alerta o aviso
+        dz = {_ndep(x) for x in (CIUDAD_DEPS.get(ciudad) or [])}
+        otras = []
+        for e in alertas:
+            mm = e.get('meta') or {}
+            try:
+                d0 = datetime.fromisoformat(mm.get('desde')); d1 = datetime.fromisoformat(mm.get('hasta'))
+            except Exception:
+                continue
+            if d1 > AHORA and d0 <= AHORA + timedelta(hours=3) and dz & {_ndep(x) for x in (mm.get('deps') or [])}:
+                otras.append((NIVEL_N.get(mm.get('nivel'), 0), d1, mm.get('nivel')))
+        if otras:
+            sigue = True
+            nv = max(otras)[2]; fin = max(o[1] for o in otras); nivel = nv
         cuerpo = 'Pasó el horario de lluvia más intensa previsto para %s (cerca de las %d h). ' % (ciudad, tp.hour)
         cuerpo += ('La alerta %s sigue vigente hasta las %d h: puede volver a llover fuerte, seguí atento.' % (nivel, fin.hour) if sigue else 'La alerta ya no rige para tu zona. Si hay calles anegadas, no circules por ellas.')
         out.append({'clave': 'peorpaso|%s|%s' % (ciudad, tp.strftime('%Y%m%d%H')), 'tipo': 'alertas', 'deps': CIUDAD_DEPS.get(ciudad) or [], 'grave': False, 'solo_deps': True,
