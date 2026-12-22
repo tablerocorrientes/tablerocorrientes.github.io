@@ -1,0 +1,82 @@
+{
+ "actualizado": "2026-12-22T01:52:25Z",
+ "datos_hasta": "2026-12-21",
+ "dias_de_registro": 88,
+ "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
+ "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
+ "parana": {
+  "puerto": "Corrientes",
+  "actual": 8.05,
+  "anticipacion_dias": 6,
+  "pronostico": [
+   {
+    "fecha": "2026-12-22",
+    "h": 8.38
+   },
+   {
+    "fecha": "2026-12-23",
+    "h": 8.35
+   },
+   {
+    "fecha": "2026-12-24",
+    "h": 8.32
+   },
+   {
+    "fecha": "2026-12-25",
+    "h": 8.33
+   },
+   {
+    "fecha": "2026-12-26",
+    "h": 8.33
+   },
+   {
+    "fecha": "2026-12-27",
+    "h": 8.34
+   }
+  ],
+  "pico": {
+   "h": 8.38,
+   "fecha": "2026-12-22",
+   "min": 7.92,
+   "max": 8.84
+  },
+  "margen_m": 0.46,
+  "error_validacion_m": 0.46,
+  "error_ajuste_m": 0.2,
+  "insumos": {
+   "yacyreta_efluente_m3s": 37900,
+   "itaipu_m3s": 29800,
+   "pilcomayo_m": 8.83,
+   "cambio_yacyreta_3dias_m3s": -700
+  },
+  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 9 cm (a los caudales actuales)."
+ },
+ "uruguay": {
+  "puerto": "Paso de los Libres",
+  "actual": 8.06,
+  "anticipacion_dias": 2,
+  "pronostico": [
+   {
+    "fecha": "2026-12-22",
+    "h": 7.59
+   },
+   {
+    "fecha": "2026-12-23",
+    "h": 6.86
+   }
+  ],
+  "pico": {
+   "h": 7.59,
+   "fecha": "2026-12-22",
+   "min": 6.71,
+   "max": 8.47
+  },
+  "margen_m": 0.88,
+  "error_validacion_m": 0.88,
+  "insumos": {
+   "santo_tome_m": 8.22
+  },
+  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 64 cm en Paso de los Libres."
+ },
+ "anuncio": true
+}
