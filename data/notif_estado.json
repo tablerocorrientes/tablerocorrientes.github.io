@@ -897,7 +897,10 @@
   "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T02|2026-12-22T04": "2026-12-22T02:13-03:00",
   "peor-todos|2026122202": "2026-12-22T02:13-03:00",
   "peor|Esquina|2026122204": "2026-12-22T03:06-03:00",
-  "peorpaso|Goya|2026122202": "2026-12-22T03:06-03:00"
+  "peorpaso|Goya|2026122202": "2026-12-22T03:06-03:00",
+  "peor|Paso de los Libres|2026122204": "2026-12-22T03:10-03:00",
+  "pron|Esquina|20261222|2": "2026-12-22T03:10-03:00",
+  "pron|Monte Caseros|20261222|2": "2026-12-22T03:10-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -918,7 +921,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 03:06 h",
+ "actualizado": "22/12/2026, 03:10 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1135,15 +1138,16 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 03:06 h",
+  "fecha": "22/12/2026, 03:10 h",
   "detalle": [
-   "🟠 Sigue la alerta en Goya: 3 dispositivos"
+   "🚨 Subió el pronóstico de lluvia para Esquina: 5 dispositivos",
+   "🚨 Subió el pronóstico de lluvia para Monte Caseros: 5 dispositivos"
   ]
  },
  "pron": {
   "Corrientes Capital|20261222": 0,
   "Goya|20261222": 0,
-  "Esquina|20261222": 1,
+  "Esquina|20261222": 2,
   "Bella Vista|20261222": 0,
   "Mercedes|20261222": 0,
   "Curuzú Cuatiá|20261222": 1,
@@ -1151,7 +1155,7 @@
   "Santo Tomé|20261222": 0,
   "Gobernador Virasoro|20261222": 0,
   "Ituzaingó|20261222": 0,
-  "Monte Caseros|20261222": 1,
+  "Monte Caseros|20261222": 2,
   "Saladas|20261222": 0
  },
  "planilla": {
@@ -1159,7 +1163,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T03:06-03:00",
+ "subs_ok": "2026-12-22T03:10-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1168,10 +1172,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612182125|a": {
-   "hora": "2026-12-18T21:25-03:00",
-   "dispositivos": 43
-  },
   "202612182132|a": {
    "hora": "2026-12-18T21:32-03:00",
    "dispositivos": 15
@@ -1407,602 +1407,76 @@
   "202612220306|a": {
    "hora": "2026-12-22T03:06-03:00",
    "dispositivos": 3
+  },
+  "202612220310|a": {
+   "hora": "2026-12-22T03:10-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
-  "202612220204|a": {
-   "hora": "2026-12-22T02:04-03:00",
-   "vence": "2026-12-22T04:04-03:00",
+  "202612220310|a": {
+   "hora": "2026-12-22T03:10-03:00",
+   "vence": "2026-12-22T09:10-03:00",
    "items": {
     "11dddce8f477af37": {
      "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 03:00 h hasta las 08:59 h. Monte Caseros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-22T03-27f989",
-      "grave": false,
-      "envio": "202612220204|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+      "titulo": "🚨 Subió el pronóstico de lluvia para Esquina",
+      "cuerpo": "Ahora se esperan 60,50 mm para hoy. Seguí la lluvia hora por hora en el tablero.",
+      "url": "https://tablerocorrientes.github.io/#blkPrn",
+      "tag": "pron-Esquina-706282",
+      "grave": true,
+      "envio": "202612220310|a",
+      "dev": "11dddce8f477af37"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
+     "max": 3
     },
     "3414c409342b283c": {
      "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 03:00 h hasta las 08:59 h. Monte Caseros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-22T03-27f989",
-      "grave": false,
-      "envio": "202612220204|a",
-      "dev": "3414c409342b283c",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+      "titulo": "🚨 Subió el pronóstico de lluvia para Esquina",
+      "cuerpo": "Ahora se esperan 60,50 mm para hoy. Seguí la lluvia hora por hora en el tablero.",
+      "url": "https://tablerocorrientes.github.io/#blkPrn",
+      "tag": "pron-Esquina-706282",
+      "grave": true,
+      "envio": "202612220310|a",
+      "dev": "3414c409342b283c"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Subió el pronóstico de lluvia para Esquina",
+      "cuerpo": "Ahora se esperan 60,50 mm para hoy. Seguí la lluvia hora por hora en el tablero.",
+      "url": "https://tablerocorrientes.github.io/#blkPrn",
+      "tag": "pron-Esquina-706282",
+      "grave": true,
+      "envio": "202612220310|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
     },
     "ab38108d05f815b7": {
      "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 03:00 h hasta las 08:59 h. Monte Caseros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2026-12-22T03-27f989",
-      "grave": false,
-      "envio": "202612220204|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "d67c324ccdcb7f7f": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "🟠 Sigue la alerta en Goya: Pasó el horario de lluvia más intensa previsto para Goya (cerca de las 1 h). ✅ Pasó lo más intenso en Goya: Pasó el horario de lluvia más intensa previsto para Goya (cerca de las 1 h). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612220204-d88f5a",
-      "grave": false,
-      "envio": "202612220204|a",
-      "dev": "d67c324ccdcb7f7f"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    }
-   }
-  },
-  "202612220213|a": {
-   "hora": "2026-12-22T02:13-03:00",
-   "vence": "2026-12-22T08:13-03:00",
-   "items": {
-    "bee6c500fb590a20": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
+      "titulo": "🚨 Subió el pronóstico de lluvia para Esquina",
+      "cuerpo": "Ahora se esperan 60,50 mm para hoy. Seguí la lluvia hora por hora en el tablero.",
+      "url": "https://tablerocorrientes.github.io/#blkPrn",
+      "tag": "pron-Esquina-706282",
       "grave": true,
-      "envio": "202612220213|a",
-      "dev": "bee6c500fb590a20",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+      "envio": "202612220310|a",
+      "dev": "ab38108d05f815b7"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
+     "max": 3
     },
-    "503baf9c81fc0e3a": {
+    "6d79a624fe2f7ca0": {
      "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
+      "titulo": "🚨 Subió el pronóstico de lluvia para Esquina",
+      "cuerpo": "Ahora se esperan 60,50 mm para hoy. Seguí la lluvia hora por hora en el tablero.",
+      "url": "https://tablerocorrientes.github.io/#blkPrn",
+      "tag": "pron-Esquina-706282",
       "grave": true,
-      "envio": "202612220213|a",
-      "dev": "503baf9c81fc0e3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+      "envio": "202612220310|a",
+      "dev": "6d79a624fe2f7ca0"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "3918cf82abb1fe91",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "05b2892bf12f10f1": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "05b2892bf12f10f1",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "4f8086a8180362a7": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "4f8086a8180362a7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "f566ba44fca9e563": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "f566ba44fca9e563",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "b11183d09b222852",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "fe3e16abd0c12495": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "fe3e16abd0c12495",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: roja",
-      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 22/12, 02:01 h hasta hoy 22/12, 04:01 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 02:01 h (ya comenzó) hasta las 04:01 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo m Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612220213-473047",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "d1e71c2db5bd16ac": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "d1e71c2db5bd16ac",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "5cc76b79ee5247f8": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "5cc76b79ee5247f8",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: roja",
-      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 22/12, 02:01 h hasta hoy 22/12, 04:01 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 02:01 h (ya comenzó) hasta las 04:01 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo m Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612220213-473047",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "3414c409342b283c",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "74456c2490de87eb": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "74456c2490de87eb",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "913121e2c3f59b50": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "913121e2c3f59b50",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "b52dc9103157fcb3": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "b52dc9103157fcb3",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "05feb3c02feddf34",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "4aac95389e15c63d": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "4aac95389e15c63d",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "051a9758e5ceb068": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "051a9758e5ceb068",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "10874cdd9bbe0833": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "10874cdd9bbe0833",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "7aa46790206b6c47": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "7aa46790206b6c47",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "a2b57d8df1d4e8ae": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "a2b57d8df1d4e8ae",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "2437d1f9a15af4df": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "2437d1f9a15af4df",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "15d43873bf5765e8": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "15d43873bf5765e8",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "bcadaa464b35a331": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "bcadaa464b35a331",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "a9eb7eda287d97ec": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "a9eb7eda287d97ec",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: roja",
-      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 22/12, 02:01 h hasta hoy 22/12, 04:01 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 02:01 h (ya comenzó) hasta las 04:01 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo m Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612220213-473047",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "d67c324ccdcb7f7f": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "d67c324ccdcb7f7f",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "573c27d495467b35": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "573c27d495467b35",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "6293259f41452101": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "6293259f41452101",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "abb17a3934c4d3b2": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "abb17a3934c4d3b2",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "b3fa117971df76e7": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "b3fa117971df76e7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "0e5695e4ae0f5fef": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "0e5695e4ae0f5fef",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "9fb7ad3ac59d3d3a": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "9fb7ad3ac59d3d3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "66695f43ea971ee3": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "66695f43ea971ee3",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
-    },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-      "cuerpo": "En curso. Desde hoy 22/12, 02:01 h hasta 04:01 h. Departamentos: Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-2026-12-22-157a4e",
-      "grave": true,
-      "envio": "202612220213|a",
-      "dev": "e809f4392b6d6e54",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T03:06-03:00"
+     "max": 3
     }
    }
   }
@@ -2168,6 +1642,10 @@
   "Esquina|roja|2026-12-22T02|2026-12-22T04": {
    "mm": 13.2,
    "t": "2026-12-22T04:00:00-03:00"
+  },
+  "Paso de los Libres|roja|2026-12-22T02|2026-12-22T04": {
+   "mm": 12.8,
+   "t": "2026-12-22T04:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-22T02:13-03:00",
@@ -2200,7 +1678,7 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 35,
+   "todos": 45,
    "Capital": 141,
    "San Luis del Palmar": 12,
    "San Cosme": 3,
