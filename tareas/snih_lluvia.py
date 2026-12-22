@@ -331,7 +331,7 @@ def smn_respaldo(L):
     usadas = []
     for cod, st in S.items():
         loc = st.get('localidad')
-        partes = sorted(st.get('partes') or [], key=lambda x: x.get('hora') or '', reverse=True)
+        partes = sorted({(x.get('hora'), x.get('periodo_h')): x for x in (st.get('partes') or [])}.values(), key=lambda x: x.get('hora') or '', reverse=True)  # sin partes repetidos
         hs, mm, desde = 0, 0.0, None
         for pt in partes:
             try:
@@ -623,6 +623,16 @@ def main():
     smn_cercana(L)
     satelite_rango(L, horas)
     validar_satelite(L)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
+    # en una localidad con dos estaciones, la que mide de verdad va primero: la aproximada o satelital no la tapa
+    def _medida_real(e):
+        return e.get('total') is not None and not e.get('aproximado') and not str(e.get('ultimo', '')).startswith(('≈', 'estimación'))
+    reales = {e.get('localidad') for e in L['estaciones'] if _medida_real(e)}
+    for e in L['estaciones']:
+        if e.get('localidad') in reales and not _medida_real(e):
+            e['secundaria'] = True
+        else:
+            e.pop('secundaria', None)
+    L['estaciones'].sort(key=lambda e: 1 if e.get('secundaria') else 0)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
     L['nota'] = ('Ventana de 24 horas completas, de %02d h del %s a %02d h del %s (hora de Argentina), más la hora en curso '
