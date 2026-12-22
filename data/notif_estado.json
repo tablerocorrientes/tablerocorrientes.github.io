@@ -875,7 +875,9 @@
   "peor|Curuzú Cuatiá|2026122200": "2026-12-21T22:31-03:00",
   "peor-todos|2026122123": "2026-12-21T23:05-03:00",
   "peor|Goya|2026122201": "2026-12-21T23:34-03:00",
-  "peor|Mercedes|2026122201": "2026-12-21T23:34-03:00"
+  "peor|Mercedes|2026122201": "2026-12-21T23:34-03:00",
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-21T22|2026-12-22T00": "2026-12-21T23:37-03:00",
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-21T22|2026-12-22T00": "2026-12-21T23:37-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -896,7 +898,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "21/12/2026, 23:34 h",
+ "actualizado": "21/12/2026, 23:37 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1105,14 +1107,28 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-21T22|2026-12-22T00": {
+   "nivel": "roja",
+   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
+   "corto": false,
+   "desde": "2026-12-21T22:43:00-03:00",
+   "hasta": "2026-12-22T00:43:00-03:00",
+   "deps": [
+    "Esquina",
+    "Goya",
+    "Sauce"
+   ],
+   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "21/12/2026, 23:34 h",
+  "fecha": "21/12/2026, 23:37 h",
   "detalle": [
-   "bienvenida: 1 dispositivos",
-   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya: 3 dispositivos",
-   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Mercedes: 1 dispositivos"
+   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 8 dispositivos",
+   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 8 dispositivos"
   ]
  },
  "pron": {
@@ -1134,7 +1150,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-21T23:34-03:00",
+ "subs_ok": "2026-12-21T23:37-03:00",
  "subs_n": 68,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1143,10 +1159,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612181852|a": {
-   "hora": "2026-12-18T18:52-03:00",
-   "dispositivos": 6
-  },
   "202612181902|d": {
    "hora": "2026-12-18T19:02-03:00",
    "dispositivos": 47
@@ -1382,6 +1394,10 @@
   "202612212334|a": {
    "hora": "2026-12-21T23:34-03:00",
    "dispositivos": 4
+  },
+  "202612212337|a": {
+   "hora": "2026-12-21T23:37-03:00",
+   "dispositivos": 8
   }
  },
  "pend": {
@@ -1459,6 +1475,116 @@
       "envio": "202612212334|a",
       "dev": "ec73a8bc0f232960",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612212337|a": {
+   "hora": "2026-12-21T23:37-03:00",
+   "vence": "2026-12-22T05:37-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "6d79a624fe2f7ca0": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "6d79a624fe2f7ca0",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: en curso, desde hoy 21/12, 22:43 h hasta mañana 22/12, 00:43 h. ⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: Rige desde las 22:43 h (ya comenzó) hasta mañana 22/12, 00:43 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612212337-55fbee",
+      "grave": true,
+      "envio": "202612212337|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3
     }
@@ -1583,6 +1709,10 @@
   "Mercedes|amarilla|2026-12-21T21|2026-12-22T14": {
    "mm": 9.5,
    "t": "2026-12-22T01:00:00-03:00"
+  },
+  "Goya|roja|2026-12-21T22|2026-12-22T00": {
+   "mm": 10.6,
+   "t": "2026-12-22T01:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-21T23:05-03:00",
@@ -1602,13 +1732,13 @@
    "Mburucuyá": 5
   },
   "2026-12-21": {
-   "todos": 112,
+   "todos": 117,
    "Capital": 151,
    "San Luis del Palmar": 7,
    "San Cosme": 5,
    "General Paz": 2,
    "Mburucuyá": 2,
-   "Goya": 17,
+   "Goya": 20,
    "Santo Tomé": 6,
    "San Roque": 2,
    "General Alvear": 2,
