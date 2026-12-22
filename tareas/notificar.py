@@ -201,14 +201,16 @@ def fuente_txt(a):
 
 
 def es_alarma(ev):
-    """Sonido de alarma (corto) solo para alertas rojas y para avisos a muy corto plazo naranjas o rojos;
-    el resto llega como una notificación común, para que la gente no desactive las alertas."""
+    """Nivel de alarma (corta) del aviso: 'roja' para alertas rojas, avisos a muy corto plazo rojos y pases a roja;
+    'naranja' para avisos a muy corto plazo naranjas; None para el resto, que llega como notificación común."""
     m = ev.get('meta') or {}
     niv = (m.get('nivel') or '').lower()
     t = (ev.get('titulo') or '').lower()
-    if niv.startswith('roj') or 'alerta roja' in t or 'aviso rojo' in t:
-        return True
-    return bool(m.get('corto')) and (niv.startswith('naranj') or niv.startswith('roj'))
+    if niv.startswith('roj') or 'alerta roja' in t or 'aviso rojo' in t or 'a roja' in t:
+        return 'roja'
+    if m.get('corto') and niv.startswith('naranj'):
+        return 'naranja'
+    return None
 
 
 def resumen_grupo(al):
@@ -1777,8 +1779,11 @@ def main():
                     base_d = {'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': tag_u, 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a', 'dev': hk}
                     if ev.get('imagen'):
                         base_d['imagen'] = ev['imagen']
-                    if any(es_alarma(e) for e in (ev.get('grupo') or [ev])):
-                        base_d['alarma'] = True
+                    niv_al = [es_alarma(e) for e in (ev.get('grupo') or [ev])]
+                    if 'roja' in niv_al:
+                        base_d['alarma'] = 'roja'
+                    elif 'naranja' in niv_al:
+                        base_d['alarma'] = 'naranja'
                     datos = json.dumps(base_d, ensure_ascii=False)
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,

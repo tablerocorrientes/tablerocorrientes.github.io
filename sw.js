@@ -1,5 +1,5 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v323';
+var VERSION='tc-v324';
 var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/icons/urgente.png','/icons/alerta-naranja.png','/icons/alerta-roja.png','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
@@ -33,18 +33,21 @@ function mostrar(d){
   return yaRecibido(d).then(function(ya){if(ya){d.renotificar=false;d.grave=false;}return mostrar2(d,ya);});
 }
 /* intensidad del aviso: las alertas rojas y naranjas (y los urgentes) vibran más fuerte y quedan en pantalla */
-var VIB={alarma:[500,200,500,200,700],normal:undefined};
+/* vibraciones propias del tablero, distintas de las de mensajería: roja, ritmo de alarma corto; naranja a muy corto plazo, dos pulsos largos; el resto, doble toque breve */
+var VIB={roja:[300,100,300,100,300,100,700],naranja:[600,300,600],normal:[120,80,120]};
 function nivelDe(d){/* alarma corta solo para alertas rojas y avisos a muy corto plazo naranjas o rojos (lo marca el servidor) */
-  if(/^✅|Terminó|Se levantó/.test(d.titulo||''))return 'normal';if(d.alarma)return 'alarma';
-  if(d.alarma===undefined&&/alerta roja|ALERTA ROJA/.test(String(d.titulo||'')))return 'alarma';return 'normal';}
+  if(/^✅|Terminó|Se levantó/.test(d.titulo||''))return 'normal';if(d.alarma==='naranja')return 'naranja';if(d.alarma)return 'roja';
+  if(d.alarma===undefined&&/alerta roja|ALERTA ROJA/.test(String(d.titulo||'')))return 'roja';return 'normal';}
+/* preferencia del usuario: 'silencio' = llegan sin sonar ni vibrar */
+function modoSonido(){return caches.open('tc-avisos').then(function(c){return c.match('/sonido.txt');}).then(function(r){return r?r.text():'si';}).catch(function(){return 'si';});}
 /* si el tablero está abierto, además suena una alarma distinta según el nivel */
 function sonarEnPagina(nv){return self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){cs.forEach(function(c){c.postMessage({tipo:'tc-sonar',nivel:nv});});}).catch(function(){});}
-function mostrar2(d,ya){
-  var t=d.titulo||'Tablero Ciudadano de Corrientes',nv=nivelDe(d);
-  if(!ya&&nv==='alarma')sonarEnPagina(nv);
+function mostrar2(d,ya){return modoSonido().then(function(md){
+  var t=d.titulo||'Tablero Ciudadano de Corrientes',nv=nivelDe(d),sil=!!ya||md==='silencio';
+  if(!sil&&nv!=='normal')sonarEnPagina(nv);
   return Promise.all([
-    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:VIB[nv],requireInteraction:nv==='alarma',silent:!!ya,image:d.imagen||undefined,actions:d.imagen?[{action:'ver',title:'Ver en el tablero'}]:undefined}),
-    guardarAviso(d).catch(function(){})]);
+    self.registration.showNotification(t,{body:d.cuerpo||'',icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:d.tag||undefined,renotify:d.renotificar===false?false:(!!d.tag||!!d.grave),data:{url:d.url||'/'},vibrate:sil?undefined:VIB[nv],requireInteraction:nv!=='normal',silent:sil,image:d.imagen||undefined,actions:d.imagen?[{action:'ver',title:'Ver en el tablero'}]:undefined}),
+    guardarAviso(d).catch(function(){})]);});
 }
 /* acuse de recibo: el celular avisa que le llegó el aviso (sin datos personales), para comprobar que los envíos llegan */
 var RECEPCION='https://script.google.com/macros/s/AKfycbyRMdRGpvnaOkooutuENS2B7Ommywk7_n5PB-iEA2yFBXP_o3cIWE27LwUs_MvcTl4/exec';
