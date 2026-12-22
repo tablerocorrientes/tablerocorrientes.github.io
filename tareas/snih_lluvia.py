@@ -623,15 +623,45 @@ def main():
     smn_cercana(L)
     satelite_rango(L, horas)
     validar_satelite(L)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
-    # en una localidad con dos estaciones, la que mide de verdad va primero: la aproximada o satelital no la tapa
+    # en cada localidad: (1) la estación que mide de verdad va primero, y entre dos que miden, la que más registró;
+    # (2) una estación que marca 0 en todas las horas mientras otra de la misma localidad midió 10 mm o más queda como posible falla;
+    # (3) la cercanía no se presenta como la lluvia de la localidad, sino como referencia de otra estación con su distancia
     def _medida_real(e):
-        return e.get('total') is not None and not e.get('aproximado') and not str(e.get('ultimo', '')).startswith(('≈', 'estimación'))
-    reales = {e.get('localidad') for e in L['estaciones'] if _medida_real(e)}
+        return e.get('total') is not None and not e.get('aproximado') and not e.get('estimado_satelital') and not str(e.get('ultimo', '')).startswith(('≈', 'estimación', 'Sin estación'))
+    grupos = {}
+    for e in L['estaciones']:
+        e.pop('secundaria', None)
+        if _medida_real(e):
+            grupos.setdefault(e.get('localidad'), []).append(e)
+    for loc, es in grupos.items():
+        mx = max(float(x.get('total') or 0) for x in es)
+        for x in es:
+            vs = [v for v in (x.get('valores') or []) if v is not None]
+            if len(es) > 1 and mx >= 10 and float(x.get('total') or 0) == 0 and vs and all(float(v) == 0 for v in vs):
+                x['sospechosa'] = True
+                if 'posible falla' not in str(x.get('ultimo', '')):
+                    x['ultimo'] = str(x.get('ultimo', '')) + ' (marca 0 mientras otra estación de la localidad midió %s mm: posible falla)' % ('%g' % mx).replace('.', ',')
+        es.sort(key=lambda x: (0 if not x.get('sospechosa') else 1, -float(x.get('total') or 0)))
+        for x in es[1:]:
+            x['secundaria'] = True
+    reales = set(grupos)
+    alerta_tormenta = False
+    try:
+        pr = json.load(open(os.path.join(DATA, 'pron.json'), encoding='utf-8'))
+        ahora_ = datetime.datetime.now(AR)
+        alerta_tormenta = any('torment' in str(a.get('fenomeno', '')).lower() and datetime.datetime.fromisoformat(a.get('hasta_iso')) > ahora_ for a in (pr.get('smn') or []) if a.get('hasta_iso'))
+    except Exception:
+        pass
     for e in L['estaciones']:
         if e.get('localidad') in reales and not _medida_real(e):
             e['secundaria'] = True
-        else:
-            e.pop('secundaria', None)
+        if e.get('aproximado'):
+            m = re.match(r'≈\s*(.+?) \(aproximado, según (.+?), a (\d+) km\)', str(e.get('ultimo', '')))
+            if m:
+                tt = ('%g' % float(e['total'])).replace('.', ',') + ' mm en 24 h; ' if e.get('total') is not None else ''
+                e['ultimo'] = 'Sin estación propia. En %s, a %s km: %s%s (referencia, no es medición en la localidad)%s' % (
+                    m.group(2), m.group(3), tt, m.group(1), '; con tormentas, la lluvia puede ser muy distinta a pocos kilómetros' if alerta_tormenta else '')
+                e['referencia'] = {'estacion': m.group(2), 'km': int(m.group(3))}
     L['estaciones'].sort(key=lambda e: 1 if e.get('secundaria') else 0)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
