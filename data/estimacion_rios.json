@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T01:52:25Z",
+ "actualizado": "2026-12-22T02:39:31Z",
  "datos_hasta": "2026-12-21",
  "dias_de_registro": 88,
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
@@ -49,7 +49,24 @@
    "pilcomayo_m": 8.83,
    "cambio_yacyreta_3dias_m3s": -700
   },
-  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 9 cm (a los caudales actuales)."
+  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 9 cm (a los caudales actuales).",
+  "brasil": {
+   "pronostico": [
+    {
+     "fecha": "2026-12-28",
+     "h": 8.67
+    }
+   ],
+   "margen_m": 0.39,
+   "error_validacion_m": 0.39,
+   "anticipacion_dias": 8,
+   "datos_hasta": "2026-12-20",
+   "itaipu_m3s": 29209,
+   "baixo_iguacu_m3s": 4719,
+   "cambio_3dias_pct": 10,
+   "aviso_temprano": true,
+   "regla": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días."
+  }
  },
  "uruguay": {
   "puerto": "Paso de los Libres",
@@ -76,7 +93,15 @@
   "insumos": {
    "santo_tome_m": 8.22
   },
-  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 64 cm en Paso de los Libres."
+  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 64 cm en Paso de los Libres.",
+  "brasil": {
+   "foz_chapeco_m3s": 1743,
+   "max_3dias_m3s": 2565,
+   "datos_hasta": "2026-12-20",
+   "umbral_m3s": 7117,
+   "aviso_temprano": false,
+   "regla": "Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio."
+  }
  },
  "anuncio": true
 }

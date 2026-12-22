@@ -117,6 +117,43 @@ def modelo(y, xs, lag, f, prueba=20):
     return b, rmse(err), val, prono
 
 
+ONS_CSV = os.path.join(RAIZ, 'data', 'registro', 'ons_represas.csv')
+ONS_URL = 'https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/dados_hidrologicos_di/DADOS_HIDROLOGICOS_RES_{}.csv'
+ONS_DAMS = {'ITAIPU': 'itaipu', 'BAIXO IGUACU': 'baixo_iguacu', 'PORTO PRIMAVERA': 'porto_primavera', 'FOZ CHAPECO': 'foz_chapeco', 'ITÃ': 'ita'}
+ONS_COLS = ['fecha'] + list(ONS_DAMS.values())
+LAG_B = 8
+
+
+def ons():
+    """Descarga diaria de las represas de Brasil (ONS, datos abiertos): caudal que sale de cada represa."""
+    F = {}
+    if os.path.exists(ONS_CSV):
+        for r in csv.DictReader(open(ONS_CSV, encoding='utf-8')):
+            F[r['fecha']] = r
+    hoy = dt.date.today()
+    if F and max(F) >= str(hoy - dt.timedelta(1)):
+        return F
+    for anio in sorted({hoy.year, (hoy - dt.timedelta(20)).year}):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(ONS_URL.format(anio), headers={'User-Agent': 'Mozilla/5.0'}), timeout=120) as r:
+                txt = r.read().decode('latin-1')
+        except Exception as e:
+            print('ONS sin respuesta', e, file=sys.stderr); continue
+        for r in csv.DictReader(io.StringIO(txt), delimiter=';'):
+            k = ONS_DAMS.get((r.get('nom_reservatorio') or '').strip())
+            if not k or not r.get('val_vazaodefluente'):
+                continue
+            d = r['din_instante'][:10]
+            if d < '2026-09-01':
+                continue
+            F.setdefault(d, {'fecha': d})[k] = r['val_vazaodefluente']
+    with open(ONS_CSV, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=ONS_COLS); w.writeheader()
+        for d in sorted(F):
+            w.writerow({k: F[d].get(k, '') for k in ONS_COLS})
+    return F
+
+
 def main():
     F = cargar(); hoy = dt.date.today()
     for k in range(12, -1, -1):
@@ -166,6 +203,53 @@ def main():
                           'pico': {'h': round(pr[ip], 2), 'fecha': fechas[ip], 'min': round(pr[ip] - marg, 2), 'max': round(pr[ip] + marg, 2)},
                           'margen_m': marg, 'error_validacion_m': round(val, 2) if val else None, 'insumos': {'santo_tome_m': round(s[-1], 2)},
                           'regla': 'Paso de los Libres repite lo que pasa en Santo Tomé unos %d días después: cada metro que sube Santo Tomé suma unos %d cm en Paso de los Libres.' % (LAG_U, round(100 * b[1]))}
+    # Represas de Brasil: más anticipación (unos 8 días a Corrientes; unos 4 a 6 días en el Uruguay)
+    try:
+        B = ons()
+    except Exception as e:
+        B = {}; print('ONS', e, file=sys.stderr)
+    if B and out.get('parana'):
+        db = sorted(d for d in B if B[d].get('itaipu') and B[d].get('baixo_iguacu'))
+        if db:
+            dd1 = dt.date.fromisoformat(db[-1])
+            dias2 = [d0 + dt.timedelta(i) for i in range((max(d1, dd1) - d0).days + 1)]
+            U = serie({d: {'u': float(B[d]['itaipu']) + float(B[d]['baixo_iguacu'])} for d in db}, 'u', dias2)
+            S2 = {k: serie(F, k, dias2) for k in ('corrientes', 'pilcomayo')}
+            n_obs = (d1 - d0).days + 1
+            if U and S2['corrientes'] and len(dias2) > 40:
+                y = S2['corrientes'][:n_obs]; u = [v / 1000 for v in U]; p = [v + 1 for v in S2['pilcomayo']]
+                # ajuste con los días observados en Corrientes; pronóstico desde el último dato de las represas
+                n2 = (dd1 - d0).days + 1
+                I = list(range(LAG_B, n_obs))
+                fila = lambda i: [1.0, math.log(u[i - LAG_B]), math.log(p[min(i - LAG_B, len(p) - 1)])]
+                b = mco([fila(i) for i in I], [y[i] for i in I])
+                er = rmse([sum(x * v for x, v in zip(b, fila(i))) - y[i] for i in I])
+                tr = [i for i in I if i < n_obs - 20]; val = None
+                if len(tr) > 25:
+                    bt = mco([fila(i) for i in tr], [y[i] for i in tr])
+                    val = rmse([sum(x * v for x, v in zip(bt, fila(i))) - y[i] for i in I if i >= n_obs - 20])
+                pr = []
+                for k in range(n_obs, n2 + LAG_B):
+                    pr.append((str(d0 + dt.timedelta(k)), sum(x * v for x, v in zip(b, fila(k)))))
+                pr = [(f, h) for f, h in pr if f > str(d1 + dt.timedelta(LAG_P))] or pr[-2:]
+                ut = u[n2 - 1]; u3 = u[n2 - 4] if n2 >= 4 else ut
+                hist = sorted(v for v in u[:n2])
+                p90 = hist[int(0.9 * (len(hist) - 1))]
+                out['parana']['brasil'] = {
+                    'pronostico': [{'fecha': f, 'h': round(h, 2)} for f, h in pr], 'margen_m': round(max(0.25, val or er, er), 2),
+                    'error_validacion_m': round(val, 2) if val else None, 'anticipacion_dias': LAG_B, 'datos_hasta': db[-1],
+                    'itaipu_m3s': int(float(B[db[-1]]['itaipu'])), 'baixo_iguacu_m3s': int(float(B[db[-1]]['baixo_iguacu'])),
+                    'cambio_3dias_pct': round(100 * (ut - u3) / u3) if u3 else 0,
+                    'aviso_temprano': bool(ut >= p90 or (u3 and (ut - u3) / u3 >= 0.15)),
+                    'regla': 'Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos %d días.' % LAG_B}
+    if B and out.get('uruguay'):
+        db = sorted(d for d in B if B[d].get('foz_chapeco'))
+        if db:
+            v = [float(B[d]['foz_chapeco']) for d in db]; ult = v[-1]; mx3 = max(v[-3:])
+            p90 = sorted(v)[int(0.9 * (len(v) - 1))]
+            out['uruguay']['brasil'] = {'foz_chapeco_m3s': int(ult), 'max_3dias_m3s': int(mx3), 'datos_hasta': db[-1], 'umbral_m3s': int(p90),
+                                        'aviso_temprano': bool(mx3 >= p90),
+                                        'regla': 'Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio.'}
     pa = out.get('parana')
     out['anuncio'] = bool(pa and pa['actual'] and (pa['pico']['h'] - float(pa['actual']) >= 0.10 or pa['pico']['h'] >= 7.0))
     json.dump(out, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
