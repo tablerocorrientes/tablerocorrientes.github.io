@@ -1466,9 +1466,30 @@ def reenviar(estado, subs, vapid, fuente, webpush):
     return n
 
 
+
+def ev_manual():
+    """Avisos que el autor pide enviar a mano: data/avisos_manuales.json, lista "avisos" con id, titulo, cuerpo,
+    deps (lista de departamentos o "todos") y vence (ISO). Cada uno se envía una sola vez."""
+    out = []
+    for a in (leer('data/avisos_manuales.json') or {}).get('avisos') or []:
+        try:
+            if a.get('vence') and datetime.fromisoformat(a['vence']) < AHORA:
+                continue
+        except Exception:
+            continue
+        todos = a.get('deps') == 'todos'
+        out.append({'clave': 'manual|%s' % a.get('id'), 'tipo': 'alertas', 'deps': [] if todos else list(a.get('deps') or []),
+                    'a_todos': todos, 'zona_sin_tipo': not todos, 'grave': True, 'urgente': True,
+                    'titulo': a.get('titulo', ''), 'cuerpo': a.get('cuerpo', ''), 'url': a.get('url') or SITIO,
+                    'tag': 'manual-%s' % a.get('id'), 'ttl': 6 * 3600})
+    return out
+
 def corresponde(sub, ev):
     if ev.get('a_todos'):
         return True   # aviso excepcional para todos los suscriptos (hito del río en la Capital)
+    if ev.get('zona_sin_tipo'):
+        deps = {_ndep(x) for x in (sub.get('deptos') or 'todos').split(',') if x.strip()}
+        return 'todos' in deps or any(d and _ndep(d) in deps for d in ev['deps'])
     tipos = [t.strip() for t in (sub.get('tipos') or '').split(',') if t.strip()]
     if ev['tipo'] not in tipos:
         return False
@@ -1544,7 +1565,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_synop() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg()
+    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_synop() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg() + ev_manual()
     nuevos = [e for e in eventos if e['clave'] not in enviados]
     if primera:
         # primera corrida: se toma la situación actual como punto de partida, salvo las alertas del SMN vigentes
