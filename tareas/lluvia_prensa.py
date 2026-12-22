@@ -40,6 +40,48 @@ def buscar(nombre):
     return out
 
 
+def goya_oficial(ahora):
+    """Parte oficial de lluvia de la Municipalidad de Goya (registros pluviométricos del PRODEGO), leído directo de goya.gob.ar."""
+    ua = {'User-Agent': 'Mozilla/5.0'}
+    x = urllib.request.urlopen(urllib.request.Request('https://goya.gob.ar/rss.xml', headers=ua), timeout=25).read().decode('utf-8', 'ignore')
+    mejores = []
+    for it in re.findall(r'<item>(.*?)</item>', x, flags=re.S):
+        tit = html.unescape(re.sub(r'<[^>]+>', '', (re.search(r'<title>(.*?)</title>', it, re.S) or [None, ''])[1]))
+        if not re.search(r'precipitac|lluvia|pluviom|prodego', tit, re.I):
+            continue
+        lnk = html.unescape((re.search(r'<link>(.*?)</link>', it, re.S) or [None, ''])[1].strip())
+        try:
+            f = email.utils.parsedate_to_datetime((re.search(r'<pubDate>(.*?)</pubDate>', it, re.S) or [None, ''])[1]).astimezone(AR)
+        except Exception:
+            continue
+        if (ahora - f).total_seconds() > 26 * 3600:
+            continue
+        s = urllib.request.urlopen(urllib.request.Request(lnk, headers=ua), timeout=25).read().decode('utf-8', 'ignore')
+        s = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', s, flags=re.S)
+        t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)))
+        t = t[t.find('Contenido principal'):] if 'Contenido principal' in t else t
+        if not re.search(r'PRODEGO|pluviom', t, re.I) or FUTURO.search(tit):
+            continue
+        serie = [(h, float(v.replace(',', '.'))) for h, v in re.findall(r'(\d{1,2}:\d{2})\s*hs?\.?\s*:?\s*(\d{1,3}(?:[.,]\d)?)\s*mm', t, re.I)]
+        m = re.search(r'hasta las (\d{1,2}:\d{2})\s*hs?\.?[^0-9]{0,40}?(\d{1,3}(?:[.,]\d)?)\s*(?:mm|mil)', t, re.I)
+        if m:
+            serie.append((m.group(1), float(m.group(2).replace(',', '.'))))
+        tot = re.search(r'acumulado total:?\s*(\d{1,3}(?:[.,]\d)?)', t, re.I)
+        if tot and not serie:
+            serie.append((f.strftime('%H:%M'), float(tot.group(1).replace(',', '.'))))
+        serie = [(h, v) for h, v in serie if 0 < v <= 400]
+        if serie:
+            h, v = max(serie, key=lambda z: z[1])
+            mejores.append({'mm': v, 'hasta': h.zfill(5), 'serie': [{'hora': a.zfill(5), 'mm': b} for a, b in serie],
+                            'medio': 'Municipalidad de Goya (PRODEGO)', 'titulo': tit[:160], 'enlace': lnk, 'hora': f.isoformat(timespec='minutes')})
+    if not mejores:
+        return None
+    mejores.sort(key=lambda z: z['hora'], reverse=True)
+    b = mejores[0]
+    return {'mm': b['mm'], 'rango': [b['mm'], b['mm']], 'medios': [b['medio']], 'notas': [b], 'hora': b['hora'],
+            'oficial': True, 'hasta': b['hasta'], 'serie': b['serie']}
+
+
 def main():
     ahora = datetime.datetime.now(AR)
     res = {}
@@ -72,6 +114,13 @@ def main():
             vals = sorted({h['mm'] for h in hall})
             res[loc] = {'mm': max(vals), 'rango': [min(vals), max(vals)], 'medios': list(dict.fromkeys(h['medio'] for h in hall))[:3], 'notas': hall[:4],
                         'hora': hall[0]['hora']}
+    # Goya: el parte oficial del municipio (PRODEGO) tiene prioridad sobre lo que repiten los medios
+    try:
+        g = goya_oficial(ahora)
+        if g:
+            res['Goya'] = g
+    except Exception as e:
+        print('Goya oficial: sin respuesta', e, file=sys.stderr)
     # registro permanente de la lluvia informada (para la base de conocimiento y los informes del día siguiente)
     reg = os.path.join(RAIZ, 'data', 'registro', 'lluvia_informada.csv')
     import csv
@@ -85,7 +134,7 @@ def main():
             k = (h['hora'][:10], loc, '%g' % h['mm'], h['medio'])
             if k not in vistos:
                 vistos.add(k)
-                nuevos.append({'fecha': k[0], 'hora': h['hora'][11:16], 'localidad': loc, 'mm': k[2], 'medio': h['medio'], 'titulo': h['titulo'], 'enlace': h['enlace']})
+                nuevos.append({'fecha': k[0], 'hora': h.get('hasta') or h['hora'][11:16], 'localidad': loc, 'mm': k[2], 'medio': h['medio'], 'titulo': h['titulo'], 'enlace': h['enlace']})
     if nuevos:
         nueva = not os.path.exists(reg)
         with open(reg, 'a', newline='', encoding='utf-8') as f:

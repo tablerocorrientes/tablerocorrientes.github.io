@@ -680,6 +680,11 @@ def main():
         cant = ('%g' % r[0]).replace('.', ',') + (' a ' + ('%g' % r[1]).replace('.', ',') if r[1] != r[0] else '') + ' mm'
         ref = (' ' + e['ultimo']) if e.get('referencia') else ''
         e['prensa'] = {'mm': p['mm'], 'medios': p.get('medios'), 'hora': p['hora'], 'enlace': (p.get('notas') or [{}])[0].get('enlace')}
+        if p.get('oficial'):
+            e['prensa'].update({'oficial': True, 'hasta': p.get('hasta'), 'serie': p.get('serie')})
+            e['ultimo'] = 'Parte oficial: %s hasta las %s h según %s (publicado a las %s h). Dato municipal, no es una medición del tablero.%s' % (
+                cant, p.get('hasta'), ' y '.join(p.get('medios') or []), p['hora'][11:16], ref)
+            continue
         e['ultimo'] = 'Informado: %s según %s (%s h). No es una medición del tablero.%s' % (cant, ' y '.join(p.get('medios') or ['la prensa']), p['hora'][11:16], ref)
     L['estaciones'].sort(key=lambda e: 1 if e.get('secundaria') else 0)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
