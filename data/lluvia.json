@@ -1,10 +1,9 @@
 {
- "actualizado": "22/12/2026, 14:39 h",
+ "actualizado": "22/12/2026, 15:05 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "21/12 15 h",
-  "16 h",
+  "21/12 16 h",
   "17 h",
   "18 h",
   "19 h",
@@ -27,11 +26,12 @@
   "12 h",
   "13 h",
   "14 h",
-  "15 h (en curso)"
+  "15 h",
+  "16 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 15 h del 21/12 a 14 h del 22/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 16 h del 21/12 a 15 h del 22/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -65,7 +65,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 14 h",
+   "ultimo": "0 mm a las 15 h",
    "smn": {
     "mm": 0.0,
     "horas": 24,
@@ -101,7 +101,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -112,7 +112,6 @@
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -136,6 +135,7 @@
     5,
     null,
     null,
+    null,
     null
    ],
    "total": 35.25,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     0.25,
     null,
     null,
@@ -168,6 +167,7 @@
     null,
     null,
     34.5,
+    null,
     null,
     null,
     null
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -214,7 +214,6 @@
    "estacion": "Santa Lucia",
    "codigo": 13836,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -238,6 +237,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.25,
@@ -275,14 +275,13 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 14 h"
+   "ultimo": "0 mm a las 15 h"
   },
   {
    "localidad": "Bella Vista",
    "estacion": "Bella Vista - EEA Bella Vista",
    "codigo": 111951,
    "valores": [
-    0.0,
     0.0,
     0.0,
     0.0,
@@ -306,7 +305,8 @@
     0.2,
     0.0,
     0.0,
-    0.0
+    0.0,
+    null
    ],
    "total": 40.0,
    "ultimo": "0 mm a las 15 h",
@@ -375,7 +375,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 15 h",
@@ -417,7 +417,7 @@
    "sat_rango": {
     "mm": 24.1,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -454,9 +454,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 5 y 20 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 9.2,
+    "mm": 19.4,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -464,7 +464,6 @@
    "estacion": "Goya - EEA Bella Vista",
    "codigo": 111950,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -488,6 +487,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.2,
@@ -535,7 +535,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -570,7 +570,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "≈ 0 mm a las 14 h (aproximado, según La Palmira, a 20 km)",
+   "ultimo": "≈ 0 mm a las 15 h (aproximado, según La Palmira, a 20 km)",
    "aproximado": {
     "de": "La Palmira",
     "km": 20
@@ -610,12 +610,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 09 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 09 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "22/12 09 h",
     "estacion": "Ituzaingó (SMN)"
    }
@@ -652,12 +652,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 09 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 09 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "22/12 09 h",
     "estacion": "Ituzaingó (SMN)"
    }
@@ -667,7 +667,6 @@
    "estacion": "La Cruz - Corrientes",
    "codigo": 283909,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -691,6 +690,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 3.0,
@@ -724,7 +724,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -798,7 +798,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -809,7 +809,6 @@
    "estacion": "Mercedes - EEA Mercedes",
    "codigo": 111915,
    "valores": [
-    0.0,
     0.0,
     0.0,
     0.0,
@@ -833,7 +832,8 @@
     1.0,
     0.2,
     2.0,
-    0.0
+    0.0,
+    null
    ],
    "total": 93.2,
    "ultimo": "0 mm a las 15 h",
@@ -886,7 +886,6 @@
    "estacion": "Paso Cerrito",
    "codigo": 13849,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -904,6 +903,7 @@
     null,
     null,
     22.5,
+    null,
     null,
     null,
     null,
@@ -1064,7 +1064,6 @@
    "estacion": "Portal Galarza",
    "codigo": 283904,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -1086,6 +1085,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -1121,7 +1121,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1161,9 +1161,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 24.0,
+    "mm": 24.1,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1194,7 +1194,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1223,23 +1223,22 @@
     0,
     0,
     0,
-    0,
     0.4,
     0,
     0.2,
     0,
     0.2,
+    0,
     null
    ],
    "total": 0.8,
-   "ultimo": "0,2 mm a las 14 h"
+   "ultimo": "0 mm a las 15 h"
   },
   {
    "localidad": "Bonpland",
    "estacion": "RMA08_BPL - Bonpland",
    "codigo": 220261,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1260,6 +1259,7 @@
     0.6,
     0.4,
     0,
+    null,
     null,
     null,
     null,
@@ -1286,7 +1286,6 @@
     0,
     0,
     0,
-    0,
     5.2,
     0,
     0,
@@ -1297,6 +1296,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.0,
@@ -1307,7 +1307,6 @@
    "estacion": "RMA08_CC - Curuzú Cuatiá",
    "codigo": 220263,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1331,10 +1330,11 @@
     0,
     0,
     0,
+    0,
     null
    ],
    "total": 25.2,
-   "ultimo": "0 mm a las 14 h"
+   "ultimo": "0 mm a las 15 h"
   },
   {
    "localidad": "Parque Nacional Iberá",
@@ -1360,11 +1360,11 @@
     0,
     0,
     0,
-    0,
     null,
     20.4,
     0,
     0,
+    null,
     null
    ],
    "total": 20.4,
@@ -1406,7 +1406,7 @@
    "sat_rango": {
     "mm": 102.4,
     "rango": "más de 100",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1414,7 +1414,6 @@
    "estacion": "San Roque",
    "codigo": 13835,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1438,6 +1437,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.0,
@@ -1454,7 +1454,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -1476,6 +1475,7 @@
     null,
     null,
     5.5,
+    null,
     null,
     null,
     null
@@ -1519,7 +1519,7 @@
    "sat_rango": {
     "mm": 6.8,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1527,7 +1527,6 @@
    "estacion": "Santo Tomé –Corrientes",
    "codigo": 283907,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1551,6 +1550,7 @@
     2,
     10.2,
     3.2,
+    null,
     null
    ],
    "total": 52.8,
@@ -1588,7 +1588,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 14 h",
+   "ultimo": "0 mm a las 15 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1626,9 +1626,9 @@
    "ultimo": "estimación satelital: más de 100 mm en 24 h (NOAA, no es medición)",
    "secundaria": true,
    "sat_rango": {
-    "mm": 103.1,
+    "mm": 103.6,
     "rango": "más de 100",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1666,9 +1666,9 @@
    "ultimo": "estimación satelital: entre 5 y 20 mm en 24 h (NOAA, no es medición)",
    "secundaria": true,
    "sat_rango": {
-    "mm": 5.5,
+    "mm": 5.7,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1706,9 +1706,9 @@
    "ultimo": "estimación satelital: entre 5 y 20 mm en 24 h (NOAA, no es medición)",
    "secundaria": true,
    "sat_rango": {
-    "mm": 5.5,
+    "mm": 5.7,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1746,12 +1746,12 @@
    "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
    "secundaria": true,
    "sat_rango": {
-    "mm": 57.0,
+    "mm": 68.7,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    }
   }
  ],
- "consultado": "22/12/2026, 14:55 h",
- "consulta_resultado": "sin cambios"
+ "consultado": "22/12/2026, 15:05 h",
+ "consulta_resultado": "datos nuevos"
 }
