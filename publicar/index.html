@@ -892,7 +892,6 @@ ol.s{padding-left:18px;margin:6px 0 0}
     if(u){var uh=u.pronostico.map(function(x){return fd(x.fecha)+' '+f(x.h)+' m';}).join(', ');L.push('',(canal?'':'🌊 ')+'Río Uruguay en Paso de los Libres: hoy '+f(u.actual)+' m; según lo que marca Santo Tomé: '+uh+' (margen de ±'+f(u.margen_m)+' m).'+(u.brasil&&u.brasil.aviso_temprano?' Aviso temprano: la represa Foz do Chapecó (Brasil) descarga un caudal alto.':''));}
     L.push('',(canal?'':'🔎 ')+'Cómo se calcula: en las crecidas de octubre y diciembre de 2026, lo que descargó Yacyretá llegó a Corrientes unos 6 a 7 días después, y lo que salió de Itaipú, unos 8 a 10 días después. El tablero usa ese patrón con los datos de cada día. El margen de error es el que se midió al estimar la crecida de diciembre solo con los datos de octubre y noviembre.');
     L.push('',(canal?'':'⚠️ ')+'Es una estimación estadística del tablero, no un pronóstico oficial.');
-    L.push('',(canal?'':'🗺️ ')+'Para seguir la cuenca alta en un mapa, con las represas de Brasil, recomendamos la aplicación Monitoreo de Crecidas del Litoral, del correntino Damián Calderón: http://damiancalderon.com/apps/monitoreo-crecidas-litoral');
     L.push('',(canal?'':'👉 ')+'Consultala actualizada todos los días: https://tablerocorrientes.github.io/#estRios','',(canal?'':'📊 ')+'Fuentes: INA (reporte diario), Operador Nacional del Sistema Eléctrico de Brasil (ONS) y Prefectura Naval Argentina.');
     return L.join('\n');}
   function botonEst(){var b=$('best'),t0=b.textContent;b.disabled=true;b.textContent='Leyendo la estimación del tablero…';
