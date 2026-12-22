@@ -320,6 +320,34 @@ def cercana_respaldo(L, horas):
     return usadas
 
 
+
+def acumular_synop(partes, ahora, horas=24):
+    """Suma la lluvia de los partes SYNOP de las últimas `horas` sin repetir ni superponer períodos:
+    cada parte cubre las horas previas a su hora; se recorre del más reciente al más viejo y solo se suma
+    un parte si termina antes o justo donde empieza lo ya cubierto. Devuelve (mm, horas cubiertas, hora del último parte)."""
+    vistos = {}
+    for x in partes or []:
+        vistos[(x.get('hora'), x.get('periodo_h'))] = x
+    ps = sorted(vistos.values(), key=lambda x: (x.get('hora') or '', x.get('periodo_h') or 0), reverse=True)
+    cubierto, mm, hs, fin = None, 0.0, 0, None
+    for x in ps:
+        try:
+            t = datetime.datetime.fromisoformat(x['hora']).replace(tzinfo=AR)
+            ph = int(x.get('periodo_h') or 0)
+        except Exception:
+            continue
+        if ph <= 0 or (ahora - t).total_seconds() > (horas + 6) * 3600:
+            continue
+        if cubierto is not None and t > cubierto:
+            continue   # se superpone con un parte ya sumado
+        if hs + ph > horas:
+            break
+        mm += float(x.get('mm') or 0); hs += ph; cubierto = t - datetime.timedelta(hours=ph); fin = fin or t
+        if hs >= horas:
+            break
+    return round(mm, 1), hs, fin
+
+
 def smn_respaldo(L):
     """Localidades sin estación del SNIH/INTA que publique, pero con estación oficial del SMN (partes SYNOP cada 6 o 24 h):
     se informa la lluvia oficial de las últimas 24 horas según esos partes (no hay dato hora por hora)."""
@@ -331,24 +359,9 @@ def smn_respaldo(L):
     usadas = []
     for cod, st in S.items():
         loc = st.get('localidad')
-        partes = sorted({(x.get('hora'), x.get('periodo_h')): x for x in (st.get('partes') or [])}.values(), key=lambda x: x.get('hora') or '', reverse=True)  # sin partes repetidos
-        hs, mm, desde = 0, 0.0, None
-        for pt in partes:
-            try:
-                t = datetime.datetime.fromisoformat(pt['hora']).replace(tzinfo=AR)
-            except Exception:
-                continue
-            if (ahora - t).total_seconds() > 30 * 3600:
-                break
-            ph = int(pt.get('periodo_h') or 0)
-            if hs and hs + ph > 24:
-                break
-            hs += ph; mm += float(pt.get('mm') or 0); desde = t
-            if hs >= 24:
-                break
+        mm, hs, hasta = acumular_synop(st.get('partes'), ahora)
         if not hs:
             continue
-        hasta = datetime.datetime.fromisoformat(partes[0]['hora']).replace(tzinfo=AR)
         for e in L['estaciones']:
             if e.get('localidad') != loc:
                 continue
@@ -385,20 +398,7 @@ def smn_cercana(L):
     tot = {}
     ahora = datetime.datetime.now(AR)
     for cod, st in S.items():
-        hs, mm = 0, 0.0
-        for pt in sorted(st.get('partes') or [], key=lambda x: x.get('hora') or '', reverse=True):
-            try:
-                t = datetime.datetime.fromisoformat(pt['hora']).replace(tzinfo=AR)
-            except Exception:
-                continue
-            if (ahora - t).total_seconds() > 30 * 3600:
-                break
-            ph = int(pt.get('periodo_h') or 0)
-            if hs and hs + ph > 24:
-                break
-            hs += ph; mm += float(pt.get('mm') or 0)
-            if hs >= 24:
-                break
+        mm, hs, _fin = acumular_synop(st.get('partes'), ahora)
         if hs and cod in SYNOP_COORD:
             tot[cod] = (round(mm, 1), hs, st.get('estacion'))
     for e in L['estaciones']:

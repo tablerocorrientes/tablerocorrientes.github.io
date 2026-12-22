@@ -81,6 +81,8 @@ def main():
         for per, mm in decodificar(p[6], t.hour):
             e['partes'].append({'hora': t.astimezone(ART).strftime('%Y-%m-%dT%H:%M'), 'periodo_h': per, 'mm': mm})
         e['ultimo_parte'] = t.astimezone(ART).strftime('%d/%m %H:%M h')
+    for e in est.values():   # cada parte una sola vez (Ogimet repite renglones)
+        e['partes'] = sorted({(x['hora'], x['periodo_h']): x for x in e['partes']}.values(), key=lambda x: x['hora'])
     hoy0 = datetime.now(ART).replace(hour=0, minute=0, second=0, microsecond=0)
     for e in est.values():
         # lluvia de hoy: suma de los acumulados que terminan hoy y no se superponen (de más reciente a más viejo)
