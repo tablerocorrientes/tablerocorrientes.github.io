@@ -900,7 +900,8 @@
   "peorpaso|Goya|2026122202": "2026-12-22T03:06-03:00",
   "peor|Paso de los Libres|2026122204": "2026-12-22T03:10-03:00",
   "pron|Esquina|20261222|2": "2026-12-22T03:10-03:00",
-  "pron|Monte Caseros|20261222|2": "2026-12-22T03:10-03:00"
+  "pron|Monte Caseros|20261222|2": "2026-12-22T03:10-03:00",
+  "synop|87393|2026122203": "2026-12-22T03:26-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -921,7 +922,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 03:17 h",
+ "actualizado": "22/12/2026, 03:26 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1138,10 +1139,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 03:10 h",
+  "fecha": "22/12/2026, 03:26 h",
   "detalle": [
-   "🚨 Subió el pronóstico de lluvia para Esquina: 5 dispositivos",
-   "🚨 Subió el pronóstico de lluvia para Monte Caseros: 5 dispositivos"
+   "🌧️ Lluvia fuerte en Monte Caseros: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1163,7 +1163,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T03:17-03:00",
+ "subs_ok": "2026-12-22T03:26-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1172,10 +1172,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612182132|a": {
-   "hora": "2026-12-18T21:32-03:00",
-   "dispositivos": 15
-  },
   "202612182205|a": {
    "hora": "2026-12-18T22:05-03:00",
    "dispositivos": 49
@@ -1411,6 +1407,10 @@
   "202612220310|a": {
    "hora": "2026-12-22T03:10-03:00",
    "dispositivos": 10
+  },
+  "202612220326|a": {
+   "hora": "2026-12-22T03:26-03:00",
+   "dispositivos": 5
   }
  },
  "pend": {
@@ -1428,7 +1428,9 @@
       "envio": "202612220310|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T03:26-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1440,7 +1442,9 @@
       "envio": "202612220310|a",
       "dev": "3414c409342b283c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T03:26-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1451,6 +1455,74 @@
       "grave": true,
       "envio": "202612220310|a",
       "dev": "ab38108d05f815b7"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T03:26-03:00"
+    }
+   }
+  },
+  "202612220326|a": {
+   "hora": "2026-12-22T03:26-03:00",
+   "vence": "2026-12-22T07:26-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "31 mm en las 6 horas previas a las 03 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-e85418",
+      "grave": false,
+      "envio": "202612220326|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "31 mm en las 6 horas previas a las 03 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-e85418",
+      "grave": false,
+      "envio": "202612220326|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "31 mm en las 6 horas previas a las 03 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-e85418",
+      "grave": false,
+      "envio": "202612220326|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "31 mm en las 6 horas previas a las 03 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-e85418",
+      "grave": false,
+      "envio": "202612220326|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "6d79a624fe2f7ca0": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "31 mm en las 6 horas previas a las 03 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-e85418",
+      "grave": false,
+      "envio": "202612220326|a",
+      "dev": "6d79a624fe2f7ca0"
      },
      "max": 3
     }
@@ -1654,7 +1726,7 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 45,
+   "todos": 50,
    "Capital": 141,
    "San Luis del Palmar": 12,
    "San Cosme": 3,
