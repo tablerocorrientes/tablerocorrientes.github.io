@@ -921,7 +921,9 @@
   "ll|Mercedes|20261222-04": "2026-12-22T04:09-03:00",
   "peor|Curuzú Cuatiá|2026122206": "2026-12-22T04:31-03:00",
   "peorpaso|Esquina|2026122204": "2026-12-22T05:04-03:00",
-  "peorpaso|Paso de los Libres|2026122204": "2026-12-22T05:04-03:00"
+  "peorpaso|Paso de los Libres|2026122204": "2026-12-22T05:04-03:00",
+  "peor-todos|2026122205": "2026-12-22T05:13-03:00",
+  "ll-cede|Mercedes|20261222-05": "2026-12-22T05:13-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -942,7 +944,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 05:04 h",
+ "actualizado": "22/12/2026, 05:13 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1191,9 +1193,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 05:04 h",
+  "fecha": "22/12/2026, 05:13 h",
   "detalle": [
-   "2 hechos nuevos, ningún dispositivo suscripto para esas zonas"
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: 5 dispositivos",
+   "✅ Cede la lluvia en Mercedes: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1215,7 +1218,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T05:04-03:00",
+ "subs_ok": "2026-12-22T05:13-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1224,10 +1227,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612182304|a": {
-   "hora": "2026-12-18T23:04-03:00",
-   "dispositivos": 44
-  },
   "202612182326|a": {
    "hora": "2026-12-18T23:26-03:00",
    "dispositivos": 44
@@ -1463,6 +1462,10 @@
   "202612220431|a": {
    "hora": "2026-12-22T04:31-03:00",
    "dispositivos": 1
+  },
+  "202612220513|a": {
+   "hora": "2026-12-22T05:13-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -1481,8 +1484,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T04:54-03:00"
+     "n": 3,
+     "ult": "2026-12-22T05:13-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1495,8 +1498,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T04:54-03:00"
+     "n": 3,
+     "ult": "2026-12-22T05:13-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1509,8 +1512,8 @@
       "dev": "ab38108d05f815b7"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T04:54-03:00"
+     "n": 3,
+     "ult": "2026-12-22T05:13-03:00"
     },
     "e809f4392b6d6e54": {
      "d": {
@@ -1523,8 +1526,8 @@
       "dev": "e809f4392b6d6e54"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T04:54-03:00"
+     "n": 3,
+     "ult": "2026-12-22T05:13-03:00"
     }
    }
   },
@@ -1544,8 +1547,79 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T04:54-03:00"
+     "n": 2,
+     "ult": "2026-12-22T05:13-03:00"
+    }
+   }
+  },
+  "202612220513|a": {
+   "hora": "2026-12-22T05:13-03:00",
+   "vence": "2026-12-22T08:13-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 6 y las 7 h en Curuzú Cuatiá, Esquina y Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-923781",
+      "grave": true,
+      "envio": "202612220513|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 6 y las 7 h en Curuzú Cuatiá, Esquina y Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-923781",
+      "grave": true,
+      "envio": "202612220513|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 6 y las 7 h en Curuzú Cuatiá, Esquina y Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-923781",
+      "grave": true,
+      "envio": "202612220513|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 6 y las 7 h en Curuzú Cuatiá, Esquina y Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-923781",
+      "grave": true,
+      "envio": "202612220513|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6d79a624fe2f7ca0": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 6 y las 7 h en Curuzú Cuatiá, Esquina y Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-923781",
+      "grave": true,
+      "envio": "202612220513|a",
+      "dev": "6d79a624fe2f7ca0",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     }
    }
   }
@@ -1727,18 +1801,10 @@
    "t": "2026-12-22T06:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-22T02:13-03:00",
+ "peor_todos": "2026-12-22T05:13-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-21 08",
- "lluvia_epis": {
-  "Mercedes": {
-   "inicio": "2026-12-22T04:09-03:00",
-   "acum": 47.8,
-   "n": 1,
-   "marca": "20261222-04",
-   "t": "2026-12-22T04:09-03:00"
-  }
- },
+ "lluvia_epis": {},
  "zona_dia": {
   "2026-12-20": {
    "todos": 61,
@@ -1765,7 +1831,7 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 60,
+   "todos": 70,
    "Capital": 188,
    "San Luis del Palmar": 16,
    "San Cosme": 4,
