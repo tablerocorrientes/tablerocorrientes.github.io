@@ -1034,7 +1034,10 @@
   "peor|Santo Tomé|2026122215": "2026-12-22T14:03-03:00",
   "peorpaso|Paso de los Libres|2026122213": "2026-12-22T14:03-03:00",
   "peorpaso|Santo Tomé|2026122213": "2026-12-22T14:03-03:00",
-  "peor-todos|2026122214": "2026-12-22T14:24-03:00"
+  "peor-todos|2026122214": "2026-12-22T14:24-03:00",
+  "peorpaso|Esquina|2026122214": "2026-12-22T15:00-03:00",
+  "peorpaso|Mercedes|2026122214": "2026-12-22T15:00-03:00",
+  "peorpaso|Santo Tomé|2026122214": "2026-12-22T15:00-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1055,7 +1058,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 14:57 h",
+ "actualizado": "22/12/2026, 15:00 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1264,9 +1267,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 14:49 h",
+  "fecha": "22/12/2026, 15:00 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🟠 Sigue la alerta en Santo Tomé: 3 dispositivos"
   ]
  },
  "pron": {
@@ -1288,7 +1291,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-22T14:57-03:00",
+ "subs_ok": "2026-12-22T15:00-03:00",
  "subs_n": 70,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1297,10 +1300,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612211502|a": {
-   "hora": "2026-12-21T15:02-03:00",
-   "dispositivos": 16
-  },
   "202612211800|a": {
    "hora": "2026-12-21T18:00-03:00",
    "dispositivos": 75
@@ -1536,6 +1535,10 @@
   "202612221424|a": {
    "hora": "2026-12-22T14:24-03:00",
    "dispositivos": 5
+  },
+  "202612221500|a": {
+   "hora": "2026-12-22T15:00-03:00",
+   "dispositivos": 3
   }
  },
  "pend": {
@@ -1582,21 +1585,6 @@
       "grave": true,
       "envio": "202612221424|a",
       "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T14:57-03:00"
-    },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades",
-      "cuerpo": "Lo más intenso se espera cerca de las 15 h en Esquina, Mercedes y Santo Tomé. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-5dceeb",
-      "grave": true,
-      "envio": "202612221424|a",
-      "dev": "1a7a0d962b26c89d",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
@@ -1787,15 +1775,18 @@
   },
   "Esquina|naranja|2026-12-22T10|2026-12-22T20": {
    "mm": 1.6,
-   "t": "2026-12-22T14:00:00-03:00"
+   "t": "2026-12-22T14:00:00-03:00",
+   "paso": true
   },
   "Mercedes|naranja|2026-12-22T10|2026-12-22T20": {
    "mm": 3.9,
-   "t": "2026-12-22T14:00:00-03:00"
+   "t": "2026-12-22T14:00:00-03:00",
+   "paso": true
   },
   "Santo Tomé|naranja|2026-12-22T10|2026-12-22T20": {
    "mm": 1.5,
-   "t": "2026-12-22T14:00:00-03:00"
+   "t": "2026-12-22T14:00:00-03:00",
+   "paso": true
   },
   "Esquina|naranja|2026-12-22T13|2026-12-22T20": {
    "mm": 1.6,
@@ -1861,10 +1852,10 @@
    "San Cosme": 24,
    "General Paz": 14,
    "Goya": 84,
-   "Santo Tomé": 46,
+   "Santo Tomé": 48,
    "San Roque": 13,
    "Mburucuyá": 17,
-   "General Alvear": 15,
+   "General Alvear": 16,
    "Mercedes": 1,
    "Sauce": 18,
    "Paso de los Libres": 4
