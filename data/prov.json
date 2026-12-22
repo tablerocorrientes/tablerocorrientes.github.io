@@ -1,8 +1,8 @@
 {
- "estado_alertas": "VERIFICADO_CON_ALERTAS",
+ "estado_alertas": "VERIFICADO_SIN_ALERTAS",
  "estado_verificado": {
-  "fecha": "22/12/2026, 09:11 h",
-  "fuente": "SMN y COE de Corrientes"
+  "fecha": "22/12/2026, 12:25 h",
+  "fuente": "COE de Corrientes (reproduce partes del SMN)"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -11,7 +11,7 @@
   "fecha": "13/11/2026, 18:35 h"
  },
  "met_revision": "aae6c54b1ab7086a927cf2e4bb8e34a53a584e781ba42ff90ab9d653046ddc38",
- "actualizado": "22/12/2026, 10:36 h",
+ "actualizado": "22/12/2026, 12:25 h",
  "localidades": [
   {
    "n": "Corrientes Capital",
@@ -449,7 +449,7 @@
     "mm": 0.0,
     "horas": 0
    },
-   "smn": "Sin alerta vigente para la Capital. Rigen alertas naranjas y amarillas por tormentas para otros departamentos del sur, este y oeste de la provincia, que no incluyen a la Capital. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
+   "smn": "Sin alerta vigente. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 12:18 h.",
    "modelos": {
     "hoy": [
      [
@@ -462,27 +462,27 @@
      ],
      [
       "ECMWF",
-      0.0
+      0.4
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      39.4
+      0.0
      ],
      [
       "ICON (DWD)",
-      23.4
+      0.0
      ],
      [
       "ECMWF",
-      47.5
+      0.0
      ]
     ]
    },
-   "criterio": "Mañana el SMN prevé tormentas fuertes con 70 % o más (mañana 70 %, tarde 100 %, noche 70 %): se usa el modelo más alto, ECMWF, con 47,5 mm (el promedio de los modelos es 36,8 mm). El rango de la alerta (60 a 90 mm) no se usa como pronóstico central y se guarda aparte como escenario severo. Reparto horario aproximado. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 47,5 mm (modelo más alto, ECMWF). Open-Meteo, 17/12/2026, 08:40 h. Estimación derivada, no una medición.",
-   "act": "17/12, 08:40 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,1 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Goya": {
    "hoy": {
@@ -502,31 +502,31 @@
      ],
      [
       "ICON (DWD)",
-      0.0
+      38.2
      ],
      [
       "ECMWF",
-      0.0
+      153.3
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      17.9
+      0.0
      ],
      [
       "ICON (DWD)",
-      23.5
+      0.0
      ],
      [
       "ECMWF",
-      19.2
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 20,2 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 63,8 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Esquina": {
    "hoy": {
@@ -542,35 +542,35 @@
     "hoy": [
      [
       "GFS (NOAA)",
-      0.0
+      9.5
      ],
      [
       "ICON (DWD)",
-      0.0
+      98.4
      ],
      [
       "ECMWF",
-      0.0
+      133.3
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      14.2
+      0.0
      ],
      [
       "ICON (DWD)",
-      28.0
+      0.0
      ],
      [
       "ECMWF",
-      12.9
+      5.1
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 18,4 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 80,4 mm, mañana 1,7 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Bella Vista": {
    "hoy": {
@@ -594,27 +594,27 @@
      ],
      [
       "ECMWF",
-      0.0
+      16.8
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      45.4
+      0.0
      ],
      [
       "ICON (DWD)",
-      17.9
+      0.0
      ],
      [
       "ECMWF",
-      51.8
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 38,4 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 5,6 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Mercedes": {
    "hoy": {
@@ -634,31 +634,31 @@
      ],
      [
       "ICON (DWD)",
-      0.0
+      31.1
      ],
      [
       "ECMWF",
-      0.0
+      144.7
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      20.5
+      0.0
      ],
      [
       "ICON (DWD)",
-      18.6
+      0.0
      ],
      [
       "ECMWF",
-      25.0
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 21,4 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 58,6 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Curuzú Cuatiá": {
    "hoy": {
@@ -674,35 +674,35 @@
     "hoy": [
      [
       "GFS (NOAA)",
-      0.0
+      21.0
      ],
      [
       "ICON (DWD)",
-      0.0
+      74.6
      ],
      [
       "ECMWF",
-      0.0
+      94.7
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      8.5
+      0.0
      ],
      [
       "ICON (DWD)",
-      27.1
+      0.0
      ],
      [
       "ECMWF",
-      18.6
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 18,1 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 63,4 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Paso de los Libres": {
    "hoy": {
@@ -718,35 +718,35 @@
     "hoy": [
      [
       "GFS (NOAA)",
-      0.0
+      11.4
      ],
      [
       "ICON (DWD)",
-      0.0
+      78.5
      ],
      [
       "ECMWF",
-      0.0
+      69.0
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      11.4
+      0.0
      ],
      [
       "ICON (DWD)",
-      14.6
+      0.0
      ],
      [
       "ECMWF",
-      16.3
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 14,1 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 53,0 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Santo Tomé": {
    "hoy": {
@@ -762,35 +762,35 @@
     "hoy": [
      [
       "GFS (NOAA)",
-      0.0
+      0.2
      ],
      [
       "ICON (DWD)",
-      0.0
+      2.0
      ],
      [
       "ECMWF",
-      0.0
+      28.9
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      20.9
+      0.0
      ],
      [
       "ICON (DWD)",
-      16.1
+      0.0
      ],
      [
       "ECMWF",
-      26.0
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 21,0 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 10,3 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Gobernador Virasoro": {
    "hoy": {
@@ -806,7 +806,7 @@
     "hoy": [
      [
       "GFS (NOAA)",
-      0.0
+      2.7
      ],
      [
       "ICON (DWD)",
@@ -814,27 +814,27 @@
      ],
      [
       "ECMWF",
-      0.0
+      13.4
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      12.5
+      0.0
      ],
      [
       "ICON (DWD)",
-      19.2
+      0.0
      ],
      [
       "ECMWF",
-      17.2
+      0.1
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 16,3 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 5,4 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Ituzaingó": {
    "hoy": {
@@ -858,27 +858,27 @@
      ],
      [
       "ECMWF",
-      0.0
+      7.6
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      44.7
+      0.0
      ],
      [
       "ICON (DWD)",
-      44.0
+      0.0
      ],
      [
       "ECMWF",
-      37.6
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 42,1 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 2,5 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Monte Caseros": {
    "hoy": {
@@ -894,35 +894,35 @@
     "hoy": [
      [
       "GFS (NOAA)",
-      0.0
+      44.7
      ],
      [
       "ICON (DWD)",
-      0.0
+      207.8
      ],
      [
       "ECMWF",
-      0.0
+      49.5
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      6.8
+      0.0
      ],
      [
       "ICON (DWD)",
-      44.5
+      0.0
      ],
      [
       "ECMWF",
-      12.6
+      12.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 21,3 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 100,7 mm, mañana 4,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   },
   "Saladas": {
    "hoy": {
@@ -946,27 +946,27 @@
      ],
      [
       "ECMWF",
-      0.0
+      22.2
      ]
     ],
     "manana": [
      [
       "GFS (NOAA)",
-      22.3
+      0.0
      ],
      [
       "ICON (DWD)",
-      28.6
+      0.0
      ],
      [
       "ECMWF",
-      44.2
+      0.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,0 mm, mañana 31,7 mm, promedio de modelos (Open-Meteo, 17/12/2026, 08:40 h)",
-   "act": "17/12, 08:40 h"
+   "fuente": "Hoy 7,4 mm, mañana 0,0 mm, promedio de modelos (Open-Meteo, 22/12/2026, 12:16 h)",
+   "act": "22/12, 12:16 h"
   }
  },
  "antecedentes": {
@@ -1368,103 +1368,6 @@
   ]
  },
  "pron_actualizado": "22/12/2026, 12:16 h",
- "smn": [
-  {
-   "id_oficial": "2026-0239-CP",
-   "tipo": "alerta",
-   "aviso": "Alerta roja por granizo, lluvias intensas, ráfagas y tormentas",
-   "nivel": "rojo",
-   "fenomeno": "granizo, lluvias intensas, ráfagas y tormentas",
-   "zonas": "Bella Vista - Capital - Concepción - Empedrado - General Alvear - General Paz - Ituzaingó - Mburucuyá - Mercedes - Paso de los Libres - Saladas - San Luis del Palmar - San Martín - San Miguel - San Roque - Santo Tomé",
-   "desde": "22/12/2026, 08:34 h",
-   "hasta": "22/12/2026, 10:34 h",
-   "desde_iso": "2026-12-22T08:34:00-03:00",
-   "hasta_iso": "2026-12-22T10:34:00-03:00",
-   "emision": "22/12/2026, 08:40 h",
-   "incluye_corrientes": true,
-   "incluye_capital": true,
-   "url": "https://coe.corrientes.gob.ar/a/2026-0239-CP",
-   "origen": "COE de Corrientes (reproduce parte del SMN), consulta del 22/12/2026, 08:56 h",
-   "texto": "Aviso a corto plazo por granizo, lluvias intensas, ráfagas y tormentas, del Servicio Meteorológico Nacional, difundido por el COE de Corrientes (2026-0239-CP). Vigente desde las 08:34 h hasta las 10:34 h del 22/12/2026 en 16 departamentos, entre ellos la Capital. El COE recomienda asegurar objetos que puedan volar, no refugiarse bajo carteles, árboles o postes, cortar la electricidad si entra agua y buscar refugio en un lugar cerrado."
-  },
-  {
-   "id_oficial": "",
-   "tipo": "alerta",
-   "aviso": "Alerta naranja por tormentas",
-   "nivel": "naranja",
-   "fenomeno": "tormentas",
-   "zonas": "Monte Caseros",
-   "desde": "22/12/2026, 06:00 h",
-   "hasta": "22/12/2026, 13:00 h",
-   "desde_iso": "2026-12-22T06:00:00-03:00",
-   "hasta_iso": "2026-12-22T13:00:00-03:00",
-   "incluye_corrientes": true,
-   "incluye_capital": false,
-   "url": "https://coe.corrientes.gob.ar/",
-   "origen": "COE de Corrientes (reproduce partes del SMN), consulta del 22/12/2026, 02:56 h",
-   "emision": ""
-  },
-  {
-   "id_oficial": "",
-   "tipo": "alerta",
-   "aviso": "Alerta amarillo por tormentas",
-   "nivel": "amarillo",
-   "fenomeno": "tormentas",
-   "zonas": "General Alvear - Paso de los Libres - San Martín - Santo Tomé",
-   "desde": "22/12/2026, 03:03 h",
-   "hasta": "22/12/2026, 14:59 h",
-   "desde_iso": "2026-12-22T03:03:00-03:00",
-   "hasta_iso": "2026-12-22T14:59:00-03:00",
-   "emision": "",
-   "incluye_corrientes": true,
-   "incluye_capital": false,
-   "url": "https://coe.corrientes.gob.ar/",
-   "origen": "COE de Corrientes (reproduce partes del SMN), consulta del 22/12/2026, 02:56 h"
-  },
-  {
-   "id_oficial": "",
-   "tipo": "alerta",
-   "aviso": "Alerta amarillo por tormentas",
-   "nivel": "amarillo",
-   "fenomeno": "tormentas",
-   "rango_mm": [
-    40,
-    70
-   ],
-   "zonas": "Bella Vista - Concepción - Curuzú Cuatiá - Esquina - General Alvear - Goya - Lavalle - Mercedes - Monte Caseros - Paso de los Libres - San Martín - San Roque - Santo Tomé - Sauce",
-   "desde": "21/12/2026, 21:00 h",
-   "hasta": "22/12/2026, 15:00 h",
-   "desde_iso": "2026-12-21T21:00:00-03:00",
-   "hasta_iso": "2026-12-22T15:00:00-03:00",
-   "emision": "21/12/2026, 19:03 h",
-   "incluye_corrientes": true,
-   "incluye_capital": false,
-   "url": "https://coe.corrientes.gob.ar/",
-   "origen": "COE de Corrientes (reproduce partes del SMN), consulta del 22/12/2026, 02:56 h",
-   "texto": "Tormentas de variada intensidad, algunas localmente fuertes, con precipitación acumulada de 40 a 70 mm que puede ser superada en forma localizada y actividad eléctrica frecuente."
-  },
-  {
-   "id_oficial": "",
-   "tipo": "alerta",
-   "aviso": "Alerta amarillo por tormentas",
-   "nivel": "amarillo",
-   "fenomeno": "tormentas",
-   "rango_mm": [
-    40,
-    70
-   ],
-   "zonas": "Bella Vista - Concepción - Curuzú Cuatiá - Esquina - General Alvear - Goya - Lavalle - Mercedes - Paso de los Libres - Saladas - San Martín - San Roque - Santo Tomé - Sauce",
-   "desde": "22/12/2026, 00:00 h",
-   "hasta": "22/12/2026, 13:00 h",
-   "desde_iso": "2026-12-22T00:00:00-03:00",
-   "hasta_iso": "2026-12-22T13:00:00-03:00",
-   "emision": "21/12/2026, 06:28 h",
-   "incluye_corrientes": true,
-   "incluye_capital": false,
-   "url": "https://coe.corrientes.gob.ar/",
-   "origen": "COE de Corrientes (reproduce partes del SMN), consulta del 22/12/2026, 02:56 h",
-   "texto": "Tormentas de variada intensidad, algunas localmente fuertes, con precipitación acumulada de 40 a 70 mm que puede ser superada en forma localizada y actividad eléctrica frecuente."
-  }
- ],
- "nota_alertas": "Sin alerta vigente para la Capital. Alertas vigentes o previstas para otros departamentos, ninguna para la Capital: alerta naranja por tormentas hasta las 08:59 h del 22/12 para Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque y Sauce; otra naranja para Monte Caseros de 06:00 a 13:00 h; alertas amarillas (40 a 70 mm) hasta las 15:00 h, 14:59 h y 13:00 h del 22/12. Los avisos rojos a corto plazo por granizo, lluvias intensas, ráfagas y tormentas terminaron a las 04:37 h. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h."
+ "smn": [],
+ "nota_alertas": "Sin alerta vigente para la Capital ni para otros departamentos. Las alertas rojas por granizo, lluvias intensas, ráfagas y tormentas de la madrugada y la mañana del 22/12 (la última, 2026-0240-CP, de 10:20 a 12:20 h para Concepción, Empedrado, General Alvear, General Paz, Ituzaingó, Mburucuyá, Mercedes, Saladas, San Luis del Palmar, San Martín, San Miguel y Santo Tomé) ya terminaron. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 12:18 h."
 }
