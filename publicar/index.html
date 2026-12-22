@@ -841,7 +841,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     return {v:T.valor,f:T.fecha||'',prev:prev,locs:locs,serie:S.slice(-12),E:E};}
   function evacLinea(r){var t=nfm(r.v)+' personas evacuadas y autoevacuadas en la provincia, según el último parte de Defensa Civil ('+r.f+')';
     if(r.prev&&r.prev.v){var dv=r.v-r.prev.v;t+=', '+(dv>=0?nfm(dv)+' más':nfm(-dv)+' menos')+' que en el parte del '+r.prev.f+' ('+(dv>=0?'+':'')+Math.round(dv/r.prev.v*100)+' %)';}return t+'.';}
-  function evacLoc(x){return x.n+': '+(x.p?nfm(x.p)+' personas':'')+(x.p&&x.fam?', ':'')+(x.fam&&!x.p?'más de ':'')+(x.fam?nfm(x.fam)+' familias':'')+(x.f?' ('+x.f.slice(0,5)+')':'');}
+  function evacLoc(x){return x.n+': '+(x.p?nfm(x.p)+' personas':'')+(x.p&&x.fam?', ':'')+(x.fam&&!x.p?'más de ':'')+(x.fam?nfm(x.fam)+(x.fam===1?' familia':' familias'):'')+(x.f?' ('+x.f.slice(0,5)+')':'');}
   function textoEvac(r){var L=['EVACUADOS POR LA CRECIDA EN CORRIENTES',''];L.push(evacLinea(r),'');
     if(r.locs.length){L.push('POR LOCALIDAD (último relevamiento disponible de cada una):');r.locs.forEach(function(x){L.push('▸ '+evacLoc(x)+'.');});L.push('');}
     r.locs.filter(function(x){return x.zonas.length;}).slice(0,4).forEach(function(x){L.push('Zonas y barrios afectados en '+x.n+': '+x.zonas.join(', ')+'.');});
