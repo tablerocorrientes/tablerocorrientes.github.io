@@ -877,7 +877,10 @@
   "peor|Goya|2026122201": "2026-12-21T23:34-03:00",
   "peor|Mercedes|2026122201": "2026-12-21T23:34-03:00",
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-21T22|2026-12-22T00": "2026-12-21T23:37-03:00",
-  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-21T22|2026-12-22T00": "2026-12-21T23:37-03:00"
+  "inicio|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-21T22|2026-12-22T00": "2026-12-21T23:37-03:00",
+  "pron|Esquina|20261222|1": "2026-12-22T00:09-03:00",
+  "pron|Curuzú Cuatiá|20261222|1": "2026-12-22T00:09-03:00",
+  "pron|Monte Caseros|20261222|1": "2026-12-22T00:09-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -898,7 +901,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 00:06 h",
+ "actualizado": "22/12/2026, 00:09 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1125,24 +1128,25 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "21/12/2026, 23:37 h",
+  "fecha": "22/12/2026, 00:09 h",
   "detalle": [
-   "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 8 dispositivos",
-   "⏰ Comienza la alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 8 dispositivos"
+   "📈 Subió el pronóstico de lluvia para Esquina: 5 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Curuzú Cuatiá: 5 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Monte Caseros: 5 dispositivos"
   ]
  },
  "pron": {
   "Corrientes Capital|20261222": 0,
   "Goya|20261222": 0,
-  "Esquina|20261222": 0,
+  "Esquina|20261222": 1,
   "Bella Vista|20261222": 0,
   "Mercedes|20261222": 0,
-  "Curuzú Cuatiá|20261222": 0,
+  "Curuzú Cuatiá|20261222": 1,
   "Paso de los Libres|20261222": 0,
   "Santo Tomé|20261222": 0,
   "Gobernador Virasoro|20261222": 0,
   "Ituzaingó|20261222": 0,
-  "Monte Caseros|20261222": 0,
+  "Monte Caseros|20261222": 1,
   "Saladas|20261222": 0
  },
  "planilla": {
@@ -1150,7 +1154,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T00:06-03:00",
+ "subs_ok": "2026-12-22T00:09-03:00",
  "subs_n": 68,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1159,10 +1163,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612181902|d": {
-   "hora": "2026-12-18T19:02-03:00",
-   "dispositivos": 47
-  },
   "202612181908|a": {
    "hora": "2026-12-18T19:08-03:00",
    "dispositivos": 92
@@ -1398,30 +1398,13 @@
   "202612212337|a": {
    "hora": "2026-12-21T23:37-03:00",
    "dispositivos": 8
+  },
+  "202612220009|a": {
+   "hora": "2026-12-22T00:09-03:00",
+   "dispositivos": 15
   }
  },
  "pend": {
-  "202612212305|a": {
-   "hora": "2026-12-21T23:05-03:00",
-   "vence": "2026-12-22T02:05-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 3 ciudades",
-      "cuerpo": "Lo más intenso se espera entre las 0 y las 1 h en Curuzú Cuatiá, Goya y Mercedes. Rige alerta amarilla, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-903da2",
-      "grave": true,
-      "envio": "202612212305|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T00:06-03:00"
-    }
-   }
-  },
   "202612212334|a": {
    "hora": "2026-12-21T23:34-03:00",
    "vence": "2026-12-22T01:34-03:00",
@@ -1707,6 +1690,9 @@
    "San Roque": 2,
    "General Alvear": 2,
    "Mercedes": 2
+  },
+  "2026-12-22": {
+   "todos": 15
   }
  },
  "rio_hito": {
