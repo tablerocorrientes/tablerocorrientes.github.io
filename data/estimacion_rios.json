@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T16:53:28Z",
+ "actualizado": "2026-12-22T17:26:27Z",
  "datos_hasta": "2026-12-22",
  "dias_de_registro": 89,
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
@@ -53,21 +53,17 @@
   "brasil": {
    "pronostico": [
     {
-     "fecha": "2026-12-27",
-     "h": 8.65
-    },
-    {
-     "fecha": "2026-12-28",
-     "h": 8.7
+     "fecha": "2026-12-29",
+     "h": 8.71
     }
    ],
    "margen_m": 0.37,
    "error_validacion_m": 0.37,
    "anticipacion_dias": 8,
-   "datos_hasta": "2026-12-20",
-   "itaipu_m3s": 29209,
-   "baixo_iguacu_m3s": 4719,
-   "cambio_3dias_pct": 10,
+   "datos_hasta": "2026-12-21",
+   "itaipu_m3s": 30491,
+   "baixo_iguacu_m3s": 3160,
+   "cambio_3dias_pct": 5,
    "aviso_temprano": true,
    "regla": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días."
   }
@@ -99,10 +95,10 @@
   },
   "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 64 cm en Paso de los Libres.",
   "brasil": {
-   "foz_chapeco_m3s": 1743,
+   "foz_chapeco_m3s": 1511,
    "max_3dias_m3s": 2565,
-   "datos_hasta": "2026-12-20",
-   "umbral_m3s": 7117,
+   "datos_hasta": "2026-12-21",
+   "umbral_m3s": 6978,
    "aviso_temprano": false,
    "regla": "Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio."
   }
@@ -258,15 +254,19 @@
      {
       "fecha": "2026-12-27",
       "h": 8.9
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 8.9
      }
     ],
     "max": {
      "h": 8.9,
-     "fecha": "2026-12-27"
+     "fecha": "2026-12-28"
     },
     "ultimo": {
      "h": 8.9,
-     "fecha": "2026-12-27"
+     "fecha": "2026-12-28"
     },
     "tendencia": "sube"
    },
@@ -299,6 +299,10 @@
      {
       "fecha": "2026-12-27",
       "h": 7.07
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 7.07
      }
     ],
     "max": {
@@ -307,7 +311,7 @@
     },
     "ultimo": {
      "h": 7.07,
-     "fecha": "2026-12-27"
+     "fecha": "2026-12-28"
     },
     "tendencia": "sube"
    },
@@ -532,7 +536,21 @@
     "demora_dias": 2,
     "margen_m": 2.5,
     "confiable": false,
-    "pronostico": []
+    "pronostico": [
+     {
+      "fecha": "2026-12-23",
+      "h": 7.34
+     }
+    ],
+    "max": {
+     "h": 7.34,
+     "fecha": "2026-12-23"
+    },
+    "ultimo": {
+     "h": 7.34,
+     "fecha": "2026-12-23"
+    },
+    "tendencia": "baja"
    },
    {
     "puerto": "Alvear",
