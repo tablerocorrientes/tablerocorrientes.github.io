@@ -49,6 +49,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <button class="btn" id="brios2" style="width:100%;padding:16px;font-size:1.1rem;background:#0d47a1;color:#fff;border:0;margin:0 0 10px">🌊 Botón de video para ríos (cada puerto, sus cotas y cuánto falta)</button>
 <button class="btn" id="bevac" style="width:100%;padding:16px;font-size:1.1rem;background:#6d4c41;color:#fff;border:0;margin:0 0 10px">🏠 Botón de video para evacuados (último parte, por localidad y zonas)</button>
 <button class="btn" id="best" style="width:100%;padding:16px;font-size:1.1rem;background:#00695c;color:#fff;border:0;margin:0 0 10px">📈 NUEVO: ¿Cuánto puede crecer el río? Texto para Facebook y para el canal</button>
+<button class="btn" id="bestv" style="width:100%;padding:16px;font-size:1.1rem;background:#004d40;color:#fff;border:0;margin:0 0 10px">🎬 NUEVO: micro video de la proyección de los ríos, puerto por puerto</button>
 <button class="btn" id="blluv" style="width:100%;padding:16px;font-size:1.1rem;background:#1565c0;color:#fff;border:0;margin:0 0 10px">🌧️ Botón de video para lluvias caídas (últimas 24 horas, localidad por localidad)</button>
 <div style="display:flex;gap:8px;margin:0 0 10px"><select id="climaLoc" aria-label="Ciudad del video del clima" style="flex:0 0 42%;font:inherit;font-weight:700;padding:8px;border-radius:12px"><option value="todas">Todas las ciudades</option></select><button class="btn" id="bclima" style="flex:1;padding:16px;font-size:1.05rem;background:#00838f;color:#fff;border:0">🌤️ Botón de video para el clima (pronóstico por ciudad)</button></div>
 <button class="btn" id="banu" style="width:100%;padding:16px;font-size:1.08rem;background:#25d366;color:#fff;border:0;margin:0 0 10px">📣 Anuncio en Facebook del nuevo canal de WhatsApp</button>
@@ -897,7 +898,42 @@ ol.s{padding-left:18px;margin:6px 0 0}
     Promise.all([j('/data/estimacion_rios.json?'+Date.now()),j('/data/ina_pico.json?'+Date.now()).catch(function(){return null;})]).then(function(r){var E=r[0],I=r[1];window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé '):'';
       var t=textoEst(E,false);if(!t)throw 0;$('tx').value=t;var c=$('txc');if(c)c.value=textoEst(E,true);aviso('Listo: el texto para Facebook está en "2. El texto" y la versión para el canal, en el cuadro del canal.');$('tx').scrollIntoView({behavior:'smooth',block:'center'});})
     .catch(function(){aviso('No se pudo leer la estimación. Probá de nuevo en un rato.');}).then(function(){b.disabled=false;b.textContent=t0;});}
-  $('bevac').onclick=videoEvac;$('best').onclick=botonEst;
+
+  function videoEst(){var btn=$('bestv'),t0=btn.textContent;btn.disabled=true;btn.textContent='Leyendo la proyección de los ríos y armando el video…';
+    Promise.all([j('/data/estimacion_rios.json?'+Date.now()),j('/data/ina_pico.json?'+Date.now()).catch(function(){return null;})]).then(function(r){var E=r[0],I=r[1],P=E&&E.puertos;if(!P)throw 0;
+      window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé '):'';
+      $('tx').value=textoEst(E,false);var c=$('txc');if(c)c.value=textoEst(E,true);
+      var f2=function(v){return (+v).toFixed(2).replace('.',',');},fd=function(x){var a=String(x).split('-');return (+a[2])+'/'+(+a[1]);},ok=function(p){return p.pronostico&&p.pronostico.length&&p.margen_m<=1.0;};
+      var col=function(h,p){return p.evacuacion!=null&&h>=p.evacuacion?'#ff5252':p.alerta!=null&&h>=p.alerta?'#ffab40':'#69f0ae';};
+      var cte=P.parana.filter(function(p){return p.puerto==='Corrientes';})[0],W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif',AH=new Date(),COL='#00695c';
+      var ESC=[{t:'intro',s:5},{t:'tab',s:7.5,rio:'RÍO PARANÁ',L:P.parana},{t:'tab',s:6.5,rio:'RÍO URUGUAY',L:P.uruguay},{t:'met',s:5},{t:'fin',s:3.5}],tot=ESC.reduce(function(a,e){return a+e.s;},0),n=Math.round(tot*FPS);
+      function cab(g,t1,t2){g.fillStyle=COL;g.fillRect(0,0,W,200);g.fillStyle='#fff';g.textAlign='left';g.font='900 66px '+F;g.fillText(t1,50,100);g.font='700 32px '+F;g.fillText(t2,50,158);}
+      function pie(g,fr){g.fillStyle='#1f6f8b';g.fillRect(0,H-150,W,150);g.fillStyle='#0b2530';g.fillRect(0,H-150,W,10);g.fillStyle='#ffd27a';g.fillRect(0,H-150,W*fr,10);g.textAlign='left';g.fillStyle='#fff';g.font='900 36px '+F;g.fillText('Estimación del tablero, no oficial',50,H-85);g.fillStyle='#ffd27a';g.font='900 46px '+F;g.fillText('tablerocorrientes.github.io',50,H-30);}
+      function dibujar(g,fr){var tt=fr/FPS,acc=0,e,lt;for(var k=0;k<ESC.length;k++){if(tt<acc+ESC[k].s||k===ESC.length-1){e=ESC[k];lt=tt-acc;break;}acc+=ESC[k].s;}
+        var parp=Math.floor(tt*2)%2===0;g.fillStyle='#0b2530';g.fillRect(0,0,W,H);
+        if(e.t==='intro'){cab(g,'¿CUÁNTO VA A SUBIR?','Proyección de los ríos, puerto por puerto');g.textAlign='center';
+          if(cte&&ok(cte)){g.fillStyle='#fff';g.font='800 50px '+F;g.fillText('Paraná en Corrientes',W/2,320);
+            g.fillStyle='#cfd8dc';g.font='800 40px '+F;g.fillText('HOY',W/2-250,430);g.fillText('HASTA EL '+fd(cte.max.fecha),W/2+230,430);
+            g.fillStyle=col(cte.actual,cte);g.font='900 150px '+F;g.fillText(f2(cte.actual),W/2-250,580);
+            var ap=Math.min(1,Math.max(0,(lt-0.8)/1.2)),hv=cte.actual+(cte.max.h-cte.actual)*ap;g.fillStyle=col(hv,cte);g.globalAlpha=parp||ap<1?1:.8;g.font='900 150px '+F;g.fillText(f2(hv),W/2+230,580);g.globalAlpha=1;
+            g.fillStyle='#ffd27a';g.font='900 90px '+F;g.fillText('➜',W/2-10,560);g.fillStyle='#cfd8dc';g.font='700 34px '+F;g.fillText('metros · margen de error ± '+f2(cte.margen_m)+' m',W/2,650);
+            if(cte.evacuacion!=null&&cte.max.h>=cte.evacuacion){g.fillStyle=parp?'#c62828':'#e53935';rrect(g,90,720,W-180,110,24);g.fill();g.fillStyle='#fff';g.font='900 46px '+F;g.fillText('Sobre la cota de evacuación ('+f2(cte.evacuacion)+' m)',W/2,792);}}
+          g.fillStyle='#fff';g.font='800 40px '+F;g.fillText('Con datos oficiales y la descarga',W/2,940);g.fillText('de las represas de Yacyretá, Itaipú y Brasil',W/2,995);pie(g,tt/tot);return;}
+        if(e.t==='tab'){cab(g,e.rio,'Hoy y altura máxima proyectada, con su fecha');var L=e.L,rh=Math.min(100,(H-150-310-70)/Math.max(1,L.length));
+          g.fillStyle='#90a4ae';g.font='800 28px '+F;g.textAlign='left';g.fillText('PUERTO',60,265);g.textAlign='center';g.fillText('HOY',560,265);g.fillText('PROYECTADO',850,265);
+          L.forEach(function(p,i){var y=290+i*rh,ap=Math.max(0,Math.min(1,(lt-0.2-i*0.12)/0.4));g.globalAlpha=ap;g.fillStyle=i%2?'#12313c':'#173a46';rrect(g,40,y,W-80,rh-8,14);g.fill();var fz=Math.min(42,rh*0.42),cy=y+rh/2+fz*0.3-4;
+            g.textAlign='left';g.fillStyle='#fff';g.font='800 '+fz+'px '+F;g.fillText(p.puerto,60,cy);g.textAlign='center';g.fillStyle=col(+p.actual,p);g.font='900 '+(fz+6)+'px '+F;g.fillText(f2(p.actual),560,cy);
+            if(ok(p)){var up=p.max.h>p.actual+0.1,dn=p.max.h<p.actual-0.1;g.fillStyle=col(p.max.h,p);g.fillText(f2(p.max.h)+(up?' ▲':dn?' ▼':''),850,cy-6);g.fillStyle='#cfd8dc';g.font='700 '+Math.round(fz*0.6)+'px '+F;g.fillText(fd(p.max.fecha)+' · ±'+f2(p.margen_m),850,cy+fz*0.62);}
+            else{g.fillStyle='#78909c';g.font='700 '+Math.round(fz*0.7)+'px '+F;g.fillText(p.motor?'esperando el dato del día':'sin datos suficientes',850,cy);}g.globalAlpha=1;});
+          g.textAlign='left';g.font='800 26px '+F;[['#ff5252','sobre evacuación'],['#ffab40','sobre alerta'],['#69f0ae','normal']].forEach(function(c,i){g.fillStyle=c[0];g.fillRect(60+i*320,H-195,26,26);g.fillStyle='#cfd8dc';g.fillText(c[1],96+i*320,H-174);});pie(g,tt/tot);return;}
+        if(e.t==='met'){cab(g,'¿CÓMO SE ESTIMA?','Patrón de las crecidas de octubre y diciembre de 2026');var y=330;
+          [['🏛️','Datos oficiales','Prefectura e INA, todos los días'],['🏗️','Mediciones de represas','Yacyretá, Itaipú y Brasil'],['📊','Patrón de 2026','lo que sale de las represas llega en 6 a 10 días'],['✅','Error comprobado','cada valor lleva su margen']].forEach(function(b,i){var ap=Math.max(0,Math.min(1,(lt-i*0.4)/0.4));g.globalAlpha=ap;g.textAlign='left';g.font='70px '+F;g.fillText(b[0],50,y+20);g.fillStyle='#ffd27a';g.font='900 50px '+F;g.fillText(b[1],150,y);g.fillStyle='#fff';g.font='700 36px '+F;g.fillText(b[2],150,y+52);g.globalAlpha=1;y+=170;});
+          if(window.INAtxt){g.fillStyle='#cfd8dc';g.font='700 32px '+F;g.textAlign='center';g.fillText('Oficial para Corrientes: '+window.INAtxt,W/2,H-215);}pie(g,tt/tot);return;}
+        g.fillStyle=COL;g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#fff';g.font='900 64px '+F;g.fillText('Mirala actualizada',W/2,420);g.fillText('todos los días',W/2,500);g.font='700 38px '+F;g.fillText('Se recalcula sola con cada dato oficial',W/2,590);
+        g.fillStyle=parp?'#ffd27a':'#f0b840';rrect(g,50,H-360,W-100,140,28);g.fill();g.fillStyle='#0b2530';g.font='900 54px '+F;g.fillText('tablerocorrientes.github.io',W/2,H-272);g.textAlign='left';pie(g,1);}
+      window.tcEscenas=ESC;return grabarVideo(W,H,FPS,n,dibujar).then(function(o){listoDoble(btn,o.b,'proyeccion_rios_'+AH.getDate()+'-'+(AH.getMonth()+1)+'_'+AH.getHours()+'h.'+o.ext,t0,videoEst);});
+    }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
+  $('bevac').onclick=videoEvac;$('bestv').onclick=videoEst;$('best').onclick=botonEst;
 
   /* ===== Video del clima por ciudad: pronóstico de los próximos días y alertas oficiales ===== */
   function depCiudad(c){return c==='Corrientes Capital'?'Capital':c==='Gobernador Virasoro'?'Santo Tomé':c;}
