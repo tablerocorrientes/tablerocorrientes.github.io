@@ -987,7 +987,11 @@
   "ll-cede|Mercedes|20261222-11": "2026-12-22T11:02-03:00",
   "peor-todos|2026122211": "2026-12-22T11:22-03:00",
   "peor|Paso de los Libres|2026122213": "2026-12-22T11:31-03:00",
-  "peor|Santo Tomé|2026122213": "2026-12-22T11:31-03:00"
+  "peor|Santo Tomé|2026122213": "2026-12-22T11:31-03:00",
+  "fin|smn|alerta|naranja|tormentas|2026-12-22T09|2026-12-22T12|4424dc8f|00": "2026-12-22T12:04-03:00",
+  "peorpaso|Esquina|2026122211": "2026-12-22T12:04-03:00",
+  "peorpaso|Curuzú Cuatiá|2026122211": "2026-12-22T12:04-03:00",
+  "peorpaso|Monte Caseros|2026122211": "2026-12-22T12:04-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1008,7 +1012,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 11:54 h",
+ "actualizado": "22/12/2026, 12:04 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1209,48 +1213,14 @@
    "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
    "origen": "COE",
    "faltas": 0
-  },
-  "smn|alerta|naranja|tormentas|2026-12-22T09|2026-12-22T12|4424dc8f|00": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-22T09:00:00-03:00",
-   "hasta": "2026-12-22T12:00:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Empedrado",
-    "Esquina",
-    "General Alvear",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Ituzaingó",
-    "Lavalle",
-    "Mburucuyá",
-    "Mercedes",
-    "Paso de los Libres",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Martín",
-    "San Miguel",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 11:54 h",
+  "fecha": "22/12/2026, 12:04 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "✅ Tu zona ya no tiene alerta: terminó la alerta naranja por tormentas: 53 dispositivos",
+   "🟠 Sigue la alerta en Curuzú Cuatiá: 1 dispositivos",
+   "suscripciones vencidas borradas: 3"
   ]
  },
  "pron": {
@@ -1272,7 +1242,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-22T11:54-03:00",
+ "subs_ok": "2026-12-22T12:04-03:00",
  "subs_n": 73,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1281,10 +1251,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612201102|d": {
-   "hora": "2026-12-20T11:02-03:00",
-   "dispositivos": 51
-  },
   "202612201452|a": {
    "hora": "2026-12-20T14:52-03:00",
    "dispositivos": 45
@@ -1520,6 +1486,10 @@
   "202612221131|a": {
    "hora": "2026-12-22T11:31-03:00",
    "dispositivos": 3
+  },
+  "202612221204|a": {
+   "hora": "2026-12-22T12:04-03:00",
+   "dispositivos": 54
   }
  },
  "pend": {
@@ -1538,8 +1508,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T11:40-03:00"
+     "n": 3,
+     "ult": "2026-12-22T12:04-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1552,8 +1522,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T11:40-03:00"
+     "n": 3,
+     "ult": "2026-12-22T12:04-03:00"
     }
    }
   },
@@ -1573,8 +1543,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T11:40-03:00"
+     "n": 2,
+     "ult": "2026-12-22T12:04-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1588,8 +1558,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T11:40-03:00"
+     "n": 2,
+     "ult": "2026-12-22T12:04-03:00"
     }
    }
   },
@@ -1802,15 +1772,18 @@
   },
   "Esquina|naranja|2026-12-22T09|2026-12-22T12": {
    "mm": 1.1,
-   "t": "2026-12-22T11:00:00-03:00"
+   "t": "2026-12-22T11:00:00-03:00",
+   "paso": true
   },
   "Curuzú Cuatiá|naranja|2026-12-22T09|2026-12-22T12": {
    "mm": 11.1,
-   "t": "2026-12-22T11:00:00-03:00"
+   "t": "2026-12-22T11:00:00-03:00",
+   "paso": true
   },
   "Monte Caseros|amarilla|2026-12-22T09|2026-12-22T14": {
    "mm": 10.0,
-   "t": "2026-12-22T11:00:00-03:00"
+   "t": "2026-12-22T11:00:00-03:00",
+   "paso": true
   },
   "Mercedes|roja|2026-12-22T08|2026-12-22T10": {
    "mm": 8.4,
@@ -1879,17 +1852,17 @@
   },
   "2026-12-22": {
    "todos": 237,
-   "Capital": 466,
+   "Capital": 514,
    "San Luis del Palmar": 36,
-   "San Cosme": 12,
+   "San Cosme": 14,
    "General Paz": 10,
-   "Goya": 63,
+   "Goya": 66,
    "Santo Tomé": 30,
    "San Roque": 10,
    "Mburucuyá": 11,
    "General Alvear": 10,
    "Mercedes": 1,
-   "Sauce": 14,
+   "Sauce": 15,
    "Paso de los Libres": 4
   }
  },
