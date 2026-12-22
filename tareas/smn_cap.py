@@ -30,14 +30,30 @@ DEPTOS = {
 SIN_TILDE = str.maketrans('ÁÉÍÓÚÜÑáéíóúüñ', 'AEIOUUNaeiouun')
 
 
-def bajar(u):
-    for i in range(3):
+def bajar(u, intentos=3, espera=30):
+    for i in range(intentos):
         try:
-            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=espera).read()
         except Exception as e:
             err = e
-            time.sleep(4 * (i + 1))
+            time.sleep(2 * (i + 1))
     raise err
+
+
+# Ola de calor: un aviso por estación del SMN; solo interesan las de Corrientes y vecinas
+CALOR_CORRIENTES = ('87166', '87173', '87289', '87393', '87155', '87270')
+
+
+def relevante(it):
+    """Descarta sin bajarlo lo que el propio canal dice que es de otra provincia: los avisos a muy corto plazo
+    nombran las provincias en la descripción y los de calor llevan el código de la estación en la dirección."""
+    u = it.findtext('link') or ''
+    d = (it.findtext('description') or '').upper().translate(SIN_TILDE)
+    if '/avisocortoplazo/' in u:
+        return 'CORRIENTES' in d
+    if '/oladecalor/' in u:
+        return any(c in u for c in CALOR_CORRIENTES)
+    return True   # alertas por polígono: hay que leerlas para saber si tocan Corrientes
 
 
 def dentro(lat, lon, poly):
@@ -98,7 +114,17 @@ def leer_alerta(xml):
     onset, exp = fecha('onset'), fecha('expires')
     desc = txt(info, 'description')
     rg = re.search(r'entre (\d+) y (\d+) ?mm', desc)
-    corto = 'avisocortoplazo' in (txt(info, 'web') or '') or txt(info, 'urgency') == 'Immediate'
+    corto = 'avisocortoplazo' in (txt(info, 'web') or '')
+    # el SMN a veces publica la hora UTC con el huso -03:00 (22/12/2026: aviso de las 12:19 fechado 15:19-03:00):
+    # si la emisión queda en el futuro, se corrige restando 3 horas (y el vencimiento de los avisos a muy corto plazo)
+    ahora = datetime.now(ART)
+    if sent and sent.tzinfo and sent > ahora + timedelta(minutes=10):
+        c3 = timedelta(hours=3)
+        if onset == sent:
+            onset = onset - c3
+        if corto and exp:
+            exp = exp - c3
+        sent = sent - c3
     nivel = NIVEL.get(txt(info, 'severity'))
     return {
         'tipo': 'aviso a muy corto plazo' if corto else 'alerta',
@@ -117,12 +143,36 @@ def leer_alerta(xml):
     }
 
 
+
+def canal_de(crudo):
+    """El canal del SMN a veces llega como RSS y a veces como página HTML con la misma lista (cambió el 22/12/2026):
+    se aceptan los dos formatos y se arma siempre un canal RSS con título, enlace y descripción de cada aviso."""
+    try:
+        return ET.fromstring(crudo)
+    except ET.ParseError:
+        pass
+    import html as _h
+    t = crudo.decode('utf-8', 'ignore')
+    canal = ET.Element('channel')
+    for bloque in re.findall(r'<div class="item">(.*?)(?=<div class="item">|</body>)', t, flags=re.S):
+        u = re.search(r'href="([^"]+\.xml)"', bloque)
+        if not u:
+            continue
+        it = ET.SubElement(canal, 'item')
+        for tag, cls in (('title', 'titulo'), ('description', 'descripcion')):
+            m = re.search(r'<div class="%s">(.*?)</div>' % cls, bloque, flags=re.S)
+            ET.SubElement(it, tag).text = _h.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
+        ET.SubElement(it, 'link').text = u.group(1)
+    if not len(canal):
+        raise ValueError('el canal del SMN no trajo avisos reconocibles')
+    return canal
+
 def main():
     ahora = datetime.now(ART)
     via = 'directa'
     cache = {}
     try:
-        canal = ET.fromstring(bajar(FEED))
+        canal = canal_de(bajar(FEED))
     except Exception as e:
         relevo = os.environ.get('SMN_RELEVO', '').strip()
         if not relevo:
@@ -136,7 +186,7 @@ def main():
         except Exception as e2:
             print('SMN (CAP) sin respuesta, ni directa ni por el relevo (%s). Se conserva la lectura anterior.' % e2)
             return 0
-    enlaces = [it.findtext('link') for it in canal.iter('item') if it.findtext('link')]
+    enlaces = [it.findtext('link') for it in canal.iter('item') if it.findtext('link') and relevante(it)]
     alertas, vistos = [], set()
     # cada aviso CAP tiene una dirección propia que no cambia: se guardan los ya leídos en /tmp (dura lo que dura el ciclo)
     # y se pone un límite de tiempo; si no alcanza, se conserva la lectura anterior y la próxima vuelta completa lo que falta
@@ -146,6 +196,21 @@ def main():
     except Exception:
         guard = {}
     t0, incompleto = time.time(), False
+    if via != 'relevo':
+        from concurrent.futures import ThreadPoolExecutor
+        faltan = [u for u in enlaces if u not in guard]
+        def _uno(u):
+            try:
+                return u, bajar(u, intentos=2, espera=20).decode('utf-8')
+            except Exception as e:
+                return u, None
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            for u, x in ex.map(_uno, faltan):
+                if x:
+                    guard[u] = x
+        fallidos = [u for u in faltan if u not in guard]
+    else:
+        fallidos = []
     for u in enlaces:
         try:
             if via == 'relevo':
@@ -155,10 +220,7 @@ def main():
             elif u in guard:
                 xml = guard[u].encode('utf-8')
             else:
-                if time.time() - t0 > 130:
-                    incompleto = True
-                    continue
-                xml = bajar(u)
+                continue   # no se pudo bajar ni en paralelo: cuenta como fallido
                 try:
                     guard[u] = xml.decode('utf-8')
                 except Exception:
@@ -180,8 +242,12 @@ def main():
         json.dump({k: v for k, v in guard.items() if k in set(enlaces)}, open(CT, 'w', encoding='utf-8'))
     except Exception:
         pass
+    # se publica si se leyó al menos el 90 % de lo relevante; lo que falló se reintenta en la próxima vuelta
+    incompleto = len(fallidos) > 0.1 * max(1, len(enlaces))
+    if fallidos:
+        print('SMN (CAP): %d de %d avisos no respondieron; se reintentan en la próxima vuelta.' % (len(fallidos), len(enlaces)))
     if incompleto:
-        print('SMN (CAP): lectura incompleta por demora del SMN (%d avisos guardados de %d). Se conserva la lectura anterior; se completa en la próxima vuelta.' % (len([u for u in enlaces if u in guard]), len(enlaces)))
+        print('SMN (CAP): lectura incompleta (%d de %d avisos leídos). Se conserva la lectura anterior; se completa en la próxima vuelta.' % (len([u for u in enlaces if u in guard]), len(enlaces)))
         return 0
     # unir las zonas de una misma alerta repartida en varios polígonos
     uni = {}

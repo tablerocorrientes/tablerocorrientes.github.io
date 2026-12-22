@@ -166,6 +166,16 @@ def alertas_fuente():
                 continue
         # es la misma alerta si el canal del SMN ya cubre todos sus departamentos con el mismo nivel y horario
         dup = bool(dc) and dc <= union
+        # el COE muestra como "roja" avisos que el SMN emite como naranja: si el SMN tiene un aviso con los mismos
+        # departamentos y horario superpuesto, vale el nivel oficial del SMN y el del COE se descarta
+        for a in cap:
+            try:
+                da = {_ndep(x) for x in (a.get('departamentos') or [])}
+                if dc and dc <= da and datetime.fromisoformat(a['desde_iso']) < datetime.fromisoformat(c['hasta_iso']) and \
+                        datetime.fromisoformat(c['desde_iso']) < datetime.fromisoformat(a['hasta_iso']):
+                    dup = True
+            except Exception:
+                continue
         if not dup:
             todas.append(c)
     return todas
