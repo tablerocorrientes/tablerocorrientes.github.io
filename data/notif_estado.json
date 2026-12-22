@@ -873,7 +873,9 @@
   "rio|Paraná|Empedrado|1|20261221": "2026-12-21T22:20-03:00",
   "peor|Esquina|2026122200": "2026-12-21T22:31-03:00",
   "peor|Curuzú Cuatiá|2026122200": "2026-12-21T22:31-03:00",
-  "peor-todos|2026122123": "2026-12-21T23:05-03:00"
+  "peor-todos|2026122123": "2026-12-21T23:05-03:00",
+  "peor|Goya|2026122201": "2026-12-21T23:34-03:00",
+  "peor|Mercedes|2026122201": "2026-12-21T23:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -894,7 +896,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "21/12/2026, 23:25 h",
+ "actualizado": "21/12/2026, 23:34 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -906,6 +908,7 @@
   "10fa9b6db0f473cd",
   "1184eabd769fdaa1",
   "129a7b5b9fcd65a7",
+  "155a5d23b5baae42",
   "1685ba43d960c022",
   "1778f7f1f8c4cee5",
   "1cc8745391275afd",
@@ -1105,9 +1108,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "21/12/2026, 23:05 h",
+  "fecha": "21/12/2026, 23:34 h",
   "detalle": [
-   "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 3 ciudades: 5 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya: 3 dispositivos",
+   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Mercedes: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1129,8 +1134,8 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-21T23:25-03:00",
- "subs_n": 67,
+ "subs_ok": "2026-12-21T23:34-03:00",
+ "subs_n": 68,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1138,10 +1143,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612181832|a": {
-   "hora": "2026-12-18T18:32-03:00",
-   "dispositivos": 20
-  },
   "202612181852|a": {
    "hora": "2026-12-18T18:52-03:00",
    "dispositivos": 6
@@ -1377,6 +1378,10 @@
   "202612212305|a": {
    "hora": "2026-12-21T23:05-03:00",
    "dispositivos": 5
+  },
+  "202612212334|a": {
+   "hora": "2026-12-21T23:34-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1398,21 +1403,64 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-21T23:25-03:00"
-    },
-    "3414c409342b283c": {
+    }
+   }
+  },
+  "202612212334|a": {
+   "hora": "2026-12-21T23:34-03:00",
+   "vence": "2026-12-22T01:34-03:00",
+   "items": {
+    "4aac95389e15c63d": {
      "d": {
-      "titulo": "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 3 ciudades",
-      "cuerpo": "Lo más intenso se espera entre las 0 y las 1 h en Curuzú Cuatiá, Goya y Mercedes. Rige alerta amarilla, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 30 min, cerca de las 1 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 10,6 mm en una hora, ráfagas de 58 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-903da2",
+      "tag": "peor-Goya-839f6b",
       "grave": true,
-      "envio": "202612212305|a",
-      "dev": "3414c409342b283c",
+      "envio": "202612212334|a",
+      "dev": "4aac95389e15c63d",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-21T23:25-03:00"
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 30 min, cerca de las 1 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 10,6 mm en una hora, ráfagas de 58 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-839f6b",
+      "grave": true,
+      "envio": "202612212334|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 30 min, cerca de las 1 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 10,6 mm en una hora, ráfagas de 58 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-839f6b",
+      "grave": true,
+      "envio": "202612212334|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ec73a8bc0f232960": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Mercedes",
+      "cuerpo": "En 1 h y 30 min, cerca de las 1 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 9,5 mm en una hora, ráfagas de 45 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Mercedes-dcce72",
+      "grave": true,
+      "envio": "202612212334|a",
+      "dev": "ec73a8bc0f232960",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     }
    }
   }
@@ -1527,6 +1575,14 @@
   "Curuzú Cuatiá|amarilla|2026-12-21T21|2026-12-22T14": {
    "mm": 14.8,
    "t": "2026-12-22T00:00:00-03:00"
+  },
+  "Goya|amarilla|2026-12-21T21|2026-12-22T08": {
+   "mm": 10.6,
+   "t": "2026-12-22T01:00:00-03:00"
+  },
+  "Mercedes|amarilla|2026-12-21T21|2026-12-22T14": {
+   "mm": 9.5,
+   "t": "2026-12-22T01:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-21T23:05-03:00",
@@ -1552,11 +1608,11 @@
    "San Cosme": 5,
    "General Paz": 2,
    "Mburucuyá": 2,
-   "Goya": 14,
+   "Goya": 17,
    "Santo Tomé": 6,
    "San Roque": 2,
    "General Alvear": 2,
-   "Mercedes": 1
+   "Mercedes": 2
   }
  },
  "rio_hito": {
