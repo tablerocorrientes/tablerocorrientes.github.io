@@ -258,7 +258,7 @@ def ev_alertas():
             pass
         cuerpo += ' ' + fuente_txt(a) + (' ' + DIFUSION if nivel in ('naranja', 'roja') else '')
         out.append({'clave': clave, 'clave_vieja': clave_vieja, 'orden': a.get('desde_iso') or '', 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja', 'a_todos': nivel == 'roja', 'imagen': IMG.get(nivel) if (nivel == 'roja' or not corto) else None,
-                    'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
+                    'url': SITIO + '#capAle', 'tag': 'smn-' + clave[-11:], 'urgente': True, 'ttl': 6 * 3600,
                     'meta': {'nivel': nivel, 'fen': a.get('fenomeno') or 'tormentas', 'corto': corto, 'desde': a.get('desde_iso'),
                              'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo, 'origen': a.get('origen') or 'SMN'}})
         # recordatorio al comenzar: desde una hora antes del inicio hasta una hora y media después
@@ -271,7 +271,7 @@ def ev_alertas():
                         'titulo': ('⏰ Comienza el aviso por ' if corto else '⏰ Comienza la alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas'),
                         'cuerpo': 'Rige %s hasta %s. %s.' % ('desde las ' + ini.strftime('%H:%M') + ' h' if AHORA < ini else 'desde las ' + ini.strftime('%H:%M') + ' h (ya comenzó)',
                                                                  (_hasta_txt(a) if ',' in _hasta_txt(a) else 'las ' + _hasta_txt(a)), ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else '')),
-                        'url': SITIO + '#capAle', 'tag': 'smn-ini-' + (a.get('desde_iso') or '')[:13], 'urgente': True, 'ttl': 2 * 3600,
+                        'url': SITIO + '#capAle', 'tag': 'smn-ini-' + clave[-11:], 'urgente': True, 'ttl': 2 * 3600,
                         'imagen': IMG.get(nivel) if not corto else None})
             out[-1]['cuerpo'] += ' ' + fuente_txt(a)
     return out
