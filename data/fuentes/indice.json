@@ -1,6 +1,6 @@
 {
- "consultado": "22/12/2026, 17:52 h",
- "consultado_iso": "2026-12-22T17:52-03:00",
+ "consultado": "22/12/2026, 18:16 h",
+ "consultado_iso": "2026-12-22T18:16-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -50,7 +50,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8243,
+   "caracteres": 8239,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -129,6 +129,24 @@
    "archivo": "data/fuentes/coe_a_2026_0236_CP.txt"
   }
  },
+ "pedidas": {
+  "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.corrienteshoy.com/info-general/en-itati-abren-mas-centros-de-evacuados-ante-el-avance-del-rio-parana-en-corrientes.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/en-itati-abren-mas-centros-de-evacuados-ante-el-avance-del-rio-parana-en-corrientes.htm",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.ellitoral.com.ar/interior/2026-12-22-9-0-0-paso-de-los-libres-cerraron-el-acceso-a-la-costanera-por-la-creciente-del-rio-uruguay": {
+   "url": "https://www.ellitoral.com.ar/interior/2026-12-22-9-0-0-paso-de-los-libres-cerraron-el-acceso-a-la-costanera-por-la-creciente-del-rio-uruguay",
+   "estado": 200,
+   "caracteres": 2145,
+   "archivo": "data/fuentes/web/ellitoral_com_ar_interior_2026_12_22_9_0_0_paso_de_los_libres_cerraron_el_acceso_a_la_cost.txt"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -161,24 +179,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://virasorovirtual.com/2026-12-22-corrientes-asiste-a-evacuados-por-la-crecida-del-parana-en-paso-de-la-patria": {
-   "url": "https://virasorovirtual.com/2026-12-22-corrientes-asiste-a-evacuados-por-la-crecida-del-parana-en-paso-de-la-patria",
-   "estado": 200,
-   "caracteres": 5506,
-   "archivo": "data/fuentes/web/virasorovirtual_com_2026_12_22_corrientes_asiste_a_evacuados_por_la_crecida_del_parana_en_.txt"
-  },
-  "https://www.actualidadparana.com.ar/posts/49384": {
-   "url": "https://www.actualidadparana.com.ar/posts/49384",
-   "estado": 200,
-   "caracteres": 8272,
-   "archivo": "data/fuentes/web/actualidadparana_com_ar_posts_49384.txt"
-  },
-  "https://coe.corrientes.gob.ar/a/2026-0242-CP": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0242-CP",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "pedidas_consultado": "22/12/2026, 15:10 h"
+ "pedidas_consultado": "22/12/2026, 18:16 h"
 }
