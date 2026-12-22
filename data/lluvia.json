@@ -1,5 +1,5 @@
 {
- "actualizado": "22/12/2026, 17:27 h",
+ "actualizado": "22/12/2026, 17:35 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -134,12 +134,12 @@
     null,
     null,
     null,
-    null,
+    9.75,
     null,
     null
    ],
-   "total": 35.25,
-   "ultimo": "5 mm a las 12 h"
+   "total": 45.0,
+   "ultimo": "9,75 mm a las 16 h"
   },
   {
    "localidad": "Colonia Carlos Pellegrini",
@@ -168,12 +168,12 @@
     null,
     null,
     null,
-    null,
+    0,
     null,
     null
    ],
    "total": 68.25,
-   "ultimo": "34,5 mm a las 12 h"
+   "ultimo": "0 mm a las 16 h"
   },
   {
    "localidad": "San Carlos",
@@ -375,10 +375,10 @@
     0.0,
     0.0,
     0.0,
-    null
+    0.0
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 17 h",
+   "ultimo": "0 mm a las 18 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -417,7 +417,7 @@
    "sat_rango": {
     "mm": 24.1,
     "rango": "entre 20 y 50",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -454,9 +454,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 57.3,
+    "mm": 57.5,
     "rango": "entre 50 y 100",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -491,19 +491,38 @@
     null
    ],
    "total": 1.2,
-   "ultimo": "Informado: 85 a 90 mm según Diario Primera Hora y infogoya.com (11:25 h). No es una medición del tablero. Sin estación propia. En Santa Lucía, a 23 km: 1,2 mm en 24 h; 0 mm a las 17 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Parte oficial: 95 mm hasta las 13:00 h según Municipalidad de Goya (PRODEGO) (publicado a las 14:47 h). Dato municipal, no es una medición del tablero. Sin estación propia. En Santa Lucía, a 23 km: 1,2 mm en 24 h; 0 mm a las 17 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Santa Lucía",
     "km": 23
    },
    "prensa": {
-    "mm": 90.0,
+    "mm": 95.0,
     "medios": [
-     "Diario Primera Hora",
-     "infogoya.com"
+     "Municipalidad de Goya (PRODEGO)"
     ],
-    "hora": "2026-12-22T11:25-03:00",
-    "enlace": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNMWJZTW9lQ0hzNUxyMm1sS3lIMk15MERwWE15X0ZCSW42Y1FGZ0JZUmVMRWFNLXBpTnJ1N0p1SExhbWVjVU5Ud3ZIeEo4Wm5VcE83dTRucUttRDhyMlN4TEVjR3VSZW1uUGY4RmV4UjJNWmdxUXRlM3UybFFJWkRSeWNRNGMtTkYyUWVFZHd1YVdndzZS?oc=5"
+    "hora": "2026-12-22T14:47-03:00",
+    "enlace": "https://goya.gob.ar/?q=content/informe-precipitaciones-goya",
+    "oficial": true,
+    "hasta": "13:00",
+    "serie": [
+     {
+      "hora": "07:00",
+      "mm": 40.0
+     },
+     {
+      "hora": "07:46",
+      "mm": 85.0
+     },
+     {
+      "hora": "08:30",
+      "mm": 90.0
+     },
+     {
+      "hora": "13:00",
+      "mm": 95.0
+     }
+    ]
    },
    "aproximado": {
     "de": "Santa Lucía",
@@ -548,7 +567,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -778,10 +797,10 @@
     0.2,
     0.0,
     0.0,
-    null
+    0.0
    ],
    "total": 93.4,
-   "ultimo": "0 mm a las 17 h",
+   "ultimo": "0 mm a las 18 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -853,12 +872,12 @@
     null,
     null,
     null,
-    null,
+    12,
     null,
     null
    ],
-   "total": 35.25,
-   "ultimo": "22,5 mm a las 08 h"
+   "total": 47.25,
+   "ultimo": "12 mm a las 16 h"
   },
   {
    "localidad": "Paso de los Libres",
@@ -1074,7 +1093,7 @@
    "sat_rango": {
     "mm": 24.1,
     "rango": "entre 20 y 50",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -1283,7 +1302,7 @@
    "sat_rango": {
     "mm": 102.4,
     "rango": "más de 100",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -1400,7 +1419,7 @@
    "sat_rango": {
     "mm": 6.8,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -1657,7 +1676,7 @@
    "sat_rango": {
     "mm": 103.6,
     "rango": "más de 100",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1693,11 +1712,11 @@
     null
    ],
    "total": null,
-   "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
+   "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 44.0,
-    "rango": "entre 20 y 50",
-    "horas": 23
+    "mm": 50.8,
+    "rango": "entre 50 y 100",
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1733,11 +1752,11 @@
     null
    ],
    "total": null,
-   "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
+   "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 44.0,
-    "rango": "entre 20 y 50",
-    "horas": 23
+    "mm": 50.8,
+    "rango": "entre 50 y 100",
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1775,13 +1794,13 @@
    "total": null,
    "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 71.2,
+    "mm": 71.3,
     "rango": "entre 50 y 100",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   }
  ],
- "consultado": "22/12/2026, 17:27 h",
+ "consultado": "22/12/2026, 17:35 h",
  "consulta_resultado": "datos nuevos"
 }
