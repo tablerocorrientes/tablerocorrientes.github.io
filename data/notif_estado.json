@@ -959,7 +959,11 @@
   "rio-ev|Paraná|Goya|20261222|m": "2026-12-22T09:02-03:00",
   "riesgo|Monte Caseros|2026122209": "2026-12-22T09:02-03:00",
   "an|2026-12-22|08:17|Paso de la Patria|Sin precisar (según el título de la nota": "2026-12-22T09:02-03:00",
-  "ll-sigue|Santo Tomé|20261222-09": "2026-12-22T09:09-03:00"
+  "ll-sigue|Santo Tomé|20261222-09": "2026-12-22T09:09-03:00",
+  "smn|alerta|naranja|tormentas|2026-12-22T09|2026-12-22T12|4424dc8f|00": "2026-12-22T09:26-03:00",
+  "inicio|smn|alerta|naranja|tormentas|2026-12-22T09|2026-12-22T12|4424dc8f|00": "2026-12-22T09:26-03:00",
+  "cambio|smn|alerta|naranja|tormentas|2026-12-22T09|2026-12-22T12|4424dc8f|00": "2026-12-22T09:26-03:00",
+  "ll|Bella Vista|20261222-09": "2026-12-22T09:26-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -980,7 +984,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 09:19 h",
+ "actualizado": "22/12/2026, 09:26 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1151,6 +1155,42 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|naranja|tormentas|2026-12-22T09|2026-12-22T12|4424dc8f|00": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-22T09:00:00-03:00",
+   "hasta": "2026-12-22T12:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Alvear",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T08|2026-12-22T10|35905af3|34": {
    "nivel": "roja",
    "fen": "granizo · lluvias intensas · ráfagas · tormentas",
@@ -1178,38 +1218,14 @@
    "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
    "origen": "COE",
    "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-22T00|2026-12-22T13|1f89747d|00": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-22T00:00:00-03:00",
-   "hasta": "2026-12-22T13:00:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Paso de los Libres",
-    "Saladas",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 09:09 h",
+  "fecha": "22/12/2026, 09:26 h",
   "detalle": [
-   "🌧️ Sigue lloviendo fuerte en Santo Tomé: 7 dispositivos"
+   "⏰ Comienza la alerta naranja por tormentas: 67 dispositivos",
+   "🚨 La alerta por tormentas subió de amarilla a naranja: 67 dispositivos",
+   "🌧️ Lluvia intensa en Bella Vista ahora: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1231,7 +1247,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-22T09:19-03:00",
+ "subs_ok": "2026-12-22T09:26-03:00",
  "subs_n": 68,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1240,10 +1256,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612191813|a": {
-   "hora": "2026-12-19T18:13-03:00",
-   "dispositivos": 52
-  },
   "202612191904|d": {
    "hora": "2026-12-19T19:04-03:00",
    "dispositivos": 47
@@ -1479,30 +1491,13 @@
   "202612220909|a": {
    "hora": "2026-12-22T09:09-03:00",
    "dispositivos": 7
+  },
+  "202612220926|a": {
+   "hora": "2026-12-22T09:26-03:00",
+   "dispositivos": 72
   }
  },
  "pend": {
-  "202612220819|a": {
-   "hora": "2026-12-22T08:19-03:00",
-   "vence": "2026-12-22T10:19-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:00 h hasta las 14:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: Lo más intenso se espera entre las 9 y las 11 h en Goya, Esquina, Monte Caseros y Curuzú Cuatiá. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612220819-3c5aa6",
-      "grave": true,
-      "envio": "202612220819|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-22T09:19-03:00"
-    }
-   }
-  },
   "202612220849|a": {
    "hora": "2026-12-22T08:49-03:00",
    "vence": "2026-12-22T11:49-03:00",
@@ -1519,8 +1514,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1534,8 +1529,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1549,8 +1544,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "05b2892bf12f10f1": {
      "d": {
@@ -1564,8 +1559,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1579,8 +1574,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1594,8 +1589,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1609,8 +1604,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1624,8 +1619,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -1639,8 +1634,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1654,8 +1649,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1669,8 +1664,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -1684,8 +1679,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -1699,8 +1694,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "267b021b637fd03d": {
      "d": {
@@ -1714,8 +1709,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1729,8 +1724,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "051a9758e5ceb068": {
      "d": {
@@ -1744,8 +1739,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "f470bbbe511838d4": {
      "d": {
@@ -1759,8 +1754,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "d67c324ccdcb7f7f": {
      "d": {
@@ -1774,8 +1769,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -1789,8 +1784,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "d358359b22066a5b": {
      "d": {
@@ -1804,8 +1799,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "6293259f41452101": {
      "d": {
@@ -1819,8 +1814,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -1834,8 +1829,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -1849,8 +1844,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "f6f343e11e5e3681": {
      "d": {
@@ -1864,8 +1859,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "66695f43ea971ee3": {
      "d": {
@@ -1879,8 +1874,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T09:09-03:00"
+     "n": 2,
+     "ult": "2026-12-22T09:26-03:00"
     }
    }
   },
@@ -1962,7 +1957,9 @@
       "envio": "202612220909|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T09:26-03:00"
     },
     "6d79a624fe2f7ca0": {
      "d": {
@@ -1973,6 +1970,885 @@
       "grave": false,
       "envio": "202612220909|a",
       "dev": "6d79a624fe2f7ca0"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T09:26-03:00"
+    }
+   }
+  },
+  "202612220926|a": {
+   "hora": "2026-12-22T09:26-03:00",
+   "vence": "2026-12-22T12:26-03:00",
+   "items": {
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "39b296240dd09872",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "ba79ffda146c80c6",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "913121e2c3f59b50",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "2288f81221c35ada",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "267b021b637fd03d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "06a88c90b1ad699d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "06a88c90b1ad699d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "d6dcff051fe84d23",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "051a9758e5ceb068",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "10874cdd9bbe0833",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "f40692cd5d896590",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "af6dfde40be905b0": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "af6dfde40be905b0",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f470bbbe511838d4": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "f470bbbe511838d4",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "7aa46790206b6c47": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "7aa46790206b6c47",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a2b57d8df1d4e8ae": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "a2b57d8df1d4e8ae",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "2437d1f9a15af4df": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "2437d1f9a15af4df",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "15d43873bf5765e8": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "15d43873bf5765e8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "bcadaa464b35a331",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "be088a3774de048c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "be088a3774de048c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "37abe78d7f761707": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "37abe78d7f761707",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "8d50ac829c2e1bbc",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a9eb7eda287d97ec": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "a9eb7eda287d97ec",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "bb861c2c8d1c9b8c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "573c27d495467b35": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "573c27d495467b35",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "d358359b22066a5b": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "d358359b22066a5b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "1df7e90422ed4a53": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "1df7e90422ed4a53",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "6293259f41452101": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "6293259f41452101",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "6d79a624fe2f7ca0": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "6d79a624fe2f7ca0",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "e5500e689c4f1403": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "e5500e689c4f1403",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "abb17a3934c4d3b2": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "abb17a3934c4d3b2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a1130450701d860b": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "a1130450701d860b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "b3fa117971df76e7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "b3fa117971df76e7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "f6f343e11e5e3681": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "f6f343e11e5e3681",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "9fb7ad3ac59d3d3a": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "9fb7ad3ac59d3d3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "66695f43ea971ee3": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "66695f43ea971ee3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "e809f4392b6d6e54",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+     },
+     "max": 3
+    },
+    "a8f30508cc13e251": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h (ya comenzó) hasta las 12:00 h. 🚨 La alerta por tormentas subió de amarilla a naranja: En curso. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220926-109901",
+      "grave": true,
+      "envio": "202612220926|a",
+      "dev": "a8f30508cc13e251",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     }
@@ -2171,6 +3047,10 @@
   "Goya|amarilla|2026-12-22T00|2026-12-22T13": {
    "mm": 3.7,
    "t": "2026-12-22T10:00:00-03:00"
+  },
+  "Goya|naranja|2026-12-22T09|2026-12-22T12": {
+   "mm": 3.7,
+   "t": "2026-12-22T10:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-22T08:19-03:00",
@@ -2190,6 +3070,13 @@
    "n": 1,
    "marca": "20261222-08",
    "t": "2026-12-22T08:49-03:00"
+  },
+  "Bella Vista": {
+   "inicio": "2026-12-22T09:26-03:00",
+   "acum": 35.8,
+   "n": 1,
+   "marca": "20261222-09",
+   "t": "2026-12-22T09:26-03:00"
   }
  },
  "zona_dia": {
@@ -2218,19 +3105,19 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 170,
-   "Capital": 372,
-   "San Luis del Palmar": 28,
-   "San Cosme": 9,
-   "General Paz": 8,
-   "Goya": 42,
-   "Santo Tomé": 22,
-   "San Roque": 8,
-   "Mburucuyá": 9,
-   "General Alvear": 7,
+   "todos": 180,
+   "Capital": 418,
+   "San Luis del Palmar": 32,
+   "San Cosme": 10,
+   "General Paz": 9,
+   "Goya": 45,
+   "Santo Tomé": 24,
+   "San Roque": 9,
+   "Mburucuyá": 10,
+   "General Alvear": 8,
    "Mercedes": 1,
-   "Sauce": 10,
-   "Paso de los Libres": 1
+   "Sauce": 11,
+   "Paso de los Libres": 2
   }
  },
  "rio_hito": {
