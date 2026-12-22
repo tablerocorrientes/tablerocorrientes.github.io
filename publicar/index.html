@@ -835,16 +835,22 @@ ol.s{padding-left:18px;margin:6px 0 0}
   $('blluv').onclick=videoLluvia;
   /* ===== Evacuados: resumen del último parte, por localidad y por zonas ===== */
   function nfm(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
-  function evPers(s){return s.total!=null?s.total:((s.evac||0)+(s.auto||0));}
+  function evPers(s){return s.total!=null?s.total:s.personas!=null?s.personas:((s.evac||0)+(s.auto||0));}
   function evacRes(){var E=D.EV||{},T=E.total||{};if(T.valor==null)return null;var S=E.serie||[],prev=S.length>1?S[S.length-2]:null;
-    var locs=(E.situacion||[]).map(function(s){return {n:s.n+(/lluv/i.test(s.causa||'')?(/r[ií]o/i.test(s.causa)?' (río y lluvia)':' (lluvia)'):''),p:evPers(s),fam:s.familias,f:s.f||'',zonas:s.zonas||[],nota:s.nota_total||''};}).filter(function(x){return x.p>0||x.fam;}).sort(function(a,b){return (b.p||0)-(a.p||0)||(b.fam||0)-(a.fam||0);});
-    return {v:T.valor,f:T.fecha||'',prev:prev,locs:locs,serie:S.slice(-12),E:E};}
+    var locs=(E.situacion||[]).map(function(s){return {res:s.resumen||'',corto:s.corto||'',n:s.n+(/lluv/i.test(s.causa||'')?(/r[ií]o/i.test(s.causa)?' (río y lluvia)':' (lluvia)'):''),p:evPers(s),fam:s.familias,f:s.f||'',zonas:s.zonas||[],nota:s.nota_total||''};}).filter(function(x){return x.p>0||x.fam;}).sort(function(a,b){return (b.p||0)-(a.p||0)||(b.fam||0)-(a.fam||0);});
+    var fd=function(x){var m=String(x||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]).getTime():0;},ft=fd(T.fecha);
+    locs.forEach(function(x){x.rec=ft&&fd(x.f)>=ft-1*864e5;});
+    return {v:T.valor,f:T.fecha||'',prev:prev,locs:locs,rec:locs.filter(function(x){return x.rec;}),serie:S.slice(-12),E:E};}
   function evacLinea(r){var t=nfm(r.v)+' personas evacuadas y autoevacuadas en la provincia, según el último parte de Defensa Civil ('+r.f+')';
     if(r.prev&&r.prev.v){var dv=r.v-r.prev.v;t+=', '+(dv>=0?nfm(dv)+' más':nfm(-dv)+' menos')+' que en el parte del '+r.prev.f+' ('+(dv>=0?'+':'')+Math.round(dv/r.prev.v*100)+' %)';}return t+'.';}
-  function evacLoc(x){return x.n+': '+(x.p?nfm(x.p)+' personas':'')+(x.p&&x.fam?', ':'')+(x.fam&&!x.p?'más de ':'')+(x.fam?nfm(x.fam)+(x.fam===1?' familia':' familias'):'')+(x.f?' ('+x.f.slice(0,5)+')':'');}
-  function textoEvac(r){var L=['EVACUADOS POR LA CRECIDA EN CORRIENTES',''];L.push(evacLinea(r),'');
-    if(r.locs.length){L.push('POR LOCALIDAD (último relevamiento disponible de cada una):');r.locs.forEach(function(x){L.push('▸ '+evacLoc(x)+'.');});L.push('');}
-    r.locs.filter(function(x){return x.zonas.length;}).slice(0,4).forEach(function(x){L.push('Zonas y barrios afectados en '+x.n+': '+x.zonas.join(', ')+'.');});
+  function evacLoc(x){if(x.res)return x.n+': '+x.res+(x.f?' ('+x.f.slice(0,5)+')':'');return x.n+': '+(x.p?nfm(x.p)+' personas':'')+(x.p&&x.fam?', ':'')+(x.fam&&!x.p?'más de ':'')+(x.fam?nfm(x.fam)+(x.fam===1?' familia':' familias'):'')+(x.f?' ('+x.f.slice(0,5)+')':'');}
+  function textoEvac(r){var L=['EVACUADOS POR LA CRECIDA EN CORRIENTES: '+nfm(r.v)+' PERSONAS FUERA DE SUS CASAS',''];
+    L.push('Según el último parte de Defensa Civil de Corrientes, del '+r.f.slice(0,5)+', hay '+nfm(r.v)+' personas evacuadas y autoevacuadas en la provincia.');
+    if(r.prev&&r.prev.v){var dv=r.v-r.prev.v,pc=Math.round(dv/r.prev.v*100);
+      L.push('','En el parte anterior, del '+r.prev.f+', eran '+nfm(r.prev.v)+'. '+(dv>=0?'Son '+nfm(dv)+' personas más ('+(dv>=0?'+':'')+pc+' %)':'Son '+nfm(-dv)+' personas menos ('+pc+' %)')+' en '+(function(){var a=r.prev.f.split('/'),b=r.f.split('/');var d1=new Date(2026,+a[1]-1,+a[0]),d2=new Date(+(b[2]||2026),+b[1]-1,+b[0]);var n=Math.round((d2-d1)/864e5);return n===1?'un día':n+' días';})()+(dv>0?', período en el que se sumaron las lluvias y la suba del río Paraná.':'.'));}
+    L.push('');
+    if(r.rec.length){L.push('LOCALIDADES CON DATOS NUEVOS:');r.rec.forEach(function(x){L.push('▸ '+evacLoc(x)+'.');});L.push('');}
+    r.rec.filter(function(x){return x.zonas.length;}).slice(0,3).forEach(function(x){L.push('Zonas y barrios afectados en '+x.n+': '+x.zonas.join(', ')+'.');});
     L.push('','Defensa Civil no publica un parte diario propio: las cifras se conocen por declaraciones de sus responsables difundidas por la prensa. Las cifras por localidad pueden ser de fechas distintas.','',
       'Seguí la evolución de los evacuados, los ríos y las alertas en el Tablero Ciudadano de Corrientes:',SITIO,'',
       'Seguí el canal de WhatsApp con las novedades:',CANALWA,'','Seguime en Facebook:',FBDIR,'','Y en Instagram:',IGDIR,'',
@@ -852,9 +858,9 @@ ol.s{padding-left:18px;margin:6px 0 0}
   function videoEvac(){var btn=$('bevac'),t0=btn.textContent;btn.disabled=true;btn.textContent='Leyendo el último parte de evacuados y armando el video…';
     j('/data/evac.json?'+Date.now()).then(function(EV){D.EV=EV;var r=evacRes();if(!r)throw 0;$('tx').value=textoEvac(r);
       var W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif',AH=new Date(),ESC=[{t:'intro',s:5}];if(r.serie.length>2)ESC.push({t:'serie',s:5.5});
-      var fil=r.locs.map(function(x){return [x.n,(x.p?nfm(x.p):'+'+nfm(x.fam)+' fam.')+(x.f?' · '+x.f.slice(0,5):''),x.p>=500?'#ff8a65':x.p>=100?'#ffd27a':'#e0f2f1'];}),tr=trozos(fil,20);
-      tr.forEach(function(ch,k){ESC.push({t:'tabla',s:6,k:k,of:tr.length,titulo:'POR LOCALIDAD',sub:'Personas y fecha del último relevamiento de cada una',filas:ch});});
-      r.locs.filter(function(x){return x.zonas.length>=3;}).slice(0,3).forEach(function(x){var zz=trozos(x.zonas.map(function(z){return [z,'','#e0f2f1'];}),20);zz.forEach(function(ch,k){ESC.push({t:'tabla',s:6,k:k,of:zz.length,titulo:'ZONAS AFECTADAS',sub:x.n+(x.p?', '+nfm(x.p)+' personas':''),filas:ch});});});
+      var fil=(r.rec.length?r.rec:r.locs).map(function(x){return [x.n,(x.corto||(x.p?nfm(x.p):'+'+nfm(x.fam)+' fam.'))+(x.f?' · '+x.f.slice(0,5):''),x.p>=500?'#ff8a65':x.p>=100?'#ffd27a':'#e0f2f1'];}),tr=trozos(fil,20);
+      tr.forEach(function(ch,k){ESC.push({t:'tabla',s:6,k:k,of:tr.length,titulo:'POR LOCALIDAD',sub:r.rec.length?'Localidades con datos nuevos':'Personas y fecha del último relevamiento de cada una',filas:ch});});
+      (r.rec.length?r.rec:r.locs).filter(function(x){return x.zonas.length>=3;}).slice(0,3).forEach(function(x){var zz=trozos(x.zonas.map(function(z){return [z,'','#e0f2f1'];}),20);zz.forEach(function(ch,k){ESC.push({t:'tabla',s:6,k:k,of:zz.length,titulo:'ZONAS AFECTADAS',sub:x.n+(x.p?', '+nfm(x.p)+' personas':''),filas:ch});});});
       ESC.push({t:'fin',s:4});var tot=ESC.reduce(function(a,e){return a+e.s;},0),n=Math.round(tot*FPS),COL='#6d4c41';
       function pie(g,fr){g.fillStyle='#1f6f8b';g.fillRect(0,H-150,W,150);g.fillStyle='#0b2530';g.fillRect(0,H-150,W,10);g.fillStyle='#ffd27a';g.fillRect(0,H-150,W*fr,10);g.textAlign='left';g.fillStyle='#fff';g.font='900 38px '+F;g.fillText('Evolución y detalle por localidad',50,H-85);g.fillStyle='#ffd27a';g.font='900 46px '+F;g.fillText('tablerocorrientes.github.io',50,H-30);}
       function dibujar(g,f){var tt=f/FPS,acc=0,e,lt;for(var k=0;k<ESC.length;k++){if(tt<acc+ESC[k].s||k===ESC.length-1){e=ESC[k];lt=tt-acc;break;}acc+=ESC[k].s;}
@@ -863,7 +869,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
         if(e.t==='intro'){g.fillStyle=COL;g.fillRect(0,0,W,210);g.fillStyle='#fff';g.font='900 80px '+F;g.fillText('EVACUADOS',50,105);g.font='700 34px '+F;g.fillText('Provincia de Corrientes, último parte de Defensa Civil',50,165);
           g.textAlign='center';g.fillStyle='#fff';var vv=nfm(r.v*Math.min(1,lt/1.5));g.font='900 230px '+F;g.fillText(vv,W/2,520);g.font='800 48px '+F;g.fillText('personas fuera de sus casas',W/2,600);g.fillStyle='#cfd8dc';g.font='700 38px '+F;g.fillText('evacuadas y autoevacuadas · parte del '+r.f,W/2,660);
           if(r.prev&&r.prev.v){var dv=r.v-r.prev.v,pc=Math.round(dv/r.prev.v*100);g.fillStyle=dv>0?(parp?'#c62828':'#e53935'):'#2e7d32';rrect(g,90,720,W-180,120,24);g.fill();g.fillStyle='#fff';g.font='900 50px '+F;g.fillText((dv>=0?'▲ '+nfm(dv)+' más':'▼ '+nfm(-dv)+' menos')+' ('+(dv>=0?'+':'')+pc+' %)',W/2,795);g.fillStyle='#cfd8dc';g.font='700 32px '+F;g.fillText('respecto del parte del '+r.prev.f,W/2,880);}
-          var y=960;g.textAlign='left';r.locs.slice(0,3).forEach(function(x,i){var ap=Math.max(0,Math.min(1,(lt-1-i*0.3)/0.5));g.globalAlpha=ap;g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText(x.n,70,y);g.textAlign='right';g.fillStyle='#fff';g.fillText(x.p?nfm(x.p):'+'+nfm(x.fam)+' fam.',W-70,y);g.textAlign='left';g.globalAlpha=1;y+=66;});pie(g,tt/tot);return;}
+          var y=960;g.textAlign='left';(r.rec.length?r.rec:r.locs).slice(0,3).forEach(function(x,i){var ap=Math.max(0,Math.min(1,(lt-1-i*0.3)/0.5));g.globalAlpha=ap;g.fillStyle='#ffd27a';g.font='900 44px '+F;g.fillText(x.n,70,y);g.textAlign='right';g.fillStyle='#fff';g.fillText(x.corto||(x.p?nfm(x.p):'+'+nfm(x.fam)+' fam.'),W-70,y);g.textAlign='left';g.globalAlpha=1;y+=66;});pie(g,tt/tot);return;}
         if(e.t==='serie'){g.fillStyle=COL;g.fillRect(0,0,W,210);g.fillStyle='#fff';g.font='900 66px '+F;g.fillText('EVOLUCIÓN',50,100);g.font='700 34px '+F;g.fillText('Personas evacuadas y autoevacuadas, parte por parte',50,160);
           var S=r.serie,mx=Math.max.apply(null,S.map(function(x){return x.v;})),x0=70,x1=W-70,y0=H-280,hh=H-280-330,bw=(x1-x0)/S.length;
           S.forEach(function(p,i){var ap=Math.max(0,Math.min(1,(lt-i*0.12)/0.5)),h=hh*p.v/mx*ap,ul=i===S.length-1;g.fillStyle=ul?(parp?'#e53935':'#ff7043'):'#8d6e63';rrect(g,x0+i*bw+8,y0-h,bw-16,Math.max(4,h),10);g.fill();
