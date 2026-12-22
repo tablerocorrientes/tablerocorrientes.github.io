@@ -48,6 +48,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
 <button class="btn" id="bale" style="width:100%;padding:16px;font-size:1.1rem;background:#c62828;color:#fff;border:0;margin:0 0 10px">🚨 Botón de video para alertas (todas las alertas del SMN en la provincia)</button>
 <button class="btn" id="brios2" style="width:100%;padding:16px;font-size:1.1rem;background:#0d47a1;color:#fff;border:0;margin:0 0 10px">🌊 Botón de video para ríos (cada puerto, sus cotas y cuánto falta)</button>
 <button class="btn" id="bevac" style="width:100%;padding:16px;font-size:1.1rem;background:#6d4c41;color:#fff;border:0;margin:0 0 10px">🏠 Botón de video para evacuados (último parte, por localidad y zonas)</button>
+<button class="btn" id="best" style="width:100%;padding:16px;font-size:1.1rem;background:#00695c;color:#fff;border:0;margin:0 0 10px">📈 NUEVO: ¿Cuánto puede crecer el río? Texto para Facebook y para el canal</button>
 <button class="btn" id="blluv" style="width:100%;padding:16px;font-size:1.1rem;background:#1565c0;color:#fff;border:0;margin:0 0 10px">🌧️ Botón de video para lluvias caídas (últimas 24 horas, localidad por localidad)</button>
 <div style="display:flex;gap:8px;margin:0 0 10px"><select id="climaLoc" aria-label="Ciudad del video del clima" style="flex:0 0 42%;font:inherit;font-weight:700;padding:8px;border-radius:12px"><option value="todas">Todas las ciudades</option></select><button class="btn" id="bclima" style="flex:1;padding:16px;font-size:1.05rem;background:#00838f;color:#fff;border:0">🌤️ Botón de video para el clima (pronóstico por ciudad)</button></div>
 <button class="btn" id="banu" style="width:100%;padding:16px;font-size:1.08rem;background:#25d366;color:#fff;border:0;margin:0 0 10px">📣 Anuncio en Facebook del nuevo canal de WhatsApp</button>
@@ -879,7 +880,25 @@ ol.s{padding-left:18px;margin:6px 0 0}
         g.fillStyle=parp?'#ffd27a':'#f0b840';rrect(g,50,H-330,W-100,130,26);g.fill();g.fillStyle='#0b2530';g.font='900 52px '+F;g.textAlign='center';g.fillText('tablerocorrientes.github.io',W/2,H-247);g.textAlign='left';pie(g,1);}
       window.tcEscenas=ESC;return grabarVideo(W,H,FPS,n,dibujar).then(function(o){listoDoble(btn,o.b,'evacuados_corrientes_'+AH.getDate()+'-'+(AH.getMonth()+1)+'_'+AH.getHours()+'h.'+o.ext,t0,videoEvac);});
     }).catch(function(){btn.disabled=false;btn.textContent='No se pudo armar el video en este dispositivo';setTimeout(function(){btn.textContent=t0;},5000);});}
-  $('bevac').onclick=videoEvac;
+
+  function textoEst(j,canal){var f=function(v){return (+v).toFixed(2).replace('.',',');},fd=function(s){var a=String(s).split('-');return (+a[2])+'/'+(+a[1]);},p=j.parana,u=j.uruguay,L=[];
+    if(!p)return '';var hs=p.pronostico.map(function(x){return x.h;}),lo=Math.min.apply(0,hs),hi=Math.max.apply(0,hs),uf=fd(p.pronostico[p.pronostico.length-1].fecha),corto=(hi-lo<0.08?'se mantendría cerca de '+f((lo+hi)/2)+' m':'estaría entre '+f(lo)+' y '+f(hi)+' m')+' hasta el '+uf+' (margen de error de ±'+f(p.margen_m)+' m)';
+    var br=p.brasil&&p.brasil.pronostico.length?p.brasil.pronostico[p.brasil.pronostico.length-1]:null;
+    L.push((canal?'':'📈 ')+'¿CUÁNTO PUEDE CRECER EL PARANÁ EN CORRIENTES? ESTIMACIÓN DEL TABLERO CIUDADANO','');
+    L.push((canal?'':'🌊 ')+'Hoy en Corrientes: '+f(p.actual)+' m.');
+    L.push((canal?'':'📅 ')+'Próximos días: con lo que hoy descarga Yacyretá ('+p.insumos.yacyreta_efluente_m3s.toLocaleString('es-AR')+' m³/s) y el nivel del río Paraguay, el Paraná '+corto+'.');
+    if(br)L.push((canal?'':(p.brasil.aviso_temprano?'⚠️ ':'🇧🇷 '))+(p.brasil.aviso_temprano?'Aviso temprano: ':'')+'Itaipú y el Iguazú descargan '+(p.brasil.itaipu_m3s+p.brasil.baixo_iguacu_m3s).toLocaleString('es-AR')+' m³/s'+(p.brasil.cambio_3dias_pct>0?', '+p.brasil.cambio_3dias_pct+' % más que hace 3 días':'')+'. Por lo que ya salió de esas represas, hacia el '+fd(br.fecha)+' el Paraná en Corrientes podría llegar a '+f(br.h)+' m (margen de ±'+f(p.brasil.margen_m)+' m).');
+    if(window.INAtxt)L.push((canal?'':'🏛️ ')+'Pronóstico oficial: '+window.INAtxt+'.');
+    if(u){var uh=u.pronostico.map(function(x){return fd(x.fecha)+' '+f(x.h)+' m';}).join(', ');L.push('',(canal?'':'🌊 ')+'Río Uruguay en Paso de los Libres: hoy '+f(u.actual)+' m; según lo que marca Santo Tomé: '+uh+' (margen de ±'+f(u.margen_m)+' m).'+(u.brasil&&u.brasil.aviso_temprano?' Aviso temprano: la represa Foz do Chapecó (Brasil) descarga un caudal alto.':''));}
+    L.push('',(canal?'':'🔎 ')+'Cómo se calcula: en las crecidas de octubre y diciembre de 2026, lo que descargó Yacyretá llegó a Corrientes unos 6 a 7 días después, y lo que salió de Itaipú, unos 8 a 10 días después. El tablero usa ese patrón con los datos de cada día. El margen de error es el que se midió al estimar la crecida de diciembre solo con los datos de octubre y noviembre.');
+    L.push('',(canal?'':'⚠️ ')+'Es una estimación estadística del tablero, no un pronóstico oficial.');
+    L.push('',(canal?'':'👉 ')+'Consultala actualizada todos los días: https://tablerocorrientes.github.io/#estRios','',(canal?'':'📊 ')+'Fuentes: INA (reporte diario), Operador Nacional del Sistema Eléctrico de Brasil (ONS) y Prefectura Naval Argentina.');
+    return L.join('\n');}
+  function botonEst(){var b=$('best'),t0=b.textContent;b.disabled=true;b.textContent='Leyendo la estimación del tablero…';
+    Promise.all([j('/data/estimacion_rios.json?'+Date.now()),j('/data/ina_pico.json?'+Date.now()).catch(function(){return null;})]).then(function(r){var E=r[0],I=r[1];window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé '):'';
+      var t=textoEst(E,false);if(!t)throw 0;$('tx').value=t;var c=$('txc');if(c)c.value=textoEst(E,true);aviso('Listo: el texto para Facebook está en "2. El texto" y la versión para el canal, en el cuadro del canal.');$('tx').scrollIntoView({behavior:'smooth',block:'center'});})
+    .catch(function(){aviso('No se pudo leer la estimación. Probá de nuevo en un rato.');}).then(function(){b.disabled=false;b.textContent=t0;});}
+  $('bevac').onclick=videoEvac;$('best').onclick=botonEst;
 
   /* ===== Video del clima por ciudad: pronóstico de los próximos días y alertas oficiales ===== */
   function depCiudad(c){return c==='Corrientes Capital'?'Capital':c==='Gobernador Virasoro'?'Santo Tomé':c;}
