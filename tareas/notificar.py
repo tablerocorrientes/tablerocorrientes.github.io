@@ -199,6 +199,18 @@ def fuente_txt(a):
     return 'Fuente oficial: ' + ('COE de la Provincia de Corrientes' if a.get('origen') == 'COE' else 'Servicio Meteorológico Nacional (SMN)') + '.'
 
 
+
+def es_alarma(ev):
+    """Sonido de alarma (corto) solo para alertas rojas y para avisos a muy corto plazo naranjas o rojos;
+    el resto llega como una notificación común, para que la gente no desactive las alertas."""
+    m = ev.get('meta') or {}
+    niv = (m.get('nivel') or '').lower()
+    t = (ev.get('titulo') or '').lower()
+    if niv.startswith('roj') or 'alerta roja' in t or 'aviso rojo' in t:
+        return True
+    return bool(m.get('corto')) and (niv.startswith('naranj') or niv.startswith('roj'))
+
+
 def resumen_grupo(al):
     """Une varias alertas del mismo nivel y fenómeno en una sola frase, con el horario total y cuánto falta."""
     G = {}
@@ -220,7 +232,9 @@ def resumen_grupo(al):
         falta = ('comienza en %d h y %d min' % (mf // 60, mf % 60) if mf >= 60 else 'comienza en %d min' % mf) if mf > 0 else 'en curso'
         nom = ('aviso a muy corto plazo' if corto else 'alerta ' + niv) + ' por ' + fen
         titulos.append(('aviso' if corto else niv))
-        partes.append('%s: %s, desde %s hasta %s.' % (nom[0].upper() + nom[1:], falta, dia_txt(d0.isoformat()), dia_txt(d1.isoformat())))
+        dl = sorted({x for e in es for x in (e.get('deps') or [])})
+        donde = (' en ' + ', '.join(dl[:8]) + (' y %d departamentos más' % (len(dl) - 8) if len(dl) > 8 else '')) if dl else ''
+        partes.append('%s%s: %s, desde %s hasta %s.' % (nom[0].upper() + nom[1:], donde, falta, dia_txt(d0.isoformat()), dia_txt(d1.isoformat())))
     return (', '.join(dict.fromkeys(titulos)) or 'varias', ' '.join(partes))
 
 
@@ -1723,7 +1737,7 @@ def main():
                 if len(al) > 1:
                     al.sort(key=lambda e: min([ORDEN[n] for n in ORDEN if n in e['titulo']] or [3]))
                     otros.insert(0, {'titulo': ('🚨' if any(e.get('grave') for e in al) else '⚠️') + ' Alertas para tu zona: ' + resumen_grupo(al)[0],
-                                     'cuerpo': resumen_grupo(al)[1][:330] +
+                                     'cuerpo': resumen_grupo(al)[1][:480] +
                                                ' Fuente oficial: SMN' + (' y COE Corrientes' if any('COE' in e['cuerpo'] for e in al) else '') + '.' + (' ' + DIFUSION if any(e.get('imagen') for e in al) else ''),
                                      'url': SITIO + '#capAle', 'tag': 'smn-grupo-' + ENVIO, 'urgente': True, 'ttl': 6 * 3600, 'grupo': al, 'grave': any(e.get('grave') for e in al),
                                      'imagen': next((e.get('imagen') for e in al if e.get('imagen') and 'roja' in e['imagen']), None) or next((e.get('imagen') for e in al if e.get('imagen')), None)})
@@ -1763,6 +1777,8 @@ def main():
                     base_d = {'titulo': ev['titulo'], 'cuerpo': ev['cuerpo'], 'url': ev['url'], 'tag': tag_u, 'grave': bool(ev.get('grave')), 'envio': ENVIO + '|a', 'dev': hk}
                     if ev.get('imagen'):
                         base_d['imagen'] = ev['imagen']
+                    if any(es_alarma(e) for e in (ev.get('grupo') or [ev])):
+                        base_d['alarma'] = True
                     datos = json.dumps(base_d, ensure_ascii=False)
                     try:
                         webpush({'endpoint': s['endpoint'], 'keys': {'p256dh': s.get('p256dh'), 'auth': s.get('auth')}}, datos,
