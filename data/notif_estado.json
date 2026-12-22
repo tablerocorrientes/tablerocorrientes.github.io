@@ -870,7 +870,9 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-21T21|2026-12-22T14": "2026-12-21T20:03-03:00",
   "peor-todos|2026122120": "2026-12-21T20:03-03:00",
   "riesgo|Monte Caseros|2026122203": "2026-12-21T21:05-03:00",
-  "rio|Paraná|Empedrado|1|20261221": "2026-12-21T22:20-03:00"
+  "rio|Paraná|Empedrado|1|20261221": "2026-12-21T22:20-03:00",
+  "peor|Esquina|2026122200": "2026-12-21T22:31-03:00",
+  "peor|Curuzú Cuatiá|2026122200": "2026-12-21T22:31-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -891,7 +893,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "21/12/2026, 22:20 h",
+ "actualizado": "21/12/2026, 22:31 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1102,9 +1104,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "21/12/2026, 22:20 h",
+  "fecha": "21/12/2026, 22:31 h",
   "detalle": [
-   "⚠️ Paraná en Empedrado superó la cota de alerta: 5 dispositivos"
+   "2 hechos nuevos, ningún dispositivo suscripto para esas zonas"
   ]
  },
  "pron": {
@@ -1126,7 +1128,7 @@
  },
  "informe_usuarios": "2026-12-21",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-21T22:20-03:00",
+ "subs_ok": "2026-12-21T22:31-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1393,18 +1395,6 @@
      },
      "max": 3
     },
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "⚠️ Paraná en Empedrado superó la cota de alerta",
-      "cuerpo": "Altura: 6,50 m (+4 cm en el último parte), 0 cm sobre la alerta (6,50 m). Faltan 20 cm para la evacuación (6,70 m). Registro de Prefectura: 21/12/2026, 20:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Empedrado-9ec40b",
-      "grave": false,
-      "envio": "202612212220|a",
-      "dev": "3414c409342b283c"
-     },
-     "max": 3
-    },
     "88d7319b9a8199ba": {
      "d": {
       "titulo": "⚠️ Paraná en Empedrado superó la cota de alerta",
@@ -1426,18 +1416,6 @@
       "grave": false,
       "envio": "202612212220|a",
       "dev": "ab38108d05f815b7"
-     },
-     "max": 3
-    },
-    "6d79a624fe2f7ca0": {
-     "d": {
-      "titulo": "⚠️ Paraná en Empedrado superó la cota de alerta",
-      "cuerpo": "Altura: 6,50 m (+4 cm en el último parte), 0 cm sobre la alerta (6,50 m). Faltan 20 cm para la evacuación (6,70 m). Registro de Prefectura: 21/12/2026, 20:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Empedrado-9ec40b",
-      "grave": false,
-      "envio": "202612212220|a",
-      "dev": "6d79a624fe2f7ca0"
      },
      "max": 3
     }
@@ -1546,7 +1524,16 @@
   "fe3e16abd0c12495"
  ],
  "diario_noche": "2026-12-21",
- "peor_hechos": {},
+ "peor_hechos": {
+  "Esquina|amarilla|2026-12-21T21|2026-12-22T08": {
+   "mm": 15.4,
+   "t": "2026-12-22T00:00:00-03:00"
+  },
+  "Curuzú Cuatiá|amarilla|2026-12-21T21|2026-12-22T14": {
+   "mm": 14.8,
+   "t": "2026-12-22T00:00:00-03:00"
+  }
+ },
  "peor_todos": "2026-12-21T20:03-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-21 08",
