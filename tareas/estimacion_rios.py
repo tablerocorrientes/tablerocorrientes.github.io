@@ -154,6 +154,100 @@ def ons():
     return F
 
 
+
+def todos_los_puertos(F, B, hoy):
+    """Estimación por puerto: para cada puerto prueba como 'motor' la descarga de Yacyretá, la de Itaipú más el Iguazú,
+    Santo Tomé o Foz do Chapecó, con distintas demoras, y se queda con la combinación que mejor estimó los últimos 15 días."""
+    R = {}
+    for r in csv.DictReader(open(os.path.join(RAIZ, 'data', 'registro', 'rios.csv'), encoding='utf-8')):
+        try: R.setdefault((r['rio'], r['puerto']), {})[r['fecha_hora'][:10]] = float(r['altura_m'])
+        except (ValueError, KeyError): pass
+    try:
+        P = json.load(open(os.path.join(RAIZ, 'data', 'puertos.json'), encoding='utf-8'))
+    except Exception:
+        P = {}
+    meta = {}
+    for rio, L in (('Paraná', P.get('puertos', [])), ('Uruguay', P.get('puertos_uruguay', []))):
+        for p in L:
+            meta[(rio, p.get('puerto'))] = p
+    d0 = dt.date(2026, 9, 1); dN = hoy + dt.timedelta(12)
+    dias = [d0 + dt.timedelta(i) for i in range((dN - d0).days + 1)]
+    def mot(dic, k, esc=1.0):
+        pts = {d: float(v[k]) / esc for d, v in dic.items() if v.get(k) not in (None, '')}
+        if not pts: return None, None
+        ult = max(pts)
+        return serie({d: {'x': v} for d, v in pts.items()}, 'x', [x for x in dias if str(x) <= ult]), dt.date.fromisoformat(ult)
+    Fin = {d: v for d, v in F.items()}
+    motores = {}
+    m, u = mot(Fin, 'yac_efl', 1000); motores['Yacyretá'] = (m, u, math.log)
+    if B:
+        Bu = {d: {'u': float(v['itaipu']) + float(v['baixo_iguacu'])} for d, v in B.items() if v.get('itaipu') and v.get('baixo_iguacu')}
+        m, u = mot(Bu, 'u', 1000); motores['Itaipú e Iguazú'] = (m, u, math.log)
+        m, u = mot(B, 'foz_chapeco', 1000); motores['Foz do Chapecó'] = (m, u, lambda v: v)
+    m, u = mot(Fin, 'santo_tome'); motores['Santo Tomé'] = (m, u, lambda v: v)
+    pil, upil = mot(Fin, 'pilcomayo')
+    cand = {'Paraná': ['Yacyretá', 'Itaipú e Iguazú'], 'Uruguay': ['Santo Tomé', 'Foz do Chapecó']}
+    out = {'parana': [], 'uruguay': []}
+    for (rio, pto), obs in R.items():
+        if rio not in cand or len(obs) < 30: continue
+        dd = [d for d in dias if str(d) in obs]
+        mejor = None
+        for nm in cand[rio]:
+            ms, ult, fx = motores.get(nm, (None, None, None))
+            if not ms or (nm == 'Santo Tomé' and pto == 'Santo Tomé'): continue
+            for L in range(0, 13):
+                pts = [d for d in dd if 0 <= (d - d0).days - L < len(ms)]
+                if len(pts) < 30: continue
+                usaP = rio == 'Paraná' and pil and pto not in ('Ituzaingó', 'Itá Ibaté', 'Itatí')
+                def fila(d, ms=ms, fx=fx, L=L, usaP=usaP):
+                    k = (d - d0).days - L
+                    v = [1.0, fx(ms[k])]
+                    if usaP: v.append(math.log(pil[min(k, len(pil) - 1)] + 1))
+                    return v
+                try:
+                    corte = sorted(pts)[-15]
+                    tr = [d for d in pts if d < corte]; te = [d for d in pts if d >= corte]
+                    bt = mco([fila(d) for d in tr], [obs[str(d)] for d in tr])
+                    val = rmse([sum(a * b for a, b in zip(bt, fila(d))) - obs[str(d)] for d in te])
+                    b = mco([fila(d) for d in pts], [obs[str(d)] for d in pts])
+                    er = rmse([sum(a * x for a, x in zip(b, fila(d))) - obs[str(d)] for d in pts])
+                except Exception:
+                    continue
+                pen = val + 0.01 * (12 - L)  # a igual error, se prefiere más anticipación
+                if mejor is None or pen < mejor[0]:
+                    mejor = (pen, nm, L, b, val, er, fila, ult)
+        if not mejor: continue
+        _, nm, L, b, val, er, fila, ult = mejor
+        fin = ult + dt.timedelta(L)
+        ultobs = dt.date.fromisoformat(max(obs))
+        # corrección por el desvío actual: el modelo arranca desde la altura real de hoy
+        res = [obs[str(x)] - sum(a * v for a, v in zip(b, fila(x))) for x in sorted(dd)[-2:] if 0 <= (x - d0).days - L < len(motores[nm][0])]
+        sesgo = sum(res) / len(res) if res else 0.0
+        pr = []
+        d = ultobs + dt.timedelta(1)
+        while d <= fin and (d - d0).days - L < len(motores[nm][0]):
+            pr.append((str(d), sum(a * x for a, x in zip(b, fila(d))) + sesgo * 0.75 ** (d - ultobs).days)); d += dt.timedelta(1)
+        me = meta.get((rio, pto), {})
+        act = me.get('altura', obs[max(obs)])
+        marg = round(max(0.2, val, er), 2)
+        it = {'puerto': pto, 'actual': act, 'alerta': me.get('alerta'), 'evacuacion': me.get('evacuacion'), 'motor': nm, 'demora_dias': L,
+              'margen_m': marg, 'confiable': bool(val <= 0.6), 'pronostico': [{'fecha': f, 'h': round(h, 2)} for f, h in pr]}
+        if pr:
+            ip = max(range(len(pr)), key=lambda i: pr[i][1]); hu = pr[-1][1]
+            it['max'] = {'h': round(pr[ip][1], 2), 'fecha': pr[ip][0]}
+            it['ultimo'] = {'h': round(hu, 2), 'fecha': pr[-1][0]}
+            it['tendencia'] = 'sube' if hu - act > 0.1 else 'baja' if hu - act < -0.1 else 'estable'
+        out['parana' if rio == 'Paraná' else 'uruguay'].append(it)
+    hechos = {(('Paraná' if k == 'parana' else 'Uruguay'), x['puerto']) for k in out for x in out[k]}
+    for (rio, pto), me in meta.items():
+        if (rio, pto) not in hechos and pto:
+            out['parana' if rio == 'Paraná' else 'uruguay'].append({'puerto': pto, 'actual': me.get('altura'), 'alerta': me.get('alerta'), 'evacuacion': me.get('evacuacion'), 'pronostico': [], 'confiable': False, 'motivo': 'Todavía no hay suficientes días registrados para estimar este puerto.'})
+    orden = {'Paraná': ['Ituzaingó', 'Itá Ibaté', 'Itatí', 'Paso de la Patria', 'Corrientes', 'Empedrado', 'Bella Vista', 'Goya', 'Esquina'],
+             'Uruguay': ['Garruchos', 'Santo Tomé', 'Alvear', 'La Cruz', 'Yapeyú', 'Paso de los Libres', 'Bonpland', 'Monte Caseros']}
+    for k, rio in (('parana', 'Paraná'), ('uruguay', 'Uruguay')):
+        out[k].sort(key=lambda x: orden[rio].index(x['puerto']) if x['puerto'] in orden[rio] else 99)
+    return out
+
 def main():
     F = cargar(); hoy = dt.date.today()
     for k in range(12, -1, -1):
@@ -250,6 +344,10 @@ def main():
             out['uruguay']['brasil'] = {'foz_chapeco_m3s': int(ult), 'max_3dias_m3s': int(mx3), 'datos_hasta': db[-1], 'umbral_m3s': int(p90),
                                         'aviso_temprano': bool(mx3 >= p90),
                                         'regla': 'Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio.'}
+    try:
+        out['puertos'] = todos_los_puertos(F, B, dt.date.today())
+    except Exception as e:
+        print('puertos', e, file=sys.stderr)
     pa = out.get('parana')
     out['anuncio'] = bool(pa and pa['actual'] and (pa['pico']['h'] - float(pa['actual']) >= 0.10 or pa['pico']['h'] >= 7.0))
     json.dump(out, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
