@@ -389,5 +389,42 @@
  "calibracion": {
   "fecha": "21/12/2026",
   "texto": "La tabla de la Capital se recalibró con los relevamientos oficiales por barrio de octubre y diciembre de 2026. Antes, para 7,70 m se usaba una estimación por la franja costera del simulador, que anticipaba 14 de las 24 zonas afectadas el 21/12/2026 (58 %). Con la tabla recalibrada, a 8,02 m sin lluvia la coincidencia es 24 de 24. Las zonas que dependen de la lluvia, por el efecto tapón de los desagües con el río sobre los 7 m, figuran aparte."
- }
+ },
+ "verificacion": {
+  "Corrientes": [
+   {
+    "fecha": "21/12/2026",
+    "h": 8.02,
+    "escenario": "Sin lluvia",
+    "tabla": "Estimación del sector costero para 7,70 m (vigente hasta el 21/12)",
+    "acierto": "5 de 25 zonas estimadas aparecieron entre las 24 informadas",
+    "pct": 20
+   },
+   {
+    "fecha": "21/12/2026",
+    "h": 8.02,
+    "escenario": "Sin lluvia",
+    "tabla": "Registros documentados de la Municipalidad (noviembre de 2023)",
+    "acierto": "8 de las 24 zonas informadas ya figuraban",
+    "pct": 33
+   },
+   {
+    "fecha": "21/12/2026",
+    "h": 8.02,
+    "escenario": "Sin lluvia",
+    "tabla": "Toda la tabla al 19/12 (documentado y estimado)",
+    "acierto": "14 de las 24 zonas informadas; las otras 10 no figuraban en ninguna fuente",
+    "pct": 58
+   },
+   {
+    "fecha": "pendiente",
+    "h": null,
+    "escenario": "Con lluvia fuerte y el río sobre 8 m",
+    "tabla": "Barrios con antecedentes de anegamiento por lluvia",
+    "acierto": "Todavía no ocurrió: se comprobará con la primera tormenta fuerte con el río alto",
+    "pct": null
+   }
+  ]
+ },
+ "verificacion_nota": "Desde el 21/12/2026 la tabla sin lluvia usa solo lo documentado hasta 8,02 m; por encima, las zonas son estimación y se comprueban cuando el río llega a esa altura."
 }
