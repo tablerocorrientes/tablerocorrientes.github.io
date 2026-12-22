@@ -23,7 +23,7 @@ MM = re.compile(r'(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:mm\b|mil[ií]metros)', re.I)
 
 
 def buscar(nombre):
-    q = '"%s" (milímetros OR mm) lluvia when:1d' % nombre
+    q = '"%s" (milímetros OR mm OR PRODEGO) lluvia when:1d' % nombre
     u = 'https://news.google.com/rss/search?q=' + urllib.parse.quote(q) + '&hl=es-419&gl=AR&ceid=AR:es-419'
     t = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=25).read().decode('utf-8', 'ignore')
     out = []
@@ -72,6 +72,27 @@ def main():
             vals = sorted({h['mm'] for h in hall})
             res[loc] = {'mm': max(vals), 'rango': [min(vals), max(vals)], 'medios': list(dict.fromkeys(h['medio'] for h in hall))[:3], 'notas': hall[:4],
                         'hora': hall[0]['hora']}
+    # registro permanente de la lluvia informada (para la base de conocimiento y los informes del día siguiente)
+    reg = os.path.join(RAIZ, 'data', 'registro', 'lluvia_informada.csv')
+    import csv
+    vistos = set()
+    if os.path.exists(reg):
+        for r in csv.DictReader(open(reg, encoding='utf-8')):
+            vistos.add((r['fecha'], r['localidad'], r['mm'], r['medio']))
+    nuevos = []
+    for loc, v in res.items():
+        for h in v['notas']:
+            k = (h['hora'][:10], loc, '%g' % h['mm'], h['medio'])
+            if k not in vistos:
+                vistos.add(k)
+                nuevos.append({'fecha': k[0], 'hora': h['hora'][11:16], 'localidad': loc, 'mm': k[2], 'medio': h['medio'], 'titulo': h['titulo'], 'enlace': h['enlace']})
+    if nuevos:
+        nueva = not os.path.exists(reg)
+        with open(reg, 'a', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=['fecha', 'hora', 'localidad', 'mm', 'medio', 'titulo', 'enlace'])
+            if nueva:
+                w.writeheader()
+            w.writerows(nuevos)
     json.dump({'consultado': ahora.strftime('%d/%m/%Y, %H:%M h'), 'localidades': res,
                'aclaracion': 'Lluvia informada por medios y municipios en las últimas 24 horas; no es una medición del tablero.'},
               open(SAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

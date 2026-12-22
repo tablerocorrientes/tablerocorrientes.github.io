@@ -7,7 +7,7 @@ data/puertos.json con {"fecha", "medio", "titulo", "enlace", "breve", "auto": tr
 medio (no copia el texto de las notas). No repite notas ya cargadas y conserva las 60 más recientes.
 No hace commit.
 """
-import email.utils, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import datetime, email.utils, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
@@ -127,7 +127,10 @@ def main():
                     pass
     for x in nuevas:
         x.pop('_t', None)
-    D['prensa'] = (nuevas + prensa)[:60]
+    hoy_ = datetime.date.today().isoformat()
+    dest = [x for x in prensa if x.get('destacada') and (x.get('hasta') or '9') >= hoy_]
+    resto = [x for x in (nuevas + prensa) if x not in dest]
+    D['prensa'] = dest + resto[:60 - len(dest)]
     D['prensa_actualizada'] = ahora.strftime('%d/%m/%Y, %H:%M h')
     with open(P, 'w', encoding='utf-8') as fo:
         json.dump(D, fo, ensure_ascii=False, indent=1)
