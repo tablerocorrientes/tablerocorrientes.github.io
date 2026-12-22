@@ -662,6 +662,25 @@ def main():
                 e['ultimo'] = 'Sin estación propia. En %s, a %s km: %s%s (referencia, no es medición en la localidad)%s' % (
                     m.group(2), m.group(3), tt, m.group(1), '; con tormentas, la lluvia puede ser muy distinta a pocos kilómetros' if alerta_tormenta else '')
                 e['referencia'] = {'estacion': m.group(2), 'km': int(m.group(3))}
+    # paso intermedio: lluvia informada por medios y municipios (últimas 24 h) para localidades sin medición propia
+    try:
+        PR = json.load(open(os.path.join(DATA, 'fuentes', 'lluvia_prensa.json'), encoding='utf-8')).get('localidades') or {}
+    except Exception:
+        PR = {}
+    for e in L['estaciones']:
+        p = PR.get(e.get('localidad'))
+        if not p or e.get('localidad') in reales or e.get('secundaria'):
+            continue
+        try:
+            if (datetime.datetime.now(AR) - datetime.datetime.fromisoformat(p['hora'])).total_seconds() > 26 * 3600:
+                continue
+        except Exception:
+            continue
+        r = p.get('rango') or [p['mm'], p['mm']]
+        cant = ('%g' % r[0]).replace('.', ',') + (' a ' + ('%g' % r[1]).replace('.', ',') if r[1] != r[0] else '') + ' mm'
+        ref = (' ' + e['ultimo']) if e.get('referencia') else ''
+        e['prensa'] = {'mm': p['mm'], 'medios': p.get('medios'), 'hora': p['hora'], 'enlace': (p.get('notas') or [{}])[0].get('enlace')}
+        e['ultimo'] = 'Informado: %s según %s (%s h). No es una medición del tablero.%s' % (cant, ' y '.join(p.get('medios') or ['la prensa']), p['hora'][11:16], ref)
     L['estaciones'].sort(key=lambda e: 1 if e.get('secundaria') else 0)
     nuevos = json.dumps(L['estaciones'], sort_keys=True) != viejo
     h0, h23 = horas[0], horas[23]
