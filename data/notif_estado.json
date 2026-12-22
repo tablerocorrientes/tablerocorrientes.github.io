@@ -943,7 +943,9 @@
   "peor|Paso de los Libres|2026122209": "2026-12-22T07:34-03:00",
   "peor|Monte Caseros|2026122209": "2026-12-22T07:44-03:00",
   "pron|Curuzú Cuatiá|20261222|2": "2026-12-22T07:44-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-22T09|2026-12-22T14|da757899|00": "2026-12-22T08:00-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-22T09|2026-12-22T14|da757899|00": "2026-12-22T08:19-03:00",
+  "peor-todos|2026122208": "2026-12-22T08:19-03:00",
+  "ll-sigue|Santo Tomé|20261222-08": "2026-12-22T08:19-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -964,7 +966,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 08:10 h",
+ "actualizado": "22/12/2026, 08:19 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1255,9 +1257,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 07:44 h",
+  "fecha": "22/12/2026, 08:19 h",
   "detalle": [
-   "🚨 Subió el pronóstico de lluvia para Curuzú Cuatiá: 5 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 5 dispositivos",
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: 5 dispositivos",
+   "🌧️ Sigue lloviendo fuerte en Santo Tomé: 7 dispositivos"
   ]
  },
  "pron": {
@@ -1279,7 +1283,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T08:10-03:00",
+ "subs_ok": "2026-12-22T08:19-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1288,10 +1292,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612190710|a": {
-   "hora": "2026-12-19T07:10-03:00",
-   "dispositivos": 48
-  },
   "202612190901|a": {
    "hora": "2026-12-19T09:01-03:00",
    "dispositivos": 54
@@ -1527,6 +1527,10 @@
   "202612220744|a": {
    "hora": "2026-12-22T07:44-03:00",
    "dispositivos": 5
+  },
+  "202612220819|a": {
+   "hora": "2026-12-22T08:19-03:00",
+   "dispositivos": 12
   }
  },
  "pend": {
@@ -1581,8 +1585,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T08:00-03:00"
+     "n": 2,
+     "ult": "2026-12-22T08:19-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1595,8 +1599,103 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-22T08:00-03:00"
+     "n": 2,
+     "ult": "2026-12-22T08:19-03:00"
+    }
+   }
+  },
+  "202612220819|a": {
+   "hora": "2026-12-22T08:19-03:00",
+   "vence": "2026-12-22T10:19-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:00 h hasta las 14:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: Lo más intenso se espera entre las 9 y las 11 h en Goya, Esquina, Monte Caseros y Curuzú Cuatiá. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220819-3c5aa6",
+      "grave": true,
+      "envio": "202612220819|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:00 h hasta las 14:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: Lo más intenso se espera entre las 9 y las 11 h en Goya, Esquina, Monte Caseros y Curuzú Cuatiá. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220819-3c5aa6",
+      "grave": true,
+      "envio": "202612220819|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:00 h hasta las 14:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: Lo más intenso se espera entre las 9 y las 11 h en Goya, Esquina, Monte Caseros y Curuzú Cuatiá. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220819-3c5aa6",
+      "grave": true,
+      "envio": "202612220819|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3 mm en la hora de las 08 h. Acumulado desde que empezó la lluvia intensa: 35,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-62ce86",
+      "grave": false,
+      "envio": "202612220819|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3 mm en la hora de las 08 h. Acumulado desde que empezó la lluvia intensa: 35,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-62ce86",
+      "grave": false,
+      "envio": "202612220819|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:00 h hasta las 14:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: Lo más intenso se espera entre las 9 y las 11 h en Goya, Esquina, Monte Caseros y Curuzú Cuatiá. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220819-3c5aa6",
+      "grave": true,
+      "envio": "202612220819|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6d79a624fe2f7ca0": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 09:00 h hasta las 14:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: Lo más intenso se espera entre las 9 y las 11 h en Goya, Esquina, Monte Caseros y Curuzú Cuatiá. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612220819-3c5aa6",
+      "grave": true,
+      "envio": "202612220819|a",
+      "dev": "6d79a624fe2f7ca0",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     }
    }
   }
@@ -1790,34 +1889,16 @@
    "t": "2026-12-22T09:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-22T05:13-03:00",
- "cola_menor": [
-  {
-   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-22T09|2026-12-22T14|da757899|00",
-   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-22T09|2026-12-22T14",
-   "orden": "2026-12-22T09:00:00-03:00",
-   "tipo": "alertas",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 09:00 h hasta las 14:59 h. Monte Caseros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-da757899|00",
-   "urgente": true,
-   "ttl": 7200,
-   "imagen": null,
-   "_t": "2026-12-22T08:00-03:00"
-  }
- ],
+ "peor_todos": "2026-12-22T08:19-03:00",
+ "cola_menor": [],
  "informe_intento": "2026-12-22 08",
  "lluvia_epis": {
   "Santo Tomé": {
    "inicio": "2026-12-22T06:18-03:00",
-   "acum": 32.2,
-   "n": 2,
-   "marca": "20261222-07",
-   "t": "2026-12-22T07:19-03:00"
+   "acum": 35.2,
+   "n": 3,
+   "marca": "20261222-08",
+   "t": "2026-12-22T08:19-03:00"
   }
  },
  "zona_dia": {
@@ -1846,13 +1927,13 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 105,
+   "todos": 115,
    "Capital": 282,
    "San Luis del Palmar": 24,
    "San Cosme": 6,
    "General Paz": 6,
    "Goya": 33,
-   "Santo Tomé": 16,
+   "Santo Tomé": 18,
    "San Roque": 7,
    "Mburucuyá": 7,
    "General Alvear": 6,
