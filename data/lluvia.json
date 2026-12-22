@@ -1,10 +1,9 @@
 {
- "actualizado": "22/12/2026, 12:59 h",
+ "actualizado": "22/12/2026, 13:06 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "21/12 13 h",
-  "14 h",
+  "21/12 14 h",
   "15 h",
   "16 h",
   "17 h",
@@ -27,11 +26,12 @@
   "10 h",
   "11 h",
   "12 h",
-  "13 h (en curso)"
+  "13 h",
+  "14 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 13 h del 21/12 a 12 h del 22/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 14 h del 21/12 a 13 h del 22/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -65,7 +65,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 12 h",
+   "ultimo": "0 mm a las 13 h",
    "smn": {
     "mm": 0.0,
     "horas": 24,
@@ -101,7 +101,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -112,7 +112,6 @@
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -135,18 +134,18 @@
     null,
     null,
     null,
+    5,
     null,
     null
    ],
-   "total": 30.25,
-   "ultimo": "30,25 mm a las 08 h"
+   "total": 35.25,
+   "ultimo": "5 mm a las 12 h"
   },
   {
    "localidad": "Colonia Carlos Pellegrini",
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     null,
     null,
     0.25,
@@ -166,6 +165,7 @@
     null,
     null,
     33.5,
+    null,
     null,
     null,
     null,
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -214,7 +214,6 @@
    "estacion": "Santa Lucia",
    "codigo": 13836,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -238,6 +237,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.25,
@@ -275,14 +275,13 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 12 h"
+   "ultimo": "0 mm a las 13 h"
   },
   {
    "localidad": "Bella Vista",
    "estacion": "Bella Vista - EEA Bella Vista",
    "codigo": 111951,
    "valores": [
-    0.0,
     0.0,
     0.0,
     0.0,
@@ -306,7 +305,8 @@
     3.6,
     0.2,
     0.2,
-    0.0
+    0.0,
+    null
    ],
    "total": 40.0,
    "ultimo": "0 mm a las 13 h",
@@ -375,7 +375,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 13 h",
@@ -470,7 +470,6 @@
     0,
     0,
     0,
-    0,
     0.25,
     0,
     0,
@@ -488,6 +487,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.2,
@@ -570,7 +570,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "≈ 0 mm a las 12 h (aproximado, según La Palmira, a 20 km)",
+   "ultimo": "≈ 0 mm a las 13 h (aproximado, según La Palmira, a 20 km)",
    "aproximado": {
     "de": "La Palmira",
     "km": 20
@@ -682,7 +682,6 @@
     0,
     0,
     0,
-    0,
     2.8,
     0.2,
     0,
@@ -691,6 +690,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 3.0,
@@ -724,7 +724,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -798,7 +798,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -823,7 +823,6 @@
     0.0,
     0.0,
     0.0,
-    0.0,
     52.6,
     1.8,
     0.8,
@@ -833,7 +832,8 @@
     2.0,
     1.0,
     1.0,
-    0.0
+    0.0,
+    null
    ],
    "total": 91.0,
    "ultimo": "0 mm a las 13 h",
@@ -888,7 +888,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -902,6 +901,7 @@
     null,
     null,
     12.5,
+    null,
     null,
     null,
     null,
@@ -1066,7 +1066,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -1087,11 +1086,12 @@
     null,
     null,
     null,
+    0,
     null,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 08 h"
+   "ultimo": "0 mm a las 12 h"
   },
   {
    "localidad": "Caá Catí",
@@ -1121,7 +1121,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1194,7 +1194,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1225,10 +1225,10 @@
     0,
     0,
     0,
-    0,
     0.4,
     0,
     0.2,
+    null,
     null
    ],
    "total": 0.6,
@@ -1252,7 +1252,6 @@
     0,
     0,
     0,
-    0,
     8.2,
     0.2,
     0.8,
@@ -1262,6 +1261,7 @@
     0.6,
     0.4,
     0,
+    null,
     null,
     null
    ],
@@ -1288,7 +1288,6 @@
     0,
     0,
     0,
-    0,
     5.2,
     0,
     0,
@@ -1297,6 +1296,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.0,
@@ -1307,7 +1307,6 @@
    "estacion": "RMA08_CC - Curuzú Cuatiá",
    "codigo": 220263,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1331,6 +1330,7 @@
     0.2,
     0.4,
     0,
+    null,
     null
    ],
    "total": 25.2,
@@ -1362,9 +1362,9 @@
     0,
     0,
     0,
-    0,
     null,
     20.4,
+    null,
     null
    ],
    "total": 20.4,
@@ -1429,7 +1429,6 @@
     0,
     0,
     0,
-    0,
     5.2,
     0,
     0,
@@ -1438,6 +1437,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.0,
@@ -1454,7 +1454,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -1477,11 +1476,12 @@
     null,
     null,
     null,
+    5.5,
     null,
     null
    ],
-   "total": 10.0,
-   "ultimo": "9,75 mm a las 08 h"
+   "total": 15.5,
+   "ultimo": "5,5 mm a las 12 h"
   },
   {
    "localidad": "Santa Rosa",
@@ -1543,7 +1543,6 @@
     0,
     0,
     0,
-    0,
     10.6,
     21.6,
     3,
@@ -1551,6 +1550,7 @@
     0,
     0,
     2,
+    null,
     null
    ],
    "total": 39.4,
@@ -1585,7 +1585,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 13 h",
@@ -1752,6 +1752,6 @@
    }
   }
  ],
- "consultado": "22/12/2026, 12:59 h",
+ "consultado": "22/12/2026, 13:06 h",
  "consulta_resultado": "datos nuevos"
 }
