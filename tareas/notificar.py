@@ -131,6 +131,25 @@ def leer_coe():
     return out
 
 
+
+def coe_en_vivo():
+    """Relee la página del COE en cada corrida (la lectura de fuentes es horaria) y actualiza data/fuentes/coe_inicio.txt,
+    para que una alerta nueva, sobre todo una roja, se avise en minutos y no en una hora."""
+    try:
+        import html as _h
+        with urllib.request.urlopen(urllib.request.Request('https://coe.corrientes.gob.ar/', headers={'User-Agent': 'Mozilla/5.0'}), timeout=20) as r:
+            crudo = r.read().decode('utf-8', 'ignore')
+        crudo = re.sub(r'<script.*?</script>|<style.*?</style>', '', crudo, flags=re.S)
+        txt = _h.unescape(re.sub(r'<[^>]+>', '\n', crudo))
+        txt = '\n'.join(x.strip() for x in txt.split('\n') if x.strip())
+        txt = re.sub(r'\n(Empezó|Empieza|Empeza|Termina|Vigentes y por empezar|Vigentes ahora|Por empezar)\n', r'\n\1 ', txt)
+        if not re.search(r'(?:^|\n)(?:Vigentes|Por empezar)', txt):
+            return
+        with open(os.path.join(RAIZ, 'data', 'fuentes', 'coe_inicio.txt'), 'w', encoding='utf-8') as f:
+            f.write('Fuente: https://coe.corrientes.gob.ar/\nConsultado: %s h\n\n' % AHORA.strftime('%d/%m/%Y, %H:%M') + txt + '\n')
+    except Exception as e:
+        print('COE en vivo: sin respuesta', e)
+
 def alertas_fuente():
     """Canal CAP del SMN más las alertas del COE que el canal CAP no trae (mismo nivel y fenómeno con horarios superpuestos)."""
     cap = leer('data/fuentes/smn_alertas_local.json').get('alertas') or []
@@ -207,6 +226,8 @@ def ev_alertas():
         nivel = (a.get('nivel') or '').replace('amarillo', 'amarilla').replace('rojo', 'roja')
         corto = 'corto plazo' in (a.get('tipo') or '')
         titulo = ('⛈️ Aviso a muy corto plazo por ' if corto else '⚠️ Alerta %s por ' % nivel) + (a.get('fenomeno') or 'tormentas')
+        if nivel == 'roja' and corto:
+            titulo = '🚨 ALERTA ROJA a muy corto plazo por ' + (a.get('fenomeno') or 'tormentas')
         rango = a.get('rango_mm')
         cuerpo = 'Desde %s hasta %s. %s: %s.' % (dia_txt(a.get('desde_iso')), _hasta_txt(a),
                                                 'Departamento' if len(deps) == 1 else 'Departamentos', ', '.join(deps[:12]) + (' y otros' if len(deps) > 12 else ''))
@@ -231,7 +252,7 @@ def ev_alertas():
         except Exception:
             pass
         cuerpo += ' ' + fuente_txt(a) + (' ' + DIFUSION if nivel in ('naranja', 'roja') else '')
-        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja' and not corto, 'imagen': IMG.get(nivel) if not corto else None,
+        out.append({'clave': clave, 'tipo': 'alertas', 'deps': deps, 'titulo': titulo, 'cuerpo': cuerpo, 'grave': nivel == 'roja', 'a_todos': nivel == 'roja', 'imagen': IMG.get(nivel) if (nivel == 'roja' or not corto) else None,
                     'url': SITIO + '#capAle', 'tag': 'smn-' + (a.get('desde_iso') or '')[:10], 'urgente': True, 'ttl': 6 * 3600,
                     'meta': {'nivel': nivel, 'fen': a.get('fenomeno') or 'tormentas', 'corto': corto, 'desde': a.get('desde_iso'),
                              'hasta': a.get('hasta_iso'), 'deps': deps, 'titulo': titulo, 'origen': a.get('origen') or 'SMN'}})
@@ -1513,6 +1534,7 @@ def _ndep(x):
 
 
 def main():
+    coe_en_vivo()
     fuente, privada = os.environ.get('PUSH_FUENTE', '').strip(), os.environ.get('VAPID_PRIVADA', '').strip()
     if not fuente or not privada:
         print('Notificaciones: faltan los secretos PUSH_FUENTE o VAPID_PRIVADA; no se hace nada.')
