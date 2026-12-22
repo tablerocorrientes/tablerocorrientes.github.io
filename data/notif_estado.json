@@ -945,7 +945,8 @@
   "pron|Curuzú Cuatiá|20261222|2": "2026-12-22T07:44-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-22T09|2026-12-22T14|da757899|00": "2026-12-22T08:19-03:00",
   "peor-todos|2026122208": "2026-12-22T08:19-03:00",
-  "ll-sigue|Santo Tomé|20261222-08": "2026-12-22T08:19-03:00"
+  "ll-sigue|Santo Tomé|20261222-08": "2026-12-22T08:19-03:00",
+  "fin|smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T06|2026-12-22T08|0441d278|35": "2026-12-22T08:39-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -966,7 +967,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 08:30 h",
+ "actualizado": "22/12/2026, 08:39 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1185,28 +1186,6 @@
    "origen": "COE",
    "faltas": 0
   },
-  "smn|alerta|roja|granizo · lluvias intensas · ráfagas · tormentas|2026-12-22T06|2026-12-22T08|0441d278|35": {
-   "nivel": "roja",
-   "fen": "granizo · lluvias intensas · ráfagas · tormentas",
-   "corto": false,
-   "desde": "2026-12-22T06:35:00-03:00",
-   "hasta": "2026-12-22T08:35:00-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Concepción",
-    "General Alvear",
-    "General Paz",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Mercedes",
-    "San Martín",
-    "San Miguel",
-    "Santo Tomé"
-   ],
-   "titulo": "🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
   "smn|alerta|naranja|tormentas|2026-12-22T03|2026-12-22T08|10a8adfa|03": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1257,11 +1236,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 08:19 h",
+  "fecha": "22/12/2026, 08:39 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 5 dispositivos",
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: 5 dispositivos",
-   "🌧️ Sigue lloviendo fuerte en Santo Tomé: 7 dispositivos"
+   "✅ Tu zona ya no tiene alerta: terminó la 🚨 Alerta roja por granizo · lluvias intensas · ráfagas · tormentas: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1283,7 +1260,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-21",
- "subs_ok": "2026-12-22T08:30-03:00",
+ "subs_ok": "2026-12-22T08:39-03:00",
  "subs_n": 67,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1292,10 +1269,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612190901|a": {
-   "hora": "2026-12-19T09:01-03:00",
-   "dispositivos": 54
-  },
   "202612190916|a": {
    "hora": "2026-12-19T09:16-03:00",
    "dispositivos": 5
@@ -1531,6 +1504,10 @@
   "202612220819|a": {
    "hora": "2026-12-22T08:19-03:00",
    "dispositivos": 12
+  },
+  "202612220839|a": {
+   "hora": "2026-12-22T08:39-03:00",
+   "dispositivos": 2
   }
  },
  "pend": {
@@ -1549,8 +1526,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T08:19-03:00"
+     "n": 3,
+     "ult": "2026-12-22T08:39-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1563,8 +1540,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-22T08:19-03:00"
+     "n": 3,
+     "ult": "2026-12-22T08:39-03:00"
     }
    }
   },
@@ -1583,7 +1560,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T08:39-03:00"
     },
     "bcadaa464b35a331": {
      "d": {
@@ -1595,7 +1574,9 @@
       "envio": "202612220819|a",
       "dev": "bcadaa464b35a331"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-22T08:39-03:00"
     }
    }
   }
@@ -1831,11 +1812,11 @@
    "Capital": 282,
    "San Luis del Palmar": 24,
    "San Cosme": 6,
-   "General Paz": 6,
+   "General Paz": 7,
    "Goya": 33,
    "Santo Tomé": 18,
    "San Roque": 7,
-   "Mburucuyá": 7,
+   "Mburucuyá": 8,
    "General Alvear": 6,
    "Mercedes": 1,
    "Sauce": 9
