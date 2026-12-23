@@ -387,6 +387,83 @@ def radar_local(nloc, refs):
     return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'donde': donde, 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
 
 
+LST_LEY = 'https://gibs.earthdata.nasa.gov/legends/MODIS_Land_Surface_Temp_H.png'
+LST_DIA = ['MODIS_Aqua_Land_Surface_Temp_Day', 'VIIRS_NOAA21_Land_Surface_Temp_Day', 'VIIRS_NOAA20_Land_Surface_Temp_Day', 'MODIS_Terra_Land_Surface_Temp_Day']
+LST_NOC = ['MODIS_Aqua_Land_Surface_Temp_Night', 'VIIRS_NOAA21_Land_Surface_Temp_Night', 'VIIRS_NOAA20_Land_Surface_Temp_Night', 'MODIS_Terra_Land_Surface_Temp_Night']
+
+
+def escala_lst():
+    from PIL import Image
+    lg = Image.open(io.BytesIO(bajar(LST_LEY))).convert('RGB')
+    cols = [x for x in range(lg.size[0]) if lg.getpixel((x, 42)) not in ((255, 255, 255), (0, 0, 0))]
+    a, b = cols[0], cols[-1]
+    return [(lg.getpixel((x, 42)), 200 + 150 * (x - a) / (b - a) - 273.15) for x in range(a, b + 1)]
+
+
+def compuesto(capas, dias=4):
+    """Imagen con el dato más reciente de cada lugar en los últimos días (las nubes dejan huecos cada día)."""
+    from PIL import Image
+    hoy = datetime.datetime.now(AR).date()
+    out = Image.new('RGBA', (N, N), (0, 0, 0, 0)); fecha = [[None] * N for _ in range(N)]
+    falta = N * N
+    for k in range(dias):
+        f = (hoy - datetime.timedelta(days=k)).isoformat()
+        for c in capas:
+            try:
+                im = mapa([c], f)
+            except Exception:
+                continue
+            O, I = out.load(), im.load()
+            for x in range(N):
+                for y in range(N):
+                    if not O[x, y][3] and I[x, y][3]:
+                        O[x, y] = I[x, y]; fecha[y][x] = f; falta -= 1
+            if falta < N * N * 0.03:
+                return out, fecha
+    return out, fecha
+
+
+def calor():
+    esc = escala_lst()
+    res = {}
+    for clave, capas in (('dia', LST_DIA), ('noche', LST_NOC)):
+        im, fe = compuesto(capas)
+        P = im.load()
+        cache = {}
+        def val(rgb):
+            if rgb not in cache:
+                c, v = min(esc, key=lambda e: sum((p - q) ** 2 for p, q in zip(e[0], rgb)))
+                cache[rgb] = v if sum((p - q) ** 2 for p, q in zip(c, rgb)) < 1200 else None
+            return cache[rgb]
+        locs = {}
+        for loc, (la, lo) in list(PUNTOS.items()) + [(k, v) for k, v in EXTRA.items() if k not in PUNTOS]:
+            x0, y0 = px(la, lo)
+            vs, fs = [], []
+            for x in range(x0 - 6, x0 + 7, 2):
+                for y in range(y0 - 6, y0 + 7, 2):
+                    if 0 <= x < N and 0 <= y < N and P[x, y][3]:
+                        v = val(P[x, y][:3])
+                        lo_, hi_ = (18, 75) if clave == 'dia' else (14, 40)   # valores fuera de rango: bordes de nubes, se descartan
+                        if v is not None and lo_ <= v <= hi_:
+                            vs.append(v); fs.append(fe[y][x])
+            if len(vs) >= 5:
+                vs.sort()
+                locs[loc.strip()] = {'c': round(vs[len(vs) // 2]), 'fecha': max(fs)}
+        if clave == 'dia':
+            img = fondo(); img.alpha_composite(im)
+            colde = lambda t: min(esc, key=lambda e: abs(e[1] - t))[0]
+            leyenda = [(None, 'Temperatura de la superficie (suelo, techos y calles) a la siesta, en °C.'),
+                       (colde(15), 'Unos 15 °C'), (colde(25), 'Unos 25 °C'), (colde(35), 'Unos 35 °C'),
+                       (colde(45), 'Unos 45 °C'), (colde(55), 'Unos 55 °C o más'),
+                       (None, 'No es la temperatura del aire: al sol, el suelo está 5 a 15 °C más caliente.'),
+                       (None, 'Satélites MODIS (NASA) y VIIRS (NOAA y NASA). Sin color: nubes.')]
+            franja(referencias(img), leyenda).save(os.path.join(RAIZ, 'assets', 'nasa_calor.jpg'), quality=82)
+        fechas = sorted({v['fecha'] for v in locs.values()})
+        res[clave] = {'localidades': dict(sorted(locs.items(), key=lambda z: -z[1]['c'])), 'desde': fechas[0] if fechas else None, 'hasta': fechas[-1] if fechas else None}
+    res['imagen'] = '/assets/nasa_calor.jpg'
+    return res
+
+
 def main():
     try:
         prev = json.load(open(SAL, encoding='utf-8'))
@@ -397,7 +474,7 @@ def main():
         print('NASA mapas: ya revisado hoy'); return 0
     out = {'aviso': 'Estimaciones satelitales de la NASA (GIBS: VIIRS y SMAP). No son datos oficiales ni mediciones del tablero.',
            'revisado_dia': hoy, 'actualizado': datetime.datetime.now(AR).strftime('%d/%m/%Y, %H:%M h')}
-    for k, fn in (('agua', agua), ('suelo', suelo)):
+    for k, fn in (('agua', agua), ('suelo', suelo), ('calor', calor)):
         try:
             out[k] = fn() or prev.get(k)
         except Exception as e:
