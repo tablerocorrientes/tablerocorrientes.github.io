@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-23T18:16:17Z",
- "datos_hasta": "2026-12-22",
- "dias_de_registro": 89,
+ "actualizado": "2026-12-23T18:50:40Z",
+ "datos_hasta": "2026-12-23",
+ "dias_de_registro": 90,
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
@@ -10,59 +10,55 @@
   "anticipacion_dias": 6,
   "pronostico": [
    {
-    "fecha": "2026-12-23",
-    "h": 8.33
-   },
-   {
     "fecha": "2026-12-24",
-    "h": 8.3
+    "h": 8.29
    },
    {
     "fecha": "2026-12-25",
-    "h": 8.31
+    "h": 8.29
    },
    {
     "fecha": "2026-12-26",
-    "h": 8.31
+    "h": 8.3
    },
    {
     "fecha": "2026-12-27",
-    "h": 8.31
+    "h": 8.3
    },
    {
     "fecha": "2026-12-28",
-    "h": 8.14
+    "h": 8.13
+   },
+   {
+    "fecha": "2026-12-29",
+    "h": 8.23
    }
   ],
   "pico": {
-   "h": 8.33,
-   "fecha": "2026-12-23",
+   "h": 8.3,
+   "fecha": "2026-12-27",
    "min": 7.89,
-   "max": 8.77
+   "max": 8.71
   },
-  "margen_m": 0.44,
-  "error_validacion_m": 0.44,
+  "margen_m": 0.41,
+  "error_validacion_m": 0.41,
   "error_ajuste_m": 0.2,
   "insumos": {
-   "yacyreta_efluente_m3s": 35700,
-   "itaipu_m3s": 29800,
-   "pilcomayo_m": 8.99,
-   "cambio_yacyreta_3dias_m3s": -2666
+   "yacyreta_efluente_m3s": 36800,
+   "itaipu_m3s": 31756,
+   "pilcomayo_m": 9.13,
+   "cambio_yacyreta_3dias_m3s": -1333
   },
-  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 9 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 9 cm (a los caudales actuales).",
+  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 9 cm (a los caudales actuales).",
   "brasil": {
    "pronostico": [
     {
-     "fecha": "2026-12-29",
-     "h": 8.71
-    },
-    {
      "fecha": "2026-12-30",
-     "h": 8.74
+     "h": 8.76
     }
    ],
-   "margen_m": 0.37,
-   "error_validacion_m": 0.37,
+   "margen_m": 0.38,
+   "error_validacion_m": 0.38,
    "anticipacion_dias": 8,
    "datos_hasta": "2026-12-22",
    "itaipu_m3s": 31051,
@@ -74,28 +70,28 @@
  },
  "uruguay": {
   "puerto": "Paso de los Libres",
-  "actual": 7.94,
+  "actual": 7.68,
   "anticipacion_dias": 2,
   "pronostico": [
    {
-    "fecha": "2026-12-23",
-    "h": 6.87
+    "fecha": "2026-12-24",
+    "h": 6.64
    },
    {
-    "fecha": "2026-12-24",
-    "h": 6.63
+    "fecha": "2026-12-25",
+    "h": 6.31
    }
   ],
   "pico": {
-   "h": 6.87,
-   "fecha": "2026-12-23",
-   "min": 6.02,
-   "max": 7.72
+   "h": 6.64,
+   "fecha": "2026-12-24",
+   "min": 5.79,
+   "max": 7.49
   },
   "margen_m": 0.85,
   "error_validacion_m": 0.85,
   "insumos": {
-   "santo_tome_m": 7.85
+   "santo_tome_m": 7.34
   },
   "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 64 cm en Paso de los Libres.",
   "brasil": {
@@ -118,7 +114,21 @@
     "demora_dias": 1,
     "margen_m": 0.21,
     "confiable": true,
-    "pronostico": []
+    "pronostico": [
+     {
+      "fecha": "2026-12-24",
+      "h": 4.73
+     }
+    ],
+    "max": {
+     "h": 4.73,
+     "fecha": "2026-12-24"
+    },
+    "ultimo": {
+     "h": 4.73,
+     "fecha": "2026-12-24"
+    },
+    "tendencia": "estable"
    },
    {
     "puerto": "Itá Ibaté",
@@ -133,17 +143,21 @@
      {
       "fecha": "2026-12-24",
       "h": 6.78
+     },
+     {
+      "fecha": "2026-12-25",
+      "h": 6.93
      }
     ],
     "max": {
-     "h": 6.78,
-     "fecha": "2026-12-24"
+     "h": 6.93,
+     "fecha": "2026-12-25"
     },
     "ultimo": {
-     "h": 6.78,
-     "fecha": "2026-12-24"
+     "h": 6.93,
+     "fecha": "2026-12-25"
     },
-    "tendencia": "baja"
+    "tendencia": "estable"
    },
    {
     "puerto": "Itatí",
@@ -158,15 +172,19 @@
      {
       "fecha": "2026-12-24",
       "h": 8.54
+     },
+     {
+      "fecha": "2026-12-25",
+      "h": 8.59
      }
     ],
     "max": {
-     "h": 8.54,
-     "fecha": "2026-12-24"
+     "h": 8.59,
+     "fecha": "2026-12-25"
     },
     "ultimo": {
-     "h": 8.54,
-     "fecha": "2026-12-24"
+     "h": 8.59,
+     "fecha": "2026-12-25"
     },
     "tendencia": "baja"
    },
@@ -191,6 +209,10 @@
      {
       "fecha": "2026-12-26",
       "h": 8.46
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 8.58
      }
     ],
     "max": {
@@ -198,10 +220,10 @@
      "fecha": "2026-12-25"
     },
     "ultimo": {
-     "h": 8.46,
-     "fecha": "2026-12-26"
+     "h": 8.58,
+     "fecha": "2026-12-27"
     },
-    "tendencia": "baja"
+    "tendencia": "estable"
    },
    {
     "puerto": "Corrientes",
@@ -407,6 +429,10 @@
      {
       "fecha": "2027-01-03",
       "h": 6.55
+     },
+     {
+      "fecha": "2027-01-04",
+      "h": 6.6
      }
     ],
     "max": {
@@ -414,8 +440,8 @@
      "fecha": "2027-01-02"
     },
     "ultimo": {
-     "h": 6.55,
-     "fecha": "2027-01-03"
+     "h": 6.6,
+     "fecha": "2027-01-04"
     },
     "tendencia": "sube"
    },
@@ -485,7 +511,7 @@
     "evacuacion": 14.0,
     "motor": "Santo Tomé",
     "demora_dias": 0,
-    "margen_m": 1.7,
+    "margen_m": 1.73,
     "confiable": false,
     "pronostico": []
    },
@@ -523,7 +549,21 @@
     "demora_dias": 1,
     "margen_m": 0.81,
     "confiable": false,
-    "pronostico": []
+    "pronostico": [
+     {
+      "fecha": "2026-12-24",
+      "h": 7.56
+     }
+    ],
+    "max": {
+     "h": 7.56,
+     "fecha": "2026-12-24"
+    },
+    "ultimo": {
+     "h": 7.56,
+     "fecha": "2026-12-24"
+    },
+    "tendencia": "baja"
    },
    {
     "puerto": "La Cruz",
@@ -556,6 +596,10 @@
      {
       "fecha": "2026-12-24",
       "h": 6.97
+     },
+     {
+      "fecha": "2026-12-25",
+      "h": 6.5
      }
     ],
     "max": {
@@ -563,8 +607,8 @@
      "fecha": "2026-12-24"
     },
     "ultimo": {
-     "h": 6.97,
-     "fecha": "2026-12-24"
+     "h": 6.5,
+     "fecha": "2026-12-25"
     },
     "tendencia": "baja"
    },
