@@ -1692,3 +1692,23 @@ window.tcSonido=function(v){try{localStorage.setItem('tc-sonido',v);}catch(e){}t
     ref.parentNode.insertBefore(d,ref.nextSibling);
     [].forEach.call(d.querySelectorAll('button[data-v]'),function(b){b.onclick=function(){window.tcSonido(b.dataset.v);try{localStorage.setItem('tc-son-ok2','1');}catch(e){}d.innerHTML='<b>Listo:</b> '+(b.dataset.v==='si'?'tus alertas suenan según la gravedad.':'tus alertas llegan en silencio.')+' Podés cambiarlo cuando quieras en <i>Cambiar zona</i>.';setTimeout(function(){d.remove();},4000);};});}
   new MutationObserver(poner).observe(document.documentElement,{childList:true,subtree:true});poner();})();
+
+/* NUEVA FUNCIÓN: el agua vista desde los satélites de la NASA (portada), con el radar de la zona de cada persona */
+(function(){
+  var DEP={'Capital':['Corrientes Capital'],'San Cosme':['Paso de la Patria'],'Itatí':['Itatí','Itá Ibaté'],'Berón de Astrada':['Itá Ibaté'],'Ituzaingó':['Ituzaingó'],'Empedrado':['Empedrado'],'Bella Vista':['Bella Vista'],'Goya':['Goya'],'Lavalle':['Lavalle','Goya'],'Esquina':['Esquina'],'Santo Tomé':['Santo Tomé'],'General Alvear':['Alvear'],'San Martín':['Yapeyú','La Cruz'],'Paso de los Libres':['Paso de los Libres'],'Monte Caseros':['Monte Caseros']};
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function irNasa(){var el=document.getElementById('nasaMapas');if(!el)return;var e=el.parentElement;while(e&&e!==document.body){if(e.tagName==='DETAILS')e.open=true;if(e.hidden&&e.id){var bt=document.querySelector('#temabar [data-t="'+e.id+'"],.tema[data-t="'+e.id+'"]');if(bt)bt.click();else e.hidden=false;}e=e.parentElement;}
+    setTimeout(function(){var nv=document.getElementById('tc-nav'),off=(nv?nv.offsetHeight:0)+60;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'});},400);}
+  window.tcIrNasa=irNasa;if(location.hash==='#nasaMapas')setTimeout(irNasa,2500);
+  function mios(d){var pr=null;try{pr=JSON.parse(localStorage.getItem('tc-push')||'null');}catch(e){}var r=d.radar||{},out=[];
+    String(pr&&pr.deptos||'').split(',').forEach(function(x){(DEP[x.trim()]||[]).forEach(function(l){if(r[l]&&out.indexOf(l)<0)out.push(l);});});return out;}
+  function pintar(c,d){var a=d.agua||{},r=d.radar||{},m=mios(d),h='';
+    if(m.length){h+='<p style="margin:8px 0 6px"><b>Tu zona vista por el radar</b> (atraviesa las nubes): en rojo, el agua que hoy hay donde en la época seca no había.</p>'+m.map(function(l){return '<img src="'+esc(r[l].imagen)+'?v='+esc(r[l].fecha)+'" alt="Radar de '+esc(l)+'" style="width:100%;border-radius:10px;margin:4px 0" loading="lazy">';}).join('');}
+    else if(a.imagen){h+='<img src="'+esc(a.imagen)+'?v='+esc(a.fecha)+'" alt="Agua en superficie en la provincia según la NASA" style="width:100%;border-radius:10px;margin:8px 0 4px" loading="lazy">';}
+    h+='<button type="button" onclick="tcIrNasa()" style="width:100%;margin-top:6px;padding:9px;border-radius:10px;border:0;background:#1565c0;color:#fff;font-weight:800">Ver el mapa de la provincia, el suelo saturado y todas las localidades</button><p style="font-size:.78rem;opacity:.8;margin:6px 0 0">Estimación satelital de la NASA, no oficial.</p>';c.innerHTML=h;}
+  function poner(){if(location.pathname.replace(/index\.html$/,'')!=='/'||document.getElementById('tc-nasa-new'))return;var ref=document.getElementById('tc-est-new');if(!ref)return;
+    var b=document.createElement('button');b.type='button';b.id='tc-nasa-new';b.style.cssText='width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;margin:8px 0;padding:11px 13px;border:2px solid #1565c0;border-radius:14px;background:#e3f2fd;color:#0d2a4a;font:inherit;font-size:.95rem';
+    b.innerHTML='<span style="font-size:1.6rem">🛰️</span><span style="flex:1;line-height:1.3"><b class="tc-nb">NUEVA FUNCIÓN</b> <b>El agua vista desde los satélites de la NASA</b><br><small>Dónde hay agua fuera de lo normal, el suelo saturado y el antes y el ahora de tu zona. Tocá para ver.</small></span><span id="tc-nasa-fl" style="font-size:1.3rem">▾</span>';
+    ref.parentNode.insertBefore(b,ref.nextSibling);var c=document.createElement('div');c.id='tc-nasa-home';c.hidden=true;b.parentNode.insertBefore(c,b.nextSibling);
+    b.onclick=function(){c.hidden=!c.hidden;document.getElementById('tc-nasa-fl').textContent=c.hidden?'▾':'▴';if(!c.hidden&&!c.dataset.ok){c.dataset.ok=1;fetch('/data/nasa_mapas.json',{cache:'no-cache'}).then(function(x){return x.json();}).then(function(d){pintar(c,d);}).catch(function(){c.textContent='No se pudo cargar.';});}};}
+  new MutationObserver(poner).observe(document.documentElement,{childList:true,subtree:true});poner();})();
