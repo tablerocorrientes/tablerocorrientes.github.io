@@ -14,6 +14,9 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, 'tareas'))
 from snih_lluvia import PUNTOS, AR  # noqa: E402
 
+EXTRA = {'Itá Ibaté': (-27.43, -57.34), 'Paso de la Patria': (-27.32, -58.57), 'Corrientes': (-27.47, -58.83),
+         'Empedrado': (-27.95, -58.80), 'Alvear': (-29.10, -56.55), 'Yapeyú': (-29.47, -56.82), 'Bonpland': (-29.82, -57.43),
+         'San Cosme': (-27.37, -58.51), 'Lavalle': (-29.03, -59.18)}
 WMS = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi'
 LAT0, LON0, LAT1, LON1 = -31.0, -60.0, -26.0, -55.0
 N = 600
@@ -77,15 +80,57 @@ def referencias(im):
         except Exception:
             pass
     fu = fu or ImageFont.load_default()
-    for loc in ETIQ:
-        c = PUNTOS.get(loc) or PUNTOS.get(loc + ' ')
+    vg = set(vigilar())
+    for loc in list(dict.fromkeys(ETIQ + sorted(vg))):
+        c = coord(loc)
         if not c:
             continue
         x, y = px(*c)
         nom = 'Capital' if loc == 'Corrientes Capital' else 'Virasoro' if loc == 'Gobernador Virasoro' else loc
-        d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(255, 255, 255, 255), outline=(0, 0, 0, 255))
-        d.text((x + 7, y - 8), nom, fill=(255, 255, 255, 255), font=fu, stroke_width=3, stroke_fill=(0, 0, 0, 255))
+        col = (255, 60, 60, 255) if loc in vg else (255, 255, 255, 255)
+        if loc in vg:
+            d.ellipse((x - 17, y - 17, x + 17, y + 17), outline=(255, 60, 60, 255), width=2)
+        d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=col, outline=(0, 0, 0, 255))
+        d.text((x + 7, y - 8), nom, fill=col, font=fu, stroke_width=3, stroke_fill=(0, 0, 0, 255))
     return im
+
+
+def coord(n):
+    n = 'Corrientes Capital' if n == 'Corrientes' else n
+    return PUNTOS.get(n) or PUNTOS.get(n + ' ') or EXTRA.get(n)
+
+
+def vigilar():
+    """Localidades que hay que mirar en el satélite: río sobre cota de evacuación o de alerta, o lluvia de 100 mm o más."""
+    v = {}
+    try:
+        P = json.load(open(os.path.join(RAIZ, 'data', 'puertos.json'), encoding='utf-8'))
+        for p in (P.get('puertos') or []) + (P.get('puertos_uruguay') or []):
+            h, al, ev = p.get('altura'), p.get('alerta'), p.get('evacuacion')
+            if h is None:
+                continue
+            n = 'Corrientes Capital' if p['puerto'] == 'Corrientes' else p['puerto']
+            if ev is not None and h >= ev:
+                v.setdefault(n, []).append('río %s m, sobre la cota de evacuación (%s m)' % (str(h).replace('.', ','), str(ev).replace('.', ',')))
+            elif al is not None and h >= al:
+                v.setdefault(n, []).append('río %s m, en alerta (%s m)' % (str(h).replace('.', ','), str(al).replace('.', ',')))
+    except Exception as e:
+        print('NASA vigilar ríos:', e, file=sys.stderr)
+    try:
+        L = json.load(open(os.path.join(RAIZ, 'data', 'lluvia.json'), encoding='utf-8'))
+        mx = {}
+        for e in L.get('estaciones', []):
+            n = e['localidad'].split(' (')[0].strip()
+            if e.get('total') is not None and not (e.get('referencia') or e.get('aproximado') or e.get('sospechosa')):
+                mx[n] = max(mx.get(n, 0), e['total'])
+            if (e.get('prensa') or {}).get('mm') is not None:
+                mx[n] = max(mx.get(n, 0), e['prensa']['mm'])
+        for n, mm in mx.items():
+            if mm >= 100:
+                v.setdefault(n, []).append('lluvia de %s mm' % str(round(mm)).replace('.', ','))
+    except Exception as e:
+        print('NASA vigilar lluvia:', e, file=sys.stderr)
+    return {n: r for n, r in v.items() if coord(n)}
 
 
 def agua():
@@ -109,7 +154,14 @@ def agua():
                 if 0 <= x < N and 0 <= y < N and datos[y * N + x][:3] == (250, 30, 36))
         if r >= 5:
             locs[loc.strip()] = round(r * 0.76)   # km2 aproximados en un radio de unos 10 km
-    return {'fecha': f, 'km2_inundados': km2, 'sin_datos_pct': round(100 * gris / len(datos)),
+    vig = {}
+    for nloc, motivos in vigilar().items():
+        x0, y0 = px(*coord(nloc))
+        cel = [datos[y * N + x][:3] for x in range(x0 - 17, x0 + 18) for y in range(y0 - 17, y0 + 18) if 0 <= x < N and 0 <= y < N]
+        rojo, gr = sum(1 for c in cel if c == (250, 30, 36)), sum(1 for c in cel if c == (175, 175, 175))
+        vig[nloc] = {'motivos': motivos, 'km2_agua_fuera_de_lo_normal': round(rojo * 0.76), 'nubes_pct': round(100 * gr / max(1, len(cel))),
+                     'lectura': ('se ve agua fuera de lo normal' if rojo >= 5 else 'las nubes no dejan ver el suelo' if gr > len(cel) * 0.5 else 'no se ve agua fuera de lo normal')}
+    return {'fecha': f, 'vigilar': dict(sorted(vig.items(), key=lambda x: -x[1]['km2_agua_fuera_de_lo_normal'])), 'km2_inundados': km2, 'sin_datos_pct': round(100 * gris / len(datos)),
             'localidades_km2': dict(sorted(locs.items(), key=lambda x: -x[1])), 'imagen': '/assets/nasa_agua.jpg'}
 
 
