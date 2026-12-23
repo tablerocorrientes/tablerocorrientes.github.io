@@ -1,6 +1,6 @@
 {
- "consultado": "23/12/2026, 08:59 h",
- "consultado_iso": "2026-12-23T08:59-03:00",
+ "consultado": "23/12/2026, 09:34 h",
+ "consultado_iso": "2026-12-23T09:34-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -21,7 +21,6 @@
     "https://coe.corrientes.gob.ar/a/2026-0240-CP",
     "https://coe.corrientes.gob.ar/a/2026-0239-CP",
     "https://coe.corrientes.gob.ar/a/2026-0238-CP",
-    "https://coe.corrientes.gob.ar/a/2026-0237-CP",
     "https://coe.corrientes.gob.ar/a/2026-0150-AT",
     "https://coe.corrientes.gob.ar/a/2026-0149-AT",
     "https://coe.corrientes.gob.ar/a/2026-0148-AT",
@@ -30,13 +29,14 @@
     "https://coe.corrientes.gob.ar/a/2026-0001-A"
    ],
    "estado": 200,
-   "caracteres": 4594,
+   "caracteres": 4331,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
    "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
-   "estado": "error",
-   "detalle": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+   "estado": 200,
+   "caracteres": 17527,
+   "archivo": "data/fuentes/ina_reporte_diario.txt"
   },
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
@@ -52,7 +52,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8263,
+   "caracteres": 8238,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -97,7 +97,7 @@
   "coe_a_2026_0243_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0243-CP",
    "estado": 200,
-   "caracteres": 2765,
+   "caracteres": 2754,
    "archivo": "data/fuentes/coe_a_2026_0243_CP.txt"
   },
   "coe_a_2026_0242_CP": {
@@ -131,32 +131,6 @@
    "archivo": "data/fuentes/coe_a_2026_0238_CP.txt"
   }
  },
- "pedidas": {
-  "https://www.elonce.com/uid-889762": {
-   "url": "https://www.elonce.com/uid-889762",
-   "estado": 200,
-   "caracteres": 7936,
-   "archivo": "data/fuentes/web/elonce_com_uid_889762.txt"
-  },
-  "https://www.elonce.com/uid-889636": {
-   "url": "https://www.elonce.com/uid-889636",
-   "estado": 200,
-   "caracteres": 7478,
-   "archivo": "data/fuentes/web/elonce_com_uid_889636.txt"
-  },
-  "https://www.perfil.com/noticias/amp/nea/el-nino-en-corrientes-el-parana-supero-el-nivel-de-evacuacion-en-la-capital-y-ya-hay-754-desplazados.phtml": {
-   "url": "https://www.perfil.com/noticias/amp/nea/el-nino-en-corrientes-el-parana-supero-el-nivel-de-evacuacion-en-la-capital-y-ya-hay-754-desplazados.phtml",
-   "estado": 200,
-   "caracteres": 3530,
-   "archivo": "data/fuentes/web/perfil_com_noticias_amp_nea_el_nino_en_corrientes_el_parana_supero_el_nivel_de_evacuacion_.txt"
-  },
-  "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm",
-   "estado": 200,
-   "caracteres": 16,
-   "archivo": "data/fuentes/web/corrienteshoy_com_info_general_desbordo_el_rio_santa_lucia_y_hay_evacuados_en_san_roque_co.txt"
-  }
- },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -185,7 +159,7 @@
   "epoca_jp_valdes": {
    "url": "https://www.diarioepoca.com/t68271-jp-valdes",
    "estado": 200,
-   "notas": 11,
+   "notas": 18,
    "archivo": "data/fuentes/portales/epoca_jp_valdes.txt"
   },
   "norte_corrientes": {
@@ -217,6 +191,32 @@
    "estado": 200,
    "notas": 6,
    "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
+ "pedidas": {
+  "https://www.elonce.com/uid-889762": {
+   "url": "https://www.elonce.com/uid-889762",
+   "estado": 200,
+   "caracteres": 7936,
+   "archivo": "data/fuentes/web/elonce_com_uid_889762.txt"
+  },
+  "https://www.elonce.com/uid-889636": {
+   "url": "https://www.elonce.com/uid-889636",
+   "estado": 200,
+   "caracteres": 7478,
+   "archivo": "data/fuentes/web/elonce_com_uid_889636.txt"
+  },
+  "https://www.perfil.com/noticias/amp/nea/el-nino-en-corrientes-el-parana-supero-el-nivel-de-evacuacion-en-la-capital-y-ya-hay-754-desplazados.phtml": {
+   "url": "https://www.perfil.com/noticias/amp/nea/el-nino-en-corrientes-el-parana-supero-el-nivel-de-evacuacion-en-la-capital-y-ya-hay-754-desplazados.phtml",
+   "estado": 200,
+   "caracteres": 3530,
+   "archivo": "data/fuentes/web/perfil_com_noticias_amp_nea_el_nino_en_corrientes_el_parana_supero_el_nivel_de_evacuacion_.txt"
+  },
+  "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm": {
+   "url": "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm",
+   "estado": 200,
+   "caracteres": 16,
+   "archivo": "data/fuentes/web/corrienteshoy_com_info_general_desbordo_el_rio_santa_lucia_y_hay_evacuados_en_san_roque_co.txt"
   }
  },
  "pedidas_consultado": "23/12/2026, 09:01 h"
