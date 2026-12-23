@@ -16,7 +16,8 @@ from snih_lluvia import PUNTOS, AR  # noqa: E402
 
 EXTRA = {'Itá Ibaté': (-27.43, -57.34), 'Paso de la Patria': (-27.32, -58.57), 'Corrientes': (-27.47, -58.83),
          'Empedrado': (-27.95, -58.80), 'Alvear': (-29.10, -56.55), 'Yapeyú': (-29.47, -56.82), 'Bonpland': (-29.82, -57.43),
-         'San Cosme': (-27.37, -58.51), 'Lavalle': (-29.03, -59.18)}
+         'San Cosme': (-27.37, -58.51), 'Lavalle': (-29.03, -59.18), 'Colonia Carlos Pellegrini': (-28.54, -57.17),
+         'Paso Cerrito': (-27.93, -57.28)}
 # referencias para ubicarse en los recortes de radar (incluye localidades de Chaco y Paraguay frente a la costa)
 REFS = {'Resistencia (Chaco)': (-27.451, -58.987), 'Barranqueras (Chaco)': (-27.484, -58.935), 'Puerto Vilelas (Chaco)': (-27.514, -58.940),
         'Riachuelo': (-27.579, -58.744), 'Santa Ana': (-27.457, -58.652), 'Ramada Paso': (-27.366, -58.291),
@@ -106,7 +107,7 @@ def coord(n):
 
 
 def vigilar():
-    """Localidades que hay que mirar en el satélite: río sobre cota de evacuación o de alerta, o lluvia de 100 mm o más."""
+    """Localidades que hay que mirar en el satélite: río sobre cota de evacuación o de alerta, o lluvia de 50 mm o más (Paraná y Uruguay)."""
     v = {}
     try:
         P = json.load(open(os.path.join(RAIZ, 'data', 'puertos.json'), encoding='utf-8'))
@@ -130,9 +131,40 @@ def vigilar():
                 mx[n] = max(mx.get(n, 0), e['total'])
             if (e.get('prensa') or {}).get('mm') is not None:
                 mx[n] = max(mx.get(n, 0), e['prensa']['mm'])
-        for n, mm in mx.items():
-            if mm >= 100:
-                v.setdefault(n, []).append('lluvia de %s mm' % str(round(mm)).replace('.', ','))
+        # últimos 3 días: suma de lo medido día por día y lo informado oficialmente (por ejemplo, el PRODEGO en Goya)
+        import csv
+        desde = (datetime.datetime.now(AR).date() - datetime.timedelta(days=2)).isoformat()
+        tres = {}
+        try:
+            for r in csv.DictReader(open(os.path.join(RAIZ, 'data', 'registro', 'resumen_diario_lluvia.csv'), encoding='utf-8')):
+                if r['fecha'] >= desde and r.get('llovido_mm'):
+                    n0 = r['localidad'].split(' (')[0].strip()
+                    tres[n0] = tres.get(n0, 0) + float(r['llovido_mm'])
+        except Exception as e:
+            print('NASA vigilar registro:', e, file=sys.stderr)
+        try:
+            for r in csv.DictReader(open(os.path.join(RAIZ, 'data', 'registro', 'lluvia_informada.csv'), encoding='utf-8')):
+                if r['fecha'] >= desde and r.get('mm'):
+                    tres[r['localidad']] = max(tres.get(r['localidad'], 0), float(r['mm']))
+        except Exception as e:
+            print('NASA vigilar informada:', e, file=sys.stderr)
+        try:   # registro diario de lo medido por estaciones (incluye las del SMN, que no dan datos hora por hora)
+            dv = json.load(open(os.path.join(RAIZ, 'data', 'fuentes', 'satelite_validacion.json'), encoding='utf-8')).get('dias', {})
+            sv = {}
+            for dia, locs in dv.items():
+                if dia >= desde:
+                    for n0, r in locs.items():
+                        if r.get('medido') is not None:
+                            sv[n0] = max(sv.get(n0, 0), r['medido'])   # cada registro es de 24 h corridas y se superponen: no se suman
+            for n0, mm in sv.items():
+                tres[n0] = max(tres.get(n0, 0), mm)
+        except Exception as e:
+            print('NASA vigilar validación:', e, file=sys.stderr)
+        for n0, mm in mx.items():
+            tres[n0] = max(tres.get(n0, 0), mm)
+        for n0, mm in tres.items():
+            if mm >= 50:
+                v.setdefault(n0, []).append('lluvia de %s mm en los últimos 3 días' % str(round(mm)))
     except Exception as e:
         print('NASA vigilar lluvia:', e, file=sys.stderr)
     return {n: r for n, r in v.items() if coord(n)}
@@ -353,7 +385,7 @@ def main():
             out[k] = prev.get(k)
     refs = dict(prev.get('radar_referencias') or {})
     rad = {}
-    for nloc in list((out.get('agua') or {}).get('vigilar') or vigilar())[:8]:
+    for nloc in list((out.get('agua') or {}).get('vigilar') or vigilar())[:16]:
         try:
             r = radar_local(nloc, refs)
             if r:
