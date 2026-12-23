@@ -1,7 +1,7 @@
 {
  "aviso": "Estimaciones satelitales de la NASA (GIBS: VIIRS y SMAP). No son datos oficiales ni mediciones del tablero.",
  "revisado_dia": "2026-12-23",
- "actualizado": "23/12/2026, 18:14 h",
+ "actualizado": "23/12/2026, 18:47 h",
  "agua": {
   "fecha": "2026-12-23",
   "vigilar": {
@@ -673,6 +673,9 @@
      29
     ]
    ]
+  },
+  "imerg": {
+   "imagen": "/assets/sat_lluvia_imerg.jpg"
   }
  },
  "radar": {
@@ -767,6 +770,24 @@
    },
    "imagen": "/assets/nasa_radar_goya.jpg"
   },
+  "Isla Apipé": {
+   "fecha": "2026-12-19",
+   "referencia": "2025-09-18",
+   "km2_agua_nueva": 64.7,
+   "donde": [
+    "al oeste"
+   ],
+   "rio": {
+    "puerto": "Ituzaingó",
+    "altura_pasada": 4.94,
+    "altura_hoy": 4.74,
+    "lectura_hoy": "2026-12-23T15:00",
+    "diferencia": -0.2,
+    "alerta": 3.5,
+    "evacuacion": 4
+   },
+   "imagen": "/assets/nasa_radar_isla_apipe.jpg"
+  },
   "Esquina": {
    "fecha": "2026-12-18",
    "referencia": "2025-09-29",
@@ -786,9 +807,9 @@
    "imagen": "/assets/nasa_radar_esquina.jpg"
   },
   "San Isidro": {
-   "fecha": "2026-12-13",
+   "fecha": "2026-12-19",
    "referencia": "2025-09-29",
-   "km2_agua_nueva": 8.3,
+   "km2_agua_nueva": 30.1,
    "donde": [
     "al noreste",
     "al este"
@@ -807,6 +828,41 @@
    "rio": null,
    "imagen": "/assets/nasa_radar_cruz_de_los_milagros.jpg"
   },
+  "Ituzaingó": {
+   "fecha": "2026-12-19",
+   "referencia": "2025-09-18",
+   "km2_agua_nueva": 40.3,
+   "donde": [],
+   "rio": {
+    "puerto": "Ituzaingó",
+    "altura_pasada": 4.94,
+    "altura_hoy": 4.74,
+    "lectura_hoy": "2026-12-23T15:00",
+    "diferencia": -0.2,
+    "alerta": 3.5,
+    "evacuacion": 4
+   },
+   "imagen": "/assets/nasa_radar_ituzaingo.jpg"
+  },
+  "Paso de los Libres": {
+   "fecha": "2026-12-19",
+   "referencia": "2025-09-24",
+   "km2_agua_nueva": 11.9,
+   "donde": [
+    "al norte",
+    "al este"
+   ],
+   "rio": {
+    "puerto": "Paso de los Libres",
+    "altura_pasada": 7.96,
+    "altura_hoy": 7.61,
+    "lectura_hoy": "2026-12-23T12:00",
+    "diferencia": -0.35,
+    "alerta": 7.5,
+    "evacuacion": 8.5
+   },
+   "imagen": "/assets/nasa_radar_paso_de_los_libres.jpg"
+  },
   "Monte Caseros": {
    "fecha": "2026-12-19",
    "referencia": "2025-09-24",
@@ -819,15 +875,33 @@
    "imagen": "/assets/nasa_radar_monte_caseros.jpg"
   },
   "Santa Lucía": {
-   "fecha": "2026-12-13",
+   "fecha": "2026-12-19",
    "referencia": "2025-09-29",
-   "km2_agua_nueva": 10.1,
+   "km2_agua_nueva": 12.9,
    "donde": [
-    "al este",
-    "al oeste"
+    "al este"
    ],
    "rio": null,
    "imagen": "/assets/nasa_radar_santa_lucia.jpg"
+  },
+  "Bella Vista": {
+   "fecha": "2026-12-12",
+   "referencia": "2025-09-29",
+   "km2_agua_nueva": 24.2,
+   "donde": [
+    "al sureste",
+    "al norte"
+   ],
+   "rio": {
+    "puerto": "Bella Vista",
+    "altura_pasada": 5.87,
+    "altura_hoy": 6.75,
+    "lectura_hoy": "2026-12-23T15:00",
+    "diferencia": 0.88,
+    "alerta": 6,
+    "evacuacion": 6.4
+   },
+   "imagen": "/assets/nasa_radar_bella_vista.jpg"
   },
   "Itá Ibaté": {
    "fecha": "2026-12-19",
@@ -877,12 +951,12 @@
    "imagen": "/assets/nasa_radar_colonia_carlos_pellegrini.jpg"
   },
   "Mercedes": {
-   "fecha": "2026-12-13",
+   "fecha": "2026-12-19",
    "referencia": "2025-09-24",
    "km2_agua_nueva": 0.1,
    "donde": [
-    "al norte",
-    "en el centro"
+    "en el centro",
+    "al norte"
    ],
    "rio": null,
    "imagen": "/assets/nasa_radar_mercedes.jpg"
@@ -929,10 +1003,10 @@
   "Santa Lucía": "2025-09-29"
  },
  "registro_agregado": {
-  "agua": 20,
-  "radar": 3,
+  "agua": 0,
+  "radar": 0,
   "suelo": 0,
-  "calor": 5,
+  "calor": 0,
   "lluvia": 0
  }
 }
