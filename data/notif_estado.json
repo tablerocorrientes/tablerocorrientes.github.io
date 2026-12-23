@@ -1119,7 +1119,13 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": "2026-12-23T05:41-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": "2026-12-23T05:41-03:00",
   "peor|Bella Vista|2026122307": "2026-12-23T06:04-03:00",
-  "peorpaso|Goya|2026122305": "2026-12-23T06:04-03:00"
+  "peorpaso|Goya|2026122305": "2026-12-23T06:04-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T08|2b37229a|49": "2026-12-23T06:47-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T08|2b37229a|49": "2026-12-23T06:47-03:00",
+  "riesgo|Goya|2026122306": "2026-12-23T06:47-03:00",
+  "riesgo|Lavalle|2026122306": "2026-12-23T06:47-03:00",
+  "riesgo|Monte Caseros|2026122306": "2026-12-23T06:47-03:00",
+  "riesgo|San Roque|2026122306": "2026-12-23T06:47-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1140,7 +1146,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 06:38 h",
+ "actualizado": "23/12/2026, 06:47 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1315,11 +1321,27 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-23T03|2026-12-23T08|2b37229a|49": {
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": {
+   "nivel": "naranja",
+   "fen": "tormentas severas",
+   "corto": true,
+   "desde": "2026-12-23T05:13:00-03:00",
+   "hasta": "2026-12-23T07:13:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T08|2b37229a|49": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-23T03:49:08-03:00",
+   "desde": "2026-12-23T06:49:08-03:00",
    "hasta": "2026-12-23T08:59:59-03:00",
    "deps": [
     "Bella Vista",
@@ -1338,22 +1360,6 @@
     "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": {
-   "nivel": "naranja",
-   "fen": "tormentas severas",
-   "corto": true,
-   "desde": "2026-12-23T05:13:00-03:00",
-   "hasta": "2026-12-23T07:13:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1386,10 +1392,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 06:04 h",
+  "fecha": "23/12/2026, 06:47 h",
   "detalle": [
-   "🟠 Sigue la alerta en Goya: 3 dispositivos",
-   "⚠️ CUIDADO: en una hora, lo más intenso de la lluvia en Bella Vista: 1 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 28 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 06 a 09 h: 8 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 06 a 09 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 06 a 09 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 06 a 09 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1411,7 +1420,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-23T06:38-03:00",
+ "subs_ok": "2026-12-23T06:47-03:00",
  "subs_n": 70,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1420,10 +1429,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220618|a": {
-   "hora": "2026-12-22T06:18-03:00",
-   "dispositivos": 7
-  },
   "202612220659|a": {
    "hora": "2026-12-22T06:59-03:00",
    "dispositivos": 67
@@ -1659,45 +1664,13 @@
   "202612230604|a": {
    "hora": "2026-12-23T06:04-03:00",
    "dispositivos": 4
+  },
+  "202612230647|a": {
+   "hora": "2026-12-23T06:47-03:00",
+   "dispositivos": 39
   }
  },
  "pend": {
-  "202612230541|a": {
-   "hora": "2026-12-23T05:41-03:00",
-   "vence": "2026-12-23T11:41-03:00",
-   "items": {
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230541-3272c3",
-      "grave": false,
-      "envio": "202612230541|a",
-      "dev": "3414c409342b283c",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T06:38-03:00"
-    },
-    "6fac078758580441": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230541-3272c3",
-      "grave": false,
-      "envio": "202612230541|a",
-      "dev": "6fac078758580441",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T06:38-03:00"
-    }
-   }
-  },
   "202612230604|a": {
    "hora": "2026-12-23T06:04-03:00",
    "vence": "2026-12-23T08:04-03:00",
@@ -1716,6 +1689,180 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-23T06:38-03:00"
+    }
+   }
+  },
+  "202612230647|a": {
+   "hora": "2026-12-23T06:47-03:00",
+   "vence": "2026-12-23T12:47-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "bb861c2c8d1c9b8c"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:49 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230647-b58cbd",
+      "grave": false,
+      "envio": "202612230647|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
     }
    }
   }
@@ -1906,13 +2053,13 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 110,
-   "Goya": 24,
-   "Monte Caseros": 7,
-   "Santo Tomé": 10,
-   "San Roque": 7,
-   "General Alvear": 3,
-   "Sauce": 3,
+   "todos": 135,
+   "Goya": 30,
+   "Monte Caseros": 9,
+   "Santo Tomé": 12,
+   "San Roque": 9,
+   "General Alvear": 4,
+   "Sauce": 4,
    "Capital": 138,
    "San Luis del Palmar": 12,
    "San Cosme": 6,
