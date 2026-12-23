@@ -1158,7 +1158,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T12:37-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T12:37-03:00",
   "riesgo|Monte Caseros|2026122312": "2026-12-23T12:37-03:00",
-  "riesgo|Santo Tomé|2026122312": "2026-12-23T12:37-03:00"
+  "riesgo|Santo Tomé|2026122312": "2026-12-23T12:37-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T15:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1179,7 +1180,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 14:57 h",
+ "actualizado": "23/12/2026, 15:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1195,6 +1196,7 @@
   "10fa9b6db0f473cd",
   "1184eabd769fdaa1",
   "129a7b5b9fcd65a7",
+  "1336561505af8083",
   "155a5d23b5baae42",
   "1685ba43d960c022",
   "1778f7f1f8c4cee5",
@@ -1359,23 +1361,6 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-23T12:45:18-03:00",
-   "hasta": "2026-12-23T14:59:59-03:00",
-   "deps": [
-    "General Alvear",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": {
    "nivel": "amarilla",
    "fen": "temperaturas extremas \"calor\"",
@@ -1405,9 +1390,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 13:11 h",
+  "fecha": "23/12/2026, 15:05 h",
   "detalle": [
-   "bienvenida: 2 dispositivos"
+   "bienvenida: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1429,8 +1414,8 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T14:57-03:00",
- "subs_n": 75,
+ "subs_ok": "2026-12-23T15:05-03:00",
+ "subs_n": 76,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1826,7 +1811,27 @@
   }
  },
  "peor_todos": "2026-12-23T07:28-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45",
+   "tipo": "alertas",
+   "deps": [
+    "General Alvear",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas",
+   "solo_deps": true,
+   "cuerpo": "Finalizó a las 14:59 h. Departamentos: General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Siguen vigentes o previstas: en Capital sigue la alerta amarilla hasta las 21 h; alerta amarilla en Bella Vista, Berón de Astrada, Empedrado, Esquina y 10 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-23T12",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-23T15:05-03:00"
+  }
+ ],
  "informe_intento": "2026-12-23 08",
  "lluvia_epis": {},
  "zona_dia": {
