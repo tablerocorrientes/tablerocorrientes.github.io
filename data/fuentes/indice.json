@@ -1,6 +1,6 @@
 {
- "consultado": "23/12/2026, 02:25 h",
- "consultado_iso": "2026-12-23T02:25-03:00",
+ "consultado": "23/12/2026, 03:10 h",
+ "consultado_iso": "2026-12-23T03:10-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -52,7 +52,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8244,
+   "caracteres": 8249,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -131,6 +131,13 @@
    "archivo": "data/fuentes/coe_a_2026_0236_CP.txt"
   }
  },
+ "pedidas": {
+  "https://news.agrofy.com.ar/altura-de-los-rios/goya": {
+   "url": "https://news.agrofy.com.ar/altura-de-los-rios/goya",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -143,6 +150,36 @@
    "estado": 200,
    "notas": 8,
    "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
+  },
+  "epoca_municipio_capitalino": {
+   "url": "https://www.diarioepoca.com/t2859-municipio-capitalino",
+   "estado": 200,
+   "notas": 12,
+   "archivo": "data/fuentes/portales/epoca_municipio_capitalino.txt"
+  },
+  "epoca_claudio_polich": {
+   "url": "https://www.diarioepoca.com/t41116-claudio-polich",
+   "estado": 200,
+   "notas": 0,
+   "archivo": "data/fuentes/portales/epoca_claudio_polich.txt"
+  },
+  "epoca_jp_valdes": {
+   "url": "https://www.diarioepoca.com/t68271-jp-valdes",
+   "estado": 200,
+   "notas": 18,
+   "archivo": "data/fuentes/portales/epoca_jp_valdes.txt"
+  },
+  "norte_corrientes": {
+   "url": "https://www.nortecorrientes.com",
+   "estado": 200,
+   "notas": 51,
+   "archivo": "data/fuentes/portales/norte_corrientes.txt"
+  },
+  "radio_dos": {
+   "url": "https://www.radiodos.com.ar",
+   "estado": 200,
+   "notas": 63,
+   "archivo": "data/fuentes/portales/radio_dos.txt"
   },
   "diputados_corrientes": {
    "url": "https://hcdcorrientes.gov.ar/",
@@ -163,17 +200,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/desbordo-el-rio-santa-lucia-y-hay-evacuados-en-san-roque-corrientes.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  },
-  "https://www.corrienteshoy.com/info-general/prefectura-argentina-asistio-y-evacuo-a-pobladores-afectados-por-la-crecida-en-paso-de-la-patria.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/prefectura-argentina-asistio-y-evacuo-a-pobladores-afectados-por-la-crecida-en-paso-de-la-patria.htm",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "pedidas_consultado": "23/12/2026, 00:11 h"
+ "pedidas_consultado": "23/12/2026, 03:10 h"
 }
