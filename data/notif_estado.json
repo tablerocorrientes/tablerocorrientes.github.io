@@ -1131,7 +1131,10 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T14|2babcf24|15": "2026-12-23T07:28-03:00",
   "peor-todos|2026122307": "2026-12-23T07:28-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-23T07|2026-12-23T09|f267d141|32": "2026-12-23T07:41-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-23T07|2026-12-23T09|f267d141|32": "2026-12-23T07:41-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-23T07|2026-12-23T09|f267d141|32": "2026-12-23T07:41-03:00",
+  "peorpaso|Corrientes Capital|2026122307": "2026-12-23T08:00-03:00",
+  "peorpaso|Bella Vista|2026122307": "2026-12-23T08:00-03:00",
+  "peorpaso|Mercedes|2026122307": "2026-12-23T08:00-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1152,7 +1155,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 07:55 h",
+ "actualizado": "23/12/2026, 08:00 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1396,9 +1399,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 07:55 h",
+  "fecha": "23/12/2026, 08:00 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🟠 Sigue la alerta en Corrientes Capital: 54 dispositivos",
+   "🟠 Sigue la alerta en Bella Vista: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1418,9 +1422,9 @@
  "planilla": {
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
- "informe_usuarios": "2026-12-22",
+ "informe_usuarios": "2026-12-23",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-23T07:55-03:00",
+ "subs_ok": "2026-12-23T08:00-03:00",
  "subs_n": 71,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1429,10 +1433,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220734|a": {
-   "hora": "2026-12-22T07:34-03:00",
-   "dispositivos": 4
-  },
   "202612220744|a": {
    "hora": "2026-12-22T07:44-03:00",
    "dispositivos": 5
@@ -1668,6 +1668,10 @@
   "202612230741|a": {
    "hora": "2026-12-23T07:41-03:00",
    "dispositivos": 7
+  },
+  "202612230800|a": {
+   "hora": "2026-12-23T08:00-03:00",
+   "dispositivos": 55
   }
  },
  "pend": {
@@ -1792,7 +1796,9 @@
       "dev": "11dddce8f477af37",
       "alarma": "naranja"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T08:00-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1805,7 +1811,9 @@
       "dev": "3414c409342b283c",
       "alarma": "naranja"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T08:00-03:00"
     },
     "e809f4392b6d6e54": {
      "d": {
@@ -1818,7 +1826,9 @@
       "dev": "e809f4392b6d6e54",
       "alarma": "naranja"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T08:00-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1831,7 +1841,9 @@
       "dev": "6fac078758580441",
       "alarma": "naranja"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T08:00-03:00"
     }
    }
   }
@@ -1956,7 +1968,8 @@
  "peor_hechos": {
   "Corrientes Capital|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
-   "t": "2026-12-23T07:00:00-03:00"
+   "t": "2026-12-23T07:00:00-03:00",
+   "paso": true
   },
   "Goya|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
@@ -1965,7 +1978,8 @@
   },
   "Bella Vista|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
-   "t": "2026-12-23T07:00:00-03:00"
+   "t": "2026-12-23T07:00:00-03:00",
+   "paso": true
   },
   "Saladas|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
@@ -1974,7 +1988,8 @@
   },
   "Mercedes|amarilla|2026-12-23T03|2026-12-23T08": {
    "mm": 0,
-   "t": "2026-12-23T07:00:00-03:00"
+   "t": "2026-12-23T07:00:00-03:00",
+   "paso": true
   },
   "Mercedes|amarilla|2026-12-23T06|2026-12-23T08": {
    "mm": 0,
@@ -1987,7 +2002,7 @@
  },
  "peor_todos": "2026-12-23T07:28-03:00",
  "cola_menor": [],
- "informe_intento": "2026-12-22 08",
+ "informe_intento": "2026-12-23 08",
  "lluvia_epis": {},
  "zona_dia": {
   "2026-12-20": {
@@ -2035,13 +2050,13 @@
    "Goya": 30,
    "Monte Caseros": 11,
    "Santo Tomé": 16,
-   "San Roque": 10,
+   "San Roque": 11,
    "General Alvear": 5,
    "Sauce": 6,
-   "Capital": 138,
-   "San Luis del Palmar": 12,
-   "San Cosme": 6,
-   "General Paz": 3,
+   "Capital": 185,
+   "San Luis del Palmar": 16,
+   "San Cosme": 8,
+   "General Paz": 4,
    "Mburucuyá": 4
   }
  },
