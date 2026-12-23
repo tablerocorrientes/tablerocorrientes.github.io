@@ -524,6 +524,86 @@ def lluvia_sat():
     return out
 
 
+REG = os.path.join(RAIZ, 'data', 'registro')
+CAMPOS = {
+    'satelite_agua.csv': ['fecha_dato', 'localidad', 'motivos', 'km2_agua_fuera_de_lo_normal_15km', 'nubes_pct', 'provincia_km2', 'provincia_sin_datos_pct', 'satelite'],
+    'satelite_radar.csv': ['fecha_pasada', 'localidad', 'fecha_referencia', 'km2_agua_nueva', 'donde', 'satelite'],
+    'satelite_suelo.csv': ['fecha_dato', 'localidad', 'humedad_m3m3', 'estado', 'satelite'],
+    'satelite_calor.csv': ['fecha_dato', 'momento', 'localidad', 'superficie_c', 'satelite'],
+    'satelite_lluvia.csv': ['fecha', 'localidad', 'cmorph_mm', 'cmorph_horas', 'imerg_mm', 'medido_mm', 'satelite'],
+}
+CLAVES = {'satelite_agua.csv': 2, 'satelite_radar.csv': 2, 'satelite_suelo.csv': 2, 'satelite_calor.csv': 3, 'satelite_lluvia.csv': 2}
+
+
+def anotar(nombre, filas):
+    """Agrega filas nuevas al registro permanente (nunca borra; una fila por dato y localidad)."""
+    import csv
+    os.makedirs(REG, exist_ok=True)
+    ruta = os.path.join(REG, nombre)
+    nuevo = not os.path.exists(ruta)
+    k = CLAVES[nombre]
+    vistas = set()
+    if not nuevo:
+        for r in csv.reader(open(ruta, encoding='utf-8')):
+            vistas.add(tuple(r[:k]))
+    agregadas = 0
+    with open(ruta, 'a', encoding='utf-8', newline='') as fh:
+        w = csv.writer(fh)
+        if nuevo:
+            w.writerow(CAMPOS[nombre])
+        for f in filas:
+            f = ['' if x is None else x for x in f]
+            if tuple(str(x) for x in f[:k]) in vistas:
+                continue
+            vistas.add(tuple(str(x) for x in f[:k])); w.writerow(f); agregadas += 1
+    return agregadas
+
+
+def registrar(out):
+    n = {}
+    a = out.get('agua') or {}
+    if a.get('fecha'):
+        n['agua'] = anotar('satelite_agua.csv', [[a['fecha'], l, '; '.join(v['motivos']), v['km2_agua_fuera_de_lo_normal'], v['nubes_pct'], a.get('km2_inundados'), a.get('sin_datos_pct'), 'VIIRS 3 días (NASA/NOAA)']
+                                                  for l, v in (a.get('vigilar') or {}).items()] + [[a['fecha'], 'PROVINCIA', '', a.get('km2_inundados'), a.get('sin_datos_pct'), a.get('km2_inundados'), a.get('sin_datos_pct'), 'VIIRS 3 días (NASA/NOAA)']])
+    n['radar'] = anotar('satelite_radar.csv', [[r['fecha'], l, r['referencia'], r['km2_agua_nueva'], ' y '.join(r.get('donde') or []), 'Sentinel-1 (ESA, NASA OPERA)'] for l, r in (out.get('radar') or {}).items()])
+    s = out.get('suelo') or {}
+    if s.get('fecha'):
+        n['suelo'] = anotar('satelite_suelo.csv', [[s['fecha'], l, v['m3m3'], v['estado'], 'SMAP L4 (NASA)'] for l, v in (s.get('localidades') or {}).items()])
+    k = out.get('calor') or {}
+    n['calor'] = anotar('satelite_calor.csv', [[v['fecha'], m, l, v['c'], 'MODIS y VIIRS (NASA/NOAA)'] for m in ('dia', 'noche') for l, v in ((k.get(m) or {}).get('localidades') or {}).items()])
+    # lluvia por satélite, día completo y cerrado (ayer y anteriores): CMORPH, IMERG y lo medido por estaciones
+    try:
+        C = json.load(open(os.path.join(RAIZ, 'data', 'fuentes', 'satelite_lluvia.json'), encoding='utf-8'))
+    except Exception:
+        C = {}
+    try:
+        I = json.load(open(os.path.join(RAIZ, 'data', 'fuentes', 'imerg_lluvia.json'), encoding='utf-8'))
+    except Exception:
+        I = {}
+    try:
+        V = json.load(open(os.path.join(RAIZ, 'data', 'fuentes', 'satelite_validacion.json'), encoding='utf-8')).get('dias', {})
+    except Exception:
+        V = {}
+    hoy = datetime.datetime.now(AR).date().isoformat()
+    tot = {}
+    for loc, hs in C.items():
+        if loc.startswith('_'):
+            continue
+        for h, v in hs.items():
+            if h[:10] < hoy:
+                tot.setdefault((h[:10], loc), [0, 0])[0] += sum(x or 0 for x in v.values())
+                tot[(h[:10], loc)][1] += 1
+    filas = []
+    for (d, loc), (mm, nh) in sorted(tot.items()):
+        if nh < 12:
+            continue
+        hi = [x for h, x in (I.get(loc) or {}).items() if h.startswith(d)]
+        med = ((V.get(d) or {}).get(loc) or {}).get('medido')
+        filas.append([d, loc, round(mm, 1), nh, round(sum(hi), 1) if len(hi) >= 20 else '', med, 'CMORPH (NOAA), IMERG tardía (NASA), estaciones'])
+    n['lluvia'] = anotar('satelite_lluvia.csv', filas)
+    return n
+
+
 def main():
     try:
         prev = json.load(open(SAL, encoding='utf-8'))
@@ -551,6 +631,10 @@ def main():
             print('NASA radar %s: %s' % (nloc, e), file=sys.stderr)
     out['radar'] = rad or prev.get('radar') or {}
     out['radar_referencias'] = refs
+    try:
+        out['registro_agregado'] = registrar(out)
+    except Exception as e:
+        print('NASA registro:', e, file=sys.stderr)
     json.dump(out, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     a, s = out.get('agua') or {}, out.get('suelo') or {}
     print('NASA mapas: agua %s (%s km2), suelo %s (%d localidades)' % (a.get('fecha'), a.get('km2_inundados'), s.get('fecha'), len(s.get('localidades') or {})))
