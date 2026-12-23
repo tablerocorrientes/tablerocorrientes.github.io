@@ -1165,7 +1165,8 @@
   "rio-ev|Paraná|Corrientes|20261223|t": "2026-12-23T18:03-03:00",
   "rio-ev|Paraná|Bella Vista|20261223|t": "2026-12-23T18:03-03:00",
   "rio-ev|Paraná|Goya|20261223|t": "2026-12-23T18:03-03:00",
-  "fin|smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": "2026-12-23T18:17-03:00"
+  "fin|smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": "2026-12-23T18:17-03:00",
+  "fin|smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": "2026-12-23T18:35-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1186,7 +1187,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 18:25 h",
+ "actualizado": "23/12/2026, 18:35 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1342,34 +1343,7 @@
   "ff911e9ab93b4b85",
   "ffe70c5da7ecca28"
  ],
- "vig": {
-  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": {
-   "nivel": "amarilla",
-   "fen": "temperaturas extremas calor - alerta amarilla",
-   "corto": false,
-   "desde": "2026-12-22T21:13:00-03:00",
-   "hasta": "2026-12-23T21:13:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "Esquina",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Lavalle",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "⚠️ Alerta amarilla por temperaturas extremas calor - alerta amarilla",
-   "origen": "SMN",
-   "faltas": 1,
-   "falta_en": "2026-12-23T18:24:16-03:00"
-  }
- },
+ "vig": {},
  "ultimo_envio": {
   "fecha": "23/12/2026, 18:03 h",
   "detalle": [
@@ -1401,7 +1375,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T18:25-03:00",
+ "subs_ok": "2026-12-23T18:35-03:00",
  "subs_n": 76,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1816,6 +1790,33 @@
    "urgente": false,
    "ttl": 10800,
    "_t": "2026-12-23T18:17-03:00"
+  },
+  {
+   "clave": "fin|smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "Esquina",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Lavalle",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "✅ Tu zona ya no tiene alerta: se levantó la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+   "solo_deps": false,
+   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. No queda ninguna alerta vigente en la provincia.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-22T21",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-23T18:35-03:00"
   }
  ],
  "informe_intento": "2026-12-23 08",
