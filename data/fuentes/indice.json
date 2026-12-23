@@ -1,6 +1,6 @@
 {
- "consultado": "23/12/2026, 16:51 h",
- "consultado_iso": "2026-12-23T16:51-03:00",
+ "consultado": "23/12/2026, 16:59 h",
+ "consultado_iso": "2026-12-23T16:59-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -33,13 +33,14 @@
   },
   "ina_reporte_diario": {
    "url": "https://alerta.ina.gob.ar/a5/diario/reporte_diario",
-   "estado": "error",
-   "detalle": "<urlopen error [Errno -2] Name or service not known>"
+   "estado": 200,
+   "caracteres": 17419,
+   "archivo": "data/fuentes/ina_reporte_diario.txt"
   },
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11409,
+   "caracteres": 11410,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -157,7 +158,7 @@
   "epoca_jp_valdes": {
    "url": "https://www.diarioepoca.com/t68271-jp-valdes",
    "estado": 200,
-   "notas": 18,
+   "notas": 12,
    "archivo": "data/fuentes/portales/epoca_jp_valdes.txt"
   },
   "norte_corrientes": {
