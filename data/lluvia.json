@@ -1,10 +1,9 @@
 {
- "actualizado": "22/12/2026, 20:53 h",
+ "actualizado": "22/12/2026, 21:00 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "21/12 21 h",
-  "22 h",
+  "21/12 22 h",
   "23 h",
   "22/12 00 h",
   "01 h",
@@ -27,11 +26,12 @@
   "18 h",
   "19 h",
   "20 h",
-  "21 h (en curso)"
+  "21 h",
+  "22 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 21 h del 21/12 a 20 h del 22/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 22 h del 21/12 a 21 h del 22/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -61,7 +61,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -101,7 +101,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -112,7 +112,6 @@
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -136,6 +135,7 @@
     null,
     null,
     0,
+    null,
     null
    ],
    "total": 45.0,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -166,6 +165,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -214,7 +214,6 @@
    "estacion": "Santa Lucia",
    "codigo": 13836,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -238,6 +237,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.0,
@@ -271,7 +271,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -282,7 +282,6 @@
    "estacion": "Bella Vista - EEA Bella Vista",
    "codigo": 111951,
    "valores": [
-    0.0,
     0.0,
     0.0,
     0.0,
@@ -306,7 +305,8 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    null
    ],
    "total": 40.0,
    "ultimo": "0 mm a las 21 h",
@@ -375,7 +375,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -417,7 +417,7 @@
    "sat_rango": {
     "mm": 24.2,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -456,7 +456,7 @@
    "sat_rango": {
     "mm": 57.7,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -464,7 +464,6 @@
    "estacion": "Goya - EEA Bella Vista",
    "codigo": 111950,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -488,10 +487,11 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.0,
-   "ultimo": "Parte oficial: 95 mm hasta las 13:00 h según Municipalidad de Goya (PRODEGO) (publicado a las 14:47 h). Dato municipal, no es una medición del tablero. Sin estación propia. En Santa Lucía, a 23 km: 1 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Parte oficial: 95 mm hasta las 13:00 h según Municipalidad de Goya (PRODEGO) (publicado a las 14:47 h). Dato municipal, no es una medición del tablero. Sin estación propia. En Santa Lucía, a 23 km: 1 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "Santa Lucía",
     "km": 23
@@ -567,7 +567,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -598,11 +598,11 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "La Palmira",
     "km": 20
@@ -646,12 +646,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "22/12 15 h",
     "estacion": "Ituzaingó (SMN)"
    }
@@ -661,7 +661,6 @@
    "estacion": "La Cruz - Corrientes",
    "codigo": 283909,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -685,6 +684,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 3.0,
@@ -718,11 +718,11 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "San Carlos",
     "km": 36
@@ -779,7 +779,6 @@
     0.0,
     0.0,
     0.0,
-    0.0,
     52.6,
     1.8,
     0.8,
@@ -797,7 +796,8 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    null
    ],
    "total": 93.4,
    "ultimo": "0 mm a las 21 h",
@@ -852,7 +852,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -870,6 +869,7 @@
     null,
     null,
     12,
+    null,
     null,
     null,
     null,
@@ -1030,7 +1030,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -1048,6 +1047,7 @@
     null,
     null,
     0.2,
+    null,
     null,
     null,
     null,
@@ -1093,7 +1093,7 @@
    "sat_rango": {
     "mm": 24.2,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1124,7 +1124,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1135,7 +1135,6 @@
    "estacion": "RMA04_PMB - Parque Nacional Mburucuyá",
    "codigo": 220246,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1159,6 +1158,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.8,
@@ -1169,7 +1169,6 @@
    "estacion": "RMA08_BPL - Bonpland",
    "codigo": 220261,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1193,6 +1192,7 @@
     null,
     null,
     null,
+    null,
     null
    ],
    "total": 13.0,
@@ -1203,7 +1203,6 @@
    "estacion": "RMA08_CC - Curuzú Cuatiá",
    "codigo": 220263,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1227,6 +1226,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 25.2,
@@ -1250,7 +1250,6 @@
     0,
     0,
     0,
-    0,
     null,
     20.4,
     0,
@@ -1261,6 +1260,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 20.4,
@@ -1302,7 +1302,7 @@
    "sat_rango": {
     "mm": 102.4,
     "rango": "más de 100",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1310,7 +1310,6 @@
    "estacion": "San Roque",
    "codigo": 13835,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1334,10 +1333,11 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.0,
-   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 15 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 15 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "Bella Vista",
     "km": 33
@@ -1354,7 +1354,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -1374,6 +1373,7 @@
     null,
     null,
     1.5,
+    null,
     null,
     null,
     null,
@@ -1419,7 +1419,7 @@
    "sat_rango": {
     "mm": 6.8,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1427,7 +1427,6 @@
    "estacion": "Santo Tomé –Corrientes",
    "codigo": 283907,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1451,6 +1450,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 53.2,
@@ -1485,7 +1485,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -1523,12 +1523,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 22/12 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "22/12 15 h",
     "estacion": "Ituzaingó (SMN)"
    },
@@ -1562,7 +1562,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1598,7 +1598,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1610,7 +1610,6 @@
    "estacion": "RMA08_BVI - Bella Vista",
    "codigo": 220262,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1634,6 +1633,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.0,
@@ -1676,7 +1676,7 @@
    "sat_rango": {
     "mm": 104.2,
     "rango": "más de 100",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1716,7 +1716,7 @@
    "sat_rango": {
     "mm": 52.9,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1756,7 +1756,7 @@
    "sat_rango": {
     "mm": 52.9,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1796,11 +1796,11 @@
    "sat_rango": {
     "mm": 71.6,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   }
  ],
- "consultado": "22/12/2026, 20:53 h",
+ "consultado": "22/12/2026, 21:00 h",
  "consulta_resultado": "datos nuevos"
 }
