@@ -1164,7 +1164,8 @@
   "rio-ev|Paraná|Paso de la Patria|20261223|t": "2026-12-23T18:03-03:00",
   "rio-ev|Paraná|Corrientes|20261223|t": "2026-12-23T18:03-03:00",
   "rio-ev|Paraná|Bella Vista|20261223|t": "2026-12-23T18:03-03:00",
-  "rio-ev|Paraná|Goya|20261223|t": "2026-12-23T18:03-03:00"
+  "rio-ev|Paraná|Goya|20261223|t": "2026-12-23T18:03-03:00",
+  "fin|smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": "2026-12-23T18:17-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1185,7 +1186,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 18:10 h",
+ "actualizado": "23/12/2026, 18:17 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1366,33 +1367,6 @@
    "titulo": "⚠️ Alerta amarilla por temperaturas extremas calor - alerta amarilla",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": {
-   "nivel": "amarilla",
-   "fen": "temperaturas extremas \"calor\"",
-   "corto": false,
-   "desde": "2026-12-22T18:13:00-03:00",
-   "hasta": "2026-12-23T18:13:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "Esquina",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Ituzaingó",
-    "Lavalle",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por temperaturas extremas \"calor\"",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
@@ -1426,7 +1400,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T18:10-03:00",
+ "subs_ok": "2026-12-23T18:17-03:00",
  "subs_n": 76,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1825,7 +1799,24 @@
   }
  },
  "peor_todos": "2026-12-23T07:28-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "fin|smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13",
+   "tipo": "alertas",
+   "deps": [
+    "Ituzaingó",
+    "San Miguel"
+   ],
+   "titulo": "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por temperaturas extremas \"calor\"",
+   "solo_deps": true,
+   "cuerpo": "Finalizó a las 18:13 h. Departamentos: Ituzaingó, San Miguel. Siguen vigentes o previstas: en Capital sigue la alerta amarilla hasta las 21 h; alerta amarilla en Bella Vista, Berón de Astrada, Empedrado, Esquina y 8 departamentos más.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-fin-2026-12-22T18",
+   "urgente": false,
+   "ttl": 10800,
+   "_t": "2026-12-23T18:17-03:00"
+  }
+ ],
  "informe_intento": "2026-12-23 08",
  "lluvia_epis": {},
  "zona_dia": {
