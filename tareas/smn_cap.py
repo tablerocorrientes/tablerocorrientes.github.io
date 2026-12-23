@@ -180,7 +180,7 @@ def main():
             return 0
         try:
             j = json.loads(bajar(relevo + ('&' if '?' in relevo else '?') + 'modo=smn'))
-            canal = ET.fromstring(j['canal'].encode('utf-8'))
+            canal = canal_de(j['canal'].encode('utf-8'))
             cache = j.get('items') or {}
             via = 'relevo'
         except Exception as e2:

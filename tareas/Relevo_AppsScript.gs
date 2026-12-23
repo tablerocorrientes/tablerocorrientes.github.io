@@ -11,7 +11,7 @@ var PERMITIDOS = ['ssl.smn.gob.ar', 'www.smn.gob.ar',
   'www.diarioepoca.com', 'diarioepoca.com', 'www.nortecorrientes.com', 'nortecorrientes.com',
   'www.radiodos.com.ar', 'radiodos.com.ar', 'www.13maxnoticias.com', '13maxnoticias.com',
   'www.perfil.com', 'www.ellitoral.com.ar', 'www.corrienteshoy.com', 'boletinoficial.corrientes.gob.ar',
-  'contenidosweb.prefecturanaval.gob.ar'];
+  'contenidosweb.prefecturanaval.gob.ar', 'goya.gob.ar', 'www.goya.gob.ar'];
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -27,8 +27,10 @@ function doGet(e) {
 
 function smn_() {
   var canal = bajar_(CANAL_SMN), items = {};
-  var enlaces = (canal.match(/<link>[^<]+<\/link>/g) || []).map(function (x) { return x.replace(/<\/?link>/g, ''); })
-    .filter(function (u) { return u.indexOf('/feeds/CAP/') >= 0; });
+  // El SMN entrega el canal a veces como RSS (<link>) y a veces como página HTML (href="...xml"); se aceptan los dos.
+  var enlaces = (canal.match(/<link>[^<]+<\/link>/g) || []).map(function (x) { return x.replace(/<\/?link>/g, '').trim(); })
+    .concat((canal.match(/href="[^"]+\.xml"/g) || []).map(function (x) { return x.slice(6, -1); }))
+    .filter(function (u, i, a) { return /\.xml$/.test(u) && /^https:\/\//.test(u) && a.indexOf(u) === i; });
   var pedidos = enlaces.map(function (u) { return {url: u, muteHttpExceptions: true, headers: {'User-Agent': 'Mozilla/5.0'}}; });
   var resp = pedidos.length ? UrlFetchApp.fetchAll(pedidos) : [];
   resp.forEach(function (r, i) { if (r.getResponseCode() === 200) items[enlaces[i]] = r.getContentText('UTF-8'); });
