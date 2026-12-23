@@ -17,6 +17,11 @@ from snih_lluvia import PUNTOS, AR  # noqa: E402
 EXTRA = {'Itá Ibaté': (-27.43, -57.34), 'Paso de la Patria': (-27.32, -58.57), 'Corrientes': (-27.47, -58.83),
          'Empedrado': (-27.95, -58.80), 'Alvear': (-29.10, -56.55), 'Yapeyú': (-29.47, -56.82), 'Bonpland': (-29.82, -57.43),
          'San Cosme': (-27.37, -58.51), 'Lavalle': (-29.03, -59.18)}
+# referencias para ubicarse en los recortes de radar (incluye localidades de Chaco y Paraguay frente a la costa)
+REFS = {'Resistencia (Chaco)': (-27.451, -58.987), 'Barranqueras (Chaco)': (-27.484, -58.935), 'Puerto Vilelas (Chaco)': (-27.514, -58.940),
+        'Riachuelo': (-27.579, -58.744), 'Santa Ana': (-27.457, -58.652), 'Ramada Paso': (-27.366, -58.291),
+        'Paso de Patria (Paraguay)': (-27.293, -58.552), 'Ayolas (Paraguay)': (-27.394, -56.903), 'Puerto Lavalle': (-29.033, -59.180),
+        'Isla Apipé': (-27.500, -56.800)}
 WMS = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi'
 LAT0, LON0, LAT1, LON1 = -31.0, -60.0, -26.0, -55.0
 N = 600
@@ -205,6 +210,7 @@ def suelo():
 
 RADAR = 'OPERA_L3_Dynamic_Surface_Water_Extent-Sentinel-1'
 AZUL, VERDE = (0, 0, 255), (0, 255, 0)
+DLA, DLO = 0.07, 0.09   # medio alto y medio ancho del recorte de radar, en grados (unos 18 por 16 km)
 
 
 def fuente(t):
@@ -238,7 +244,7 @@ def zoom(cent, fecha, w=420, h=320):
     la, lo = cent
     from PIL import Image
     q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=%.4f,%.4f,%.4f,%.4f&WIDTH=%d&HEIGHT=%d&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=%s&TIME=%s'
-         % (la - 0.05, lo - 0.065, la + 0.05, lo + 0.065, w, h, RADAR, fecha))
+         % (la - DLA, lo - DLO, la + DLA, lo + DLO, w, h, RADAR, fecha))
     return Image.open(io.BytesIO(bajar(WMS + q))).convert('RGBA')
 
 
@@ -299,17 +305,31 @@ def radar_local(nloc, refs):
                 pa[x, y] = (40, 110, 220)
             elif a_ag:
                 pa[x, y] = (230, 30, 40); nueva += 1
-    km2 = round(nueva * (0.13 / W * 111 * 0.887) * (0.1 / H * 111), 1)
+    km2 = round(nueva * (2 * DLO / W * 111 * 0.887) * (2 * DLA / H * 111), 1)
     lienzo = Image.new('RGB', (2 * W + 10, H + 28), (255, 255, 255))
     lienzo.paste(pan_r, (0, 28)); lienzo.paste(pan_a, (W + 10, 28))
     d, fu = ImageDraw.Draw(lienzo), fuente(15)
     d.text((6, 5), 'Época seca: %s' % '/'.join(reversed(fr.split('-'))), fill=(30, 30, 30), font=fu)
     d.text((W + 16, 5), 'Ahora: %s' % '/'.join(reversed(fa.split('-'))), fill=(30, 30, 30), font=fu)
-    for px_ in (W // 2, W + 10 + W // 2):
-        d.ellipse((px_ - 5, 28 + H // 2 - 5, px_ + 5, 28 + H // 2 + 5), outline=(0, 0, 0), width=2)
+    la0, lo0 = c
+    cerca = {nloc: c}
+    for nn in list(PUNTOS) + list(EXTRA) + list(REFS):
+        cc = coord(nn.strip()) or REFS.get(nn)
+        if cc and abs(cc[0] - la0) < DLA - 0.004 and abs(cc[1] - lo0) < DLO - 0.004:
+            cerca.setdefault('Capital' if nn.strip() in ('Corrientes Capital', 'Corrientes') else nn.strip(), cc)
+    fl = fuente(14)
+    for off in (0, W + 10):
+        for nn, (la, lo) in cerca.items():
+            x = off + int((lo - (lo0 - DLO)) / (2 * DLO) * W)
+            y = 28 + int(((la0 + DLA) - la) / (2 * DLA) * H)
+            d.ellipse((x - 5, y - 5, x + 5, y + 5), fill=(255, 255, 255), outline=(0, 0, 0), width=2)
+            nom = 'Capital' if nn == 'Corrientes Capital' else nn
+            tx = x + 8 if x - off < W - 170 else x - 8 - int(d.textlength(nom, font=fl))
+            d.text((tx, y - 9), nom, fill=(20, 20, 20), font=fl, stroke_width=3, stroke_fill=(255, 255, 255))
     img = franja(lienzo, [((40, 110, 220), 'Agua habitual (ya estaba en la época seca)'),
                           ((230, 30, 40), 'Agua nueva: hoy hay agua donde en la época seca no había'),
-                          (None, '%s, unos 7 por 5 km. Radar Sentinel-1 (NASA OPERA), ve a través de las nubes.' % nloc)])
+                          (None, '%s y alrededores, unos 18 por 16 km.' % nloc),
+                          (None, 'Radar Sentinel-1 (NASA OPERA): ve a través de las nubes, detalle de 30 m.')])
     slug = re.sub(r'[^a-z]+', '_', nloc.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('_')
     img.save(os.path.join(RAIZ, 'assets', 'nasa_radar_%s.jpg' % slug), quality=82)
     return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
