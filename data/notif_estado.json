@@ -1134,7 +1134,12 @@
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-23T07|2026-12-23T09|f267d141|32": "2026-12-23T07:41-03:00",
   "peorpaso|Corrientes Capital|2026122307": "2026-12-23T08:00-03:00",
   "peorpaso|Bella Vista|2026122307": "2026-12-23T08:00-03:00",
-  "peorpaso|Mercedes|2026122307": "2026-12-23T08:00-03:00"
+  "peorpaso|Mercedes|2026122307": "2026-12-23T08:00-03:00",
+  "peorpaso|Mercedes|2026122308": "2026-12-23T09:05-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261223|m": "2026-12-23T09:05-03:00",
+  "rio-ev|Paraná|Itatí|20261223|m": "2026-12-23T09:05-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261223|m": "2026-12-23T09:05-03:00",
+  "rio-ev|Paraná|Corrientes|20261223|m": "2026-12-23T09:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1155,7 +1160,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 08:59 h",
+ "actualizado": "23/12/2026, 09:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1399,10 +1404,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 08:00 h",
+  "fecha": "23/12/2026, 09:05 h",
   "detalle": [
-   "🟠 Sigue la alerta en Corrientes Capital: 54 dispositivos",
-   "🟠 Sigue la alerta en Bella Vista: 1 dispositivos"
+   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 8,12 m: 49 dispositivos",
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,69 m: 5 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,96 m: 5 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,66 m: 7 dispositivos",
+   "Resumen diario del tiempo: 71 dispositivos"
   ]
  },
  "pron": {
@@ -1423,8 +1431,8 @@
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
  "informe_usuarios": "2026-12-23",
- "diario": "2026-12-22",
- "subs_ok": "2026-12-23T08:59-03:00",
+ "diario": "2026-12-23",
+ "subs_ok": "2026-12-23T09:05-03:00",
  "subs_n": 71,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1433,14 +1441,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220744|a": {
-   "hora": "2026-12-22T07:44-03:00",
-   "dispositivos": 5
-  },
-  "202612220819|a": {
-   "hora": "2026-12-22T08:19-03:00",
-   "dispositivos": 12
-  },
   "202612220839|a": {
    "hora": "2026-12-22T08:39-03:00",
    "dispositivos": 2
@@ -1672,6 +1672,14 @@
   "202612230800|a": {
    "hora": "2026-12-23T08:00-03:00",
    "dispositivos": 55
+  },
+  "202612230905|a": {
+   "hora": "2026-12-23T09:05-03:00",
+   "dispositivos": 66
+  },
+  "202612230905|d": {
+   "hora": "2026-12-23T09:05-03:00",
+   "dispositivos": 71
   }
  },
  "pend": {},
@@ -1821,11 +1829,13 @@
   },
   "Mercedes|amarilla|2026-12-23T06|2026-12-23T08": {
    "mm": 0,
-   "t": "2026-12-23T08:00:00-03:00"
+   "t": "2026-12-23T08:00:00-03:00",
+   "paso": true
   },
   "Mercedes|amarilla|2026-12-23T06|2026-12-23T14": {
    "mm": 0,
-   "t": "2026-12-23T08:00:00-03:00"
+   "t": "2026-12-23T08:00:00-03:00",
+   "paso": true
   }
  },
  "peor_todos": "2026-12-23T07:28-03:00",
@@ -1874,16 +1884,16 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 150,
+   "todos": 170,
    "Goya": 30,
    "Monte Caseros": 11,
    "Santo Tomé": 16,
    "San Roque": 11,
    "General Alvear": 5,
    "Sauce": 6,
-   "Capital": 185,
+   "Capital": 229,
    "San Luis del Palmar": 16,
-   "San Cosme": 8,
+   "San Cosme": 10,
    "General Paz": 4,
    "Mburucuyá": 4
   }
