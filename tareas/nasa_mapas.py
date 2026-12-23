@@ -457,7 +457,19 @@ def calor():
                        (colde(45), 'Unos 45 °C'), (colde(55), 'Unos 55 °C o más'),
                        (None, 'No es la temperatura del aire: al sol, el suelo está 5 a 15 °C más caliente.'),
                        (None, 'Satélites MODIS (NASA) y VIIRS (NOAA y NASA). Sin color: nubes.')]
-            franja(referencias(img), leyenda).save(os.path.join(RAIZ, 'assets', 'nasa_calor.jpg'), quality=82)
+            fl = sorted({v['fecha'] for v in locs.values()})
+            img = referencias(img)
+            if fl:
+                from PIL import ImageDraw
+                dd = ImageDraw.Draw(img); f1 = fuente(22)
+                rot = lambda f: '/'.join(reversed(f.split('-')[1:]))
+                txt = 'DATO DEL %s' % rot(fl[-1]) if fl[0] == fl[-1] else 'DATOS DEL %s AL %s' % (rot(fl[0]), rot(fl[-1]))
+                if fl[-1] < datetime.datetime.now(AR).date().isoformat():
+                    txt += ', NO SON DE HOY'
+                w = int(dd.textlength(txt, font=f1)) + 20
+                dd.rectangle((8, 8, 8 + w, 44), fill=(200, 30, 30, 235))
+                dd.text((18, 13), txt, fill=(255, 255, 255, 255), font=f1)
+            franja(img, leyenda).save(os.path.join(RAIZ, 'assets', 'nasa_calor.jpg'), quality=82)
         fechas = sorted({v['fecha'] for v in locs.values()})
         res[clave] = {'localidades': dict(sorted(locs.items(), key=lambda z: -z[1]['c'])), 'desde': fechas[0] if fechas else None, 'hasta': fechas[-1] if fechas else None}
     res['imagen'] = '/assets/nasa_calor.jpg'
