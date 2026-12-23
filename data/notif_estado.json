@@ -1154,7 +1154,11 @@
   "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": "2026-12-23T10:38-03:00",
   "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|60cf04cd|13": "2026-12-23T11:50-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": "2026-12-23T12:03-03:00",
-  "peorpaso|Goya|2026122311": "2026-12-23T12:03-03:00"
+  "peorpaso|Goya|2026122311": "2026-12-23T12:03-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T12:37-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T12:37-03:00",
+  "riesgo|Monte Caseros|2026122312": "2026-12-23T12:37-03:00",
+  "riesgo|Santo Tomé|2026122312": "2026-12-23T12:37-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1175,7 +1179,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 12:30 h",
+ "actualizado": "23/12/2026, 12:37 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1352,11 +1356,11 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45": {
+  "smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-23T09:45:18-03:00",
+   "desde": "2026-12-23T12:45:18-03:00",
    "hasta": "2026-12-23T14:59:59-03:00",
    "deps": [
     "General Alvear",
@@ -1398,10 +1402,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 12:03 h",
+  "fecha": "23/12/2026, 12:37 h",
   "detalle": [
-   "🟠 Sigue la alerta en Goya: 3 dispositivos",
-   "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas: 2 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 9 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 12 a 15 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 12 a 15 h: 7 dispositivos"
   ]
  },
  "pron": {
@@ -1423,7 +1428,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T12:30-03:00",
+ "subs_ok": "2026-12-23T12:37-03:00",
  "subs_n": 72,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1432,10 +1437,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220909|a": {
-   "hora": "2026-12-22T09:09-03:00",
-   "dispositivos": 7
-  },
   "202612220926|a": {
    "hora": "2026-12-22T09:26-03:00",
    "dispositivos": 72
@@ -1671,9 +1672,128 @@
   "202612231203|a": {
    "hora": "2026-12-23T12:03-03:00",
    "dispositivos": 5
+  },
+  "202612231237|a": {
+   "hora": "2026-12-23T12:37-03:00",
+   "dispositivos": 22
   }
  },
- "pend": {},
+ "pend": {
+  "202612231237|a": {
+   "hora": "2026-12-23T12:37-03:00",
+   "vence": "2026-12-23T14:37-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "bb861c2c8d1c9b8c"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 12:45 h hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-342eb695|45-7ffdc9",
+      "grave": false,
+      "envio": "202612231237|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1875,12 +1995,12 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 210,
+   "todos": 225,
    "Goya": 39,
-   "Monte Caseros": 15,
-   "Santo Tomé": 22,
+   "Monte Caseros": 17,
+   "Santo Tomé": 26,
    "San Roque": 15,
-   "General Alvear": 7,
+   "General Alvear": 8,
    "Sauce": 9,
    "Capital": 229,
    "San Luis del Palmar": 16,
