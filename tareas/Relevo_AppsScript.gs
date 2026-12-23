@@ -27,13 +27,26 @@ function doGet(e) {
 
 function smn_() {
   var canal = bajar_(CANAL_SMN), items = {};
-  // El SMN entrega el canal a veces como RSS (<link>) y a veces como página HTML (href="...xml"); se aceptan los dos.
-  var enlaces = (canal.match(/<link>[^<]+<\/link>/g) || []).map(function (x) { return x.replace(/<\/?link>/g, '').trim(); })
-    .concat((canal.match(/href="[^"]+\.xml"/g) || []).map(function (x) { return x.slice(6, -1); }))
-    .filter(function (u, i, a) { return /\.xml$/.test(u) && /^https:\/\//.test(u) && a.indexOf(u) === i; });
-  var pedidos = enlaces.map(function (u) { return {url: u, muteHttpExceptions: true, headers: {'User-Agent': 'Mozilla/5.0'}}; });
-  var resp = pedidos.length ? UrlFetchApp.fetchAll(pedidos) : [];
-  resp.forEach(function (r, i) { if (r.getResponseCode() === 200) items[enlaces[i]] = r.getContentText('UTF-8'); });
+  // El SMN entrega el canal a veces como RSS (<item>) y a veces como página HTML (<div class="item">); se aceptan los dos.
+  var bloques = (canal.match(/<item>[\s\S]*?<\/item>/g) || []).concat(canal.split('<div class="item">').slice(1));
+  var CALOR = ['87166', '87173', '87289', '87393', '87155', '87270'];
+  var enlaces = [];
+  bloques.forEach(function (b) {
+    var m = b.match(/<link>\s*([^<\s]+\.xml)\s*<\/link>/) || b.match(/href="([^"]+\.xml)"/);
+    if (!m || enlaces.indexOf(m[1]) >= 0) return;
+    var u = m[1], d = b.toUpperCase();
+    // igual que el tablero: se descarta sin bajarlo lo que el canal ya dice que es de otra provincia
+    if (u.indexOf('/avisocortoplazo/') >= 0 && d.indexOf('CORRIENTES') < 0) return;
+    if (u.indexOf('/oladecalor/') >= 0 && !CALOR.some(function (c) { return u.indexOf(c) >= 0; })) return;
+    enlaces.push(u);
+  });
+  // de a 15 avisos por vez con una pausa, porque Google limita las lecturas seguidas
+  for (var i = 0; i < enlaces.length; i += 15) {
+    var lote = enlaces.slice(i, i + 15);
+    var resp = UrlFetchApp.fetchAll(lote.map(function (u) { return {url: u, muteHttpExceptions: true, headers: {'User-Agent': 'Mozilla/5.0'}}; }));
+    resp.forEach(function (r, k) { if (r.getResponseCode() === 200) items[lote[k]] = r.getContentText('UTF-8'); });
+    if (i + 15 < enlaces.length) Utilities.sleep(1500);
+  }
   return {canal: canal, items: items, leido: new Date().toISOString()};
 }
 
