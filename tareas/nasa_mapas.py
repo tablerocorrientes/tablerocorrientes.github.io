@@ -87,7 +87,8 @@ def referencias(im):
             pass
     fu = fu or ImageFont.load_default()
     vg = set(vigilar())
-    for loc in list(dict.fromkeys(ETIQ + sorted(vg))):
+    pts = []
+    for loc in list(dict.fromkeys(sorted(vg) + ETIQ)):
         c = coord(loc)
         if not c:
             continue
@@ -97,7 +98,17 @@ def referencias(im):
         if loc in vg:
             d.ellipse((x - 17, y - 17, x + 17, y + 17), outline=(255, 60, 60, 255), width=2)
         d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=col, outline=(0, 0, 0, 255))
-        d.text((x + 7, y - 8), nom, fill=col, font=fu, stroke_width=3, stroke_fill=(0, 0, 0, 255))
+        pts.append((x, y, nom, col))
+    usadas = [(x - 5, y - 5, x + 5, y + 5) for x, y, _, _ in pts]
+    choca = lambda b: any(not (b[2] < u[0] or b[0] > u[2] or b[3] < u[1] or b[1] > u[3]) for u in usadas)
+    for x, y, nom, col in pts:
+        w = int(d.textlength(nom, font=fu)) + 4
+        for bx, by in ((x + 7, y - 8), (x - 7 - w, y - 8), (x - w // 2, y - 26), (x - w // 2, y + 8), (x + 7, y - 22), (x + 7, y + 6)):
+            b = (bx, by, bx + w, by + 16)
+            if b[0] >= 0 and b[2] <= im.size[0] and b[1] >= 0 and b[3] <= im.size[1] and not choca(b):
+                break
+        usadas.append(b)
+        d.text((b[0], b[1]), nom, fill=col, font=fu, stroke_width=3, stroke_fill=(0, 0, 0, 255))
     return im
 
 
@@ -338,6 +349,15 @@ def radar_local(nloc, refs):
             elif a_ag:
                 pa[x, y] = (230, 30, 40); nueva += 1
     km2 = round(nueva * (2 * DLO / W * 111 * 0.887) * (2 * DLA / H * 111), 1)
+    zon = {}
+    nombres = [['al noroeste', 'al norte', 'al noreste'], ['al oeste', 'en el centro', 'al este'], ['al suroeste', 'al sur', 'al sureste']]
+    for x in range(W):
+        for y in range(H):
+            if pa[x, y] == (230, 30, 40):
+                k = nombres[min(2, 3 * y // H)][min(2, 3 * x // W)]
+                zon[k] = zon.get(k, 0) + 1
+    tot = sum(zon.values()) or 1
+    donde = [k for k, v in sorted(zon.items(), key=lambda z: -z[1]) if v >= tot * 0.18][:3]
     lienzo = Image.new('RGB', (2 * W + 10, H + 28), (255, 255, 255))
     lienzo.paste(pan_r, (0, 28)); lienzo.paste(pan_a, (W + 10, 28))
     d, fu = ImageDraw.Draw(lienzo), fuente(15)
@@ -364,7 +384,7 @@ def radar_local(nloc, refs):
                           (None, 'Radar Sentinel-1 (NASA OPERA): ve a través de las nubes, detalle de 30 m.')])
     slug = re.sub(r'[^a-z]+', '_', nloc.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('_')
     img.save(os.path.join(RAIZ, 'assets', 'nasa_radar_%s.jpg' % slug), quality=82)
-    return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
+    return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'donde': donde, 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
 
 
 def main():
