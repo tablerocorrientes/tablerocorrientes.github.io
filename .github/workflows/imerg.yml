@@ -1,0 +1,22 @@
+name: Satélite NASA (prueba manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  imerg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer IMERG y comparar
+        env:
+          EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+          EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
+        run: |
+          python3 tareas/imerg.py
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@gmail.com"
+          git add data/fuentes/imerg_lluvia.json data/fuentes/imerg_validacion.json 2>/dev/null || true
+          git commit -qm "Satélite NASA IMERG: lectura y comparación" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
