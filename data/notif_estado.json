@@ -1148,7 +1148,10 @@
   "riesgo|San Roque|2026122309": "2026-12-23T09:13-03:00",
   "riesgo|Santo Tomé|2026122309": "2026-12-23T09:13-03:00",
   "peor|Goya|2026122311": "2026-12-23T09:34-03:00",
-  "synop|87393|2026122309": "2026-12-23T09:34-03:00"
+  "synop|87393|2026122309": "2026-12-23T09:34-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45": "2026-12-23T10:06-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45": "2026-12-23T10:06-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": "2026-12-23T10:06-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1169,7 +1172,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 09:59 h",
+ "actualizado": "23/12/2026, 10:06 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1345,12 +1348,29 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|2babcf24|15": {
+  "smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-23T09:15:56-03:00",
+   "desde": "2026-12-23T09:45:18-03:00",
    "hasta": "2026-12-23T14:59:59-03:00",
+   "deps": [
+    "General Alvear",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-23T06:30:00-03:00",
+   "hasta": "2026-12-23T12:00:00-03:00",
    "deps": [
     "Concepción",
     "Curuzú Cuatiá",
@@ -1364,7 +1384,7 @@
     "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
+   "origen": "COE",
    "faltas": 0
   },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": {
@@ -1421,7 +1441,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T09:59-03:00",
+ "subs_ok": "2026-12-23T10:06-03:00",
  "subs_n": 71,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1967,7 +1987,78 @@
   }
  },
  "peor_todos": "2026-12-23T07:28-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14",
+   "orden": "2026-12-23T09:45:18-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "General Alvear",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 09:45 h (ya comenzó) hasta las 14:59 h. General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-342eb695|45",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-23T10:06-03:00"
+  },
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30",
+   "clave_vieja": "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12",
+   "orden": "2026-12-23T06:30:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "En curso. Desde hoy 23/12, 06:30 h hasta 12:00 h. Departamentos: Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Fuente oficial: COE de la Provincia de Corrientes.",
+   "grave": false,
+   "a_todos": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-2babcf24|30",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-23T06:30:00-03:00",
+    "hasta": "2026-12-23T12:00:00-03:00",
+    "deps": [
+     "Concepción",
+     "Curuzú Cuatiá",
+     "General Alvear",
+     "Mercedes",
+     "Monte Caseros",
+     "Paso de los Libres",
+     "San Martín",
+     "San Roque",
+     "Santo Tomé",
+     "Sauce"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "COE"
+   },
+   "_t": "2026-12-23T10:06-03:00"
+  }
+ ],
  "informe_intento": "2026-12-23 08",
  "lluvia_epis": {},
  "zona_dia": {
