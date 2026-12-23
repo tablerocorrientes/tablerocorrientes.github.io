@@ -17,7 +17,8 @@ from snih_lluvia import PUNTOS, AR  # noqa: E402
 EXTRA = {'Itá Ibaté': (-27.43, -57.34), 'Paso de la Patria': (-27.32, -58.57), 'Corrientes': (-27.47, -58.83),
          'Empedrado': (-27.95, -58.80), 'Alvear': (-29.10, -56.55), 'Yapeyú': (-29.47, -56.82), 'Bonpland': (-29.82, -57.43),
          'San Cosme': (-27.37, -58.51), 'Lavalle': (-29.03, -59.18), 'Colonia Carlos Pellegrini': (-28.54, -57.17),
-         'Paso Cerrito': (-27.93, -57.28)}
+         'Paso Cerrito': (-27.93, -57.28), 'San Luis del Palmar': (-27.51, -58.55), 'Isla Apipé': (-27.50, -56.80),
+         'Cruz de los Milagros': (-28.83, -59.00), 'Santa Lucía': (-28.99, -59.10), 'Yahapé': (-27.37, -57.65), 'Sauce': (-30.09, -58.79)}
 # referencias para ubicarse en los recortes de radar (incluye localidades de Chaco y Paraguay frente a la costa)
 REFS = {'Resistencia (Chaco)': (-27.451, -58.987), 'Barranqueras (Chaco)': (-27.484, -58.935), 'Puerto Vilelas (Chaco)': (-27.514, -58.940),
         'Riachuelo': (-27.579, -58.744), 'Santa Ana': (-27.457, -58.652), 'Ramada Paso': (-27.366, -58.291),
@@ -178,7 +179,24 @@ def vigilar():
                 v.setdefault(n0, []).append('lluvia de %s mm en los últimos 3 días' % str(round(mm)))
     except Exception as e:
         print('NASA vigilar lluvia:', e, file=sys.stderr)
+    for n0, pe in evacuados().items():
+        if pe >= 20:
+            v.setdefault(n0, []).insert(0, '%d personas evacuadas o autoevacuadas' % pe)
     return {n: r for n, r in v.items() if coord(n)}
+
+
+def evacuados():
+    """Personas evacuadas y autoevacuadas por localidad, según el último dato de data/evac.json."""
+    try:
+        E = json.load(open(os.path.join(RAIZ, 'data', 'evac.json'), encoding='utf-8'))
+    except Exception:
+        return {}
+    out = {}
+    for x in E.get('situacion') or []:
+        pe = x.get('personas') or ((x.get('evac') or 0) + (x.get('auto') or 0))
+        if pe:
+            out[x['n']] = int(pe)
+    return out
 
 
 def agua():
@@ -210,9 +228,9 @@ def agua():
         x0, y0 = px(*coord(nloc))
         cel = [datos[y * N + x][:3] for x in range(x0 - 17, x0 + 18) for y in range(y0 - 17, y0 + 18) if 0 <= x < N and 0 <= y < N]
         rojo, gr = sum(1 for c in cel if c == (250, 30, 36)), sum(1 for c in cel if c == (175, 175, 175))
-        vig[nloc] = {'motivos': motivos, 'km2_agua_fuera_de_lo_normal': round(rojo * 0.76), 'nubes_pct': round(100 * gr / max(1, len(cel))),
+        vig[nloc] = {'motivos': motivos, 'evacuados': evacuados().get(nloc, 0), 'km2_agua_fuera_de_lo_normal': round(rojo * 0.76), 'nubes_pct': round(100 * gr / max(1, len(cel))),
                      'lectura': ('se ve agua fuera de lo normal' if rojo >= 5 else 'las nubes no dejan ver el suelo' if gr > len(cel) * 0.5 else 'no se ve agua fuera de lo normal')}
-    return {'fecha': f, 'vigilar': dict(sorted(vig.items(), key=lambda x: -x[1]['km2_agua_fuera_de_lo_normal'])), 'km2_inundados': km2, 'sin_datos_pct': round(100 * gris / len(datos)),
+    return {'fecha': f, 'vigilar': dict(sorted(vig.items(), key=lambda x: (-x[1]['evacuados'], -x[1]['km2_agua_fuera_de_lo_normal']))), 'km2_inundados': km2, 'sin_datos_pct': round(100 * gris / len(datos)),
             'localidades_km2': dict(sorted(locs.items(), key=lambda x: -x[1])), 'imagen': '/assets/nasa_agua.jpg'}
 
 
@@ -622,7 +640,7 @@ def main():
             out[k] = prev.get(k)
     refs = dict(prev.get('radar_referencias') or {})
     rad = {}
-    for nloc in list((out.get('agua') or {}).get('vigilar') or vigilar())[:16]:
+    for nloc in list((out.get('agua') or {}).get('vigilar') or vigilar())[:22]:
         try:
             r = radar_local(nloc, refs)
             if r:
