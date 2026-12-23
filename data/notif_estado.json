@@ -1067,7 +1067,15 @@
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": "2026-12-22T20:16-03:00",
   "riesgo|Ituzaingó|2026122218": "2026-12-22T20:16-03:00",
   "riesgo|Mburucuyá|2026122218": "2026-12-22T20:16-03:00",
-  "riesgo|San Cosme|2026122218": "2026-12-22T20:16-03:00"
+  "riesgo|San Cosme|2026122218": "2026-12-22T20:16-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-22T20|2026-12-23T08|2b37229a|25": "2026-12-22T21:18-03:00",
+  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": "2026-12-22T21:18-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-22T20|2026-12-23T08|2b37229a|25": "2026-12-22T21:18-03:00",
+  "inicio|smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": "2026-12-22T21:18-03:00",
+  "riesgo|Goya|2026122220": "2026-12-22T21:18-03:00",
+  "riesgo|Lavalle|2026122220": "2026-12-22T21:18-03:00",
+  "riesgo|Monte Caseros|2026122220": "2026-12-22T21:18-03:00",
+  "riesgo|San Roque|2026122220": "2026-12-22T21:18-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1088,7 +1096,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 21:11 h",
+ "actualizado": "22/12/2026, 21:18 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1238,57 +1246,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T18|2026-12-23T21|f19e6e71|13": {
-   "nivel": "amarilla",
-   "fen": "temperaturas extremas calor - alerta amarilla",
-   "corto": false,
-   "desde": "2026-12-22T18:13:00-03:00",
-   "hasta": "2026-12-23T21:13:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "Esquina",
-    "General Paz",
-    "Goya",
-    "Itatí",
-    "Lavalle",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar"
-   ],
-   "titulo": "⚠️ Alerta amarilla por temperaturas extremas calor - alerta amarilla",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-22T18|2026-12-23T08|2b37229a|35": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-22T18:35:47-03:00",
-   "hasta": "2026-12-23T08:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-22T19|2026-12-23T08|2b37229a|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1312,6 +1269,58 @@
     "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 1,
+   "falta_en": "2026-12-22T21:12:42-03:00"
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-22T20|2026-12-23T08|2b37229a|25": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-22T20:25:09-03:00",
+   "hasta": "2026-12-23T08:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": {
+   "nivel": "amarilla",
+   "fen": "temperaturas extremas calor - alerta amarilla",
+   "corto": false,
+   "desde": "2026-12-22T21:13:00-03:00",
+   "hasta": "2026-12-23T21:13:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "Esquina",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Lavalle",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar"
+   ],
+   "titulo": "⚠️ Alerta amarilla por temperaturas extremas calor - alerta amarilla",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1344,9 +1353,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 21:11 h",
+  "fecha": "22/12/2026, 21:18 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: 64 dispositivos",
+   "⏰ Comienza la alerta amarilla por tormentas: 14 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 20 a 09 h: 8 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 20 a 09 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 20 a 09 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 20 a 09 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1368,7 +1382,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-22T21:11-03:00",
+ "subs_ok": "2026-12-22T21:18-03:00",
  "subs_n": 71,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1377,10 +1391,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220009|a": {
-   "hora": "2026-12-22T00:09-03:00",
-   "dispositivos": 15
-  },
   "202612220037|a": {
    "hora": "2026-12-22T00:37-03:00",
    "dispositivos": 67
@@ -1616,9 +1626,860 @@
   "202612222016|a": {
    "hora": "2026-12-22T20:16-03:00",
    "dispositivos": 83
+  },
+  "202612222118|a": {
+   "hora": "2026-12-22T21:18-03:00",
+   "dispositivos": 95
   }
  },
- "pend": {},
+ "pend": {
+  "202612222118|a": {
+   "hora": "2026-12-22T21:18-03:00",
+   "vence": "2026-12-22T23:18-03:00",
+   "items": {
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "39b296240dd09872": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "39b296240dd09872"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "ba79ffda146c80c6": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "ba79ffda146c80c6"
+     },
+     "max": 3
+    },
+    "913121e2c3f59b50": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "913121e2c3f59b50"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "19d948eb2ae9f782"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "b52dc9103157fcb3"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "05feb3c02feddf34"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "2288f81221c35ada"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "267b021b637fd03d"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "06a88c90b1ad699d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "06a88c90b1ad699d"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "d6dcff051fe84d23"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "051a9758e5ceb068"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-fd2dac",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "f40692cd5d896590"
+     },
+     "max": 3
+    },
+    "af6dfde40be905b0": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "af6dfde40be905b0"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-fd2dac",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "f470bbbe511838d4": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "f470bbbe511838d4"
+     },
+     "max": 3
+    },
+    "7aa46790206b6c47": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "7aa46790206b6c47"
+     },
+     "max": 3
+    },
+    "a2b57d8df1d4e8ae": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "a2b57d8df1d4e8ae"
+     },
+     "max": 3
+    },
+    "2437d1f9a15af4df": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "2437d1f9a15af4df"
+     },
+     "max": 3
+    },
+    "15d43873bf5765e8": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "15d43873bf5765e8"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-fd2dac",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "be088a3774de048c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "be088a3774de048c"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "8d50ac829c2e1bbc"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-fd2dac",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "bb861c2c8d1c9b8c"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "573c27d495467b35": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "573c27d495467b35"
+     },
+     "max": 3
+    },
+    "d358359b22066a5b": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "d358359b22066a5b"
+     },
+     "max": 3
+    },
+    "1df7e90422ed4a53": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "1df7e90422ed4a53"
+     },
+     "max": 3
+    },
+    "6293259f41452101": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "6293259f41452101"
+     },
+     "max": 3
+    },
+    "e5500e689c4f1403": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "e5500e689c4f1403"
+     },
+     "max": 3
+    },
+    "abb17a3934c4d3b2": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "abb17a3934c4d3b2"
+     },
+     "max": 3
+    },
+    "a1130450701d860b": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "a1130450701d860b"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "f6f343e11e5e3681": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "f6f343e11e5e3681"
+     },
+     "max": 3
+    },
+    "9fb7ad3ac59d3d3a": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "9fb7ad3ac59d3d3a"
+     },
+     "max": 3
+    },
+    "66695f43ea971ee3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "66695f43ea971ee3"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-fd2dac",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "49f22651f6a6d578": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "49f22651f6a6d578"
+     },
+     "max": 3
+    },
+    "ef59f882773f2f2c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "ef59f882773f2f2c"
+     },
+     "max": 3
+    },
+    "4d2e9f814de78140": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "4d2e9f814de78140"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. ⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla: Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612222118-24387a",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "7aab327e637a361e"
+     },
+     "max": 3
+    },
+    "14ff438fe378e884": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "14ff438fe378e884"
+     },
+     "max": 3
+    },
+    "b264c685903270b3": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por temperaturas extremas calor - alerta amarilla",
+      "cuerpo": "Rige desde las 21:13 h (ya comenzó) hasta mañana 23/12, 21:13 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá, Saladas, San Cosme y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-f19e6e71|13-94ec58",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "b264c685903270b3"
+     },
+     "max": 1
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 20:25 h (ya comenzó) hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-fd2dac",
+      "grave": false,
+      "envio": "202612222118|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 1
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1796,19 +2657,20 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 467,
-   "Capital": 978,
-   "San Luis del Palmar": 64,
-   "San Cosme": 34,
-   "General Paz": 17,
-   "Goya": 99,
-   "Santo Tomé": 56,
-   "San Roque": 17,
-   "Mburucuyá": 25,
-   "General Alvear": 18,
+   "todos": 492,
+   "Capital": 1025,
+   "San Luis del Palmar": 68,
+   "San Cosme": 36,
+   "General Paz": 18,
+   "Goya": 105,
+   "Santo Tomé": 58,
+   "San Roque": 19,
+   "Mburucuyá": 27,
+   "General Alvear": 19,
    "Mercedes": 1,
-   "Sauce": 19,
-   "Paso de los Libres": 4
+   "Sauce": 20,
+   "Paso de los Libres": 4,
+   "Monte Caseros": 2
   }
  },
  "rio_hito": {
