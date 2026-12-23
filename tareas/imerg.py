@@ -139,7 +139,48 @@ def validar(C):
     json.dump(res, open(VAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
+def diagnostico():
+    """Revisión manual: coordenadas reales de las celdas y desglose del satélite (microondas, infrarrojo, sin calibrar,
+    índice de calidad) en las horas fuertes del 22/12, más el total de la corrida tardía (más precisa) donde exista."""
+    op = abridor(os.environ['EARTHDATA_USER'], os.environ['EARTHDATA_PASS'])
+    lug = {k: PUNTOS[k] for k in ('Corrientes Capital', 'Ituzaingó', 'Mercedes', 'Monte Caseros', 'Goya') if k in PUNTOS}
+    vs = ['precipitation', 'precipitationUncal', 'IRprecipitation', 'MWprecipitation', 'precipitationQualityIndex']
+    tot = {}
+    for prod, cod in (('E', 'GPM_3IMERGHHE.07'), ('L', 'GPM_3IMERGHHL.07')):
+        base = BASE.replace('GPM_3IMERGHHE.07', cod)
+        t = datetime.datetime(2026, 12, 22, 6, 0, tzinfo=datetime.timezone.utc)
+        listados = {}
+        while t < datetime.datetime(2026, 12, 23, 6, 0, tzinfo=datetime.timezone.utc):
+            d = base.replace('/opendap/', '/data/') + t.strftime('%Y/%j/')
+            try:
+                if d not in listados:
+                    listados[d] = op.open(d, timeout=40).read().decode('utf-8', 'ignore')
+                m = re.search(r'(3B-HHR-%s\.MS\.MRG\.3IMERG\.%s-S%s-E\d{6}\.\d{4}\.V\w+\.HDF5)' % (prod, t.strftime('%Y%m%d'), t.strftime('%H%M%S')), listados[d])
+                if m:
+                    for loc, (la, lo) in lug.items():
+                        i, j = int((lo + 180) / 0.1), int((la + 90) / 0.1)
+                        sel = ','.join('%s[0:0][%d:%d][%d:%d]' % (v, i, i, j, j) for v in (vs if prod == 'E' and t.hour in (9, 12) else vs[:1]))
+                        if prod == 'E' and t.hour == 9 and t.minute == 0:
+                            sel += ',lat[%d:%d],lon[%d:%d]' % (j, j, i, i)
+                        tx = op.open(base + t.strftime('%Y/%j/') + m.group(1) + '.ascii?' + sel, timeout=60).read().decode('utf-8', 'ignore')
+                        nums = re.findall(r'^([\w.]+)(?:\[0\]\[0\])?,\s*(-?[\d.]+)', tx, flags=re.M)
+                        val = dict((a.split('.')[-1], float(b)) for a, b in nums)
+                        if len(sel.split(',')) > 1:
+                            print(prod, t.strftime('%d %H:%M UTC'), loc, val)
+                        p = val.get('precipitation')
+                        if p is not None and p >= 0:
+                            tot.setdefault(prod, {}).setdefault(loc, [0, 0])
+                            tot[prod][loc][0] += p * 0.5; tot[prod][loc][1] += 1
+            except Exception as e:
+                print(prod, t, e)
+            t += datetime.timedelta(minutes=30)
+    for prod, d in tot.items():
+        print('TOTAL', prod, {k: (round(v[0], 1), v[1]) for k, v in d.items()})
+
+
 if __name__ == '__main__':
+    if os.environ.get('IMERG_DIAG'):
+        diagnostico(); sys.exit(0)
     try:
         sys.exit(main())
     except Exception as e:

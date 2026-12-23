@@ -475,7 +475,10 @@ def validar_satelite(L):
         c = cache.get(loc) or {}
         med = [mm for hk, d in c.items() if hk > corte for mm in d.values()]
         return round(sum(med), 1) if len(med) >= 36 else None
-    med = {e['localidad']: e['total'] for e in L['estaciones'] if _medida(e) and C.get(e.get('localidad'))}
+    med = {}   # si una localidad tiene varias estaciones, vale la de mayor total (una estación trabada en cero no la tapa)
+    for e in L['estaciones']:
+        if _medida(e) and not e.get('sospechosa') and not e.get('referencia') and C.get(e.get('localidad')):
+            med[e['localidad']] = max(med.get(e['localidad'], 0), e['total'])
     V = validacion()
     dia = ahora.strftime('%Y-%m-%d')
     hoy = {}
