@@ -464,6 +464,54 @@ def calor():
     return res
 
 
+def lluvia_sat():
+    """Imágenes de la lluvia estimada por satélite: CMORPH (NOAA, por localidad) e IMERG (NASA, mapa diario).
+    Se toma el día de los últimos 3 con más lluvia estimada. Son estimaciones en revisión, no mediciones."""
+    from PIL import ImageDraw
+    try:
+        C = json.load(open(os.path.join(RAIZ, 'data', 'fuentes', 'satelite_lluvia.json'), encoding='utf-8'))
+    except Exception:
+        C = {}
+    hoy = datetime.datetime.now(AR).date()
+    dias = [(hoy - datetime.timedelta(days=k)).isoformat() for k in range(3)]
+    tot = {d: {} for d in dias}
+    for loc, hs in C.items():
+        if loc.startswith('_'):
+            continue
+        for h, v in hs.items():
+            if h[:10] in tot:
+                tot[h[:10]][loc] = tot[h[:10]].get(loc, 0) + sum(x or 0 for x in v.values())
+    dia = max(dias, key=lambda d: sum(tot[d].values()))
+    out = {'dia': dia}
+    img = fondo(); d = ImageDraw.Draw(img); fu = fuente(13)
+    def col(mm):
+        return (60, 140, 255) if mm < 10 else (0, 200, 120) if mm < 25 else (255, 210, 0) if mm < 50 else (255, 120, 0) if mm < 80 else (230, 30, 40)
+    top = sorted(tot[dia].items(), key=lambda z: -z[1])
+    for loc, mm in top:
+        c = coord(loc.strip())
+        if not c or mm < 1:
+            continue
+        x, y = px(*c); r = 6 + min(18, mm / 5)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col(mm) + (210,), outline=(0, 0, 0, 255))
+        if mm >= 20 or loc.strip() in ETIQ:
+            nom = 'Capital' if loc.strip() == 'Corrientes Capital' else loc.strip()
+            d.text((x + r + 3, y - 8), '%s %d mm' % (nom, round(mm)), fill=(255, 255, 255, 255), font=fu, stroke_width=3, stroke_fill=(0, 0, 0, 255))
+    franja(img, [(None, 'Lluvia estimada por satélite el %s, por localidad.' % '/'.join(reversed(dia.split('-')))),
+                 ((60, 140, 255), 'Menos de 10 mm'), ((0, 200, 120), '10 a 25 mm'), ((255, 210, 0), '25 a 50 mm'), ((255, 120, 0), '50 a 80 mm'), ((230, 30, 40), 'Más de 80 mm'),
+                 (None, 'Satélite CMORPH (NOAA), cada media hora. Estimación en revisión.')]).save(os.path.join(RAIZ, 'assets', 'sat_lluvia_cmorph.jpg'), quality=82)
+    out['cmorph'] = {'imagen': '/assets/sat_lluvia_cmorph.jpg', 'mayores': [[k.strip(), round(v)] for k, v in top[:5]]}
+    try:
+        im = fondo()
+        im.alpha_composite(mapa(['IMERG_Precipitation_Rate'], dia))
+        franja(referencias(im), [(None, 'Lluvia estimada por satélite el %s (intensidad promedio del día).' % '/'.join(reversed(dia.split('-')))),
+                                 (None, 'Más intenso el color, más lluvia. En análisis: se compara con las estaciones.'),
+                                 (None, 'Satélite IMERG (NASA), cada media hora.')]).save(os.path.join(RAIZ, 'assets', 'sat_lluvia_imerg.jpg'), quality=82)
+        out['imerg'] = {'imagen': '/assets/sat_lluvia_imerg.jpg'}
+    except Exception as e:
+        print('NASA IMERG imagen:', e, file=sys.stderr)
+    return out
+
+
 def main():
     try:
         prev = json.load(open(SAL, encoding='utf-8'))
@@ -474,7 +522,7 @@ def main():
         print('NASA mapas: ya revisado hoy'); return 0
     out = {'aviso': 'Estimaciones satelitales de la NASA (GIBS: VIIRS y SMAP). No son datos oficiales ni mediciones del tablero.',
            'revisado_dia': hoy, 'actualizado': datetime.datetime.now(AR).strftime('%d/%m/%Y, %H:%M h')}
-    for k, fn in (('agua', agua), ('suelo', suelo), ('calor', calor)):
+    for k, fn in (('agua', agua), ('suelo', suelo), ('calor', calor), ('lluvia_sat', lluvia_sat)):
         try:
             out[k] = fn() or prev.get(k)
         except Exception as e:
