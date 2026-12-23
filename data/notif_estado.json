@@ -1,7 +1,5 @@
 {
  "enviados": {
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-08T07:04-03:00",
-  "smn|alerta|amarilla|tormentas|2026-12-09T07|2026-12-09T20": "2026-12-08T07:05-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-08T20|2026-12-09T23": "2026-12-08T16:04-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": "2026-12-08T17:07-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": "2026-12-08T18:46-03:00",
@@ -1128,7 +1126,9 @@
   "riesgo|San Roque|2026122306": "2026-12-23T06:47-03:00",
   "riesgo|Santo Tomé|2026122306": "2026-12-23T06:47-03:00",
   "peor|Mercedes|2026122308": "2026-12-23T07:03-03:00",
-  "peorpaso|Saladas|2026122306": "2026-12-23T07:03-03:00"
+  "peorpaso|Saladas|2026122306": "2026-12-23T07:03-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T14|2babcf24|15": "2026-12-23T07:10-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T14|2babcf24|15": "2026-12-23T07:10-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1149,7 +1149,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 07:03 h",
+ "actualizado": "23/12/2026, 07:10 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1340,20 +1340,16 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T08|2b37229a|49": {
+  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T14|2babcf24|15": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-23T06:49:08-03:00",
-   "hasta": "2026-12-23T08:59:59-03:00",
+   "desde": "2026-12-23T06:15:56-03:00",
+   "hasta": "2026-12-23T14:59:59-03:00",
    "deps": [
-    "Bella Vista",
     "Concepción",
     "Curuzú Cuatiá",
-    "Esquina",
     "General Alvear",
-    "Goya",
-    "Lavalle",
     "Mercedes",
     "Monte Caseros",
     "Paso de los Libres",
@@ -1419,7 +1415,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-23T07:03-03:00",
+ "subs_ok": "2026-12-23T07:10-03:00",
  "subs_n": 70,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1946,10 +1942,41 @@
   "Mercedes|amarilla|2026-12-23T06|2026-12-23T08": {
    "mm": 0,
    "t": "2026-12-23T08:00:00-03:00"
+  },
+  "Mercedes|amarilla|2026-12-23T06|2026-12-23T14": {
+   "mm": 0,
+   "t": "2026-12-23T08:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-23T04:24-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T14|2babcf24|15",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T14",
+   "orden": "2026-12-23T06:15:56-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 06:15 h (ya comenzó) hasta las 14:59 h. Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2babcf24|15",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-23T07:10-03:00"
+  }
+ ],
  "informe_intento": "2026-12-22 08",
  "lluvia_epis": {},
  "zona_dia": {
