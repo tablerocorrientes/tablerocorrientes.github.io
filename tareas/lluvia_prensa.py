@@ -5,7 +5,7 @@ Busca en Google News (últimas 24 horas) titulares que digan cuánto llovió en 
 Guarda data/fuentes/lluvia_prensa.json; snih_lluvia.py lo usa como paso intermedio entre la
 medición propia y la referencia por cercanía, siempre con el nombre del medio.
 """
-import datetime, email.utils, html, json, os, re, sys, urllib.parse, urllib.request
+import datetime, email.utils, html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAL = os.path.join(RAIZ, 'data', 'fuentes', 'lluvia_prensa.json')
@@ -40,23 +40,59 @@ def buscar(nombre):
     return out
 
 
+def leer(u):
+    """Lectura directa; si el sitio rechaza a GitHub, se pide por el relevo de Google (secreto SMN_RELEVO)."""
+    try:
+        return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=25).read().decode('utf-8', 'ignore')
+    except urllib.error.HTTPError as e:
+        cuerpo = e.read().decode('utf-8', 'ignore')   # algunos sitios municipales responden 404 con la página completa
+        if len(cuerpo) > 2000:
+            return cuerpo
+        raise
+    except Exception:
+        base = os.environ.get('SMN_RELEVO', '').strip()
+        if not base:
+            raise
+        q = base + ('&' if '?' in base else '?') + 'u=' + urllib.parse.quote(u, safe='')
+        j = json.loads(urllib.request.urlopen(q, timeout=90).read().decode('utf-8', 'ignore'))
+        if not j.get('texto'):
+            raise RuntimeError(j.get('error') or 'relevo sin texto')
+        return j['texto']
+
+
 def goya_oficial(ahora):
     """Parte oficial de lluvia de la Municipalidad de Goya (registros pluviométricos del PRODEGO), leído directo de goya.gob.ar."""
     ua = {'User-Agent': 'Mozilla/5.0'}
-    x = urllib.request.urlopen(urllib.request.Request('https://goya.gob.ar/rss.xml', headers=ua), timeout=25).read().decode('utf-8', 'ignore')
+    x = leer('https://goya.gob.ar/rss.xml')
     mejores = []
+    cand = []   # (título, enlace, fecha): del RSS y de la página de noticias, porque el RSS solo trae las últimas notas
     for it in re.findall(r'<item>(.*?)</item>', x, flags=re.S):
         tit = html.unescape(re.sub(r'<[^>]+>', '', (re.search(r'<title>(.*?)</title>', it, re.S) or [None, ''])[1]))
-        if not re.search(r'precipitac|lluvia|pluviom|prodego', tit, re.I):
-            continue
         lnk = html.unescape((re.search(r'<link>(.*?)</link>', it, re.S) or [None, ''])[1].strip())
         try:
             f = email.utils.parsedate_to_datetime((re.search(r'<pubDate>(.*?)</pubDate>', it, re.S) or [None, ''])[1]).astimezone(AR)
         except Exception:
+            f = None
+        cand.append((tit, lnk, f))
+    try:
+        pn = leer('https://goya.gob.ar/?q=novedades') + leer('https://goya.gob.ar/?q=novedades&page=1')
+        for h in sorted(set(re.findall(r'href="(?:https?://(?:www\.)?goya\.gob\.ar)?(/\?q=content/[^"]+)"', pn))):
+            u = 'https://goya.gob.ar' + html.unescape(h)
+            if u not in [c[1] for c in cand]:
+                cand.append((h.split('/')[-1].replace('-', ' '), u, None))
+    except Exception:
+        pass
+    for tit, lnk, f in cand:
+        if not re.search(r'precipitac|lluvia|pluviom|prodego', tit, re.I):
             continue
+        s = leer(lnk)
+        if f is None:
+            m0 = re.search(r'published_time" content="([^"]+)"', s)
+            if not m0:
+                continue
+            f = datetime.datetime.fromisoformat(m0.group(1)).astimezone(AR)
         if (ahora - f).total_seconds() > 26 * 3600:
             continue
-        s = urllib.request.urlopen(urllib.request.Request(lnk, headers=ua), timeout=25).read().decode('utf-8', 'ignore')
         s = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', s, flags=re.S)
         t = html.unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)))
         t = t[t.find('Contenido principal'):] if 'Contenido principal' in t else t
