@@ -402,7 +402,7 @@ def radar_local(nloc, refs):
                           (None, 'Radar Sentinel-1 (NASA OPERA): ve a través de las nubes, detalle de 30 m.')])
     slug = re.sub(r'[^a-z]+', '_', nloc.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('_')
     img.save(os.path.join(RAIZ, 'assets', 'nasa_radar_%s.jpg' % slug), quality=82)
-    return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'donde': donde, 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
+    return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'donde': donde, 'rio': rio_en(nloc, fa), 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
 
 
 LST_LEY = 'https://gibs.earthdata.nasa.gov/legends/MODIS_Land_Surface_Temp_H.png'
@@ -620,6 +620,25 @@ def registrar(out):
         filas.append([d, loc, round(mm, 1), nh, round(sum(hi), 1) if len(hi) >= 20 else '', med, 'CMORPH (NOAA), IMERG tardía (NASA), estaciones'])
     n['lluvia'] = anotar('satelite_lluvia.csv', filas)
     return n
+
+
+def rio_en(nloc, fecha):
+    """Altura del río en el puerto de la localidad el día de la pasada del radar y la última lectura (data/hist.json)."""
+    try:
+        H = json.load(open(os.path.join(RAIZ, 'data', 'hist.json'), encoding='utf-8'))
+    except Exception:
+        return None
+    pto = {'Corrientes Capital': 'Corrientes', 'San Luis del Palmar': 'Corrientes', 'San Cosme': 'Paso de la Patria', 'Isla Apipé': 'Ituzaingó', 'Lavalle': 'Goya'}.get(nloc, nloc)
+    for sr in H.get('series') or []:
+        if sr.get('puerto') == pto and sr.get('lecturas'):
+            L = sr['lecturas']
+            d = [x for x in L if x[0][:10] == fecha]
+            if not d:
+                return None
+            hp, hu = d[len(d) // 2][1], L[-1][1]
+            return {'puerto': pto, 'altura_pasada': hp, 'altura_hoy': hu, 'lectura_hoy': L[-1][0][:16], 'diferencia': round(hu - hp, 2),
+                    'alerta': sr.get('alerta'), 'evacuacion': sr.get('evacuacion')}
+    return None
 
 
 def main():
