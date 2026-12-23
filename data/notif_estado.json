@@ -1076,7 +1076,14 @@
   "riesgo|Lavalle|2026122220": "2026-12-22T21:18-03:00",
   "riesgo|Monte Caseros|2026122220": "2026-12-22T21:18-03:00",
   "riesgo|San Roque|2026122220": "2026-12-22T21:18-03:00",
-  "riesgo|Santo Tomé|2026122220": "2026-12-22T21:22-03:00"
+  "riesgo|Santo Tomé|2026122220": "2026-12-22T21:22-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-22T23|2026-12-23T08|2b37229a|25": "2026-12-22T23:23-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-22T23|2026-12-23T08|2b37229a|25": "2026-12-22T23:23-03:00",
+  "riesgo|Goya|2026122223": "2026-12-22T23:23-03:00",
+  "riesgo|Lavalle|2026122223": "2026-12-22T23:23-03:00",
+  "riesgo|Monte Caseros|2026122223": "2026-12-22T23:23-03:00",
+  "riesgo|San Roque|2026122223": "2026-12-22T23:23-03:00",
+  "riesgo|Santo Tomé|2026122223": "2026-12-22T23:23-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1097,7 +1104,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "22/12/2026, 23:15 h",
+ "actualizado": "22/12/2026, 23:23 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1247,32 +1254,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-22T20|2026-12-23T08|2b37229a|25": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-22T20:25:09-03:00",
-   "hasta": "2026-12-23T08:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": {
    "nivel": "amarilla",
    "fen": "temperaturas extremas calor - alerta amarilla",
@@ -1295,6 +1276,32 @@
     "San Luis del Palmar"
    ],
    "titulo": "⚠️ Alerta amarilla por temperaturas extremas calor - alerta amarilla",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-22T23|2026-12-23T08|2b37229a|25": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-22T23:25:09-03:00",
+   "hasta": "2026-12-23T08:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1327,9 +1334,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "22/12/2026, 21:22 h",
+  "fecha": "22/12/2026, 23:23 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 20 a 09 h: 7 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 14 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 23 a 09 h: 8 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 23 a 09 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 23 a 09 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 23 a 09 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 23 a 09 h: 7 dispositivos"
   ]
  },
  "pron": {
@@ -1351,7 +1363,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-22T23:15-03:00",
+ "subs_ok": "2026-12-22T23:23-03:00",
  "subs_n": 71,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1360,10 +1372,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220054|a": {
-   "hora": "2026-12-22T00:54-03:00",
-   "dispositivos": 66
-  },
   "202612220108|a": {
    "hora": "2026-12-22T01:08-03:00",
    "dispositivos": 4
@@ -1599,9 +1607,188 @@
   "202612222122|a": {
    "hora": "2026-12-22T21:22-03:00",
    "dispositivos": 7
+  },
+  "202612222323|a": {
+   "hora": "2026-12-22T23:23-03:00",
+   "dispositivos": 46
   }
  },
- "pend": {},
+ "pend": {
+  "202612222323|a": {
+   "hora": "2026-12-22T23:23-03:00",
+   "vence": "2026-12-23T01:23-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "bb861c2c8d1c9b8c"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 23:25 h hasta mañana 23/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|25-60399e",
+      "grave": false,
+      "envio": "202612222323|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1780,20 +1967,20 @@
    "Mercedes": 2
   },
   "2026-12-22": {
-   "todos": 497,
+   "todos": 527,
    "Capital": 1025,
    "San Luis del Palmar": 68,
    "San Cosme": 36,
    "General Paz": 18,
-   "Goya": 105,
-   "Santo Tomé": 60,
-   "San Roque": 19,
+   "Goya": 111,
+   "Santo Tomé": 64,
+   "San Roque": 21,
    "Mburucuyá": 27,
-   "General Alvear": 19,
+   "General Alvear": 20,
    "Mercedes": 1,
-   "Sauce": 20,
+   "Sauce": 21,
    "Paso de los Libres": 4,
-   "Monte Caseros": 2
+   "Monte Caseros": 4
   }
  },
  "rio_hito": {
