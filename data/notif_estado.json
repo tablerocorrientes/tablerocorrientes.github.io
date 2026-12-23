@@ -1152,7 +1152,9 @@
   "smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45": "2026-12-23T10:06-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|342eb695|45": "2026-12-23T10:38-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": "2026-12-23T10:38-03:00",
-  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|60cf04cd|13": "2026-12-23T11:50-03:00"
+  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|60cf04cd|13": "2026-12-23T11:50-03:00",
+  "fin|smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": "2026-12-23T12:03-03:00",
+  "peorpaso|Goya|2026122311": "2026-12-23T12:03-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1173,7 +1175,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 11:55 h",
+ "actualizado": "23/12/2026, 12:03 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1325,18 +1327,22 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|60cf04cd|13": {
+  "smn|alerta|amarilla|temperaturas extremas calor - alerta amarilla|2026-12-22T21|2026-12-23T21|f19e6e71|13": {
    "nivel": "amarilla",
    "fen": "temperaturas extremas calor - alerta amarilla",
    "corto": false,
    "desde": "2026-12-22T21:13:00-03:00",
    "hasta": "2026-12-23T21:13:00-03:00",
    "deps": [
+    "Bella Vista",
     "Berón de Astrada",
     "Capital",
     "Empedrado",
+    "Esquina",
     "General Paz",
+    "Goya",
     "Itatí",
+    "Lavalle",
     "Mburucuyá",
     "Saladas",
     "San Cosme",
@@ -1361,28 +1367,6 @@
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-23T06|2026-12-23T12|2babcf24|30": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-23T06:30:00-03:00",
-   "hasta": "2026-12-23T12:00:00-03:00",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "General Alvear",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
    "faltas": 0
   },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": {
@@ -1414,9 +1398,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 11:16 h",
+  "fecha": "23/12/2026, 12:03 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🟠 Sigue la alerta en Goya: 3 dispositivos",
+   "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1438,7 +1423,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T11:55-03:00",
+ "subs_ok": "2026-12-23T12:03-03:00",
  "subs_n": 72,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1447,10 +1432,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220902|d": {
-   "hora": "2026-12-22T09:02-03:00",
-   "dispositivos": 68
-  },
   "202612220909|a": {
    "hora": "2026-12-22T09:09-03:00",
    "dispositivos": 7
@@ -1686,6 +1667,10 @@
   "202612231038|a": {
    "hora": "2026-12-23T10:38-03:00",
    "dispositivos": 11
+  },
+  "202612231203|a": {
+   "hora": "2026-12-23T12:03-03:00",
+   "dispositivos": 5
   }
  },
  "pend": {},
@@ -1815,7 +1800,8 @@
   },
   "Goya|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
-   "t": "2026-12-23T11:00:00-03:00"
+   "t": "2026-12-23T11:00:00-03:00",
+   "paso": true
   },
   "Bella Vista|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
@@ -1890,12 +1876,12 @@
   },
   "2026-12-23": {
    "todos": 210,
-   "Goya": 36,
+   "Goya": 39,
    "Monte Caseros": 15,
    "Santo Tomé": 22,
-   "San Roque": 14,
+   "San Roque": 15,
    "General Alvear": 7,
-   "Sauce": 8,
+   "Sauce": 9,
    "Capital": 229,
    "San Luis del Palmar": 16,
    "San Cosme": 10,
