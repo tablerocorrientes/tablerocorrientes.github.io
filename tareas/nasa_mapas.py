@@ -142,7 +142,10 @@ def agua():
     capa = fl.copy()
     capa.putdata([(175, 175, 175, 70) if p[:3] == (175, 175, 175) and p[3] else p for p in fl.get_flattened_data()])
     img.alpha_composite(capa)
-    referencias(img).convert('RGB').save(os.path.join(RAIZ, 'assets', 'nasa_agua.jpg'), quality=82)
+    franja(referencias(img), [((250, 30, 36), 'Inundación: agua donde normalmente no hay'), ((50, 210, 245), 'Agua habitual: ríos, lagunas y esteros'),
+                              ((255, 255, 0), 'Zona que se inunda seguido'), ((175, 175, 175), 'Sin datos: nubes, el satélite no ve el suelo'),
+                              (None, 'Satélite VIIRS (NASA), compuesto de 3 días, detalle de unos 375 m.'),
+                              (None, 'No ve anegamientos dentro de las ciudades: para eso, el radar.')]).save(os.path.join(RAIZ, 'assets', 'nasa_agua.jpg'), quality=82)
     datos = list(fl.get_flattened_data())
     roja = sum(1 for p in datos if p[:3] == (250, 30, 36))
     gris = sum(1 for p in datos if p[:3] == (175, 175, 175))
@@ -185,7 +188,9 @@ def suelo():
     esc = escala()
     img = fondo()
     img.alpha_composite(sm)
-    referencias(img).convert('RGB').save(os.path.join(RAIZ, 'assets', 'nasa_suelo.jpg'), quality=82)
+    franja(referencias(img), [((255, 220, 0), 'Suelo seco: absorbe la lluvia'), ((0, 170, 90), 'Suelo húmedo'),
+                              ((0, 230, 230), 'Muy húmedo'), ((0, 0, 160), 'Saturado: la lluvia escurre y puede anegar'),
+                              (None, 'Humedad de los primeros 5 cm, satélite SMAP (NASA), 3 días de demora.')]).save(os.path.join(RAIZ, 'assets', 'nasa_suelo.jpg'), quality=82)
     locs = {}
     for loc, (la, lo) in PUNTOS.items():
         x0, y0 = px(la, lo)
@@ -196,6 +201,118 @@ def suelo():
             locs[loc.strip()] = {'m3m3': round(v, 2), 'estado': 'saturado' if v >= 0.40 else 'muy húmedo' if v >= 0.32 else 'húmedo' if v >= 0.22 else 'seco'}
     return {'fecha': f, 'localidades': dict(sorted(locs.items(), key=lambda x: -x[1]['m3m3'])), 'imagen': '/assets/nasa_suelo.jpg',
             'criterio': 'humedad de los primeros 5 cm: saturado desde 0,40 m3/m3, muy húmedo desde 0,32, húmedo desde 0,22'}
+
+
+RADAR = 'OPERA_L3_Dynamic_Surface_Water_Extent-Sentinel-1'
+AZUL, VERDE = (0, 0, 255), (0, 255, 0)
+
+
+def fuente(t):
+    from PIL import ImageFont
+    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'):
+        try:
+            return ImageFont.truetype(f, t)
+        except Exception:
+            pass
+    return ImageFont.load_default()
+
+
+def franja(img, renglones):
+    """Agrega abajo de la imagen una franja con lo que mide y cómo leerla: [(color o None, texto), ...]."""
+    from PIL import Image, ImageDraw
+    w = img.size[0]
+    h = 14 + 22 * len(renglones)
+    out = Image.new('RGB', (w, img.size[1] + h), (255, 255, 255))
+    out.paste(img.convert('RGB'), (0, 0))
+    d, fu = ImageDraw.Draw(out), fuente(14)
+    for k, (c, t) in enumerate(renglones):
+        y = img.size[1] + 8 + 22 * k
+        x = 10
+        if c:
+            d.rectangle((10, y + 2, 24, y + 16), fill=c, outline=(90, 90, 90)); x = 32
+        d.text((x, y), t, fill=(30, 30, 30), font=fu)
+    return out
+
+
+def zoom(cent, fecha, w=420, h=320):
+    la, lo = cent
+    from PIL import Image
+    q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=%.4f,%.4f,%.4f,%.4f&WIDTH=%d&HEIGHT=%d&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=%s&TIME=%s'
+         % (la - 0.05, lo - 0.065, la + 0.05, lo + 0.065, w, h, RADAR, fecha))
+    return Image.open(io.BytesIO(bajar(WMS + q))).convert('RGBA')
+
+
+def con_datos(im):
+    return sum(1 for p in im.get_flattened_data() if p[3] > 0) > 0.6 * im.size[0] * im.size[1]
+
+
+def radar_local(nloc, refs):
+    """Radar (atraviesa las nubes, detalle de 30 m): última pasada contra una referencia de época seca.
+    En rojo, el agua que hoy hay y en la referencia no había."""
+    from PIL import Image, ImageDraw
+    c = coord(nloc)
+    hoy = datetime.datetime.now(AR).date()
+    act = fa = None
+    for k in range(0, 14):
+        f = (hoy - datetime.timedelta(days=k)).isoformat()
+        try:
+            im = zoom(c, f)
+        except Exception:
+            continue
+        if con_datos(im):
+            act, fa = im, f
+            break
+    if not act:
+        return None
+    fr = refs.get(nloc)
+    ref = None
+    if fr:
+        try:
+            ref = zoom(c, fr)
+        except Exception:
+            ref = None
+    if ref is None:
+        for k in range(0, 40):
+            f = (datetime.date(2025, 9, 30) - datetime.timedelta(days=k)).isoformat()
+            try:
+                im = zoom(c, f)
+            except Exception:
+                continue
+            if con_datos(im):
+                ref, fr = im, f
+                break
+    if ref is None:
+        return None
+    refs[nloc] = fr
+    W, H = act.size
+    A, R = act.load(), ref.load()
+    pan_r = Image.new('RGB', (W, H), (245, 245, 240)); pan_a = Image.new('RGB', (W, H), (245, 245, 240))
+    pr, pa = pan_r.load(), pan_a.load()
+    nueva = 0
+    for x in range(W):
+        for y in range(H):
+            r_ag = R[x, y][3] and R[x, y][:3] in (AZUL, VERDE)
+            a_ag = A[x, y][3] and A[x, y][:3] in (AZUL, VERDE)
+            if r_ag:
+                pr[x, y] = (40, 110, 220)
+            if a_ag and r_ag:
+                pa[x, y] = (40, 110, 220)
+            elif a_ag:
+                pa[x, y] = (230, 30, 40); nueva += 1
+    km2 = round(nueva * (0.13 / W * 111 * 0.887) * (0.1 / H * 111), 1)
+    lienzo = Image.new('RGB', (2 * W + 10, H + 28), (255, 255, 255))
+    lienzo.paste(pan_r, (0, 28)); lienzo.paste(pan_a, (W + 10, 28))
+    d, fu = ImageDraw.Draw(lienzo), fuente(15)
+    d.text((6, 5), 'Época seca: %s' % '/'.join(reversed(fr.split('-'))), fill=(30, 30, 30), font=fu)
+    d.text((W + 16, 5), 'Ahora: %s' % '/'.join(reversed(fa.split('-'))), fill=(30, 30, 30), font=fu)
+    for px_ in (W // 2, W + 10 + W // 2):
+        d.ellipse((px_ - 5, 28 + H // 2 - 5, px_ + 5, 28 + H // 2 + 5), outline=(0, 0, 0), width=2)
+    img = franja(lienzo, [((40, 110, 220), 'Agua habitual (ya estaba en la época seca)'),
+                          ((230, 30, 40), 'Agua nueva: hoy hay agua donde en la época seca no había'),
+                          (None, '%s, unos 7 por 5 km. Radar Sentinel-1 (NASA OPERA), ve a través de las nubes.' % nloc)])
+    slug = re.sub(r'[^a-z]+', '_', nloc.lower().translate(str.maketrans('áéíóúñ', 'aeioun'))).strip('_')
+    img.save(os.path.join(RAIZ, 'assets', 'nasa_radar_%s.jpg' % slug), quality=82)
+    return {'fecha': fa, 'referencia': fr, 'km2_agua_nueva': km2, 'imagen': '/assets/nasa_radar_%s.jpg' % slug}
 
 
 def main():
@@ -214,6 +331,17 @@ def main():
         except Exception as e:
             print('NASA %s: %s' % (k, e), file=sys.stderr)
             out[k] = prev.get(k)
+    refs = dict(prev.get('radar_referencias') or {})
+    rad = {}
+    for nloc in list((out.get('agua') or {}).get('vigilar') or vigilar())[:8]:
+        try:
+            r = radar_local(nloc, refs)
+            if r:
+                rad[nloc] = r
+        except Exception as e:
+            print('NASA radar %s: %s' % (nloc, e), file=sys.stderr)
+    out['radar'] = rad or prev.get('radar') or {}
+    out['radar_referencias'] = refs
     json.dump(out, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     a, s = out.get('agua') or {}, out.get('suelo') or {}
     print('NASA mapas: agua %s (%s km2), suelo %s (%d localidades)' % (a.get('fecha'), a.get('km2_inundados'), s.get('fecha'), len(s.get('localidades') or {})))
