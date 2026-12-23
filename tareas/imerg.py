@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Lluvia estimada por el satélite GPM IMERG de la NASA (corrida temprana, cada media hora, celdas de unos 10 km,
-publicada con unas 4 a 6 horas de demora). Necesita los secretos EARTHDATA_USER y EARTHDATA_PASS (cuenta Earthdata
+"""Lluvia estimada por el satélite GPM IMERG de la NASA (corrida tardía, cada media hora, celdas de unos 10 km,
+publicada con unas 14 horas de demora; la corrida temprana se descartó el 23/12/2026 porque en tormentas usa solo infrarrojo y duplica la lluvia). Necesita los secretos EARTHDATA_USER y EARTHDATA_PASS (cuenta Earthdata
 con la aplicación "NASA GESDISC DATA ARCHIVE" autorizada).
 
 Por la demora, no sirve para avisar mientras llueve: es lluvia ACUMULADA ESTIMADA (segundo paradigma) y se compara
@@ -19,7 +19,7 @@ DATA = os.path.join(RAIZ, 'data', 'fuentes')
 SAL = os.path.join(DATA, 'imerg_lluvia.json')
 VAL = os.path.join(DATA, 'imerg_validacion.json')
 NOAA = os.path.join(DATA, 'satelite_validacion.json')
-BASE = 'https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGHHE.07/'
+BASE = 'https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGHHL.07/'   # corrida tardía: más microondas, unas 14 h de demora
 LON0, LON1, LAT0, LAT1 = 1195, 1250, 585, 640   # recorte: 60,5 a 55 O y 31,5 a 26 S (grilla de 0,1 grado)
 
 
@@ -36,7 +36,7 @@ def archivo(op, t, listados):
     if d not in listados:
         listados[d] = op.open(urllib.request.Request(d, headers={'User-Agent': 'TableroCiudadano/1.0'}), timeout=40).read().decode('utf-8', 'ignore')
     lst = listados[d]
-    m = re.search(r'(3B-HHR-E\.MS\.MRG\.3IMERG\.%s-S%s-E\d{6}\.\d{4}\.V\w+\.HDF5)' % (t.strftime('%Y%m%d'), t.strftime('%H%M%S')), lst)
+    m = re.search(r'(3B-HHR-L\.MS\.MRG\.3IMERG\.%s-S%s-E\d{6}\.\d{4}\.V\w+\.HDF5)' % (t.strftime('%Y%m%d'), t.strftime('%H%M%S')), lst)
     return (t.strftime('%Y/%j/') + m.group(1)) if m else None
 
 
@@ -63,7 +63,7 @@ def main():
     ahora = datetime.datetime.now(datetime.timezone.utc)
     t0 = ahora.replace(minute=0 if ahora.minute < 30 else 30, second=0, microsecond=0)
     nuevos, listados = 0, {}
-    for k in range(8, 100):   # de 4 a 50 horas atrás, de a media hora (solo lo que falta)
+    for k in range(26, 110):   # de 13 a 55 horas atrás, de a media hora (solo lo que falta)
         t = t0 - datetime.timedelta(minutes=30 * k)
         clave = t.strftime('%Y%m%d%H%M')
         if clave in leidos:
@@ -96,7 +96,7 @@ def main():
     for loc in [x for x in C if not x.startswith('_')]:
         C[loc] = {h: v for h, v in C[loc].items() if h >= limite}
     C['_leidos'] = sorted(leidos)[-300:]
-    C['_aviso'] = 'Estimación satelital NASA GPM IMERG (corrida temprana), mm por hora local; no es una medición.'
+    C['_aviso'] = 'Estimación satelital NASA GPM IMERG (corrida tardía), mm por hora local; no es una medición.'
     C['_actualizado'] = datetime.datetime.now(AR).strftime('%d/%m/%Y, %H:%M h')
     json.dump(C, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False)
     validar(C)
