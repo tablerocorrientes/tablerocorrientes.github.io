@@ -1159,7 +1159,8 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T12:37-03:00",
   "riesgo|Monte Caseros|2026122312": "2026-12-23T12:37-03:00",
   "riesgo|Santo Tomé|2026122312": "2026-12-23T12:37-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T15:05-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45": "2026-12-23T15:12-03:00",
+  "synop|87393|2026122315": "2026-12-23T15:12-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1180,7 +1181,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 15:05 h",
+ "actualizado": "23/12/2026, 15:12 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1193,6 +1194,7 @@
   "0e69c0985ee2cfe2",
   "0ec594ce42383ecc",
   "1073d5691120d0a6",
+  "10c41d15d53d0908",
   "10fa9b6db0f473cd",
   "1184eabd769fdaa1",
   "129a7b5b9fcd65a7",
@@ -1390,9 +1392,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 15:05 h",
+  "fecha": "23/12/2026, 15:12 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "🌧️ Lluvia fuerte en Monte Caseros: 6 dispositivos",
+   "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1414,8 +1418,8 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T15:05-03:00",
- "subs_n": 76,
+ "subs_ok": "2026-12-23T15:12-03:00",
+ "subs_n": 77,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1423,10 +1427,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220926|a": {
-   "hora": "2026-12-22T09:26-03:00",
-   "dispositivos": 72
-  },
   "202612220932|a": {
    "hora": "2026-12-22T09:32-03:00",
    "dispositivos": 20
@@ -1662,9 +1662,92 @@
   "202612231237|a": {
    "hora": "2026-12-23T12:37-03:00",
    "dispositivos": 22
+  },
+  "202612231512|a": {
+   "hora": "2026-12-23T15:12-03:00",
+   "dispositivos": 10
   }
  },
- "pend": {},
+ "pend": {
+  "202612231512|a": {
+   "hora": "2026-12-23T15:12-03:00",
+   "vence": "2026-12-23T19:12-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "29 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-98990d",
+      "grave": false,
+      "envio": "202612231512|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "29 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-98990d",
+      "grave": false,
+      "envio": "202612231512|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "29 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-98990d",
+      "grave": false,
+      "envio": "202612231512|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "29 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-98990d",
+      "grave": false,
+      "envio": "202612231512|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "29 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-98990d",
+      "grave": false,
+      "envio": "202612231512|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "29 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-98990d",
+      "grave": false,
+      "envio": "202612231512|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1811,27 +1894,7 @@
   }
  },
  "peor_todos": "2026-12-23T07:28-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-23T12|2026-12-23T14|342eb695|45",
-   "tipo": "alertas",
-   "deps": [
-    "General Alvear",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas",
-   "solo_deps": true,
-   "cuerpo": "Finalizó a las 14:59 h. Departamentos: General Alvear, Monte Caseros, Paso de los Libres, San Martín, Santo Tomé. Siguen vigentes o previstas: en Capital sigue la alerta amarilla hasta las 21 h; alerta amarilla en Bella Vista, Berón de Astrada, Empedrado, Esquina y 10 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-23T12",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-23T15:05-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-23 08",
  "lluvia_epis": {},
  "zona_dia": {
@@ -1876,12 +1939,12 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 225,
+   "todos": 230,
    "Goya": 39,
-   "Monte Caseros": 17,
-   "Santo Tomé": 26,
+   "Monte Caseros": 19,
+   "Santo Tomé": 28,
    "San Roque": 15,
-   "General Alvear": 8,
+   "General Alvear": 9,
    "Sauce": 9,
    "Capital": 229,
    "San Luis del Palmar": 16,
