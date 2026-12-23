@@ -1146,7 +1146,9 @@
   "rio-ev|Paraná|Goya|20261223|m": "2026-12-23T09:13-03:00",
   "riesgo|Monte Caseros|2026122309": "2026-12-23T09:13-03:00",
   "riesgo|San Roque|2026122309": "2026-12-23T09:13-03:00",
-  "riesgo|Santo Tomé|2026122309": "2026-12-23T09:13-03:00"
+  "riesgo|Santo Tomé|2026122309": "2026-12-23T09:13-03:00",
+  "peor|Goya|2026122311": "2026-12-23T09:34-03:00",
+  "synop|87393|2026122309": "2026-12-23T09:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1167,7 +1169,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 09:26 h",
+ "actualizado": "23/12/2026, 09:34 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1343,23 +1345,6 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-23T07|2026-12-23T09|f267d141|32": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-23T07:32:00-03:00",
-   "hasta": "2026-12-23T09:32:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-23T09|2026-12-23T14|2babcf24|15": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1411,14 +1396,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 09:13 h",
+  "fecha": "23/12/2026, 09:34 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 11 dispositivos",
-   "🌊 Paraná en Bella Vista sigue sobre la evacuación: 6,71 m: 5 dispositivos",
-   "🌊 Paraná en Goya sigue sobre la evacuación: 5,88 m: 8 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 09 a 15 h: 6 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Roque, de 09 a 15 h: 6 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 09 a 15 h: 7 dispositivos"
+   "🌧️ Lluvia fuerte en Monte Caseros: 6 dispositivos",
+   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya: 3 dispositivos"
   ]
  },
  "pron": {
@@ -1440,7 +1421,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-23T09:26-03:00",
+ "subs_ok": "2026-12-23T09:34-03:00",
  "subs_n": 71,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1449,10 +1430,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220849|a": {
-   "hora": "2026-12-22T08:49-03:00",
-   "dispositivos": 73
-  },
   "202612220902|a": {
    "hora": "2026-12-22T09:02-03:00",
    "dispositivos": 19
@@ -1688,6 +1665,10 @@
   "202612230913|a": {
    "hora": "2026-12-23T09:13-03:00",
    "dispositivos": 43
+  },
+  "202612230934|a": {
+   "hora": "2026-12-23T09:34-03:00",
+   "dispositivos": 9
   }
  },
  "pend": {
@@ -1705,7 +1686,9 @@
       "envio": "202612230913|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T09:34-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1717,7 +1700,9 @@
       "envio": "202612230913|a",
       "dev": "3414c409342b283c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T09:34-03:00"
     },
     "10874cdd9bbe0833": {
      "d": {
@@ -1729,7 +1714,9 @@
       "envio": "202612230913|a",
       "dev": "10874cdd9bbe0833"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T09:34-03:00"
     },
     "e809f4392b6d6e54": {
      "d": {
@@ -1741,7 +1728,9 @@
       "envio": "202612230913|a",
       "dev": "e809f4392b6d6e54"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T09:34-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1751,6 +1740,125 @@
       "tag": "smn-ini-2babcf24|15-148edf",
       "grave": false,
       "envio": "202612230913|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-23T09:34-03:00"
+    }
+   }
+  },
+  "202612230934|a": {
+   "hora": "2026-12-23T09:34-03:00",
+   "vence": "2026-12-23T11:34-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-948ac5",
+      "grave": false,
+      "envio": "202612230934|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-948ac5",
+      "grave": false,
+      "envio": "202612230934|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-948ac5",
+      "grave": false,
+      "envio": "202612230934|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-275fca",
+      "grave": true,
+      "envio": "202612230934|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-948ac5",
+      "grave": false,
+      "envio": "202612230934|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-275fca",
+      "grave": true,
+      "envio": "202612230934|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-275fca",
+      "grave": true,
+      "envio": "202612230934|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-948ac5",
+      "grave": false,
+      "envio": "202612230934|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-948ac5",
+      "grave": false,
+      "envio": "202612230934|a",
       "dev": "6fac078758580441"
      },
      "max": 3
@@ -1884,8 +1992,7 @@
   },
   "Goya|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
-   "t": "2026-12-23T05:00:00-03:00",
-   "paso": true
+   "t": "2026-12-23T11:00:00-03:00"
   },
   "Bella Vista|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
@@ -1959,9 +2066,9 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 200,
-   "Goya": 33,
-   "Monte Caseros": 13,
+   "todos": 205,
+   "Goya": 36,
+   "Monte Caseros": 14,
    "Santo Tomé": 20,
    "San Roque": 13,
    "General Alvear": 6,
