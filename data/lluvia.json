@@ -1,10 +1,9 @@
 {
- "actualizado": "23/12/2026, 10:48 h",
+ "actualizado": "23/12/2026, 11:01 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "22/12 11 h",
-  "12 h",
+  "22/12 12 h",
   "13 h",
   "14 h",
   "15 h",
@@ -27,11 +26,12 @@
   "08 h",
   "09 h",
   "10 h",
-  "11 h (en curso)"
+  "11 h",
+  "12 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 11 h del 22/12 a 10 h del 23/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 12 h del 22/12 a 11 h del 23/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -61,7 +61,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -101,7 +101,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -112,7 +112,6 @@
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     5,
     null,
     null,
@@ -136,6 +135,7 @@
     0,
     null,
     null,
+    null,
     null
    ],
    "total": 14.75,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     34.5,
     null,
     null,
@@ -170,6 +169,7 @@
     0.5,
     null,
     null,
+    null,
     null
    ],
    "total": 35.25,
@@ -180,34 +180,39 @@
    "estacion": "San Carlos",
    "codigo": 13864,
    "valores": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
     null
    ],
-   "total": 0,
-   "ultimo": "0 mm a las 10 h"
+   "total": null,
+   "ultimo": "estimación satelital: entre 0 y 5 mm en 24 h (NOAA, no es medición)",
+   "sat_rango": {
+    "mm": 0.4,
+    "rango": "entre 0 y 5",
+    "horas": 23
+   }
   },
   {
    "localidad": "Santa Lucía",
@@ -237,7 +242,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -271,7 +276,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -345,9 +350,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 5 y 20 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 14.1,
+    "mm": 11.8,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -384,9 +389,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 58.2,
+    "mm": 58.1,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -417,7 +422,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -497,7 +502,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -528,7 +533,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -614,7 +619,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -625,44 +630,44 @@
    "estacion": "La Sirena",
    "codigo": 13811,
    "valores": [
+    5,
+    null,
+    null,
+    null,
+    9.75,
+    null,
+    null,
+    null,
     0,
+    null,
+    null,
+    null,
     0,
+    null,
+    null,
+    null,
     0,
+    null,
+    null,
+    null,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    null,
+    null,
+    null,
     null
    ],
-   "total": 0,
-   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 14.8,
+   "ultimo": "Sin estación propia. En Garruchos, a 38 km: 14,8 mm en 24 h; 0 mm a las 08 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
-    "estacion": "San Carlos",
-    "km": 36
+    "estacion": "Garruchos",
+    "km": 38
    },
    "aproximado": {
-    "de": "San Carlos",
-    "km": 36
+    "de": "Garruchos",
+    "km": 38
    },
    "sat_version": 2,
-   "fuente_respaldo": "Dato aproximado: lluvia de San Carlos, la localidad con dato más cercana (36 km)"
+   "fuente_respaldo": "Dato aproximado: lluvia de Garruchos, la localidad con dato más cercana (38 km)"
   },
   {
    "localidad": "Los Laureles",
@@ -749,7 +754,6 @@
     null,
     null,
     null,
-    null,
     12,
     null,
     null,
@@ -767,6 +771,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -923,7 +928,6 @@
    "estacion": "Portal Galarza",
    "codigo": 283904,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -945,6 +949,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -986,9 +991,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 5 y 20 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 18.3,
+    "mm": 15.2,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1019,7 +1024,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1030,7 +1035,6 @@
    "estacion": "RMA04_PMB - Parque Nacional Mburucuyá",
    "codigo": 220246,
    "valores": [
-    0,
     0.2,
     0,
     0.2,
@@ -1054,6 +1058,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.4,
@@ -1064,7 +1069,7 @@
    "estacion": "RMA08_BPL - Bonpland",
    "codigo": 220261,
    "valores": [
-    0,
+    null,
     null,
     null,
     null,
@@ -1090,15 +1095,19 @@
     null,
     null
    ],
-   "total": 0,
-   "ultimo": "0 mm a las 11 h"
+   "total": null,
+   "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
+   "sat_rango": {
+    "mm": 27.7,
+    "rango": "entre 20 y 50",
+    "horas": 23
+   }
   },
   {
    "localidad": "Curuzú Cuatiá",
    "estacion": "RMA08_CC - Curuzú Cuatiá",
    "codigo": 220263,
    "valores": [
-    0.4,
     0,
     0,
     0,
@@ -1122,9 +1131,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 0.6,
+   "total": 0.2,
    "ultimo": "0 mm a las 10 h"
   },
   {
@@ -1132,8 +1142,8 @@
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    null,
     20.4,
+    0,
     0,
     0,
     0,
@@ -1159,7 +1169,7 @@
     null
    ],
    "total": 20.4,
-   "ultimo": "0 mm a las 09 h"
+   "ultimo": "0 mm a las 10 h"
   },
   {
    "localidad": "San Isidro",
@@ -1193,11 +1203,11 @@
     null
    ],
    "total": null,
-   "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
+   "ultimo": "estimación satelital: entre 0 y 5 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 23.5,
-    "rango": "entre 20 y 50",
-    "horas": 24
+    "mm": 0.1,
+    "rango": "entre 0 y 5",
+    "horas": 23
    }
   },
   {
@@ -1228,7 +1238,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1249,7 +1259,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     5.5,
     null,
     null,
@@ -1271,6 +1280,7 @@
     null,
     null,
     0.25,
+    null,
     null,
     null,
     null
@@ -1314,7 +1324,7 @@
    "sat_rango": {
     "mm": 6.8,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1322,7 +1332,6 @@
    "estacion": "Santo Tomé –Corrientes",
    "codigo": 283907,
    "valores": [
-    0,
     2,
     10.2,
     3.2,
@@ -1346,6 +1355,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 15.8,
@@ -1380,7 +1390,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 11 h",
@@ -1414,7 +1424,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1425,7 +1435,6 @@
    "estacion": "Mercedes - EEA Mercedes",
    "codigo": 111915,
    "valores": [
-    1.0,
     1.0,
     0.2,
     2.0,
@@ -1449,9 +1458,10 @@
     0.0,
     0.0,
     0.0,
+    null,
     null
    ],
-   "total": 4.4,
+   "total": 3.4,
    "ultimo": "0 mm a las 10 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
@@ -1461,7 +1471,6 @@
    "codigo": 111951,
    "valores": [
     0.2,
-    0.2,
     0.0,
     0.0,
     0.0,
@@ -1481,12 +1490,13 @@
     0.0,
     0.0,
     0.0,
+    null,
     null,
     null,
     null,
     null
    ],
-   "total": 0.4,
+   "total": 0.2,
    "ultimo": "0 mm a las 07 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
@@ -1518,7 +1528,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1554,7 +1564,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1590,7 +1600,7 @@
     0.0,
     0.0,
     0.0,
-    0.0,
+    null,
     null
    ],
    "total": 0.0,
@@ -1675,9 +1685,9 @@
    "total": null,
    "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 30.4,
+    "mm": 20.7,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1713,11 +1723,11 @@
     null
    ],
    "total": null,
-   "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
+   "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 51.5,
-    "rango": "entre 50 y 100",
-    "horas": 24
+    "mm": 48.4,
+    "rango": "entre 20 y 50",
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1753,11 +1763,11 @@
     null
    ],
    "total": null,
-   "ultimo": "estimación satelital: entre 50 y 100 mm en 24 h (NOAA, no es medición)",
+   "ultimo": "estimación satelital: entre 20 y 50 mm en 24 h (NOAA, no es medición)",
    "sat_rango": {
-    "mm": 51.5,
-    "rango": "entre 50 y 100",
-    "horas": 24
+    "mm": 48.4,
+    "rango": "entre 20 y 50",
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1797,11 +1807,11 @@
    "sat_rango": {
     "mm": 73.5,
     "rango": "entre 50 y 100",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   }
  ],
- "consultado": "23/12/2026, 10:54 h",
- "consulta_resultado": "sin cambios"
+ "consultado": "23/12/2026, 11:01 h",
+ "consulta_resultado": "datos nuevos"
 }
