@@ -179,7 +179,7 @@ def main():
             print('SMN (CAP) sin respuesta directa (%s) y sin relevo configurado. Se conserva la lectura anterior.' % e)
             return 0
         try:
-            j = json.loads(bajar(relevo + ('&' if '?' in relevo else '?') + 'modo=smn'))
+            j = json.loads(bajar(relevo + ('&' if '?' in relevo else '?') + 'modo=smn', intentos=1, espera=150))   # el relevo tarda cerca de un minuto
             canal = canal_de(j['canal'].encode('utf-8'))
             cache = j.get('items') or {}
             via = 'relevo'
