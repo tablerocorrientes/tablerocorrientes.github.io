@@ -1115,7 +1115,9 @@
   "peor|Saladas|2026122306": "2026-12-23T04:34-03:00",
   "peorpaso|Corrientes Capital|2026122304": "2026-12-23T05:08-03:00",
   "peor|Corrientes Capital|2026122307": "2026-12-23T05:32-03:00",
-  "peor|Mercedes|2026122307": "2026-12-23T05:32-03:00"
+  "peor|Mercedes|2026122307": "2026-12-23T05:32-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": "2026-12-23T05:41-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": "2026-12-23T05:41-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1136,7 +1138,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 05:32 h",
+ "actualizado": "23/12/2026, 05:41 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1354,6 +1356,22 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas severas|2026-12-23T05|2026-12-23T07|cabb9966|13": {
+   "nivel": "naranja",
+   "fen": "tormentas severas",
+   "corto": true,
+   "desde": "2026-12-23T05:13:00-03:00",
+   "hasta": "2026-12-23T07:13:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas severas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-22T18|2026-12-23T18|388a1e2c|13": {
    "nivel": "amarilla",
    "fen": "temperaturas extremas \"calor\"",
@@ -1383,9 +1401,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 05:32 h",
+  "fecha": "23/12/2026, 05:41 h",
   "detalle": [
-   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital: 53 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas severas: 6 dispositivos",
+   "⏰ Comienza el aviso por tormentas severas: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1407,7 +1426,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-23T05:32-03:00",
+ "subs_ok": "2026-12-23T05:41-03:00",
  "subs_n": 70,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1416,10 +1435,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220513|a": {
-   "hora": "2026-12-22T05:13-03:00",
-   "dispositivos": 10
-  },
   "202612220517|a": {
    "hora": "2026-12-22T05:17-03:00",
    "dispositivos": 15
@@ -1655,159 +1670,17 @@
   "202612230532|a": {
    "hora": "2026-12-23T05:32-03:00",
    "dispositivos": 53
+  },
+  "202612230541|a": {
+   "hora": "2026-12-23T05:41-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
-  "202612230434|a": {
-   "hora": "2026-12-23T04:34-03:00",
-   "vence": "2026-12-23T06:34-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "3414c409342b283c"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "10874cdd9bbe0833": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "10874cdd9bbe0833"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "bcadaa464b35a331": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "bcadaa464b35a331"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "8d50ac829c2e1bbc": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
-      "cuerpo": "En 1 h y 30 min, cerca de las 6 h, se prevé la lluvia más intensa en tu zona (ráfagas de 62 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Saladas-860096",
-      "grave": true,
-      "envio": "202612230434|a",
-      "dev": "8d50ac829c2e1bbc",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "ab38108d05f815b7"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "d67c324ccdcb7f7f": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "d67c324ccdcb7f7f"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "e809f4392b6d6e54"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    },
-    "6fac078758580441": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230434-a0412c",
-      "grave": false,
-      "envio": "202612230434|a",
-      "dev": "6fac078758580441"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T05:32-03:00"
-    }
-   }
-  },
   "202612230532|a": {
    "hora": "2026-12-23T05:32-03:00",
    "vence": "2026-12-23T07:32-03:00",
    "items": {
-    "77a425e2f2c44bc3": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "77a425e2f2c44bc3",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "bee6c500fb590a20": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -1843,19 +1716,6 @@
       "grave": true,
       "envio": "202612230532|a",
       "dev": "503baf9c81fc0e3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "3918cf82abb1fe91",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -1899,32 +1759,6 @@
      },
      "max": 3
     },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "b11183d09b222852",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "4fed04d8501ad783": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "4fed04d8501ad783",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "39b296240dd09872": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -1964,19 +1798,6 @@
      },
      "max": 3
     },
-    "51d8e10d4ee3cb93": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "51d8e10d4ee3cb93",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "ccf627fb134d9884": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2003,32 +1824,6 @@
      },
      "max": 3
     },
-    "46df3a631943fdbf": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "46df3a631943fdbf",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "222c33b6d6adc22c": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "222c33b6d6adc22c",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "74456c2490de87eb": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2038,19 +1833,6 @@
       "grave": true,
       "envio": "202612230532|a",
       "dev": "74456c2490de87eb",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "08f238c0e333e014": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "08f238c0e333e014",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2068,19 +1850,6 @@
      },
      "max": 3
     },
-    "ba79ffda146c80c6": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "ba79ffda146c80c6",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "913121e2c3f59b50": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2090,19 +1859,6 @@
       "grave": true,
       "envio": "202612230532|a",
       "dev": "913121e2c3f59b50",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "19d948eb2ae9f782": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "19d948eb2ae9f782",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2133,19 +1889,6 @@
      },
      "max": 3
     },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "2288f81221c35ada",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "267b021b637fd03d": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2159,32 +1902,6 @@
      },
      "max": 3
     },
-    "06a88c90b1ad699d": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "06a88c90b1ad699d",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "d6dcff051fe84d23": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "d6dcff051fe84d23",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "051a9758e5ceb068": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2194,45 +1911,6 @@
       "grave": true,
       "envio": "202612230532|a",
       "dev": "051a9758e5ceb068",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "f40692cd5d896590": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "f40692cd5d896590",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "af6dfde40be905b0": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "af6dfde40be905b0",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "f470bbbe511838d4": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "f470bbbe511838d4",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2289,19 +1967,6 @@
      },
      "max": 3
     },
-    "be088a3774de048c": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "be088a3774de048c",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "573c27d495467b35": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2354,19 +2019,6 @@
      },
      "max": 3
     },
-    "e5500e689c4f1403": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "e5500e689c4f1403",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "abb17a3934c4d3b2": {
      "d": {
       "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2389,45 +2041,6 @@
       "grave": true,
       "envio": "202612230532|a",
       "dev": "a1130450701d860b",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "f6f343e11e5e3681": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "f6f343e11e5e3681",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "9fb7ad3ac59d3d3a": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "9fb7ad3ac59d3d3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "66695f43ea971ee3": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-a322ac",
-      "grave": true,
-      "envio": "202612230532|a",
-      "dev": "66695f43ea971ee3",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2481,6 +2094,90 @@
       "envio": "202612230532|a",
       "dev": "b264c685903270b3",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612230541|a": {
+   "hora": "2026-12-23T05:41-03:00",
+   "vence": "2026-12-23T11:41-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230541-3272c3",
+      "grave": false,
+      "envio": "202612230541|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230541-3272c3",
+      "grave": false,
+      "envio": "202612230541|a",
+      "dev": "3414c409342b283c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230541-3272c3",
+      "grave": false,
+      "envio": "202612230541|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230541-3272c3",
+      "grave": false,
+      "envio": "202612230541|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230541-3272c3",
+      "grave": false,
+      "envio": "202612230541|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Mercedes, Monte Caseros, Paso de los Libres: en curso, desde hoy 23/12, 05:13 h hasta hoy 23/12, 07:13 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 05:13 h (ya comenzó) hasta las 07:13 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230541-3272c3",
+      "grave": false,
+      "envio": "202612230541|a",
+      "dev": "6fac078758580441",
+      "alarma": "naranja"
      },
      "max": 3
     }
@@ -2672,9 +2369,9 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 105,
+   "todos": 110,
    "Goya": 21,
-   "Monte Caseros": 6,
+   "Monte Caseros": 7,
    "Santo Tomé": 10,
    "San Roque": 6,
    "General Alvear": 3,
