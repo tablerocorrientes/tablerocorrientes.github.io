@@ -1109,7 +1109,10 @@
   "riesgo|Santo Tomé|2026122303": "2026-12-23T03:22-03:00",
   "peor|Goya|2026122305": "2026-12-23T03:31-03:00",
   "peor|Bella Vista|2026122305": "2026-12-23T03:31-03:00",
-  "peor-todos|2026122304": "2026-12-23T04:24-03:00"
+  "peor-todos|2026122304": "2026-12-23T04:24-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-23T03|2026-12-23T08|2b37229a|49": "2026-12-23T04:34-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-23T03|2026-12-23T08|2b37229a|49": "2026-12-23T04:34-03:00",
+  "peor|Saladas|2026122306": "2026-12-23T04:34-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1130,7 +1133,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "23/12/2026, 04:24 h",
+ "actualizado": "23/12/2026, 04:34 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1322,11 +1325,11 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-23T03|2026-12-23T08|2b37229a|14": {
+  "smn|alerta|amarilla|tormentas|2026-12-23T03|2026-12-23T08|2b37229a|49": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-23T03:14:09-03:00",
+   "desde": "2026-12-23T03:49:08-03:00",
    "hasta": "2026-12-23T08:59:59-03:00",
    "deps": [
     "Bella Vista",
@@ -1377,9 +1380,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "23/12/2026, 04:24 h",
+  "fecha": "23/12/2026, 04:34 h",
   "detalle": [
-   "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 5 ciudades: 5 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 28 dispositivos",
+   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Saladas: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1401,7 +1405,7 @@
  },
  "informe_usuarios": "2026-12-22",
  "diario": "2026-12-22",
- "subs_ok": "2026-12-23T04:24-03:00",
+ "subs_ok": "2026-12-23T04:34-03:00",
  "subs_n": 70,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1410,10 +1414,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612220336|a": {
-   "hora": "2026-12-22T03:36-03:00",
-   "dispositivos": 67
-  },
   "202612220409|a": {
    "hora": "2026-12-22T04:09-03:00",
    "dispositivos": 6
@@ -1649,182 +1649,13 @@
   "202612230424|a": {
    "hora": "2026-12-23T04:24-03:00",
    "dispositivos": 5
+  },
+  "202612230434|a": {
+   "hora": "2026-12-23T04:34-03:00",
+   "dispositivos": 16
   }
  },
  "pend": {
-  "202612230322|a": {
-   "hora": "2026-12-23T03:22-03:00",
-   "vence": "2026-12-23T05:22-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Esquina, Mercedes, Monte Caseros, Sauce: en curso, desde hoy 23/12, 03:13 h hasta hoy 23/12, 06:13 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 03:13 h (ya comenzó) hasta las 06:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230322-e43c6a",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "11dddce8f477af37",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Esquina, Mercedes, Monte Caseros, Sauce: en curso, desde hoy 23/12, 03:13 h hasta hoy 23/12, 06:13 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 03:13 h (ya comenzó) hasta las 06:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230322-e43c6a",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "3414c409342b283c",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "4aac95389e15c63d": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|14-00bd8d",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "4aac95389e15c63d"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "10874cdd9bbe0833": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|14-00bd8d",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "10874cdd9bbe0833"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "bcadaa464b35a331": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|14-00bd8d",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "bcadaa464b35a331"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Esquina, Mercedes, Monte Caseros, Sauce: en curso, desde hoy 23/12, 03:13 h hasta hoy 23/12, 06:13 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 03:13 h (ya comenzó) hasta las 06:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230322-e43c6a",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "ab38108d05f815b7",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "d67c324ccdcb7f7f": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|14-00bd8d",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "d67c324ccdcb7f7f"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Esquina, Mercedes, Monte Caseros, Sauce: en curso, desde hoy 23/12, 03:13 h hasta hoy 23/12, 06:13 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 03:13 h (ya comenzó) hasta las 06:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230322-e43c6a",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "e809f4392b6d6e54",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "6fac078758580441": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas severas en Curuzú Cuatiá, Esquina, Mercedes, Monte Caseros, Sauce: en curso, desde hoy 23/12, 03:13 h hasta hoy 23/12, 06:13 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:14 h (ya comenzó) hasta las 08:59 h. ⏰ Comienza el aviso por tormentas severas: Rige desde las 03:13 h (ya comenzó) hasta las 06:13 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612230322-e43c6a",
-      "grave": false,
-      "envio": "202612230322|a",
-      "dev": "6fac078758580441",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    }
-   }
-  },
-  "202612230331|a": {
-   "hora": "2026-12-23T03:31-03:00",
-   "vence": "2026-12-23T05:31-03:00",
-   "items": {
-    "4aac95389e15c63d": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
-      "cuerpo": "En 1 h y 30 min, cerca de las 5 h, se prevé la lluvia más intensa en tu zona (ráfagas de 62 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Goya-2cf5b4",
-      "grave": true,
-      "envio": "202612230331|a",
-      "dev": "4aac95389e15c63d",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    },
-    "d67c324ccdcb7f7f": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Goya",
-      "cuerpo": "En 1 h y 30 min, cerca de las 5 h, se prevé la lluvia más intensa en tu zona (ráfagas de 62 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Goya-2cf5b4",
-      "grave": true,
-      "envio": "202612230331|a",
-      "dev": "d67c324ccdcb7f7f",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-23T04:24-03:00"
-    }
-   }
-  },
   "202612230424|a": {
    "hora": "2026-12-23T04:24-03:00",
    "vence": "2026-12-23T07:24-03:00",
@@ -1855,19 +1686,6 @@
      },
      "max": 3
     },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 5 ciudades",
-      "cuerpo": "Lo más intenso se espera entre las 5 y las 7 h en Goya, Bella Vista, Saladas, Corrientes Capital y Mercedes. Rige alerta amarilla, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-160a69",
-      "grave": true,
-      "envio": "202612230424|a",
-      "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "ab38108d05f815b7": {
      "d": {
       "titulo": "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 5 ciudades",
@@ -1880,17 +1698,204 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
+    }
+   }
+  },
+  "202612230434|a": {
+   "hora": "2026-12-23T04:34-03:00",
+   "vence": "2026-12-23T06:34-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "En 1 h y 30 min, cerca de las 6 h, se prevé la lluvia más intensa en tu zona (ráfagas de 62 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-860096",
+      "grave": true,
+      "envio": "202612230434|a",
+      "dev": "8d50ac829c2e1bbc",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "bb861c2c8d1c9b8c"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
     },
     "1a7a0d962b26c89d": {
      "d": {
-      "titulo": "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en 5 ciudades",
-      "cuerpo": "Lo más intenso se espera entre las 5 y las 7 h en Goya, Bella Vista, Saladas, Corrientes Capital y Mercedes. Rige alerta amarilla, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-160a69",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "En 1 h y 30 min, cerca de las 6 h, se prevé la lluvia más intensa en tu zona (ráfagas de 62 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-860096",
       "grave": true,
-      "envio": "202612230424|a",
-      "dev": "1a7a0d962b26c89d",
+      "envio": "202612230434|a",
+      "dev": "7aab327e637a361e",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 03:49 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612230434-a0412c",
+      "grave": false,
+      "envio": "202612230434|a",
+      "dev": "6fac078758580441"
      },
      "max": 3
     }
@@ -2026,6 +2031,10 @@
   "Bella Vista|amarilla|2026-12-22T21|2026-12-23T21": {
    "mm": 0,
    "t": "2026-12-23T05:00:00-03:00"
+  },
+  "Saladas|amarilla|2026-12-22T21|2026-12-23T21": {
+   "mm": 0,
+   "t": "2026-12-23T06:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-23T04:24-03:00",
@@ -2074,17 +2083,18 @@
    "Monte Caseros": 4
   },
   "2026-12-23": {
-   "todos": 100,
-   "Goya": 18,
-   "Monte Caseros": 5,
-   "Santo Tomé": 8,
-   "San Roque": 5,
-   "General Alvear": 2,
-   "Sauce": 2,
+   "todos": 105,
+   "Goya": 21,
+   "Monte Caseros": 6,
+   "Santo Tomé": 10,
+   "San Roque": 6,
+   "General Alvear": 3,
+   "Sauce": 3,
    "Capital": 46,
    "San Luis del Palmar": 4,
    "San Cosme": 2,
-   "General Paz": 1
+   "General Paz": 1,
+   "Mburucuyá": 2
   }
  },
  "rio_hito": {
