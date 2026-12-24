@@ -181,6 +181,24 @@ def main():
         out['sin_estacion'] = est
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # Historial: una fila por día con la evolución de los factores y errores (se reemplaza la fila del mismo día)
+    H = os.path.join(RAIZ, 'data', 'registro', 'calibracion_lluvia.csv')
+    cab = ['fecha', 'fuente', 'pares', 'factor_general', 'factor_parana', 'factor_centro', 'factor_uruguay',
+           'factor_debil', 'factor_fuerte', 'error_sin_corregir_pct', 'error_corregido_pct', 'activo', 'en_uso']
+    dia = out['actualizado'][:10]
+    viejas = [r for r in csv.DictReader(open(H, encoding='utf-8'))] if os.path.exists(H) else []
+    viejas = [r for r in viejas if r['fecha'] != dia]
+    for fu, r in (('cmorph', rc), ('imerg', ri)):
+        fz, fi_ = r.get('factor_zona', {}), r.get('factor_intensidad', {})
+        viejas.append({'fecha': dia, 'fuente': fu, 'pares': r.get('pares'), 'factor_general': r.get('factor_general'),
+                       'factor_parana': fz.get('parana'), 'factor_centro': fz.get('centro'), 'factor_uruguay': fz.get('uruguay'),
+                       'factor_debil': fi_.get('debil'), 'factor_fuerte': fi_.get('fuerte'),
+                       'error_sin_corregir_pct': r.get('error_sin_corregir_pct'), 'error_corregido_pct': r.get('error_corregido_pct'),
+                       'activo': r.get('activo'), 'en_uso': out['en_uso'] == fu})
+    c = out['combinada']
+    viejas.append({'fecha': dia, 'fuente': 'combinada', 'pares': c['pares'], 'error_corregido_pct': c['error_pct'],
+                   'activo': c['activo'], 'en_uso': out['en_uso'] == 'combinada'})
+    w = csv.DictWriter(open(H, 'w', encoding='utf-8', newline=''), fieldnames=cab); w.writeheader(); w.writerows(viejas)
     print(out['estado'])
 
 
