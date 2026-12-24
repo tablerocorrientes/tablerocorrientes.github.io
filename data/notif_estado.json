@@ -1,8 +1,5 @@
 {
  "enviados": {
-  "fin|smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T20:02-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T20:02-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-09T07|2026-12-09T20": "2026-12-09T20:02-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-09T20:41-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-09T20:41-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": "2026-12-09T21:00-03:00",
@@ -1208,7 +1205,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-25T08|556b0218|00": "2026-12-24T18:16-03:00",
   "cambio|smn|alerta|naranja|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": "2026-12-24T18:16-03:00",
   "pron|Paso de los Libres|20261224|1": "2026-12-24T18:22-03:00",
-  "peor-todos|2026122419": "2026-12-24T19:03-03:00"
+  "peor-todos|2026122419": "2026-12-24T19:03-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T08|10a8adfa|00": "2026-12-24T20:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1229,7 +1227,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 19:58 h",
+ "actualizado": "24/12/2026, 20:07 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1537,7 +1535,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T19:58-03:00",
+ "subs_ok": "2026-12-24T20:07-03:00",
  "subs_n": 78,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1963,15 +1961,37 @@
    "mm": 0.6,
    "t": "2026-12-24T08:00:00-03:00",
    "paso": true
-  },
-  "Mercedes|amarilla|2026-12-24T08|2026-12-24T14": {
-   "mm": 0,
-   "t": "2026-12-24T10:00:00-03:00",
-   "paso": true
   }
  },
  "peor_todos": "2026-12-24T19:03-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T08|10a8adfa|00",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T08",
+   "orden": "2026-12-24T21:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 21:00 h hasta mañana 25/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-10a8adfa|00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-24T20:07-03:00"
+  }
+ ],
  "informe_intento": "2026-12-24 08",
  "lluvia_epis": {},
  "zona_dia": {
