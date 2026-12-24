@@ -605,7 +605,7 @@ function corto(full,breve){full=String(full||'');var b=breve?String(breve):'';if
 function det(sum,meta,body,link){return '<details class="x"><summary><div>'+sum+(meta?'<span class="meta">'+meta+'</span>':'')+'</div></summary><div class="dt">'+body+(link?' <a href="'+esc(link)+'" target="_blank" rel="noopener">Fuente</a>':'')+'</div></details>';}
 function chip(e){var c=e==='habilitado'||e==='sin reportes'?'p-ok':e==='restringido'||e==='con demoras'?'p-warn':e==='cerrado'||e==='cortado'?'p-bad':'p-n';return '<span class="pill '+c+'">'+esc(e)+'</span>';}
 var PS=D.pasos||[],nc=PS.filter(function(p){return p.estado!=='habilitado';}).length;$('k4').textContent=nc+' de '+PS.length;
-$('sX').textContent='Verificado: '+(D.pasos_fecha||'');
+var pvd=(function(t){var m=String(t||'').match(/(\d+)\/(\d+)\/(\d{4})/);return m?Math.floor((Date.now()-new Date(+m[3],+m[2]-1,+m[1]))/864e5):null;})(D.pasos_fecha);$('sX').textContent='Verificado: '+(D.pasos_fecha||'')+(pvd!=null&&pvd>3?' ⚠️ hace '+pvd+' días, puede estar desactualizado: confirmá con Migraciones o Prefectura':'');
 $('pasos').innerHTML=PS.map(function(p){return det('<b>'+esc(p.nombre)+'</b> '+chip(p.estado),esc(p.rio||'')+(p.verificado?', verificado '+esc(p.verificado):''),corto(p.detalle,p.breve)+(p.fuente?' <span class="meta">'+esc(p.fuente)+'</span>':''),p.enlace);}).join('');
 $('rutas').innerHTML=(D.rutas||[]).map(function(r){return det('<b>'+esc(r.tramo)+'</b> '+chip(r.estado),r.verificado?'verificado '+esc(r.verificado):'',corto(r.detalle,r.breve)+(r.fuente?' <span class="meta">'+esc(r.fuente)+'</span>':''),r.enlace);}).join('');
 /* último comunicado de Yacyretá, destacado */
