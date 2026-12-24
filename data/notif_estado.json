@@ -1202,7 +1202,11 @@
   "riesgo|Goya|2026122411": "2026-12-24T11:22-03:00",
   "riesgo|Lavalle|2026122411": "2026-12-24T11:22-03:00",
   "riesgo|Monte Caseros|2026122411": "2026-12-24T11:22-03:00",
-  "riesgo|San Roque|2026122411": "2026-12-24T11:27-03:00"
+  "riesgo|San Roque|2026122411": "2026-12-24T11:27-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T14|3e9b4322|00": "2026-12-24T13:13-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-25T21|2026-12-26T14|da757899|00": "2026-12-24T13:13-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T02|10a8adfa|00": "2026-12-24T13:13-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|31eb8160|00": "2026-12-24T13:13-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1223,7 +1227,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 13:09 h",
+ "actualizado": "24/12/2026, 13:13 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1387,12 +1391,12 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-24T11|2026-12-24T14|10a8adfa|25": {
+  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T02|10a8adfa|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-24T11:25:21-03:00",
-   "hasta": "2026-12-24T14:59:59-03:00",
+   "desde": "2026-12-24T21:00:00-03:00",
+   "hasta": "2026-12-25T02:59:59-03:00",
    "deps": [
     "Bella Vista",
     "Concepción",
@@ -1409,12 +1413,12 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-25T21|2026-12-26T02|da757899|00": {
+  "smn|alerta|amarilla|tormentas|2026-12-25T21|2026-12-26T14|da757899|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
    "desde": "2026-12-25T21:00:00-03:00",
-   "hasta": "2026-12-26T02:59:59-03:00",
+   "hasta": "2026-12-26T14:59:59-03:00",
    "deps": [
     "Monte Caseros"
    ],
@@ -1422,41 +1426,74 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
+  "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T14|3e9b4322|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-26T03:00:00-03:00",
+   "hasta": "2026-12-26T14:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|31eb8160|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
    "desde": "2026-12-26T09:00:00-03:00",
    "hasta": "2026-12-26T14:59:59-03:00",
    "deps": [
-    "Bella Vista",
     "Berón de Astrada",
     "Capital",
-    "Concepción",
-    "Curuzú Cuatiá",
     "Empedrado",
-    "Esquina",
     "General Alvear",
     "General Paz",
-    "Goya",
     "Itatí",
     "Ituzaingó",
-    "Lavalle",
     "Mburucuyá",
-    "Mercedes",
-    "Monte Caseros",
     "Paso de los Libres",
     "Saladas",
     "San Cosme",
     "San Luis del Palmar",
     "San Martín",
     "San Miguel",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
+    "Santo Tomé"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-24T05|2026-12-24T15|10a8adfa|44": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-24T05:44:00-03:00",
+   "hasta": "2026-12-24T15:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
    "faltas": 0
   },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-23T17|2026-12-24T18|388a1e2c|49": {
@@ -1512,7 +1549,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T13:09-03:00",
+ "subs_ok": "2026-12-24T13:13-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1942,7 +1979,116 @@
   }
  },
  "peor_todos": "2026-12-24T09:13-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T02|10a8adfa|00",
+   "clave_vieja": "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T02",
+   "orden": "2026-12-24T21:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "Comienza en 7 h y 46 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde hoy 24/12, 21:00 h hasta mañana 25/12, 02:59 h. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "a_todos": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-10a8adfa|00",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-24T21:00:00-03:00",
+    "hasta": "2026-12-25T02:59:59-03:00",
+    "deps": [
+     "Bella Vista",
+     "Concepción",
+     "Curuzú Cuatiá",
+     "Esquina",
+     "Goya",
+     "Lavalle",
+     "Mercedes",
+     "Monte Caseros",
+     "San Roque",
+     "Sauce"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-24T13:13-03:00"
+  },
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|31eb8160|00",
+   "clave_vieja": "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14",
+   "orden": "2026-12-26T09:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Alvear",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Paso de los Libres",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "Comienza en 43 h y 46 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde sábado 26/12, 09:00 h hasta 14:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "grave": false,
+   "a_todos": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-31eb8160|00",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-26T09:00:00-03:00",
+    "hasta": "2026-12-26T14:59:59-03:00",
+    "deps": [
+     "Berón de Astrada",
+     "Capital",
+     "Empedrado",
+     "General Alvear",
+     "General Paz",
+     "Itatí",
+     "Ituzaingó",
+     "Mburucuyá",
+     "Paso de los Libres",
+     "Saladas",
+     "San Cosme",
+     "San Luis del Palmar",
+     "San Martín",
+     "San Miguel",
+     "Santo Tomé"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "SMN"
+   },
+   "_t": "2026-12-24T13:13-03:00"
+  }
+ ],
  "informe_intento": "2026-12-24 08",
  "lluvia_epis": {},
  "zona_dia": {
