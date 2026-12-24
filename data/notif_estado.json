@@ -1177,7 +1177,8 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-24T05|2026-12-24T15|10a8adfa|44": "2026-12-24T06:36-03:00",
   "peor|Monte Caseros|2026122408": "2026-12-24T06:36-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T06:44-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T06:44-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T06:44-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": "2026-12-24T06:44-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1453,6 +1454,19 @@
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-25T20:00:00-03:00",
+   "hasta": "2026-12-25T23:59:00-03:00",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
    "faltas": 0
   },
   "smn|alerta|amarilla|tormentas|2026-12-24T05|2026-12-24T15|10a8adfa|44": {
@@ -1786,21 +1800,6 @@
    "hora": "2026-12-24T06:01-03:00",
    "vence": "2026-12-24T08:01-03:00",
    "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240601-0fdf45",
-      "grave": false,
-      "envio": "202612240601|a",
-      "dev": "11dddce8f477af37",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T06:44-03:00"
-    },
     "3414c409342b283c": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: aviso",
@@ -2284,7 +2283,39 @@
   }
  },
  "peor_todos": "2026-12-24T06:07-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00",
+   "clave_vieja": "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23",
+   "orden": "2026-12-25T20:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "cuerpo": "Comienza en 37 h y 15 min. Desde mañana 25/12, 20:00 h hasta 23:59 h. Departamento: Monte Caseros. Fuente oficial: COE de la Provincia de Corrientes.",
+   "grave": false,
+   "a_todos": false,
+   "imagen": null,
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-da757899|00",
+   "urgente": true,
+   "ttl": 21600,
+   "meta": {
+    "nivel": "amarilla",
+    "fen": "tormentas",
+    "corto": false,
+    "desde": "2026-12-25T20:00:00-03:00",
+    "hasta": "2026-12-25T23:59:00-03:00",
+    "deps": [
+     "Monte Caseros"
+    ],
+    "titulo": "⚠️ Alerta amarilla por tormentas",
+    "origen": "COE"
+   },
+   "_t": "2026-12-24T06:44-03:00"
+  }
+ ],
  "informe_intento": "2026-12-23 08",
  "lluvia_epis": {},
  "zona_dia": {
