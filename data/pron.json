@@ -1,9 +1,9 @@
 {
- "actualizado": "24/12/2026, 12:01 h",
+ "actualizado": "24/12/2026, 12:20 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "24/12/2026, 09:25 h",
+  "fecha": "24/12/2026, 12:20 h",
   "fuente": "SMN, canal oficial de alertas (CAP), y COE de Corrientes"
  },
  "met_archivo": {
@@ -16,22 +16,47 @@
  "smn": [
   {
    "id_oficial": null,
-   "tipo": "aviso a muy corto plazo",
-   "aviso": "aviso a muy corto plazo",
-   "nivel": "naranja",
-   "fenomeno": "tormentas fuertes",
-   "rango_mm": null,
-   "zonas": "Curuzú Cuatiá - Monte Caseros - Paso de los Libres",
-   "desde": "24/12/2026, 06:29 h",
-   "hasta": "24/12/2026, 09:29 h",
-   "desde_iso": "2026-12-24T06:29:00-03:00",
-   "hasta_iso": "2026-12-24T09:29:00-03:00",
-   "emision": "24/12/2026, 06:29 h",
+   "tipo": "alerta",
+   "aviso": "alerta",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    40,
+    70
+   ],
+   "zonas": "Bella Vista - Concepción - Curuzú Cuatiá - Esquina - Goya - Lavalle - Mercedes - Monte Caseros - San Roque - Sauce",
+   "desde": "24/12/2026, 11:25 h",
+   "hasta": "24/12/2026, 14:59 h",
+   "desde_iso": "2026-12-24T11:25:20-03:00",
+   "hasta_iso": "2026-12-24T14:59:59-03:00",
+   "emision": "24/12/2026, 11:25 h",
    "incluye_corrientes": true,
    "incluye_capital": false,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), consultado 24/12/2026, 08:54 h",
-   "texto": "AVISO NARANJA POR TORMENTAS FUERTES CON RAFAGAS Y OCASIONAL CAIDA DE GRANIZO. TORMENTAS FUERTES CON RAFAGAS Y OCASIONAL CAIDA DE GRANIZO"
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 24/12/2026, 12:14 h",
+   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 40 y 70 mm, que pueden ser superados en forma puntual."
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "alerta",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    40,
+    70
+   ],
+   "zonas": "Monte Caseros",
+   "desde": "25/12/2026, 21:00 h",
+   "hasta": "26/12/2026, 02:59 h",
+   "desde_iso": "2026-12-25T21:00:00-03:00",
+   "hasta_iso": "2026-12-26T02:59:59-03:00",
+   "emision": "24/12/2026, 11:25 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 24/12/2026, 12:14 h",
+   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 40 y 70 mm, que pueden ser superados en forma puntual."
   },
   {
    "id_oficial": null,
@@ -48,11 +73,11 @@
    "hasta": "26/12/2026, 14:59 h",
    "desde_iso": "2026-12-26T09:00:00-03:00",
    "hasta_iso": "2026-12-26T14:59:59-03:00",
-   "emision": "24/12/2026, 03:43 h",
+   "emision": "24/12/2026, 11:25 h",
    "incluye_corrientes": true,
    "incluye_capital": true,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), consultado 24/12/2026, 08:54 h",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 24/12/2026, 12:14 h",
    "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 40 y 70 mm, que pueden ser superados en forma puntual."
   }
  ],
@@ -667,7 +692,7 @@
   ]
  },
  "horario_act": "24/12/2026, 12:01 h",
- "consultado": "24/12/2026, 09:25 h",
+ "consultado": "24/12/2026, 12:20 h",
  "consulta_resultado": "datos nuevos",
  "extendido": {
   "actualizado": "24/12/2026, 12:01 h",
@@ -3272,7 +3297,7 @@
    }
   }
  },
- "nota_alertas": "Rige una alerta amarilla por tormentas del SMN para la Capital y 24 departamentos más, prevista para el 26/12/2026 de 09:00 a 14:59 h, con 40 a 70 mm acumulados, ráfagas de hasta 90 km/h y posible granizo. La alerta amarilla por temperaturas extremas (calor) terminó a las 21:13 h del 23/12/2026. Fuente: SMN, canal oficial de alertas, 23/12/2026, 21:07 h.",
+ "nota_alertas": "Rige una alerta amarilla por tormentas del SMN para Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque y Sauce hoy 24/12/2026 de 11:25 a 14:59 h (no incluye la Capital), y otra para Monte Caseros el 25/12 desde las 21:00 h hasta las 02:59 h del 26/12. Para el 26/12/2026 de 09:00 a 14:59 h rige una alerta amarilla por tormentas para la Capital y 24 departamentos más, con 40 a 70 mm acumulados, ráfagas de hasta 90 km/h y posible granizo. La alerta naranja por tormentas fuertes para Curuzú Cuatiá, Monte Caseros y Paso de los Libres terminó hoy a las 09:29 h. Fuente: SMN, canal oficial de alertas, 24/12/2026, 11:56 h.",
  "riesgo_horario": {
   "actualizado": "24/12/2026, 12:02 h",
   "modelos": [
