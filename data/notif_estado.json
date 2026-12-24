@@ -1192,7 +1192,14 @@
   "rio-ev|Paraná|Paso de la Patria|20261224|m": "2026-12-24T09:04-03:00",
   "rio-ev|Paraná|Corrientes|20261224|m": "2026-12-24T09:05-03:00",
   "rio-ev|Paraná|Bella Vista|20261224|m": "2026-12-24T09:05-03:00",
-  "rio-ev|Paraná|Goya|20261224|m": "2026-12-24T09:05-03:00"
+  "rio-ev|Paraná|Goya|20261224|m": "2026-12-24T09:05-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-25T21|2026-12-26T02|da757899|00": "2026-12-24T09:13-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-24T08|2026-12-24T14|10a8adfa|25": "2026-12-24T09:13-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-24T08|2026-12-24T14|10a8adfa|25": "2026-12-24T09:13-03:00",
+  "peor-todos|2026122409": "2026-12-24T09:13-03:00",
+  "synop|87393|2026122409": "2026-12-24T09:13-03:00",
+  "riesgo|Goya|2026122408": "2026-12-24T09:13-03:00",
+  "riesgo|Lavalle|2026122408": "2026-12-24T09:13-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1213,7 +1220,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 09:05 h",
+ "actualizado": "24/12/2026, 09:13 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1392,6 +1399,41 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|amarilla|tormentas|2026-12-24T08|2026-12-24T14|10a8adfa|25": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-24T08:25:21-03:00",
+   "hasta": "2026-12-24T14:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-25T21|2026-12-26T02|da757899|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-25T21:00:00-03:00",
+   "hasta": "2026-12-26T02:59:59-03:00",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1429,41 +1471,6 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-25T20:00:00-03:00",
-   "hasta": "2026-12-25T23:59:00-03:00",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-24T05|2026-12-24T15|10a8adfa|44": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-24T05:44:00-03:00",
-   "hasta": "2026-12-24T15:00:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-23T17|2026-12-24T18|388a1e2c|49": {
    "nivel": "amarilla",
    "fen": "temperaturas extremas \"calor\"",
@@ -1493,11 +1500,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 09:05 h",
+  "fecha": "24/12/2026, 09:13 h",
   "detalle": [
-   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 8,13 m: 50 dispositivos",
-   "🌊 Paraná en Bella Vista sigue sobre la evacuación: 6,85 m: 5 dispositivos",
-   "🌊 Paraná en Goya sigue sobre la evacuación: 6,12 m: 11 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 30 dispositivos",
+   "⚠️ CUIDADO: se acerca lo más intenso de la lluvia en Mercedes: 5 dispositivos",
+   "🌧️ Lluvia fuerte en Monte Caseros: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 08 a 15 h: 10 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 08 a 15 h: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1519,7 +1528,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T09:05-03:00",
+ "subs_ok": "2026-12-24T09:13-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1528,10 +1537,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221403|a": {
-   "hora": "2026-12-22T14:03-03:00",
-   "dispositivos": 3
-  },
   "202612221424|a": {
    "hora": "2026-12-22T14:24-03:00",
    "dispositivos": 5
@@ -1767,9 +1772,205 @@
   "202612240905|a": {
    "hora": "2026-12-24T09:05-03:00",
    "dispositivos": 66
+  },
+  "202612240913|a": {
+   "hora": "2026-12-24T09:13-03:00",
+   "dispositivos": 36
   }
  },
- "pend": {},
+ "pend": {
+  "202612240913|a": {
+   "hora": "2026-12-24T09:13-03:00",
+   "vence": "2026-12-24T13:13-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. CUIDADO: se acerca lo más intenso de la lluvia en Mercedes: Lo más intenso se espera cerca de las 10 h en Mercedes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-027103",
+      "grave": true,
+      "envio": "202612240913|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. CUIDADO: se acerca lo más intenso de la lluvia en Mercedes: Lo más intenso se espera cerca de las 10 h en Mercedes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-027103",
+      "grave": true,
+      "envio": "202612240913|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. CUIDADO: se acerca lo más intenso de la lluvia en Mercedes: Lo más intenso se espera cerca de las 10 h en Mercedes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-027103",
+      "grave": true,
+      "envio": "202612240913|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. CUIDADO: se acerca lo más intenso de la lluvia en Mercedes: Lo más intenso se espera cerca de las 10 h en Mercedes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-027103",
+      "grave": true,
+      "envio": "202612240913|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. CUIDADO: se acerca lo más intenso de la lluvia en Mercedes: Lo más intenso se espera cerca de las 10 h en Mercedes. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-027103",
+      "grave": true,
+      "envio": "202612240913|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 1
+    },
+    "2c52f9277f5f609a": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "2c52f9277f5f609a"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240913-27c477",
+      "grave": false,
+      "envio": "202612240913|a",
+      "dev": "083c2060b6e85f80"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -1940,9 +2141,13 @@
    "mm": 0.6,
    "t": "2026-12-24T08:00:00-03:00",
    "paso": true
+  },
+  "Mercedes|amarilla|2026-12-24T08|2026-12-24T14": {
+   "mm": 0,
+   "t": "2026-12-24T10:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-24T06:07-03:00",
+ "peor_todos": "2026-12-24T09:13-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-24 08",
  "lluvia_epis": {},
@@ -2004,18 +2209,18 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 75,
+   "todos": 95,
    "Capital": 188,
    "San Luis del Palmar": 9,
    "San Cosme": 8,
    "General Paz": 3,
-   "San Roque": 4,
+   "San Roque": 5,
    "Itatí": 4,
-   "Goya": 28,
-   "Sauce": 6,
+   "Goya": 39,
+   "Sauce": 7,
    "Mburucuyá": 4,
-   "Monte Caseros": 5,
-   "Curuzú Cuatiá": 1
+   "Monte Caseros": 7,
+   "Curuzú Cuatiá": 2
   }
  },
  "rio_hito": {
