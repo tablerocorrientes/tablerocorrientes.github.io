@@ -1201,7 +1201,10 @@
   "riesgo|Goya|2026122408": "2026-12-24T09:13-03:00",
   "riesgo|Lavalle|2026122408": "2026-12-24T09:13-03:00",
   "riesgo|Monte Caseros|2026122408": "2026-12-24T09:18-03:00",
-  "riesgo|San Roque|2026122408": "2026-12-24T09:18-03:00"
+  "riesgo|San Roque|2026122408": "2026-12-24T09:18-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T09|2026-12-24T12|1f748965|29": "2026-12-24T09:25-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T09|2026-12-24T12|1f748965|29": "2026-12-24T09:25-03:00",
+  "smn|alerta|roja|tormentas|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T09:25-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1222,7 +1225,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 09:18 h",
+ "actualizado": "24/12/2026, 09:25 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1386,21 +1389,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-24T06:29:00-03:00",
-   "hasta": "2026-12-24T09:29:00-03:00",
-   "deps": [
-    "Curuzú Cuatiá",
-    "Monte Caseros",
-    "Paso de los Libres"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-24T08|2026-12-24T14|10a8adfa|25": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1420,6 +1408,21 @@
     "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T09|2026-12-24T12|1f748965|29": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-24T09:29:00-03:00",
+   "hasta": "2026-12-24T12:29:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Monte Caseros",
+    "Paso de los Libres"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1473,6 +1476,21 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|roja|tormentas|2026-12-24T06|2026-12-24T09|1f748965|29": {
+   "nivel": "roja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-24T06:29:00-03:00",
+   "hasta": "2026-12-24T09:29:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Monte Caseros",
+    "Paso de los Libres"
+   ],
+   "titulo": "🚨 Alerta roja por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-23T17|2026-12-24T18|388a1e2c|49": {
    "nivel": "amarilla",
    "fen": "temperaturas extremas \"calor\"",
@@ -1502,10 +1520,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 09:18 h",
+  "fecha": "24/12/2026, 09:25 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 08 a 15 h: 6 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Roque, de 08 a 15 h: 6 dispositivos"
+   "🚨 Alerta roja por tormentas: 75 dispositivos",
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 7 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 7 dispositivos"
   ]
  },
  "pron": {
@@ -1527,7 +1546,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T09:18-03:00",
+ "subs_ok": "2026-12-24T09:25-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1536,10 +1555,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221500|a": {
-   "hora": "2026-12-22T15:00-03:00",
-   "dispositivos": 3
-  },
   "202612221517|a": {
    "hora": "2026-12-22T15:17-03:00",
    "dispositivos": 7
@@ -1775,6 +1790,10 @@
   "202612240918|a": {
    "hora": "2026-12-24T09:18-03:00",
    "dispositivos": 12
+  },
+  "202612240925|a": {
+   "hora": "2026-12-24T09:25-03:00",
+   "dispositivos": 75
   }
  },
  "pend": {
@@ -1817,18 +1836,6 @@
       "grave": false,
       "envio": "202612240913|a",
       "dev": "4aac95389e15c63d"
-     },
-     "max": 3
-    },
-    "f7eb62838885f084": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 08:25 h (ya comenzó) hasta las 14:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240913-27c477",
-      "grave": false,
-      "envio": "202612240913|a",
-      "dev": "f7eb62838885f084"
      },
      "max": 3
     },
@@ -1899,18 +1906,6 @@
    "hora": "2026-12-24T09:18-03:00",
    "vence": "2026-12-24T17:18-03:00",
    "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 08 a 15 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Monte Caseros-3e9fb5",
-      "grave": true,
-      "envio": "202612240918|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3
-    },
     "3414c409342b283c": {
      "d": {
       "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 08 a 15 h",
@@ -1959,18 +1954,6 @@
      },
      "max": 3
     },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 08 a 15 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Monte Caseros-3e9fb5",
-      "grave": true,
-      "envio": "202612240918|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3
-    },
     "6fac078758580441": {
      "d": {
       "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 08 a 15 h",
@@ -1980,6 +1963,1062 @@
       "grave": true,
       "envio": "202612240918|a",
       "dev": "6fac078758580441"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612240925|a": {
+   "hora": "2026-12-24T09:25-03:00",
+   "vence": "2026-12-24T15:25-03:00",
+   "items": {
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "2288f81221c35ada",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "267b021b637fd03d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "06a88c90b1ad699d": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "06a88c90b1ad699d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "d6dcff051fe84d23",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "051a9758e5ceb068",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "10874cdd9bbe0833",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "f40692cd5d896590",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "af6dfde40be905b0": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "af6dfde40be905b0",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f470bbbe511838d4": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "f470bbbe511838d4",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "7aa46790206b6c47": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "7aa46790206b6c47",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "a2b57d8df1d4e8ae": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "a2b57d8df1d4e8ae",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "2437d1f9a15af4df": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "2437d1f9a15af4df",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "15d43873bf5765e8": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "15d43873bf5765e8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "bcadaa464b35a331",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "be088a3774de048c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "be088a3774de048c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "8d50ac829c2e1bbc",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "bb861c2c8d1c9b8c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "573c27d495467b35": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "573c27d495467b35",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d358359b22066a5b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "d358359b22066a5b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "6293259f41452101": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "6293259f41452101",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "e5500e689c4f1403": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "e5500e689c4f1403",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "abb17a3934c4d3b2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "abb17a3934c4d3b2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "a1130450701d860b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "a1130450701d860b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f6f343e11e5e3681": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "f6f343e11e5e3681",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "9fb7ad3ac59d3d3a": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "9fb7ad3ac59d3d3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "66695f43ea971ee3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "66695f43ea971ee3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ba59604e0df69c81": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "ba59604e0df69c81",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "e809f4392b6d6e54",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "49f22651f6a6d578": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "49f22651f6a6d578",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ef59f882773f2f2c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "ef59f882773f2f2c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4d2e9f814de78140": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "4d2e9f814de78140",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "7aab327e637a361e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "b264c685903270b3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "b264c685903270b3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "6fac078758580441",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "73bdd813a134a0fb": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "73bdd813a134a0fb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "a2ab1228bf7caaea": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "a2ab1228bf7caaea",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "90b6aae18309b6d2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "90b6aae18309b6d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "dd52664cee3b9c7b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "dd52664cee3b9c7b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "028cb6836b25e92c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "391407a5cb2d023f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 1
+    },
+    "2c52f9277f5f609a": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "2c52f9277f5f609a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "30d96a2851f9d1c2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 24/12, 06:29 h hasta 09:29 h. Departamentos: Curuzú Cuatiá, Monte Caseros, Paso de los Libres. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-1f748965|29-f0409e",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "30d96a2851f9d1c2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja, aviso",
+      "cuerpo": "Alerta roja por tormentas en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: comienza en 3 min, desde hoy 24/12, 09:29 h hasta hoy 24/12, 12:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 09:29 h hasta las 12:29 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240925-f6573d",
+      "grave": true,
+      "envio": "202612240925|a",
+      "dev": "083c2060b6e85f80",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
      },
      "max": 3
     }
@@ -2224,18 +3263,20 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 105,
-   "Capital": 188,
-   "San Luis del Palmar": 9,
-   "San Cosme": 8,
-   "General Paz": 3,
-   "San Roque": 6,
-   "Itatí": 4,
-   "Goya": 39,
-   "Sauce": 7,
-   "Mburucuyá": 4,
-   "Monte Caseros": 8,
-   "Curuzú Cuatiá": 2
+   "todos": 110,
+   "Capital": 236,
+   "San Luis del Palmar": 12,
+   "San Cosme": 10,
+   "General Paz": 4,
+   "San Roque": 7,
+   "Itatí": 5,
+   "Goya": 45,
+   "Sauce": 8,
+   "Mburucuyá": 6,
+   "Monte Caseros": 9,
+   "Curuzú Cuatiá": 3,
+   "Santo Tomé": 2,
+   "General Alvear": 1
   }
  },
  "rio_hito": {
