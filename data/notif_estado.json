@@ -1171,7 +1171,11 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|06": "2026-12-24T05:18-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|06": "2026-12-24T05:18-03:00",
   "peor|Corrientes Capital|2026122407": "2026-12-24T05:31-03:00",
-  "peor|Saladas|2026122407": "2026-12-24T05:31-03:00"
+  "peor|Saladas|2026122407": "2026-12-24T05:31-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|5bfe86fa|50": "2026-12-24T06:01-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|5bfe86fa|50": "2026-12-24T06:01-03:00",
+  "peor|Esquina|2026122407": "2026-12-24T06:01-03:00",
+  "peor|Bella Vista|2026122407": "2026-12-24T06:01-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1192,7 +1196,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 05:53 h",
+ "actualizado": "24/12/2026, 06:01 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1382,6 +1386,21 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|5bfe86fa|50": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-24T05:50:00-03:00",
+   "hasta": "2026-12-24T07:50:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Monte Caseros",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1448,11 +1467,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 05:31 h",
+  "fecha": "24/12/2026, 06:01 h",
   "detalle": [
-   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital: 55 dispositivos",
-   "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Saladas: 2 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 7 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 7 dispositivos",
+   "⚠️ CUIDADO: en una hora, lo más intenso de la lluvia en Bella Vista: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1474,7 +1493,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-24T05:53-03:00",
+ "subs_ok": "2026-12-24T06:01-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1483,10 +1502,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221235|a": {
-   "hora": "2026-12-22T12:35-03:00",
-   "dispositivos": 75
-  },
   "202612221253|a": {
    "hora": "2026-12-22T12:53-03:00",
    "dispositivos": 127
@@ -1722,6 +1737,10 @@
   "202612240531|a": {
    "hora": "2026-12-24T05:31-03:00",
    "dispositivos": 57
+  },
+  "202612240601|a": {
+   "hora": "2026-12-24T06:01-03:00",
+   "dispositivos": 8
   }
  },
  "pend": {
@@ -1741,8 +1760,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 3,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1756,8 +1775,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 3,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1771,8 +1790,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 3,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1786,8 +1805,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 3,
+     "ult": "2026-12-24T06:01-03:00"
     }
    }
   },
@@ -1824,21 +1843,6 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-24T05:53-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240518-6ad899",
-      "grave": false,
-      "envio": "202612240518|a",
-      "dev": "ab38108d05f815b7",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T05:53-03:00"
     }
    }
   },
@@ -1858,8 +1862,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1873,8 +1877,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1888,8 +1892,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1903,8 +1907,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1918,8 +1922,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1933,8 +1937,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "39b296240dd09872": {
      "d": {
@@ -1948,8 +1952,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1963,8 +1967,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1978,8 +1982,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -1993,8 +1997,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -2008,8 +2012,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -2023,23 +2027,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
-    },
-    "74456c2490de87eb": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en 1 h y 30 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5b0fc0",
-      "grave": true,
-      "envio": "202612240531|a",
-      "dev": "74456c2490de87eb",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -2053,8 +2042,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -2068,8 +2057,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "19d948eb2ae9f782": {
      "d": {
@@ -2083,8 +2072,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -2098,8 +2087,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "7aa46790206b6c47": {
      "d": {
@@ -2113,8 +2102,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -2128,8 +2117,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "15d43873bf5765e8": {
      "d": {
@@ -2143,8 +2132,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "be088a3774de048c": {
      "d": {
@@ -2158,8 +2147,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "8d50ac829c2e1bbc": {
      "d": {
@@ -2173,8 +2162,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -2188,8 +2177,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "d358359b22066a5b": {
      "d": {
@@ -2203,8 +2192,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "6293259f41452101": {
      "d": {
@@ -2218,8 +2207,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "e5500e689c4f1403": {
      "d": {
@@ -2233,8 +2222,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -2248,8 +2237,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2263,8 +2252,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "66695f43ea971ee3": {
      "d": {
@@ -2278,8 +2267,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2293,8 +2282,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "ef59f882773f2f2c": {
      "d": {
@@ -2308,8 +2297,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "4d2e9f814de78140": {
      "d": {
@@ -2323,8 +2312,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "b264c685903270b3": {
      "d": {
@@ -2338,8 +2327,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "73bdd813a134a0fb": {
      "d": {
@@ -2353,8 +2342,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "a2ab1228bf7caaea": {
      "d": {
@@ -2368,8 +2357,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
     },
     "dd52664cee3b9c7b": {
      "d": {
@@ -2383,8 +2372,118 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T05:46-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:01-03:00"
+    }
+   }
+  },
+  "202612240601|a": {
+   "hora": "2026-12-24T06:01-03:00",
+   "vence": "2026-12-24T08:01-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "3414c409342b283c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ CUIDADO: en una hora, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En una hora, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (ráfagas de 62 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-5474b1",
+      "grave": true,
+      "envio": "202612240601|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "e809f4392b6d6e54",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Sauce: en curso, desde hoy 24/12, 05:50 h hasta hoy 24/12, 07:50 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:50 h (ya comenzó) hasta las 07:50 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240601-0fdf45",
+      "grave": false,
+      "envio": "202612240601|a",
+      "dev": "6fac078758580441",
+      "alarma": "naranja"
+     },
+     "max": 3
     }
    }
   }
@@ -2519,7 +2618,7 @@
   },
   "Bella Vista|amarilla|2026-12-26T09|2026-12-26T14": {
    "mm": 0,
-   "t": "2026-12-24T05:00:00-03:00"
+   "t": "2026-12-24T07:00:00-03:00"
   },
   "Goya|amarilla|2026-12-26T09|2026-12-26T14": {
    "mm": 0.2,
@@ -2531,6 +2630,10 @@
   },
   "Saladas|amarilla|2026-12-26T09|2026-12-26T14": {
    "mm": 0.1,
+   "t": "2026-12-24T07:00:00-03:00"
+  },
+  "Esquina|amarilla|2026-12-26T09|2026-12-26T14": {
+   "mm": 2.5,
    "t": "2026-12-24T07:00:00-03:00"
   }
  },
@@ -2596,16 +2699,17 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 20,
+   "todos": 25,
    "Capital": 96,
    "San Luis del Palmar": 6,
    "San Cosme": 4,
    "General Paz": 2,
-   "San Roque": 1,
+   "San Roque": 2,
    "Itatí": 2,
    "Goya": 10,
-   "Sauce": 2,
-   "Mburucuyá": 2
+   "Sauce": 3,
+   "Mburucuyá": 2,
+   "Monte Caseros": 1
   }
  },
  "rio_hito": {
