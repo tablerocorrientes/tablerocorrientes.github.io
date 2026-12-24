@@ -1162,7 +1162,9 @@
   "peor-todos|2026122322": "2026-12-23T22:03-03:00",
   "peor-todos|2026122403": "2026-12-24T03:04-03:00",
   "peor|Corrientes Capital|2026122405": "2026-12-24T03:48-03:00",
-  "peor|Bella Vista|2026122405": "2026-12-24T03:48-03:00"
+  "peor|Bella Vista|2026122405": "2026-12-24T03:48-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T03|2026-12-24T05|62fe132d|52": "2026-12-24T04:05-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T03|2026-12-24T05|62fe132d|52": "2026-12-24T04:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1183,7 +1185,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 03:56 h",
+ "actualizado": "24/12/2026, 04:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1344,6 +1346,20 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T03|2026-12-24T05|62fe132d|52": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-24T03:52:00-03:00",
+   "hasta": "2026-12-24T05:52:00-03:00",
+   "deps": [
+    "Esquina",
+    "Goya"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1410,11 +1426,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 03:48 h",
+  "fecha": "24/12/2026, 04:05 h",
   "detalle": [
-   "⚠️ CUIDADO: en una hora, lo más intenso de la lluvia en Corrientes Capital: 55 dispositivos",
-   "⚠️ CUIDADO: en una hora, lo más intenso de la lluvia en Bella Vista: 1 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 10 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 10 dispositivos"
   ]
  },
  "pron": {
@@ -1436,7 +1451,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-24T03:56-03:00",
+ "subs_ok": "2026-12-24T04:05-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1445,10 +1460,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221122|a": {
-   "hora": "2026-12-22T11:22-03:00",
-   "dispositivos": 4
-  },
   "202612221131|a": {
    "hora": "2026-12-22T11:31-03:00",
    "dispositivos": 3
@@ -1684,6 +1695,10 @@
   "202612240348|a": {
    "hora": "2026-12-24T03:48-03:00",
    "dispositivos": 56
+  },
+  "202612240405|a": {
+   "hora": "2026-12-24T04:05-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -1702,7 +1717,9 @@
       "dev": "bee6c500fb590a20",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1715,7 +1732,9 @@
       "dev": "f71956aadaa5f73b",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1728,7 +1747,9 @@
       "dev": "503baf9c81fc0e3a",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1741,7 +1762,9 @@
       "dev": "3918cf82abb1fe91",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1754,7 +1777,9 @@
       "dev": "4f8086a8180362a7",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1767,7 +1792,9 @@
       "dev": "f566ba44fca9e563",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1780,7 +1807,9 @@
       "dev": "b11183d09b222852",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "39b296240dd09872": {
      "d": {
@@ -1793,7 +1822,9 @@
       "dev": "39b296240dd09872",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1806,7 +1837,9 @@
       "dev": "fe3e16abd0c12495",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1819,7 +1852,9 @@
       "dev": "d1e71c2db5bd16ac",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -1832,7 +1867,9 @@
       "dev": "ccf627fb134d9884",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1845,7 +1882,9 @@
       "dev": "5cc76b79ee5247f8",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -1858,7 +1897,9 @@
       "dev": "46df3a631943fdbf",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "74456c2490de87eb": {
      "d": {
@@ -1871,7 +1912,9 @@
       "dev": "74456c2490de87eb",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "08f238c0e333e014": {
      "d": {
@@ -1884,7 +1927,9 @@
       "dev": "08f238c0e333e014",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1897,7 +1942,9 @@
       "dev": "fe31d8da3d9c5c17",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "19d948eb2ae9f782": {
      "d": {
@@ -1910,7 +1957,9 @@
       "dev": "19d948eb2ae9f782",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -1923,7 +1972,9 @@
       "dev": "05feb3c02feddf34",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "f40692cd5d896590": {
      "d": {
@@ -1936,7 +1987,9 @@
       "dev": "f40692cd5d896590",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "af6dfde40be905b0": {
      "d": {
@@ -1949,7 +2002,9 @@
       "dev": "af6dfde40be905b0",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "7aa46790206b6c47": {
      "d": {
@@ -1962,7 +2017,9 @@
       "dev": "7aa46790206b6c47",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -1975,7 +2032,9 @@
       "dev": "a2b57d8df1d4e8ae",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "2437d1f9a15af4df": {
      "d": {
@@ -1988,20 +2047,9 @@
       "dev": "2437d1f9a15af4df",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
-    },
-    "15d43873bf5765e8": {
-     "d": {
-      "titulo": "⚠️ CUIDADO: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 5 h, se prevé la lluvia más intensa en tu zona (ráfagas de 63 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta amarilla, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-f616c0",
-      "grave": true,
-      "envio": "202612240348|a",
-      "dev": "15d43873bf5765e8",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "be088a3774de048c": {
      "d": {
@@ -2014,7 +2062,9 @@
       "dev": "be088a3774de048c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -2027,7 +2077,9 @@
       "dev": "573c27d495467b35",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "d358359b22066a5b": {
      "d": {
@@ -2040,7 +2092,9 @@
       "dev": "d358359b22066a5b",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "6293259f41452101": {
      "d": {
@@ -2053,7 +2107,9 @@
       "dev": "6293259f41452101",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "e5500e689c4f1403": {
      "d": {
@@ -2066,7 +2122,9 @@
       "dev": "e5500e689c4f1403",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -2079,7 +2137,9 @@
       "dev": "abb17a3934c4d3b2",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2092,7 +2152,9 @@
       "dev": "a1130450701d860b",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "f6f343e11e5e3681": {
      "d": {
@@ -2105,7 +2167,9 @@
       "dev": "f6f343e11e5e3681",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "9fb7ad3ac59d3d3a": {
      "d": {
@@ -2118,7 +2182,9 @@
       "dev": "9fb7ad3ac59d3d3a",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "66695f43ea971ee3": {
      "d": {
@@ -2131,7 +2197,9 @@
       "dev": "66695f43ea971ee3",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2144,7 +2212,9 @@
       "dev": "49f22651f6a6d578",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "ef59f882773f2f2c": {
      "d": {
@@ -2157,7 +2227,9 @@
       "dev": "ef59f882773f2f2c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "b264c685903270b3": {
      "d": {
@@ -2170,7 +2242,9 @@
       "dev": "b264c685903270b3",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "73bdd813a134a0fb": {
      "d": {
@@ -2183,7 +2257,9 @@
       "dev": "73bdd813a134a0fb",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "a2ab1228bf7caaea": {
      "d": {
@@ -2196,7 +2272,9 @@
       "dev": "a2ab1228bf7caaea",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
     },
     "90b6aae18309b6d2": {
      "d": {
@@ -2209,7 +2287,145 @@
       "dev": "90b6aae18309b6d2",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T04:05-03:00"
+    }
+   }
+  },
+  "202612240405|a": {
+   "hora": "2026-12-24T04:05-03:00",
+   "vence": "2026-12-24T10:05-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
      "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "3414c409342b283c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "4aac95389e15c63d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "d67c324ccdcb7f7f",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "0e5695e4ae0f5fef",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "028cb6836b25e92c",
+      "alarma": "naranja"
+     },
+     "max": 1
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya: en curso, desde hoy 24/12, 03:52 h hasta hoy 24/12, 05:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:52 h (ya comenzó) hasta las 05:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240405-26d65e",
+      "grave": false,
+      "envio": "202612240405|a",
+      "dev": "391407a5cb2d023f",
+      "alarma": "naranja"
+     },
+     "max": 1
     }
    }
   }
@@ -2408,13 +2624,14 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 5,
+   "todos": 10,
    "Capital": 48,
    "San Luis del Palmar": 3,
    "San Cosme": 2,
    "General Paz": 1,
    "San Roque": 1,
-   "Itatí": 1
+   "Itatí": 1,
+   "Goya": 5
   }
  },
  "rio_hito": {
