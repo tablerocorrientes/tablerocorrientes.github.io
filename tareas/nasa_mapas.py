@@ -406,8 +406,10 @@ def radar_local(nloc, refs):
 
 
 LST_LEY = 'https://gibs.earthdata.nasa.gov/legends/MODIS_Land_Surface_Temp_H.png'
-LST_DIA = ['MODIS_Aqua_Land_Surface_Temp_Day', 'VIIRS_NOAA21_Land_Surface_Temp_Day', 'VIIRS_NOAA20_Land_Surface_Temp_Day', 'MODIS_Terra_Land_Surface_Temp_Day']
-LST_NOC = ['MODIS_Aqua_Land_Surface_Temp_Night', 'VIIRS_NOAA21_Land_Surface_Temp_Night', 'VIIRS_NOAA20_Land_Surface_Temp_Night', 'MODIS_Terra_Land_Surface_Temp_Night']
+# VIIRS es la fuente principal: validado en el terreno el 23/12/2026 (Avia Terai, Chaco): termómetro de suelo 51 °C,
+# VIIRS NOAA-21 51,5 °C, NOAA-20 53 °C; MODIS Aqua dio 41 °C y se excluye de día. MODIS Terra queda de respaldo.
+LST_DIA = ['VIIRS_NOAA21_Land_Surface_Temp_Day', 'VIIRS_NOAA20_Land_Surface_Temp_Day', 'MODIS_Terra_Land_Surface_Temp_Day']
+LST_NOC = ['VIIRS_NOAA21_Land_Surface_Temp_Night', 'VIIRS_NOAA20_Land_Surface_Temp_Night', 'MODIS_Terra_Land_Surface_Temp_Night', 'MODIS_Aqua_Land_Surface_Temp_Night']
 
 
 def escala_lst():
@@ -418,26 +420,38 @@ def escala_lst():
     return [(lg.getpixel((x, 42)), 200 + 150 * (x - a) / (b - a) - 273.15) for x in range(a, b + 1)]
 
 
-def compuesto(capas, dias=4):
-    """Imagen con el dato más reciente de cada lugar en los últimos días (las nubes dejan huecos cada día)."""
+def compuesto(capas, dias=4, val=None):
+    """Imagen con el dato más reciente de cada lugar en los últimos días (las nubes dejan huecos cada día).
+    Con val: dentro de un mismo día, entre las pasadas VIIRS se toma la más caliente, porque las nubes finas
+    bajan la lectura; MODIS solo se usa donde ese día no hay ninguna pasada VIIRS."""
     from PIL import Image
     hoy = datetime.datetime.now(AR).date()
     out = Image.new('RGBA', (N, N), (0, 0, 0, 0)); fecha = [[None] * N for _ in range(N)]
     falta = N * N
     for k in range(dias):
         f = (hoy - datetime.timedelta(days=k)).isoformat()
+        ims = []
         for c in capas:
             try:
-                im = mapa([c], f)
+                ims.append((c, mapa([c], f).load()))
             except Exception:
                 continue
-            O, I = out.load(), im.load()
-            for x in range(N):
-                for y in range(N):
-                    if not O[x, y][3] and I[x, y][3]:
-                        O[x, y] = I[x, y]; fecha[y][x] = f; falta -= 1
-            if falta < N * N * 0.03:
-                return out, fecha
+        prim = [I for c, I in ims if 'VIIRS' in c] or []
+        resp = [I for c, I in ims if 'VIIRS' not in c]
+        O = out.load()
+        for x in range(N):
+            for y in range(N):
+                if O[x, y][3]:
+                    continue
+                cand = [I[x, y] for I in prim if I[x, y][3]] or [I[x, y] for I in resp if I[x, y][3]][:1]
+                if not cand:
+                    continue
+                if val and len(cand) > 1:
+                    cv = [(val(p[:3]) or -99, p) for p in cand]
+                    cand = [max(cv, key=lambda z: z[0])[1]]
+                O[x, y] = cand[0]; fecha[y][x] = f; falta -= 1
+        if falta < N * N * 0.03:
+            return out, fecha
     return out, fecha
 
 
@@ -445,14 +459,14 @@ def calor():
     esc = escala_lst()
     res = {}
     for clave, capas in (('dia', LST_DIA), ('noche', LST_NOC)):
-        im, fe = compuesto(capas)
-        P = im.load()
         cache = {}
         def val(rgb):
             if rgb not in cache:
                 c, v = min(esc, key=lambda e: sum((p - q) ** 2 for p, q in zip(e[0], rgb)))
                 cache[rgb] = v if sum((p - q) ** 2 for p, q in zip(c, rgb)) < 1200 else None
             return cache[rgb]
+        im, fe = compuesto(capas, val=val)
+        P = im.load()
         locs = {}
         for loc, (la, lo) in list(PUNTOS.items()) + [(k, v) for k, v in EXTRA.items() if k not in PUNTOS]:
             x0, y0 = px(la, lo)
@@ -466,7 +480,10 @@ def calor():
                             vs.append(v); fs.append(fe[y][x])
             if len(vs) >= 5:
                 vs.sort()
-                locs[loc.strip()] = {'c': round(vs[len(vs) // 2]), 'fecha': max(fs)}
+                # De día se toma el percentil 75: el cuadro de ~11 km incluye ríos, lagunas y zonas inundadas,
+                # mucho más frescos que el suelo, que bajaban el valor (validado en el terreno el 23/12/2026).
+                q = 0.75 if clave == 'dia' else 0.5
+                locs[loc.strip()] = {'c': round(vs[min(len(vs) - 1, int(len(vs) * q))]), 'fecha': max(fs)}
         if clave == 'dia':
             img = fondo(); img.alpha_composite(im)
             colde = lambda t: min(esc, key=lambda e: abs(e[1] - t))[0]
@@ -474,7 +491,7 @@ def calor():
                        (colde(15), 'Unos 15 °C'), (colde(25), 'Unos 25 °C'), (colde(35), 'Unos 35 °C'),
                        (colde(45), 'Unos 45 °C'), (colde(55), 'Unos 55 °C o más'),
                        (None, 'No es la temperatura del aire: al sol, el suelo está 5 a 15 °C más caliente.'),
-                       (None, 'Satélites MODIS (NASA) y VIIRS (NOAA y NASA). Sin color: nubes.')]
+                       (None, 'Satélite VIIRS (NOAA y NASA), validado con termómetro de suelo. Sin color: nubes.')]
             fl = sorted({v['fecha'] for v in locs.values()})
             img = referencias(img)
             if fl:
@@ -491,6 +508,7 @@ def calor():
         fechas = sorted({v['fecha'] for v in locs.values()})
         res[clave] = {'localidades': dict(sorted(locs.items(), key=lambda z: -z[1]['c'])), 'desde': fechas[0] if fechas else None, 'hasta': fechas[-1] if fechas else None}
     res['imagen'] = '/assets/nasa_calor.jpg'
+    res['fuente'] = 'VIIRS (NOAA y NASA), la pasada más caliente del día; MODIS de respaldo'
     return res
 
 
@@ -588,7 +606,7 @@ def registrar(out):
     if s.get('fecha'):
         n['suelo'] = anotar('satelite_suelo.csv', [[s['fecha'], l, v['m3m3'], v['estado'], 'SMAP L4 (NASA)'] for l, v in (s.get('localidades') or {}).items()])
     k = out.get('calor') or {}
-    n['calor'] = anotar('satelite_calor.csv', [[v['fecha'], m, l, v['c'], 'MODIS y VIIRS (NASA/NOAA)'] for m in ('dia', 'noche') for l, v in ((k.get(m) or {}).get('localidades') or {}).items()])
+    n['calor'] = anotar('satelite_calor.csv', [[v['fecha'], m, l, v['c'], 'VIIRS (NOAA/NASA), respaldo MODIS Terra'] for m in ('dia', 'noche') for l, v in ((k.get(m) or {}).get('localidades') or {}).items()])
     # lluvia por satélite, día completo y cerrado (ayer y anteriores): CMORPH, IMERG y lo medido por estaciones
     try:
         C = json.load(open(os.path.join(RAIZ, 'data', 'fuentes', 'satelite_lluvia.json'), encoding='utf-8'))

@@ -1,0 +1,23 @@
+{
+ "nota": "Mediciones con termómetro de suelo comparadas con la temperatura de la superficie medida por satélite en el mismo lugar y día.",
+ "mediciones": [
+  {
+   "fecha": "2026-12-23",
+   "hora": "entre las 13 y las 15 h",
+   "lugar": "Zona rural sobre la Ruta Nacional 16, Avia Terai, Chaco",
+   "lat": -26.7078,
+   "lon": -60.7126,
+   "termometro_c": 51,
+   "satelites": {
+    "VIIRS NOAA-21": 51.5,
+    "VIIRS NOAA-20": 53,
+    "MODIS Aqua": 41
+   },
+   "conclusion": "VIIRS coincidió con el termómetro dentro de 0,5 a 2 °C; MODIS Aqua quedó 10 °C por debajo. Desde el 24/12/2026 el tablero usa VIIRS como fuente principal del calor.",
+   "fotos": [
+    "/assets/validacion_termometro.jpg",
+    "/assets/validacion_suelo.jpg"
+   ]
+  }
+ ]
+}
