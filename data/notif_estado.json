@@ -1,9 +1,5 @@
 {
  "enviados": {
-  "smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
-  "smn|alerta|naranja|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
-  "inicio|smn|alerta|naranja|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
   "peor|Goya|2026120913": "2026-12-09T11:30-03:00",
   "peor|Esquina|2026120913": "2026-12-09T11:30-03:00",
   "peor|Bella Vista|2026120913": "2026-12-09T11:30-03:00",
@@ -1207,7 +1203,13 @@
   "smn|alerta|roja|tormentas|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T09:25-03:00",
   "peorpaso|Mercedes|2026122410": "2026-12-24T11:05-03:00",
   "rio|Paraná|Esquina|2|20261224": "2026-12-24T11:14-03:00",
-  "rio-baja|Uruguay|Paso de los Libres|0|2026122411": "2026-12-24T11:14-03:00"
+  "rio-baja|Uruguay|Paso de los Libres|0|2026122411": "2026-12-24T11:14-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-24T11|2026-12-24T14|10a8adfa|25": "2026-12-24T11:22-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-24T11|2026-12-24T14|10a8adfa|25": "2026-12-24T11:22-03:00",
+  "rio-ev|Paraná|Esquina|20261224|m": "2026-12-24T11:22-03:00",
+  "riesgo|Goya|2026122411": "2026-12-24T11:22-03:00",
+  "riesgo|Lavalle|2026122411": "2026-12-24T11:22-03:00",
+  "riesgo|Monte Caseros|2026122411": "2026-12-24T11:22-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1228,7 +1230,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 11:14 h",
+ "actualizado": "24/12/2026, 11:22 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1392,11 +1394,11 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-24T08|2026-12-24T14|10a8adfa|25": {
+  "smn|alerta|amarilla|tormentas|2026-12-24T11|2026-12-24T14|10a8adfa|25": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-24T08:25:21-03:00",
+   "desde": "2026-12-24T11:25:21-03:00",
    "hasta": "2026-12-24T14:59:59-03:00",
    "deps": [
     "Bella Vista",
@@ -1493,10 +1495,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 11:14 h",
+  "fecha": "24/12/2026, 11:22 h",
   "detalle": [
-   "🚨 Paraná en Esquina superó la cota de evacuación: 5 dispositivos",
-   "✅ Uruguay en Paso de los Libres volvió a la normalidad: 5 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 30 dispositivos",
+   "🌊 Paraná en Esquina sigue sobre la evacuación: 5,40 m: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 11 a 15 h: 10 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 11 a 15 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 11 a 15 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1518,7 +1523,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T11:14-03:00",
+ "subs_ok": "2026-12-24T11:22-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1527,10 +1532,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221604|a": {
-   "hora": "2026-12-22T16:04-03:00",
-   "dispositivos": 13
-  },
   "202612221704|a": {
    "hora": "2026-12-22T17:04-03:00",
    "dispositivos": 12
@@ -1766,6 +1767,10 @@
   "202612241114|a": {
    "hora": "2026-12-24T11:14-03:00",
    "dispositivos": 10
+  },
+  "202612241122|a": {
+   "hora": "2026-12-24T11:22-03:00",
+   "dispositivos": 41
   }
  },
  "pend": {
@@ -1796,40 +1801,190 @@
       "dev": "3414c409342b283c"
      },
      "max": 3
+    }
+   }
+  },
+  "202612241122|a": {
+   "hora": "2026-12-24T11:22-03:00",
+   "vence": "2026-12-24T17:22-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
     },
     "88d7319b9a8199ba": {
      "d": {
-      "titulo": "🚨 Paraná en Esquina superó la cota de evacuación",
-      "cuerpo": "Altura: 5,40 m (+1 cm en el último parte), 0 cm sobre la evacuación (5,40 m). Si vivís en la zona costera, seguí las indicaciones de Defensa Civil. Emergencias: 103. Registro de Prefectura: 24/12/2026, 09:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Esquina-a2868b",
-      "grave": true,
-      "envio": "202612241114|a",
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
       "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "f7eb62838885f084"
      },
      "max": 3
     },
     "ab38108d05f815b7": {
      "d": {
-      "titulo": "🚨 Paraná en Esquina superó la cota de evacuación",
-      "cuerpo": "Altura: 5,40 m (+1 cm en el último parte), 0 cm sobre la evacuación (5,40 m). Si vivís en la zona costera, seguí las indicaciones de Defensa Civil. Emergencias: 103. Registro de Prefectura: 24/12/2026, 09:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Esquina-a2868b",
-      "grave": true,
-      "envio": "202612241114|a",
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
       "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "e809f4392b6d6e54"
      },
      "max": 3
     },
     "1a7a0d962b26c89d": {
      "d": {
-      "titulo": "🚨 Paraná en Esquina superó la cota de evacuación",
-      "cuerpo": "Altura: 5,40 m (+1 cm en el último parte), 0 cm sobre la evacuación (5,40 m). Si vivís en la zona costera, seguí las indicaciones de Defensa Civil. Emergencias: 103. Registro de Prefectura: 24/12/2026, 09:00 h.",
-      "url": "https://tablerocorrientes.github.io/#capRio",
-      "tag": "rio-Esquina-a2868b",
-      "grave": true,
-      "envio": "202612241114|a",
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
       "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 1
+    },
+    "2c52f9277f5f609a": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "2c52f9277f5f609a"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: varias",
+      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 11:25 h hasta las 14:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612241122-b66678",
+      "grave": false,
+      "envio": "202612241122|a",
+      "dev": "083c2060b6e85f80"
      },
      "max": 3
     }
@@ -2076,18 +2231,18 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 120,
+   "todos": 145,
    "Capital": 236,
    "San Luis del Palmar": 12,
    "San Cosme": 10,
    "General Paz": 4,
-   "San Roque": 7,
+   "San Roque": 8,
    "Itatí": 5,
-   "Goya": 45,
-   "Sauce": 8,
+   "Goya": 56,
+   "Sauce": 9,
    "Mburucuyá": 6,
-   "Monte Caseros": 9,
-   "Curuzú Cuatiá": 3,
+   "Monte Caseros": 11,
+   "Curuzú Cuatiá": 4,
    "Santo Tomé": 2,
    "General Alvear": 1
   }
