@@ -1,7 +1,5 @@
 {
  "enviados": {
-  "pron|Esquina|20261209|1": "2026-12-09T09:03-03:00",
-  "pron|Curuzú Cuatiá|20261209|1": "2026-12-09T09:03-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
   "smn|alerta|naranja|tormentas|2026-12-09T10|2026-12-09T20": "2026-12-09T11:17-03:00",
@@ -1185,7 +1183,13 @@
   "peorpaso|Corrientes Capital|2026122407": "2026-12-24T08:04-03:00",
   "peorpaso|Bella Vista|2026122407": "2026-12-24T08:04-03:00",
   "peorpaso|Saladas|2026122407": "2026-12-24T08:04-03:00",
-  "peorpaso|Esquina|2026122407": "2026-12-24T08:04-03:00"
+  "peorpaso|Esquina|2026122407": "2026-12-24T08:04-03:00",
+  "peor|Mercedes|2026122410": "2026-12-24T09:04-03:00",
+  "peorpaso|Monte Caseros|2026122408": "2026-12-24T09:04-03:00",
+  "peorpaso|Curuzú Cuatiá|2026122408": "2026-12-24T09:04-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261224|m": "2026-12-24T09:04-03:00",
+  "rio-ev|Paraná|Itatí|20261224|m": "2026-12-24T09:04-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261224|m": "2026-12-24T09:04-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1206,7 +1210,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 08:56 h",
+ "actualizado": "24/12/2026, 09:04 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1486,9 +1490,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 08:55 h",
+  "fecha": "24/12/2026, 09:04 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,77 m: 5 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,86 m: 6 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,66 m: 7 dispositivos",
+   "🟠 Sigue la alerta en Curuzú Cuatiá: 2 dispositivos",
+   "🟠 Sigue la alerta en Monte Caseros: 1 dispositivos",
+   "Resumen diario del tiempo: 75 dispositivos"
   ]
  },
  "pron": {
@@ -1509,8 +1518,8 @@
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
  "informe_usuarios": "2026-12-24",
- "diario": "2026-12-23",
- "subs_ok": "2026-12-24T08:56-03:00",
+ "diario": "2026-12-24",
+ "subs_ok": "2026-12-24T09:04-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1519,14 +1528,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221344|a": {
-   "hora": "2026-12-22T13:44-03:00",
-   "dispositivos": 5
-  },
-  "202612221351|a": {
-   "hora": "2026-12-22T13:51-03:00",
-   "dispositivos": 138
-  },
   "202612221355|a": {
    "hora": "2026-12-22T13:55-03:00",
    "dispositivos": 19
@@ -1758,6 +1759,14 @@
   "202612240804|a": {
    "hora": "2026-12-24T08:04-03:00",
    "dispositivos": 57
+  },
+  "202612240904|a": {
+   "hora": "2026-12-24T09:04-03:00",
+   "dispositivos": 21
+  },
+  "202612240904|d": {
+   "hora": "2026-12-24T09:04-03:00",
+   "dispositivos": 75
   }
  },
  "pend": {},
@@ -1919,15 +1928,17 @@
   },
   "Monte Caseros|amarilla|2026-12-26T09|2026-12-26T14": {
    "mm": 2.6,
-   "t": "2026-12-24T08:00:00-03:00"
+   "t": "2026-12-24T08:00:00-03:00",
+   "paso": true
   },
   "Mercedes|amarilla|2026-12-26T09|2026-12-26T14": {
-   "mm": 0.4,
-   "t": "2026-12-24T08:00:00-03:00"
+   "mm": 0,
+   "t": "2026-12-24T10:00:00-03:00"
   },
   "Curuzú Cuatiá|amarilla|2026-12-26T09|2026-12-26T14": {
    "mm": 0.6,
-   "t": "2026-12-24T08:00:00-03:00"
+   "t": "2026-12-24T08:00:00-03:00",
+   "paso": true
   }
  },
  "peor_todos": "2026-12-24T06:07-03:00",
@@ -1992,17 +2003,18 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 45,
+   "todos": 60,
    "Capital": 143,
    "San Luis del Palmar": 9,
-   "San Cosme": 6,
+   "San Cosme": 8,
    "General Paz": 3,
    "San Roque": 4,
-   "Itatí": 3,
+   "Itatí": 4,
    "Goya": 22,
-   "Sauce": 5,
+   "Sauce": 6,
    "Mburucuyá": 4,
-   "Monte Caseros": 4
+   "Monte Caseros": 5,
+   "Curuzú Cuatiá": 1
   }
  },
  "rio_hito": {
