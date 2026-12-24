@@ -1,5 +1,5 @@
 /* Modo aplicación: páginas desde caché con actualización; datos siempre de la red primero */
-var VERSION='tc-v358';
+var VERSION='tc-v359';
 var BASE=['/','/barrio/','/provincia/','/reclamo/','/publicaciones/','/icons/urgente.png','/icons/alerta-naranja.png','/icons/alerta-roja.png','/site.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png','/icons/favicon-48.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(BASE);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VERSION&&k!=='tc-avisos';}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
@@ -39,7 +39,7 @@ function nivelDe(d){/* alarma corta solo para alertas rojas y avisos a muy corto
   if(/^✅|Terminó|Se levantó/.test(d.titulo||''))return 'normal';if(d.alarma==='naranja')return 'naranja';if(d.alarma)return 'roja';
   if(d.alarma===undefined&&/alerta roja|ALERTA ROJA/.test(String(d.titulo||'')))return 'roja';return 'normal';}
 /* preferencia del usuario: 'silencio' = llegan sin sonar ni vibrar */
-function modoSonido(){return caches.open('tc-avisos').then(function(c){return c.match('/sonido.txt');}).then(function(r){return r?r.text():'si';}).catch(function(){return 'si';});}
+function modoSonido(){return caches.open('tc-avisos').then(function(c){return c.match('/sonido.txt');}).then(function(r){return r?r.text():'si';}).then(function(v){v=String(v||'si');if(v.indexOf('hasta:')===0){return Date.now()<+v.slice(6)?'silencio':'si';}return v;}).catch(function(){return 'si';});}
 /* si el tablero está abierto, además suena una alarma distinta según el nivel */
 function sonarEnPagina(nv){return self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){cs.forEach(function(c){c.postMessage({tipo:'tc-sonar',nivel:nv});});}).catch(function(){});}
 function mostrar2(d,ya){return modoSonido().then(function(md){

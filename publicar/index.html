@@ -888,22 +888,23 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var e=function(x){return canal?'':x;};
     function lin(p){var ok=p.pronostico&&p.pronostico.length&&p.margen_m<=1.0,ev=function(h){return p.evacuacion!=null&&h>=p.evacuacion?(canal?', sobre evacuación':' 🔴'):p.alerta!=null&&h>=p.alerta?(canal?', sobre alerta':' 🟠'):'';};
       return (canal?'':'▪️ ')+p.puerto+': hoy '+f(p.actual)+' m'+(ok?' → '+f(p.max.h)+' m el '+fd(p.max.fecha)+' (±'+f(p.margen_m)+')'+ev(p.max.h):'')+'.';}
-    L.push(e('📈 ')+'RÍOS: PROYECCIÓN POR PUERTO. ESTIMACIÓN DEL TABLERO CIUDADANO','');
+    var fa=function(x){var m=String(x||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?(+m[3])+'/'+(+m[2]):'';};
+    L.push(e('📈 ')+'RÍOS: PROYECCIÓN POR PUERTO. ESTIMACIÓN PROPIA DEL TABLERO CIUDADANO','',e('🗓️ ')+'Recalculada el '+fa(j.actualizado)+' con datos oficiales hasta el '+fa(j.datos_hasta)+'. Se recalcula todos los días.','');
     L.push(e('🌊 ')+'RÍO PARANÁ');P.parana.forEach(function(p){L.push(lin(p));});
     var U=P.uruguay.filter(function(p){return p.pronostico&&p.pronostico.length&&p.margen_m<=1.0;});
     L.push('',e('🌊 ')+'RÍO URUGUAY');P.uruguay.forEach(function(p){L.push(lin(p));});
-    if(window.INAtxt)L.push('',e('🏛️ ')+'Pronóstico oficial para Corrientes: '+window.INAtxt+'.');
+    if(window.INAtxt)L.push('',e('🏛️ ')+'Pronóstico oficial (INA) para Corrientes: '+window.INAtxt+'. Es un dato distinto de la estimación propia del tablero.');
     L.push('',e('🔎 ')+'Cómo se estima: con datos oficiales (Prefectura e INA) y las mediciones de las represas (Yacyretá, Itaipú y Brasil), el tablero usa el patrón de las crecidas de octubre y diciembre de 2026 para proyectar cada puerto. Cada valor lleva su margen de error comprobado.');
     L.push('',e('⚠️ ')+'Es una estimación del tablero, no un pronóstico oficial.','',e('👉 ')+'Consultala actualizada: https://tablerocorrientes.github.io/#estRios');
     return L.join('\n');}
   function botonEst(){var b=$('best'),t0=b.textContent;b.disabled=true;b.textContent='Leyendo la estimación del tablero…';
-    Promise.all([j('/data/estimacion_rios.json?'+Date.now()),j('/data/ina_pico.json?'+Date.now()).catch(function(){return null;})]).then(function(r){var E=r[0],I=r[1];window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé '):'';
+    Promise.all([j('/data/estimacion_rios.json?'+Date.now()),j('/data/ina_pico.json?'+Date.now()).catch(function(){return null;})]).then(function(r){var E=r[0],I=r[1];window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?(function(){var m=String(I.fecha||'').match(/(\d+)\/(\d+)\/(\d{4})/),dias=m?Math.floor((Date.now()-new Date(+m[3],+m[2]-1,+m[1]))/864e5):0;return I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé ')+' (informe del INA del '+(m?(+m[1])+'/'+(+m[2]):I.fecha)+(dias>=5?'; hace '+dias+' días que el INA no publica uno nuevo':'')+')';})():'';
       var t=textoEst(E,false);if(!t)throw 0;$('tx').value=t;var c=$('txc');if(c)c.value=textoEst(E,true);aviso('Listo: el texto para Facebook está en "2. El texto" y la versión para el canal, en el cuadro del canal.');$('tx').scrollIntoView({behavior:'smooth',block:'center'});})
     .catch(function(){aviso('No se pudo leer la estimación. Probá de nuevo en un rato.');}).then(function(){b.disabled=false;b.textContent=t0;});}
 
   function videoEst(){var btn=$('bestv'),t0=btn.textContent;btn.disabled=true;btn.textContent='Leyendo la proyección de los ríos y armando el video…';
     Promise.all([j('/data/estimacion_rios.json?'+Date.now()),j('/data/ina_pico.json?'+Date.now()).catch(function(){return null;})]).then(function(r){var E=r[0],I=r[1],P=E&&E.puertos;if(!P)throw 0;
-      window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé '):'';
+      window.INAtxt=I&&I.breve&&(!I.vence||Date.parse(I.vence+'T23:59:00-03:00')>Date.now())?(function(){var m=String(I.fecha||'').match(/(\d+)\/(\d+)\/(\d{4})/),dias=m?Math.floor((Date.now()-new Date(+m[3],+m[2]-1,+m[1]))/864e5):0;return I.breve.replace(/^Pico previsto por el INA: /,'el INA prevé ')+' (informe del INA del '+(m?(+m[1])+'/'+(+m[2]):I.fecha)+(dias>=5?'; hace '+dias+' días que el INA no publica uno nuevo':'')+')';})():'';
       $('tx').value=textoEst(E,false);var c=$('txc');if(c)c.value=textoEst(E,true);
       var f2=function(v){return (+v).toFixed(2).replace('.',',');},fd=function(x){var a=String(x).split('-');return (+a[2])+'/'+(+a[1]);},ok=function(p){return p.pronostico&&p.pronostico.length&&p.margen_m<=1.0;};
       var col=function(h,p){return p.evacuacion!=null&&h>=p.evacuacion?'#ff5252':p.alerta!=null&&h>=p.alerta?'#ffab40':'#69f0ae';};
