@@ -105,7 +105,7 @@
   function estilo(){var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);}
   var path=location.pathname.replace(/index\.html$/,'');
   function menu(){
-    var items=[['/','Tablero'],['/barrio/','Mi barrio',1],['/provincia/','Mi localidad',1],['/#estRios','¿Cuánto crece?',1],['/#capSat','Satélites',1]];
+    var items=[['/','Tablero'],['/barrio/','Mi barrio',1],['/provincia/','Mi localidad',1],['/#estRios','¿Cuánto crece?',1],['/#capRep','Represas',1],['/#capSat','Satélites',1]];
     var n=document.createElement('nav');n.id='tc-nav';n.setAttribute('aria-label','Menú principal');
     n.innerHTML='<div class="in"><span class="brand">Tablero Ctes</span>'+items.map(function(i){return '<a href="'+i[0]+'"'+(i[2]?' class="sim"':'')+(path===i[0]?' aria-current="page"':'')+'>'+(i[2]?'<small>Simulador</small>':'')+i[1]+'</a>';}).join('')+'<a href="#tc-rep">Reportar</a><button class="inst" id="tc-inst-btn" type="button">📲 Instalar</button></div>';
     document.body.insertBefore(n,document.body.firstChild);
