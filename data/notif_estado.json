@@ -1167,7 +1167,9 @@
   "peor|Goya|2026122406": "2026-12-24T04:34-03:00",
   "peor|Ituzaingó|2026122406": "2026-12-24T04:34-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|02": "2026-12-24T05:10-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|02": "2026-12-24T05:10-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|02": "2026-12-24T05:10-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|06": "2026-12-24T05:18-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|06": "2026-12-24T05:18-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1188,7 +1190,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 05:10 h",
+ "actualizado": "24/12/2026, 05:18 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1378,6 +1380,20 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T05|2026-12-24T07|db3928a2|06": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-24T05:06:00-03:00",
+   "hasta": "2026-12-24T07:06:00-03:00",
+   "deps": [
+    "Esquina",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1444,7 +1460,7 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 05:10 h",
+  "fecha": "24/12/2026, 05:18 h",
   "detalle": [
    "⛈️ Aviso a muy corto plazo por tormentas fuertes: 6 dispositivos",
    "⏰ Comienza el aviso por tormentas fuertes: 6 dispositivos"
@@ -1469,7 +1485,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-24T05:10-03:00",
+ "subs_ok": "2026-12-24T05:18-03:00",
  "subs_n": 76,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1478,10 +1494,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221214|a": {
-   "hora": "2026-12-22T12:14-03:00",
-   "dispositivos": 5
-  },
   "202612221226|a": {
    "hora": "2026-12-22T12:26-03:00",
    "dispositivos": 6
@@ -1717,6 +1729,10 @@
   "202612240510|a": {
    "hora": "2026-12-24T05:10-03:00",
    "dispositivos": 6
+  },
+  "202612240518|a": {
+   "hora": "2026-12-24T05:18-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1824,15 +1840,86 @@
       "alarma": "naranja"
      },
      "max": 3
+    }
+   }
+  },
+  "202612240518|a": {
+   "hora": "2026-12-24T05:18-03:00",
+   "vence": "2026-12-24T11:18-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240518-6ad899",
+      "grave": false,
+      "envio": "202612240518|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240518-6ad899",
+      "grave": false,
+      "envio": "202612240518|a",
+      "dev": "3414c409342b283c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240518-6ad899",
+      "grave": false,
+      "envio": "202612240518|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240518-6ad899",
+      "grave": false,
+      "envio": "202612240518|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240518-6ad899",
+      "grave": false,
+      "envio": "202612240518|a",
+      "dev": "e809f4392b6d6e54",
+      "alarma": "naranja"
+     },
+     "max": 3
     },
     "1a7a0d962b26c89d": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:02 h hasta hoy 24/12, 07:02 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:02 h (ya comenzó) hasta las 07:02 h. Fuente oficial: SMN.",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Sauce: en curso, desde hoy 24/12, 05:06 h hasta hoy 24/12, 07:06 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:06 h (ya comenzó) hasta las 07:06 h. Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240510-028efa",
+      "tag": "smn-grupo-202612240518-6ad899",
       "grave": false,
-      "envio": "202612240510|a",
+      "envio": "202612240518|a",
       "dev": "1a7a0d962b26c89d",
       "alarma": "naranja"
      },
@@ -2044,7 +2131,7 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 15,
+   "todos": 20,
    "Capital": 48,
    "San Luis del Palmar": 3,
    "San Cosme": 2,
@@ -2052,7 +2139,7 @@
    "San Roque": 1,
    "Itatí": 1,
    "Goya": 10,
-   "Sauce": 1
+   "Sauce": 2
   }
  },
  "rio_hito": {
