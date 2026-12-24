@@ -1,8 +1,5 @@
 {
  "enviados": {
-  "smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T18": "2026-12-09T06:40-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T18": "2026-12-09T06:40-03:00",
-  "smn|alerta|naranja|tormentas|2026-12-09T17|2026-12-09T23": "2026-12-09T06:40-03:00",
   "peor|Corrientes Capital|2026120909": "2026-12-09T07:31-03:00",
   "pron|Esquina|20261209|1": "2026-12-09T09:03-03:00",
   "pron|Curuzú Cuatiá|20261209|1": "2026-12-09T09:03-03:00",
@@ -1178,7 +1175,9 @@
   "peor-todos|2026122406": "2026-12-24T06:07-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-24T05|2026-12-24T15|10a8adfa|44": "2026-12-24T06:36-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-24T05|2026-12-24T15|10a8adfa|44": "2026-12-24T06:36-03:00",
-  "peor|Monte Caseros|2026122408": "2026-12-24T06:36-03:00"
+  "peor|Monte Caseros|2026122408": "2026-12-24T06:36-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T06:44-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": "2026-12-24T06:44-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1199,7 +1198,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 06:36 h",
+ "actualizado": "24/12/2026, 06:44 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1404,6 +1403,21 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T06|2026-12-24T09|1f748965|29": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-24T06:29:00-03:00",
+   "hasta": "2026-12-24T09:29:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Monte Caseros",
+    "Paso de los Libres"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1492,11 +1506,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 06:36 h",
+  "fecha": "24/12/2026, 06:44 h",
   "detalle": [
-   "⚠️ Alerta amarilla por tormentas: 14 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 14 dispositivos",
-   "⚠️ CUIDADO: en 1 h y 20 min, lo más intenso de la lluvia en Monte Caseros: 1 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 6 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1518,7 +1531,7 @@
  },
  "informe_usuarios": "2026-12-23",
  "diario": "2026-12-23",
- "subs_ok": "2026-12-24T06:36-03:00",
+ "subs_ok": "2026-12-24T06:44-03:00",
  "subs_n": 75,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1527,10 +1540,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612221301|a": {
-   "hora": "2026-12-22T13:01-03:00",
-   "dispositivos": 6
-  },
   "202612221317|a": {
    "hora": "2026-12-22T13:17-03:00",
    "dispositivos": 7
@@ -1766,6 +1775,10 @@
   "202612240636|a": {
    "hora": "2026-12-24T06:36-03:00",
    "dispositivos": 14
+  },
+  "202612240644|a": {
+   "hora": "2026-12-24T06:44-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1785,8 +1798,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1800,8 +1813,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1815,8 +1828,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1830,8 +1843,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1845,8 +1858,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     }
    }
   },
@@ -1866,8 +1879,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1881,8 +1894,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1896,8 +1909,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1911,8 +1924,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T06:22-03:00"
+     "n": 2,
+     "ult": "2026-12-24T06:44-03:00"
     }
    }
   },
@@ -1920,18 +1933,6 @@
    "hora": "2026-12-24T06:36-03:00",
    "vence": "2026-12-24T12:36-03:00",
    "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde hoy 24/12, 05:44 h hasta hoy 24/12, 15:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 05:44 h (ya comenzó) hasta las 15:00 h. Fuente oficial: SMN y COE Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240636-4a5a3d",
-      "grave": false,
-      "envio": "202612240636|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3
-    },
     "3414c409342b283c": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: amarilla",
@@ -1965,18 +1966,6 @@
       "grave": false,
       "envio": "202612240636|a",
       "dev": "4aac95389e15c63d"
-     },
-     "max": 3
-    },
-    "f7eb62838885f084": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde hoy 24/12, 05:44 h hasta hoy 24/12, 15:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 05:44 h (ya comenzó) hasta las 15:00 h. Fuente oficial: SMN y COE Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240636-4a5a3d",
-      "grave": false,
-      "envio": "202612240636|a",
-      "dev": "f7eb62838885f084"
      },
      "max": 3
     },
@@ -2028,18 +2017,6 @@
      },
      "max": 3
     },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde hoy 24/12, 05:44 h hasta hoy 24/12, 15:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 05:44 h (ya comenzó) hasta las 15:00 h. Fuente oficial: SMN y COE Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240636-4a5a3d",
-      "grave": false,
-      "envio": "202612240636|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3
-    },
     "6fac078758580441": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: amarilla",
@@ -2050,18 +2027,6 @@
       "envio": "202612240636|a",
       "dev": "6fac078758580441",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "028cb6836b25e92c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde hoy 24/12, 05:44 h hasta hoy 24/12, 15:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 05:44 h (ya comenzó) hasta las 15:00 h. Fuente oficial: SMN y COE Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240636-4a5a3d",
-      "grave": false,
-      "envio": "202612240636|a",
-      "dev": "028cb6836b25e92c"
      },
      "max": 3
     },
@@ -2076,18 +2041,90 @@
       "dev": "391407a5cb2d023f"
      },
      "max": 1
-    },
-    "2c52f9277f5f609a": {
+    }
+   }
+  },
+  "202612240644|a": {
+   "hora": "2026-12-24T06:44-03:00",
+   "vence": "2026-12-24T12:44-03:00",
+   "items": {
+    "11dddce8f477af37": {
      "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde hoy 24/12, 05:44 h hasta hoy 24/12, 15:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 05:44 h (ya comenzó) hasta las 15:00 h. Fuente oficial: SMN y COE Corrientes.",
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:29 h (ya comenzó) hasta las 09:29 h. Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612240636-4a5a3d",
+      "tag": "smn-grupo-202612240644-da1266",
       "grave": false,
-      "envio": "202612240636|a",
-      "dev": "2c52f9277f5f609a"
+      "envio": "202612240644|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
      },
-     "max": 1
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:29 h (ya comenzó) hasta las 09:29 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240644-da1266",
+      "grave": false,
+      "envio": "202612240644|a",
+      "dev": "3414c409342b283c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:29 h (ya comenzó) hasta las 09:29 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240644-da1266",
+      "grave": false,
+      "envio": "202612240644|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:29 h (ya comenzó) hasta las 09:29 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240644-da1266",
+      "grave": false,
+      "envio": "202612240644|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:29 h (ya comenzó) hasta las 09:29 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240644-da1266",
+      "grave": false,
+      "envio": "202612240644|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Curuzú Cuatiá, Monte Caseros, Paso de los Libres: en curso, desde hoy 24/12, 06:29 h hasta hoy 24/12, 09:29 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 06:29 h (ya comenzó) hasta las 09:29 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612240644-da1266",
+      "grave": false,
+      "envio": "202612240644|a",
+      "dev": "6fac078758580441",
+      "alarma": "naranja"
+     },
+     "max": 3
     }
    }
   }
@@ -2128,6 +2165,7 @@
   "28e26c584c628aaa",
   "2b32012da53600f2",
   "2bffc2bb1df84034",
+  "2c52f9277f5f609a",
   "3346519833ece335",
   "3414c409342b283c",
   "36cc233e01e7a437",
@@ -2307,7 +2345,7 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 35,
+   "todos": 40,
    "Capital": 96,
    "San Luis del Palmar": 6,
    "San Cosme": 4,
@@ -2317,7 +2355,7 @@
    "Goya": 16,
    "Sauce": 4,
    "Mburucuyá": 2,
-   "Monte Caseros": 2
+   "Monte Caseros": 3
   }
  },
  "rio_hito": {
