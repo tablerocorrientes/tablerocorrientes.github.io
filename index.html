@@ -316,7 +316,25 @@ Promise.all([csv('/data/registro/ina_caudales.csv'),csv('/data/registro/ons_repr
  var eby=(P.partes_oficiales||[]).filter(function(x){return /yacyret|EBY/i.test(x.organismo||'');}).slice(0,3);
  if(eby.length)h+='<h3 style="margin:14px 0 4px">Últimos informes de la EBY</h3>'+eby.map(function(x){return '<div style="margin:6px 0"><b>'+es(x.fecha)+'</b>: '+es(x.breve||x.resumen)+(x.enlace?' <a href="'+es(x.enlace)+'" target="_blank" rel="noopener">Ver nota</a>':'')+'</div>';}).join('');
  h+='<p class="s" style="margin-top:8px">Fuentes: INA (caudales diarios de Itaipú, Iguazú y Yacyretá), ONS de Brasil (represas Porto Primavera, Baixo Iguaçu, Foz do Chapecó e Itá) y Entidad Binacional Yacyretá. Gráficos: últimos 15 días.</p>';
- B.innerHTML=h;});})();
+ B.innerHTML=h;
+ /* Escenario con lo que viene de arriba */
+ (function(){var Y=serie(I,'yac_efl'),A=serie(I,'yac_afl'),T=serie(I,'itaipu');if(!Y.length||!A.length||!T.length||!pa)return;
+  var cm=function(q){return q*0.08/1000;},balance=Math.max(0,A[A.length-1].v-Y[Y.length-1].v),t3=T.length>3?T[T.length-4].v:T[0].v,subIt=Math.max(0,T[T.length-1].v-t3);
+  var base=(pa.pico&&pa.pico.h)||pa.actual,h1=base+cm(balance),h2=h1+cm(subIt),hoy=new Date(),fx=function(d){var x=new Date(hoy.getTime()+d*864e5);return x.getDate()+'/'+(x.getMonth()+1);},f2=function(v){return v.toFixed(2).replace('.',',');};
+  var box='<div id="repEsc" style="margin:12px 0;padding:12px;border-radius:12px;border:2px solid #ff7043;background:rgba(255,112,67,.12)"><p style="margin:0 0 6px;font-weight:900;font-size:1.08rem">🔺 Escenario: lo que puede subir con el agua que ya viene de arriba</p>'+
+   '<p style="margin:4px 0">• Estimación del tablero sin lo que viene: pico de <b>'+f2(base)+' m</b> en Corrientes.</p>'+
+   '<p style="margin:4px 0">• Si Yacyretá suelta lo que hoy le entra de más ('+n(balance)+' m³/s): <b>unos '+f2(h1)+' m</b>, hacia el '+fx(6)+'.</p>'+
+   '<p style="margin:4px 0">• Si además pasa la suba reciente de Itaipú (+'+n(subIt)+' m³/s en 3 días): <b>unos '+f2(h2)+' m</b>, hacia el '+fx(9)+'.</p>'+
+   '<p style="margin:6px 0 0;font-size:.88rem;opacity:.85">Escenario del tablero, no pronóstico oficial: supone que Yacyretá deja pasar ese caudal y usa la regla de unos 8 cm en Corrientes por cada 1.000 m³/s. No incluye lluvias futuras: con lluvias fuertes en la cuenca alta podría ser mayor (ver abajo).</p><div id="repLlu"></div></div>';
+  B.insertAdjacentHTML('afterbegin',box);
+  var Pts=[['Porto Primavera (Brasil)',-22.5,-52.95,'Paraná alto'],['Guaíra y lago de Itaipú (Brasil)',-24.3,-54.3,'Paraná'],['Cuenca del Iguazú (Brasil)',-25.6,-51.5,'Iguazú'],['Foz do Iguaçu (Brasil)',-25.5,-54.6,'Paraná e Iguazú'],['Río Paraguay, Asunción',-25.3,-57.6,'Paraguay'],['Cuenca alta del Uruguay (Brasil)',-27.2,-52.6,'Uruguay']];
+  var u='https://api.open-meteo.com/v1/forecast?latitude='+Pts.map(function(p){return p[1];}).join(',')+'&longitude='+Pts.map(function(p){return p[2];}).join(',')+'&daily=precipitation_sum&forecast_days=10&timezone=America%2FArgentina%2FBuenos_Aires';
+  fetch(u).then(function(r){return r.json();}).then(function(J){J=Array.isArray(J)?J:[J];var rows=Pts.map(function(p,i){var d=(J[i]&&J[i].daily&&J[i].daily.precipitation_sum)||[],s7=d.slice(0,7).reduce(function(a,b){return a+(b||0);},0),s10=d.reduce(function(a,b){return a+(b||0);},0);return [p,Math.round(s7),Math.round(s10)];});
+   var fuerte=rows.filter(function(r){return r[1]>=80;});
+   document.getElementById('repLlu').innerHTML='<p style="margin:10px 0 4px;font-weight:800">🌧️ Lluvia pronosticada en la cuenca alta</p><table style="width:100%;border-collapse:collapse;font-size:.92rem"><tr><th style="text-align:left">Lugar</th><th style="text-align:right">7 días</th><th style="text-align:right">10 días</th></tr>'+rows.map(function(r){var c=r[1]>=80?'#ff5252':r[1]>=40?'#ffb74d':'inherit';return '<tr><td>'+es(r[0][0])+'<div class="s">'+es(r[0][3])+'</div></td><td style="text-align:right;font-weight:800;color:'+c+'">'+r[1]+' mm</td><td style="text-align:right">'+r[2]+' mm</td></tr>';}).join('')+'</table>'+
+    '<p style="margin:6px 0 0;font-weight:800;color:'+(fuerte.length?'#ff5252':'inherit')+'">'+(fuerte.length?'⚠️ Lluvia fuerte prevista en '+fuerte.map(function(r){return r[0][0];}).join(', ')+': puede sumar un nuevo pulso de crecida. Desde el río Paraguay llega a Corrientes en pocos días; desde Brasil, en una a dos semanas.':'Por ahora no se prevén lluvias fuertes en la cuenca alta en los próximos 7 días.')+'</p><p class="s" style="margin:4px 0 0">Pronóstico de modelos (Open-Meteo), no oficial. Se actualiza cada vez que abrís la página.</p>';}).catch(function(){});
+ })();
+});})();
 </script>
 <style>#capSat #nasaMapas figure,#capSat #nasaMapas h3+p{display:none}</style><section class="cap" id="capSat"><h2 class="capt"><span aria-hidden="true">🛰️</span>Seguimiento satelital</h2><div class="capb"><div id="satSeg"></div><div id="nasaMapas"></div></div></section>
 <section class="cap" id="capInf"><h2 class="capt"><span aria-hidden="true">🧠</span>Inferencias del tablero</h2><div class="capb">
