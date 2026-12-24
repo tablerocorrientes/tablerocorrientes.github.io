@@ -35,6 +35,12 @@ def inferencias():
         t = h if isinstance(h, str) else (h.get('texto') or json.dumps(h, ensure_ascii=False))
         filas.append({'tipo': 'satelital', 'fecha_inferencia': S.get('actualizado', ''), 'tema': (h.get('tema') if isinstance(h, dict) else '') or 'Satélites',
                       'titulo': '', 'texto': t, 'confianza': '', 'horizonte': '', 'ambito': '', 'localidad': (h.get('localidad') if isinstance(h, dict) else '') or '', 'base': ''})
+    K = cargar(D('conocimiento.json')) or {}
+    for x in (K.get('aprendizajes') or []) + (K.get('ajustes') or []):
+        if isinstance(x, dict):
+            filas.append({'tipo': 'aprendizaje', 'fecha_inferencia': x.get('fecha', ''), 'tema': x.get('tipo', ''), 'titulo': '',
+                          'texto': x.get('dato') or x.get('texto') or json.dumps(x, ensure_ascii=False), 'confianza': '', 'horizonte': '',
+                          'ambito': '', 'localidad': x.get('lugar', ''), 'base': x.get('fuente', '')})
     C = cargar(D('fuentes', 'calibracion_lluvia.json')) or {}
     if C.get('estado'):
         filas.append({'tipo': 'calibracion', 'fecha_inferencia': C.get('actualizado', ''), 'tema': 'Lluvia satelital',
