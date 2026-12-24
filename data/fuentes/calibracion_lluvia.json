@@ -1,0 +1,107 @@
+{
+ "actualizado": "2026-12-24 00:50",
+ "ventana_dias": 30,
+ "minimo_pares": 15,
+ "nota": "Factor = lluvia medida por estaciones / lluvia estimada por satélite. Solo se aplica en localidades sin estación.",
+ "cmorph": {
+  "pares": 13,
+  "activo": false,
+  "factor_general": 0.827,
+  "factor_zona": {
+   "uruguay": 0.753
+  },
+  "factor_intensidad": {
+   "fuerte": 0.63
+  },
+  "error_sin_corregir_pct": 82,
+  "error_corregido_pct": 63,
+  "mejora": true
+ },
+ "imerg": {
+  "pares": 14,
+  "activo": false,
+  "factor_general": 0.329,
+  "factor_zona": {
+   "uruguay": 0.359
+  },
+  "factor_intensidad": {
+   "fuerte": 0.334
+  },
+  "error_sin_corregir_pct": 297,
+  "error_corregido_pct": null,
+  "mejora": false
+ },
+ "combinada": {
+  "pares": 13,
+  "pares_con_ambas": 14,
+  "peso_cmorph": 0.96,
+  "peso_imerg": 0.04,
+  "error_pct": 84,
+  "activo": false
+ },
+ "en_uso": null,
+ "estado": "Juntando datos: hacen falta al menos 15 comparaciones por fuente (CMORPH 13, IMERG 14).",
+ "ultimo_dia": "2026-12-23",
+ "sin_estacion": {
+  "Bonpland": {
+   "cmorph_mm": 5.3,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Esquina": {
+   "cmorph_mm": 4.1,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Estación Torrent": {
+   "cmorph_mm": 0.8,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Gobernador Virasoro": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Goya": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Herlitzka": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Itatí": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Pueblo Libertador": {
+   "cmorph_mm": 9.6,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Saladas": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "San Isidro": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "San Roque": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  },
+  "Santa Rosa": {
+   "cmorph_mm": 0.0,
+   "imerg_mm": null,
+   "corregida_mm": null
+  }
+ }
+}
