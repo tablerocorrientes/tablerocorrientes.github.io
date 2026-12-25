@@ -1,10 +1,9 @@
 {
- "actualizado": "24/12/2026, 20:53 h",
+ "actualizado": "24/12/2026, 21:01 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "23/12 21 h",
-  "22 h",
+  "23/12 22 h",
   "23 h",
   "24/12 00 h",
   "01 h",
@@ -27,11 +26,12 @@
   "18 h",
   "19 h",
   "20 h",
-  "21 h (en curso)"
+  "21 h",
+  "22 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 21 h del 23/12 a 20 h del 24/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 22 h del 23/12 a 21 h del 24/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -61,7 +61,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -101,7 +101,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -114,7 +114,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -136,6 +135,7 @@
     null,
     null,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     null,
     null,
     0.25,
@@ -169,11 +168,12 @@
     null,
     null,
     null,
+    0,
     null,
     null
    ],
    "total": 0.25,
-   "ultimo": "0 mm a las 16 h"
+   "ultimo": "0 mm a las 20 h"
   },
   {
    "localidad": "San Carlos",
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -227,7 +227,6 @@
     0,
     0,
     0,
-    0,
     0.25,
     0,
     0,
@@ -238,6 +237,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.25,
@@ -271,7 +271,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -347,7 +347,7 @@
    "sat_rango": {
     "mm": 20.6,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -386,7 +386,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -394,7 +394,6 @@
    "estacion": "Goya - EEA Bella Vista",
    "codigo": 111950,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -418,6 +417,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -477,7 +477,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -508,7 +508,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -556,12 +556,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 24/12 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 24/12 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "24/12 15 h",
     "estacion": "Ituzaingó (SMN)"
    }
@@ -594,7 +594,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -628,7 +628,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -727,7 +727,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -745,6 +744,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -905,7 +905,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -927,6 +926,7 @@
     null,
     null,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -968,7 +968,7 @@
    "sat_rango": {
     "mm": 28.6,
     "rango": "entre 20 y 50",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -999,7 +999,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1033,7 +1033,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1067,7 +1067,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1101,7 +1101,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1112,7 +1112,6 @@
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1136,6 +1135,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -1177,7 +1177,7 @@
    "sat_rango": {
     "mm": 1.8,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1208,7 +1208,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1229,7 +1229,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -1253,6 +1252,7 @@
     null,
     null,
     0,
+    null,
     null
    ],
    "total": 0.25,
@@ -1302,7 +1302,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    }
   },
   {
@@ -1333,7 +1333,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1368,7 +1368,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -1402,7 +1402,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1436,7 +1436,7 @@
     0.0,
     0.0,
     0.0,
-    0.0,
+    null,
     null
    ],
    "total": 0.0,
@@ -1471,7 +1471,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1515,7 +1515,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1547,7 +1547,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1584,7 +1584,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -1623,12 +1623,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 24/12 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 24/12 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "24/12 15 h",
     "estacion": "Ituzaingó (SMN)"
    },
@@ -1670,7 +1670,7 @@
    "sat_rango": {
     "mm": 0.2,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1710,7 +1710,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1750,7 +1750,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   },
@@ -1790,11 +1790,11 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "secundaria": true
   }
  ],
- "consultado": "24/12/2026, 20:53 h",
+ "consultado": "24/12/2026, 21:01 h",
  "consulta_resultado": "datos nuevos"
 }
