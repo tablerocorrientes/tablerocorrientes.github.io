@@ -2233,3 +2233,18 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   var IN=0;function ini(){if(!$('inicioTop')){if(++IN<40)setTimeout(ini,500);return;}cargar();setInterval(cargar,10*6e4);var k=0,t=setInterval(function(){todo();if(++k>20){clearInterval(t);setInterval(todo,5000);}},1000);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
+
+/* Mapas por departamento (alertas y lluvia): nombre de cada departamento sobre el mapa (25/12/2026). */
+(function(){
+  var N={CAPITAL:'Capital',ITATI:'Itatí','BERON DE ASTRADA':'B. de Astrada','GENERAL PAZ':'Gral. Paz',MERCEDES:'Mercedes',CONCEPCION:'Concepción','SAN ROQUE':'San Roque',SALADAS:'Saladas',MBURUCUYA:'Mburucuyá','SAN LUIS DEL PALMAR':'S. L. del Palmar','SANTO TOME':'Santo Tomé','GENERAL ALVEAR':'Gral. Alvear','SAN MARTIN':'San Martín','PASO DE LOS LIBRES':'P. de los Libres','MONTE CASEROS':'Monte Caseros','CURUZU CUATIA':'Curuzú Cuatiá',SAUCE:'Sauce',ESQUINA:'Esquina',ITUZAINGO:'Ituzaingó','SAN MIGUEL':'San Miguel',GOYA:'Goya',LAVALLE:'Lavalle','BELLA VISTA':'Bella Vista',EMPEDRADO:'Empedrado','SAN COSME':'San Cosme'};
+  var AJ={CAPITAL:[-6,-4],'SAN COSME':[2,3],ITATI:[0,-2],EMPEDRADO:[0,2]};
+  function etiquetar(svg){if(!svg||svg.__et)return;var P=svg.querySelectorAll('path');if(P.length<20)return;var ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'g');g.setAttribute('pointer-events','none');var ok=0;
+    [].forEach.call(P,function(p){var t=p.querySelector('title'),k=t?t.textContent.split(':')[0].trim():'';if(!N[k])return;var b;try{b=p.getBBox();}catch(e){return;}if(!b.width)return;var a=AJ[k]||[0,0];
+      var x=document.createElementNS(ns,'text');x.setAttribute('x',b.x+b.width/2+a[0]);x.setAttribute('y',b.y+b.height/2+a[1]);x.setAttribute('text-anchor','middle');x.setAttribute('dominant-baseline','middle');
+      x.setAttribute('font-size',b.width<18?'5.6':'7');x.setAttribute('font-weight','700');x.setAttribute('fill','#13262d');x.setAttribute('stroke','#fff');x.setAttribute('stroke-width','1.8');x.setAttribute('paint-order','stroke');x.setAttribute('font-family','system-ui,Arial,sans-serif');x.textContent=N[k];g.appendChild(x);ok++;});
+    if(ok){svg.appendChild(g);svg.__et=1;}}
+  function todo(){[].forEach.call(document.querySelectorAll('#tcAleRes svg,#tcLluFija svg'),function(s){if(s.getBoundingClientRect().width)etiquetar(s);});}
+  var mo=new MutationObserver(function(){clearTimeout(mo.t);mo.t=setTimeout(todo,60);});
+  function ini(){mo.observe(document.body,{childList:true,subtree:true});todo();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
+})();
