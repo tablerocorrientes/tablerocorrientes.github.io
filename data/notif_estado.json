@@ -1208,7 +1208,8 @@
   "peorpaso|Mercedes|2026122422": "2026-12-24T23:04-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T23|2026-12-25T01|f368e983|10": "2026-12-24T23:20-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T23|2026-12-25T01|f368e983|10": "2026-12-24T23:20-03:00",
-  "pron|Monte Caseros|20261225|1": "2026-12-25T00:09-03:00"
+  "pron|Monte Caseros|20261225|1": "2026-12-25T00:09-03:00",
+  "peor|Monte Caseros|2026122502": "2026-12-25T00:37-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1229,7 +1230,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 00:29 h",
+ "actualizado": "25/12/2026, 00:37 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1551,9 +1552,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 00:09 h",
+  "fecha": "25/12/2026, 00:37 h",
   "detalle": [
-   "📈 Subió el pronóstico de lluvia para Monte Caseros: 6 dispositivos"
+   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Monte Caseros: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1575,7 +1576,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T00:29-03:00",
+ "subs_ok": "2026-12-25T00:37-03:00",
  "subs_n": 79,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1584,10 +1585,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230434|a": {
-   "hora": "2026-12-23T04:34-03:00",
-   "dispositivos": 16
-  },
   "202612230508|a": {
    "hora": "2026-12-23T05:08-03:00",
    "dispositivos": 53
@@ -1823,9 +1820,33 @@
   "202612250009|a": {
    "hora": "2026-12-25T00:09-03:00",
    "dispositivos": 6
+  },
+  "202612250037|a": {
+   "hora": "2026-12-25T00:37-03:00",
+   "dispositivos": 1
   }
  },
- "pend": {},
+ "pend": {
+  "202612250037|a": {
+   "hora": "2026-12-25T00:37-03:00",
+   "vence": "2026-12-25T02:37-03:00",
+   "items": {
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Monte Caseros",
+      "cuerpo": "En 1 h y 20 min, cerca de las 2 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 17,1 mm en una hora). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Monte Caseros-326d30",
+      "grave": true,
+      "envio": "202612250037|a",
+      "dev": "6fac078758580441",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -2007,6 +2028,10 @@
    "mm": 8.3,
    "t": "2026-12-24T22:00:00-03:00",
    "paso": true
+  },
+  "Monte Caseros|naranja|2026-12-26T09|2026-12-26T14": {
+   "mm": 17.1,
+   "t": "2026-12-25T02:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-24T22:05-03:00",
@@ -2089,7 +2114,7 @@
   },
   "2026-12-25": {
    "todos": 5,
-   "Monte Caseros": 1
+   "Monte Caseros": 2
   }
  },
  "rio_hito": {
