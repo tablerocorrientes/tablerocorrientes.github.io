@@ -1204,7 +1204,8 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T08|10a8adfa|00": "2026-12-24T20:35-03:00",
   "peor|Mercedes|2026122422": "2026-12-24T20:35-03:00",
   "riesgo|Santo Tomé|2026122503": "2026-12-24T21:05-03:00",
-  "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-24T18|2026-12-25T18|f072d99f|00": "2026-12-24T21:43-03:00"
+  "smn|alerta|amarilla|temperaturas extremas \"calor\"|2026-12-24T18|2026-12-25T18|f072d99f|00": "2026-12-24T21:43-03:00",
+  "peor-todos|2026122422": "2026-12-24T22:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1225,7 +1226,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 21:56 h",
+ "actualizado": "24/12/2026, 22:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1533,10 +1534,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 21:43 h",
+  "fecha": "24/12/2026, 22:05 h",
   "detalle": [
-   "⚠️ Alerta amarilla por temperaturas extremas \"calor\": 64 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en Mercedes: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1558,7 +1558,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T21:56-03:00",
+ "subs_ok": "2026-12-24T22:05-03:00",
  "subs_n": 79,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1567,10 +1567,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230322|a": {
-   "hora": "2026-12-23T03:22-03:00",
-   "dispositivos": 13
-  },
   "202612230331|a": {
    "hora": "2026-12-23T03:31-03:00",
    "dispositivos": 4
@@ -1806,6 +1802,10 @@
   "202612242143|a": {
    "hora": "2026-12-24T21:43-03:00",
    "dispositivos": 64
+  },
+  "202612242205|a": {
+   "hora": "2026-12-24T22:05-03:00",
+   "dispositivos": 5
   }
  },
  "pend": {
@@ -1824,8 +1824,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T21:43-03:00"
+     "n": 3,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -1838,8 +1838,8 @@
       "dev": "3414c409342b283c"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T21:43-03:00"
+     "n": 3,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "10874cdd9bbe0833": {
      "d": {
@@ -1852,8 +1852,8 @@
       "dev": "10874cdd9bbe0833"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T21:43-03:00"
+     "n": 3,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "bcadaa464b35a331": {
      "d": {
@@ -1866,8 +1866,8 @@
       "dev": "bcadaa464b35a331"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-24T21:43-03:00"
+     "n": 3,
+     "ult": "2026-12-24T22:05-03:00"
     }
    }
   },
@@ -1885,7 +1885,9 @@
       "envio": "202612242143|a",
       "dev": "77a425e2f2c44bc3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1897,7 +1899,9 @@
       "envio": "202612242143|a",
       "dev": "bee6c500fb590a20"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -1909,19 +1913,9 @@
       "envio": "202612242143|a",
       "dev": "f71956aadaa5f73b"
      },
-     "max": 3
-    },
-    "503baf9c81fc0e3a": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por temperaturas extremas \"calor\"",
-      "cuerpo": "En curso. Desde hoy 24/12, 18:00 h hasta mañana 25/12, 18:00 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: COE de la Provincia de Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-f072d99f|00-9f0362",
-      "grave": false,
-      "envio": "202612242143|a",
-      "dev": "503baf9c81fc0e3a"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1933,7 +1927,9 @@
       "envio": "202612242143|a",
       "dev": "4f8086a8180362a7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1945,7 +1941,9 @@
       "envio": "202612242143|a",
       "dev": "f566ba44fca9e563"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1957,7 +1955,9 @@
       "envio": "202612242143|a",
       "dev": "b11183d09b222852"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1969,7 +1969,9 @@
       "envio": "202612242143|a",
       "dev": "4fed04d8501ad783"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1981,7 +1983,9 @@
       "envio": "202612242143|a",
       "dev": "fe3e16abd0c12495"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -1993,7 +1997,9 @@
       "envio": "202612242143|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -2005,7 +2011,9 @@
       "envio": "202612242143|a",
       "dev": "d1e71c2db5bd16ac"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -2017,7 +2025,9 @@
       "envio": "202612242143|a",
       "dev": "5cc76b79ee5247f8"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "3414c409342b283c": {
      "d": {
@@ -2029,7 +2039,9 @@
       "envio": "202612242143|a",
       "dev": "3414c409342b283c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "222c33b6d6adc22c": {
      "d": {
@@ -2041,7 +2053,9 @@
       "envio": "202612242143|a",
       "dev": "222c33b6d6adc22c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -2053,7 +2067,9 @@
       "envio": "202612242143|a",
       "dev": "fe31d8da3d9c5c17"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -2065,7 +2081,9 @@
       "envio": "202612242143|a",
       "dev": "b52dc9103157fcb3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -2077,7 +2095,9 @@
       "envio": "202612242143|a",
       "dev": "a2b57d8df1d4e8ae"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "be088a3774de048c": {
      "d": {
@@ -2089,7 +2109,9 @@
       "envio": "202612242143|a",
       "dev": "be088a3774de048c"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -2101,7 +2123,9 @@
       "envio": "202612242143|a",
       "dev": "ab38108d05f815b7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -2113,7 +2137,9 @@
       "envio": "202612242143|a",
       "dev": "573c27d495467b35"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -2125,7 +2151,9 @@
       "envio": "202612242143|a",
       "dev": "abb17a3934c4d3b2"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2137,7 +2165,9 @@
       "envio": "202612242143|a",
       "dev": "a1130450701d860b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "66695f43ea971ee3": {
      "d": {
@@ -2149,7 +2179,9 @@
       "envio": "202612242143|a",
       "dev": "66695f43ea971ee3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2161,7 +2193,9 @@
       "envio": "202612242143|a",
       "dev": "49f22651f6a6d578"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "7aab327e637a361e": {
      "d": {
@@ -2173,7 +2207,9 @@
       "envio": "202612242143|a",
       "dev": "7aab327e637a361e"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "b264c685903270b3": {
      "d": {
@@ -2185,7 +2221,9 @@
       "envio": "202612242143|a",
       "dev": "b264c685903270b3"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "a2ab1228bf7caaea": {
      "d": {
@@ -2197,7 +2235,9 @@
       "envio": "202612242143|a",
       "dev": "a2ab1228bf7caaea"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "90b6aae18309b6d2": {
      "d": {
@@ -2209,7 +2249,9 @@
       "envio": "202612242143|a",
       "dev": "90b6aae18309b6d2"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "dd52664cee3b9c7b": {
      "d": {
@@ -2221,7 +2263,9 @@
       "envio": "202612242143|a",
       "dev": "dd52664cee3b9c7b"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "30d96a2851f9d1c2": {
      "d": {
@@ -2233,7 +2277,9 @@
       "envio": "202612242143|a",
       "dev": "30d96a2851f9d1c2"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
     },
     "f7e18858211a4b70": {
      "d": {
@@ -2244,6 +2290,79 @@
       "grave": false,
       "envio": "202612242143|a",
       "dev": "f7e18858211a4b70"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-24T22:05-03:00"
+    }
+   }
+  },
+  "202612242205|a": {
+   "hora": "2026-12-24T22:05-03:00",
+   "vence": "2026-12-25T01:05-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Mercedes",
+      "cuerpo": "Lo más intenso se espera cerca de las 23 h en Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b36450",
+      "grave": true,
+      "envio": "202612242205|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Mercedes",
+      "cuerpo": "Lo más intenso se espera cerca de las 23 h en Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b36450",
+      "grave": true,
+      "envio": "202612242205|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Mercedes",
+      "cuerpo": "Lo más intenso se espera cerca de las 23 h en Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b36450",
+      "grave": true,
+      "envio": "202612242205|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Mercedes",
+      "cuerpo": "Lo más intenso se espera cerca de las 23 h en Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b36450",
+      "grave": true,
+      "envio": "202612242205|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Mercedes",
+      "cuerpo": "Lo más intenso se espera cerca de las 23 h en Mercedes. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b36450",
+      "grave": true,
+      "envio": "202612242205|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -2432,7 +2551,7 @@
    "t": "2026-12-24T22:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-24T19:03-03:00",
+ "peor_todos": "2026-12-24T22:05-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-24 08",
  "lluvia_epis": {},
@@ -2494,7 +2613,7 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 255,
+   "todos": 260,
    "Capital": 429,
    "San Luis del Palmar": 21,
    "San Cosme": 18,
