@@ -1220,7 +1220,8 @@
   "riesgo|Santo Tomé|2026122500": "2026-12-25T01:05-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|2b37229a|33": "2026-12-25T01:23-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|2b37229a|33": "2026-12-25T01:23-03:00",
-  "riesgo|Monte Caseros|2026122500": "2026-12-25T01:23-03:00"
+  "riesgo|Monte Caseros|2026122500": "2026-12-25T01:23-03:00",
+  "peor|Bella Vista|2026122503": "2026-12-25T01:31-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1241,7 +1242,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 01:23 h",
+ "actualizado": "25/12/2026, 01:31 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1410,29 +1411,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T09|10a8adfa|00": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-24T21:00:00-03:00",
-   "hasta": "2026-12-25T09:00:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 1,
-   "falta_en": "2026-12-25T01:22:33-03:00"
-  },
   "smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|2b37229a|33": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1560,10 +1538,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 01:23 h",
+  "fecha": "25/12/2026, 01:31 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 19 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h: 6 dispositivos"
+   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Bella Vista: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1585,7 +1562,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T01:23-03:00",
+ "subs_ok": "2026-12-25T01:31-03:00",
  "subs_n": 79,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1594,10 +1571,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230541|a": {
-   "hora": "2026-12-23T05:41-03:00",
-   "dispositivos": 6
-  },
   "202612230604|a": {
    "hora": "2026-12-23T06:04-03:00",
    "dispositivos": 4
@@ -1833,6 +1806,10 @@
   "202612250123|a": {
    "hora": "2026-12-25T01:23-03:00",
    "dispositivos": 25
+  },
+  "202612250131|a": {
+   "hora": "2026-12-25T01:31-03:00",
+   "dispositivos": 2
   }
  },
  "pend": {
@@ -1852,8 +1829,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-25T01:13-03:00"
+     "n": 3,
+     "ult": "2026-12-25T01:31-03:00"
     }
    }
   },
@@ -2132,18 +2109,6 @@
      },
      "max": 3
     },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|33-e19da2",
-      "grave": false,
-      "envio": "202612250123|a",
-      "dev": "e809f4392b6d6e54"
-     },
-     "max": 3
-    },
     "1a7a0d962b26c89d": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2201,6 +2166,38 @@
       "grave": false,
       "envio": "202612250123|a",
       "dev": "2c52f9277f5f609a"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612250131|a": {
+   "hora": "2026-12-25T01:31-03:00",
+   "vence": "2026-12-25T03:31-03:00",
+   "items": {
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "En 1 h y 30 min, cerca de las 3 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-383e8a",
+      "grave": true,
+      "envio": "202612250131|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "En 1 h y 30 min, cerca de las 3 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-383e8a",
+      "grave": true,
+      "envio": "202612250131|a",
+      "dev": "843eac8f788a98fc",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -2392,6 +2389,10 @@
   "Monte Caseros|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 17.1,
    "t": "2026-12-25T02:00:00-03:00"
+  },
+  "Bella Vista|naranja|2026-12-26T09|2026-12-26T14": {
+   "mm": 3.7,
+   "t": "2026-12-25T03:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-25T01:05-03:00",
@@ -2477,11 +2478,11 @@
    "Monte Caseros": 5,
    "Goya": 17,
    "Santo Tomé": 6,
-   "San Roque": 3,
+   "San Roque": 4,
    "General Alvear": 2,
    "Sauce": 2,
    "Curuzú Cuatiá": 2,
-   "Bella Vista": 2
+   "Bella Vista": 3
   }
  },
  "rio_hito": {
