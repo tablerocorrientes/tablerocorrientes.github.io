@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "fin|smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-10T07:01-03:00",
   "ll|Gobernador Virasoro|20261210|1": "2026-12-10T11:08-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-10T20|2026-12-11T00": "2026-12-10T12:30-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T01|2026-12-11T11": "2026-12-10T13:06-03:00",
@@ -1236,7 +1235,8 @@
   "peor|Saladas|2026122506": "2026-12-25T05:05-03:00",
   "peorpaso|Corrientes Capital|2026122504": "2026-12-25T05:05-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-25T06|2026-12-25T08|f267d141|02": "2026-12-25T06:09-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-25T06|2026-12-25T08|f267d141|02": "2026-12-25T06:09-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-25T06|2026-12-25T08|f267d141|02": "2026-12-25T06:09-03:00",
+  "peorpaso|Saladas|2026122506": "2026-12-25T07:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1257,7 +1257,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 06:58 h",
+ "actualizado": "25/12/2026, 07:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1426,32 +1426,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-25T08|2b37229a|33": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-25T03:33:39-03:00",
-   "hasta": "2026-12-25T08:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-25T06|2026-12-25T08|f267d141|02": {
    "nivel": "naranja",
    "fen": "tormentas fuertes",
@@ -1555,6 +1529,28 @@
    "origen": "COE",
    "faltas": 0
   },
+  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T09|10a8adfa|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-24T21:00:00-03:00",
+   "hasta": "2026-12-25T09:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1570,10 +1566,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 06:09 h",
+  "fecha": "25/12/2026, 07:05 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 8 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 8 dispositivos"
+   "🟠 Sigue la alerta en Saladas: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1595,7 +1590,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T06:58-03:00",
+ "subs_ok": "2026-12-25T07:05-03:00",
  "subs_n": 77,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1604,10 +1599,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230934|a": {
-   "hora": "2026-12-23T09:34-03:00",
-   "dispositivos": 9
-  },
   "202612231038|a": {
    "hora": "2026-12-23T10:38-03:00",
    "dispositivos": 11
@@ -1843,6 +1834,10 @@
   "202612250609|a": {
    "hora": "2026-12-25T06:09-03:00",
    "dispositivos": 8
+  },
+  "202612250705|a": {
+   "hora": "2026-12-25T07:05-03:00",
+   "dispositivos": 2
   }
  },
  "pend": {
@@ -1862,8 +1857,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-25T06:45-03:00"
+     "n": 3,
+     "ult": "2026-12-25T07:05-03:00"
     },
     "88d7319b9a8199ba": {
      "d": {
@@ -1877,8 +1872,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-25T06:45-03:00"
+     "n": 3,
+     "ult": "2026-12-25T07:05-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1892,8 +1887,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-25T06:45-03:00"
+     "n": 3,
+     "ult": "2026-12-25T07:05-03:00"
     }
    }
   }
@@ -2092,7 +2087,8 @@
   },
   "Saladas|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 2.9,
-   "t": "2026-12-25T06:00:00-03:00"
+   "t": "2026-12-25T06:00:00-03:00",
+   "paso": true
   },
   "Corrientes Capital|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 0.2,
@@ -2188,7 +2184,7 @@
    "Sauce": 4,
    "Curuzú Cuatiá": 4,
    "Bella Vista": 5,
-   "Mburucuyá": 4,
+   "Mburucuyá": 6,
    "Capital": 97,
    "San Luis del Palmar": 6,
    "San Cosme": 4,
