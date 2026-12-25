@@ -1955,6 +1955,7 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
     (SEL>=0?[A[SEL]]:A).forEach(function(a){if(!a)return;deps(a).forEach(function(d){if(!C[d]||OR[a.nivel]>OR[C[d]])C[d]=a.nivel;});});
     return '<svg viewBox="0 0 '+MP.w+' '+MP.h+'" role="img" aria-label="Mapa de alertas de Corrientes">'+Object.keys(MP.deps).map(function(d){return '<path d="'+MP.deps[d]+'" fill="'+(C[d]?CL[C[d]]:'#dfe9e4')+'" stroke="'+(d===zd?'#13262d':'#fff')+'" stroke-width="'+(d===zd?3:1.2)+'"><title>'+d+(C[d]?': alerta '+NM[C[d]].toLowerCase():': sin alerta')+'</title></path>';}).join('')+'</svg>'+
       '<div class="ly"><span><i style="background:#e8c21a"></i>Amarilla</span><span><i style="background:#ef7d12"></i>Naranja</span><span><i style="background:#c0392b"></i>Roja</span><span><i style="background:#dfe9e4"></i>Sin alerta</span>'+(zd&&MP.deps[zd]?'<span><i style="background:#fff;border:2px solid #13262d"></i>Tu zona</span>':'')+'</div>';}
+  window.tcAle={vig:vig,mapa:function(i){var s0=SEL;SEL=i;var h=mapa(vig());SEL=s0;return h;},sel:function(){return SEL;},rango:rango,NM:NM,CL:CL};
   function pintar(){var top=$('inicioTop');if(!top||!P||!MP)return;var c=$('tcAleRes');if(!c){c=document.createElement('section');c.id='tcAleRes';}
     var tq=$('temas');if(tq&&tq.parentNode===top){if(tq.nextElementSibling!==c)top.insertBefore(c,tq.nextSibling);}else if(c.parentNode!==top)top.insertBefore(c,top.firstChild);
     var A=vig();if(SEL>=A.length)SEL=-1;var abiertos=[].map.call(c.querySelectorAll('details[open]'),function(d){return d.dataset.i;});
@@ -1966,12 +1967,108 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
         '<div class="dt"><p><b>Zonas:</b> '+esc(String(a.zonas||'').replace(/\s+-\s+/g,', '))+'.</p>'+(a.texto?'<p>'+esc(a.texto)+'</p>':'')+'<p class="sm">'+(function(){var t=String(a.tipo||'alerta');if(t.length>40)t='alerta';return esc(t.replace(/^./,function(x){return x.toUpperCase();}))+(a.emision?' emitida el '+esc(a.emision):'')+'. ';})()+esc(String(a.origen||'Fuente: SMN').replace(/\.$/,''))+'.</p></div></details>';}).join('')+
       '<div class="bt"><button type="button" data-a="zona">'+(document.body.classList.contains('tc-aldet')?'Ocultar':'Ver')+' el detalle para tu zona</button><button type="button" class="v" data-a="vid">🎬 Miralo en video</button></div>';
     if(c.__h===H+SEL&&c.className===''&&c.innerHTML)return;c.__h=H+SEL;c.className='';c.innerHTML=H;
-    [].forEach.call(c.querySelectorAll('.ch button'),function(b){b.onclick=function(){SEL=+b.dataset.s;pintar();};});
-    [].forEach.call(c.querySelectorAll('details'),function(d){d.addEventListener('toggle',function(){if(d.open&&SEL!==+d.dataset.i){SEL=+d.dataset.i;var m=c.querySelector('.mp');if(m)m.innerHTML=mapa(vig());[].forEach.call(c.querySelectorAll('.ch button'),function(b){b.classList.toggle('on',+b.dataset.s===SEL);});}});});
+    [].forEach.call(c.querySelectorAll('.ch button'),function(b){b.onclick=function(){window.tcAleManual=1;SEL=+b.dataset.s;c.__h='';pintar();};});
+    [].forEach.call(c.querySelectorAll('details'),function(d){d.addEventListener('toggle',function(){if(d.open)window.tcAleManual=1;if(d.open&&SEL!==+d.dataset.i){SEL=+d.dataset.i;var m=c.querySelector('.mp');if(m)m.innerHTML=mapa(vig());[].forEach.call(c.querySelectorAll('.ch button'),function(b){b.classList.toggle('on',+b.dataset.s===SEL);});}});});
     c.querySelector('[data-a="zona"]').onclick=function(){document.body.classList.toggle('tc-aldet');pintar();if(document.body.classList.contains('tc-aldet')){var g=document.querySelector('#inicioTop > .ag');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});}};
     c.querySelector('[data-a="vid"]').onclick=function(){var t=document.querySelector('.tc-vtabs button[data-v="alertas"]');if(t)t.click();var cv=$('capVid');if(cv)cv.scrollIntoView({behavior:'smooth',block:'start'});};}
   function tic(){var A=vig();[].forEach.call(document.querySelectorAll('#tcAleRes [data-cd]'),function(e){var a=A[+e.dataset.cd];if(a)e.textContent=cuenta(a);});}
   function cargar(){var t='?v='+Math.floor(Date.now()/3e5);Promise.all([fetch('/data/pron.json'+t).then(function(r){return r.json();}),MP?MP:fetch('/data/deptos_mapa.json').then(function(r){return r.json();})]).then(function(z){P=z[0];MP=z[1];pintar();}).catch(function(){});}
   var IN=0;function ini(){if(!$('inicioTop')){if(++IN<40)setTimeout(ini,500);return;}cargar();setInterval(cargar,5*6e4);setInterval(tic,30000);var k=0,t=setInterval(function(){pintar();if(++k>15)clearInterval(t);},1000);document.addEventListener('tc-zona',pintar);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
+})();
+
+/* Satélites dentro de cada tema (25/12/2026): mini recorridos con la animación de nubes del GOES-19 y los mapas de
+   la NASA (agua, radar, humedad del suelo, calor, lluvia), sin entrar a la sección Satélites. En las alertas, el
+   mapa de cada alerta alterna con la animación de la tormenta. Y "¿hasta dónde puede llegar el agua?", localidad
+   por localidad, en la proyección y en Satélites. */
+(function(){
+  function $(i){return document.getElementById(i);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nf(v,d){return (+v).toLocaleString('es-AR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});}
+  function slug(n){return String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');}
+  function fd(iso){var p=String(iso||'').split('-');return p.length===3?(+p[2])+'/'+(+p[1]):'';}
+  var st=document.createElement('style');st.textContent='.tc-sm{margin:10px 0 2px;border-radius:14px;overflow:hidden;background:#0b2530;color:#fff}.tc-sm-h{display:flex;align-items:center;gap:6px;padding:8px 10px;font-weight:900;font-size:.9rem}.tc-sm-h span{flex:1}.tc-sm-h button{font:inherit;font-size:.8rem;font-weight:800;border:0;border-radius:8px;padding:5px 9px;background:#1f6f8b;color:#fff;cursor:pointer}'+
+    '.tc-sm-i{position:relative;background:#06161d}.tc-sm-i img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain}.tc-sm-i b{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);padding:3px 8px;border-radius:8px;font-size:.78rem}.tc-sm-p{padding:7px 10px;font-size:.8rem;line-height:1.35;color:#d6eef5}.tc-sm-p strong{color:#fff}.tc-sm-l{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:0 10px 8px;font-size:.8rem}.tc-sm-l em{font-style:normal;font-weight:900;color:#ffd27a;text-align:right}.tc-sm-d{display:flex;gap:4px;justify-content:center;padding:0 0 8px}.tc-sm-d i{width:7px;height:7px;border-radius:50%;background:#46616b}.tc-sm-d i.on{background:#ffd27a}'+
+    '#tcAleRes .tc-al-sat{position:relative}#tcAleRes .tc-al-sat img{display:block;width:100%;border-radius:10px}#tcAleRes .tc-al-cap{text-align:center;font-weight:900;font-size:.9rem;margin:4px 0}#tcAleRes .tc-al-ctl{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}#tcAleRes .tc-al-ctl button{font:inherit;font-size:.78rem;font-weight:800;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}'+
+    '.tc-hasta{margin:12px 0;padding:12px;border-radius:14px;background:var(--card);border:2px solid #1f6f8b;color:var(--ink)}.tc-hasta h3{margin:0 0 4px;font-size:1.05rem}.tc-hasta select{font:inherit;font-weight:900;font-size:1rem;padding:6px 10px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);max-width:100%}.tc-hasta .r{margin-top:8px;line-height:1.45;font-size:.93rem}.tc-hasta .z{margin:4px 0;padding:6px 9px;border-radius:9px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);font-size:.86rem}.tc-hasta .s{font-size:.75rem;color:var(--soft)}';
+  document.head.appendChild(st);
+  var SAT=null,NM=null,EST=null,ZR=null;
+  function J(u){return fetch(u+'?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function cuadros(){return ((SAT&&SAT.cuadros)||[]).map(function(c){return c;});}
+  /* ---- mini recorrido ---- */
+  var MINI={};
+  function mini(id,titulo,slides,parent,ref){if(!parent)return;var el=$(id);if(!el){el=document.createElement('div');el.id=id;el.className='tc-sm';}
+    if(el.parentNode!==parent||(ref&&el.previousElementSibling!==ref)){if(ref&&ref.parentNode===parent)parent.insertBefore(el,ref.nextSibling);else parent.appendChild(el);}
+    var key=JSON.stringify(slides.map(function(s){return s.img||s.t;}))+titulo;if(MINI[id]&&MINI[id].key===key){MINI[id].slides=slides;return;}
+    if(MINI[id])clearTimeout(MINI[id].to),clearInterval(MINI[id].fi);
+    var S={key:key,slides:slides,k:0,pausa:false};MINI[id]=S;
+    el.innerHTML='<div class="tc-sm-h"><span>🛰️ '+esc(titulo)+'</span><button type="button" data-a="p">⏸</button><button type="button" data-a="n">›</button></div><div class="tc-sm-i"><img alt=""><b></b></div><div class="tc-sm-p"></div><div class="tc-sm-l"></div><div class="tc-sm-d"></div>';
+    var im=el.querySelector('img'),lb=el.querySelector('.tc-sm-i b'),pp=el.querySelector('.tc-sm-p'),ll=el.querySelector('.tc-sm-l'),dd=el.querySelector('.tc-sm-d');
+    function ver(){clearTimeout(S.to);clearInterval(S.fi);var s=S.slides[S.k%S.slides.length];if(!s)return;
+      dd.innerHTML=S.slides.map(function(x,i){return '<i class="'+(i===S.k%S.slides.length?'on':'')+'"></i>';}).join('');
+      pp.innerHTML=s.pie||'';ll.innerHTML=(s.lista||[]).map(function(r){return '<span>'+esc(r[0])+'</span><em>'+esc(r[1])+'</em>';}).join('');ll.style.display=(s.lista&&s.lista.length)?'':'none';
+      if(s.t==='anim'){var C=cuadros();if(!C.length){S.k++;return ver();}var f=0;var paso=function(){var c=C[f%C.length];im.src=c.url;lb.textContent=(s.tit||'GOES-19, nubes')+' · '+c.hora+' h';f++;};paso();S.fi=setInterval(function(){if(!S.pausa)paso();},450);if(!S.pausa)S.to=setTimeout(function(){S.k++;ver();},s.dur||18000);}
+      else{im.src=s.img;lb.textContent=s.tit||'';if(!S.pausa)S.to=setTimeout(function(){S.k++;ver();},s.dur||8000);}}
+    el.querySelector('[data-a="p"]').onclick=function(){S.pausa=!S.pausa;this.textContent=S.pausa?'▶':'⏸';ver();};
+    el.querySelector('[data-a="n"]').onclick=function(){S.k++;ver();};
+    S.ver=ver;ver();}
+  function animSlide(pie){return {t:'anim',tit:'GOES-19 (NOAA): nubes de tormenta',pie:pie||'<strong>Animación de las últimas horas.</strong> Verde, amarillo y rojo: nubes de tormenta; cuanto más rojo, más intensa.'};}
+  /* ---- por tema ---- */
+  function rioPuerto(){var s=document.querySelector('#tcRioFijo select');return s?s.value:'Corrientes';}
+  function locDePuerto(p){return p==='Corrientes'?'Corrientes Capital':p;}
+  function enRios(){var rt=$('tcRiosTop'),c=$('tcRioFijo');if(!rt||!c||!NM)return;var l=locDePuerto(rioPuerto()),S=[];
+    var R=(NM.radar||{})[l];if(R&&R.imagen)S.push({img:R.imagen,tit:'Sentinel-1 (ESA): radar de agua, '+l,pie:'<strong>'+esc(l)+':</strong> '+(R.km2_agua_nueva!=null?nf(R.km2_agua_nueva,1)+' km² de agua nueva':'sin cambios notables')+' respecto del '+fd(R.referencia)+(R.donde&&R.donde.length?', '+esc(R.donde.join(', ')):'')+'. Imagen del '+fd(R.fecha)+'. El radar ve a través de las nubes. Estimación, no oficial.'});
+    var A=NM.agua||{};if(A.imagen)S.push({img:A.imagen,tit:'VIIRS (NOAA y NASA): agua fuera del cauce',pie:'<strong>Agua fuera de lo normal</strong>, imagen del '+fd(A.fecha)+'. Estimación, no oficial.',lista:Object.keys(A.localidades_km2||{}).slice(0,6).map(function(k){return [k,A.localidades_km2[k]+' km²'];})});
+    var Sl=NM.suelo||{};if(Sl.imagen){var L=Object.keys(Sl.localidades||{}).map(function(k){return [k,Sl.localidades[k]];}).sort(function(a,b){return b[1].m3m3-a[1].m3m3;}).slice(0,6);
+      S.push({img:Sl.imagen,tit:'SMAP (NASA): humedad del suelo',pie:'<strong>Suelo saturado</strong> no absorbe la lluvia y, con el río alto, el agua no tiene salida (efecto tapón). Imagen del '+fd(Sl.fecha)+'.',lista:L.map(function(x){return [x[0],x[1].estado+' ('+nf(x[1].m3m3,2)+')'];})});}
+    if(S.length)mini('tcSatRio','Lo que ven los satélites en el río',S,rt,c);}
+  function enClima(){var h=$('tc-hoy');if(!h||!NM)return;var C=NM.calor||{},S=[animSlide()];
+    if(C.imagen){var L=Object.keys((C.dia||{}).localidades||{}).map(function(k){return [k,C.dia.localidades[k].c];}).filter(function(x){return x[0]!=='Corrientes';}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
+      S.push({img:C.imagen,tit:'VIIRS (NOAA-21 y NOAA-20): calor del suelo',pie:'<strong>Temperatura de la superficie</strong> (asfalto, techos, suelo) en la siesta: es más alta que la del aire. Validada con termómetro de suelo (diferencia de 0,5 a 2 °C).',lista:L.map(function(x){return [x[0],x[1]+' °C'];})});}
+    mini('tcSatClima','Lo que ven los satélites: nubes y calor',S,h,null);}
+  function enLluvia(){var c=$('tcLluFija');if(!c||!NM)return;var Lw=NM.lluvia_sat||{},S=[animSlide()];
+    if(Lw.cmorph&&Lw.cmorph.imagen)S.push({img:Lw.cmorph.imagen,tit:'CMORPH (NOAA): lluvia estimada',pie:'<strong>Lluvia estimada por satélite</strong> del '+fd(Lw.dia)+', calibrada con nuestros pluviómetros.',lista:(Lw.cmorph.mayores||[]).slice(0,5).map(function(x){return [x[0],x[1]+' mm'];})});
+    if(Lw.imerg&&Lw.imerg.imagen)S.push({img:Lw.imerg.imagen,tit:'IMERG (NASA): lluvia estimada',pie:'<strong>Segunda estimación satelital</strong> de la lluvia del '+fd(Lw.dia)+'. Sirve para comparar con la medida.'});
+    mini('tcSatLlu','Lo que ven los satélites: la lluvia',S,c,null);}
+  function enAneg(){var z=$('zonasAneg');if(!z||!NM)return;var S=[],A=NM.agua||{};if(A.imagen)S.push({img:A.imagen,tit:'VIIRS: agua fuera del cauce',pie:'<strong>Zonas con agua fuera de lo normal</strong>, '+fd(A.fecha)+'.',lista:Object.keys(A.localidades_km2||{}).slice(0,8).map(function(k){return [k,A.localidades_km2[k]+' km²'];})});
+    Object.keys(NM.radar||{}).forEach(function(l){var R=NM.radar[l];if(R.imagen&&(R.km2_agua_nueva||0)>=1)S.push({img:R.imagen,tit:'Sentinel-1 (ESA): '+l,pie:'<strong>'+esc(l)+':</strong> '+nf(R.km2_agua_nueva,1)+' km² de agua nueva, '+fd(R.fecha)+'.'});});
+    if(S.length){var t=z.querySelector('.capb')||z;mini('tcSatAneg','Inundaciones vistas desde el espacio',S.slice(0,8),t,t.firstElementChild);}}
+  /* ---- alertas: mapa de cada alerta y animación de la tormenta, alternados ---- */
+  var AK=0,AT=null,AF=null,AP=false;
+  function alertas(){var c=$('tcAleRes'),T=window.tcAle;if(!c||!T)return;var mp=c.querySelector('.mp');if(!mp)return;var A=T.vig();
+    var ctl=c.querySelector('.tc-al-ctl');if(!ctl){ctl=document.createElement('div');ctl.className='tc-al-ctl';ctl.innerHTML='<button type="button" data-a="p">⏸ Pausar recorrido</button><button type="button" data-a="n">Siguiente ›</button>';mp.parentNode.insertBefore(ctl,mp.nextSibling);
+      ctl.querySelector('[data-a="p"]').onclick=function(){AP=!AP;window.tcAleManual=0;this.textContent=AP?'▶ Seguir recorrido':'⏸ Pausar recorrido';if(!AP)paso();};ctl.querySelector('[data-a="n"]').onclick=function(){window.tcAleManual=0;AP=false;ctl.querySelector('[data-a="p"]').textContent='⏸ Pausar recorrido';AK++;paso(true);};}
+    if(!A.length||!cuadros().length){ctl.style.display='none';return;}ctl.style.display='';
+    if(!AT)paso();}
+  function paso(forzar){clearTimeout(AT);clearInterval(AF);AT=null;var c=$('tcAleRes'),T=window.tcAle;if(!c||!T)return;var mp=c.querySelector('.mp'),A=T.vig();if(!mp||!A.length)return;
+    if((window.tcAleManual||AP)&&!forzar){AT=setTimeout(paso,3000);return;}if(forzar)window.tcAleManual=0;
+    var n=A.length*2,k=AK%n,i=Math.floor(k/2),a=A[i];
+    if(k%2===0){mp.innerHTML='<div class="tc-al-cap" style="color:'+T.CL[a.nivel]+'">Alerta '+(i+1)+' de '+A.length+': '+T.NM[a.nivel].toLowerCase()+' por '+esc(a.fenomeno)+', '+T.rango(a)+'</div>'+T.mapa(i);AT=setTimeout(function(){AK++;paso();},6000);}
+    else{var C=cuadros(),f=0;mp.innerHTML='<div class="tc-al-cap">🛰️ Cómo se desarrolla la tormenta (satélite GOES-19)</div><div class="tc-al-sat"><img alt="Animación satelital de nubes"><b style="position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;padding:3px 8px;border-radius:8px;font-size:.78rem"></b></div>';
+      var im=mp.querySelector('img'),lb=mp.querySelector('b');var pf=function(){var q=C[f%C.length];im.src=q.url;lb.textContent=q.hora+' h';f++;};pf();AF=setInterval(pf,450);AT=setTimeout(function(){AK++;paso();},Math.max(9000,C.length*450*2));}}
+  /* ---- ¿hasta dónde puede llegar el agua? ---- */
+  var CLZ=['#2f9e5b','#e0b416','#ef7d12','#c0392b'];
+  function proy(p){var L=(EST&&EST.puertos&&((EST.puertos.parana||[]).concat(EST.puertos.uruguay||[])))||[];return L.filter(function(x){return x.puerto===p;})[0];}
+  function respuesta(p){var e=proy(p),Z=((ZR&&ZR.puertos)||{})[p]||[];if(!e)return '<p class="r">Sin proyección para este puerto.</p>';
+    var pr=(e.pronostico||[]),mx=pr.reduce(function(m,q){return q.h>m.h?q:m;},{h:e.actual,fecha:null}),mg=e.margen_m||0,alto=mx.h+mg;
+    var tend=pr.length?(pr[pr.length-1].h>e.actual+0.03?'subiendo':pr[pr.length-1].h<e.actual-0.03?'bajando':'estable'):'sin proyección a varios días';
+    var hoy=Z.filter(function(z){return z.h<=e.actual+0.001;}),max=Z.filter(function(z){return z.h<=alto+0.001;}),nuevas=max.filter(function(z){return z.h>e.actual+0.001;}),masAlla=Z.filter(function(z){return z.h>alto+0.001;});
+    var h='<p class="r"><b>Hoy: '+nf(e.actual)+' m</b>'+(e.evacuacion!=null?' (evacuación: '+nf(e.evacuacion)+' m)':'')+'. '+(pr.length?'Lo más alto proyectado: <b>'+nf(mx.h)+' m'+(mx.fecha?' el '+fd(mx.fecha):'')+'</b>, con un margen de ±'+Math.round(mg*100)+' cm (hasta '+nf(alto)+' m en el peor caso). Tendencia: '+tend+'.':'No hay proyección diaria confiable para este puerto en este momento; se muestra la situación actual.')+'</p>';
+    if(!Z.length)h+='<p class="r">No hay relevamientos oficiales de qué zonas se inundan a cada altura en este puerto. Por eso no se puede responder con precisión hasta dónde llega el agua; consultá a Defensa Civil del municipio.</p>';
+    else{h+='<p class="r"><b>Zonas que ya se ven afectadas a esta altura</b> (según relevamientos de crecidas anteriores):</p>'+(hoy.length?hoy.map(function(z){return '<div class="z" style="--c:#ef7d12"><b>'+nf(z.h)+' m:</b> '+esc(z.zonas.join(', '))+(z.tipo!=='documentado'?' <i>(estimación)</i>':'')+'</div>';}).join(''):'<div class="z" style="--c:#2f9e5b">Ninguna zona documentada a esta altura.</div>');
+      h+='<p class="r"><b>Si llega a lo más alto proyectado</b>, se sumarían:</p>'+(nuevas.length?nuevas.map(function(z){return '<div class="z" style="--c:#c0392b"><b>'+nf(z.h)+' m:</b> '+esc(z.zonas.join(', '))+'</div>';}).join(''):'<div class="z" style="--c:#2f9e5b">Ninguna zona documentada nueva.</div>');
+      h+='<p class="r"><b>¿Se inunda toda la localidad?</b> '+(masAlla.length?'Con lo proyectado, <b>no</b> se alcanzan las cotas en las que se documentaron daños mayores: '+masAlla.map(function(z){return nf(z.h)+' m ('+esc(z.zonas.join(', '))+')';}).join('; ')+'.':'No hay registro de crecidas que indiquen que la localidad completa se inunda a esta altura; los relevamientos muestran zonas puntuales, en general barrios bajos y ribereños.')+'</p>';}
+    h+='<p class="s">Estimación propia del tablero con datos oficiales (Prefectura, INA, represas), no es un pronóstico oficial. Zonas: relevamientos de Municipalidades, Defensa Civil, COE, Prefectura y prensa. Se recalcula todos los días.</p>';return h;}
+  function hasta(id,parent,ref){if(!parent||!EST)return;var el=$(id);if(!el){el=document.createElement('div');el.id=id;el.className='tc-hasta';}
+    if(el.parentNode!==parent){if(ref&&ref.parentNode===parent)parent.insertBefore(el,ref.nextSibling);else parent.appendChild(el);}
+    if(el.dataset.v===String(EST.actualizado))return;el.dataset.v=String(EST.actualizado);
+    var L=((EST.puertos.parana||[]).concat(EST.puertos.uruguay||[])).map(function(x){return x.puerto;}),sel=null;try{sel=localStorage.getItem('tc_hasta');}catch(e){}if(L.indexOf(sel)<0)sel=L.indexOf('Corrientes')>=0?'Corrientes':L[0];
+    el.innerHTML='<h3>🌊 ¿Hasta dónde puede llegar el agua?</h3><p class="s" style="margin:0 0 6px">Localidad por localidad: la proyección de los próximos días y qué zonas se inundaron antes a esa altura.</p><select aria-label="Elegí la localidad">'+L.map(function(p){return '<option value="'+esc(p)+'"'+(p===sel?' selected':'')+'>'+esc(locDePuerto(p))+'</option>';}).join('')+'</select><div class="rr">'+respuesta(sel)+'</div>';
+    el.querySelector('select').onchange=function(){try{localStorage.setItem('tc_hasta',this.value);}catch(e){}[].forEach.call(document.querySelectorAll('.tc-hasta'),function(x){x.dataset.v='';});todo();};}
+  function todo(){try{enRios();enClima();enLluvia();enAneg();alertas();
+    var er=$('estRios');if(er)hasta('tcHastaEst',er.parentNode,er);var cs=$('capSat');if(cs)hasta('tcHastaSat',cs.querySelector('.capb')||cs,null);}catch(e){console.error('tc-sat-temas',e);}}
+  function cargar(){Promise.all([J('/data/sat.json'),J('/data/nasa_mapas.json'),J('/data/estimacion_rios.json'),J('/data/zonas_rio.json')]).then(function(z){SAT=z[0];NM=z[1];EST=z[2];ZR=z[3];todo();});}
+  var IN=0;function ini(){if(!$('inicioTop')){if(++IN<40)setTimeout(ini,500);return;}cargar();setInterval(cargar,10*6e4);var k=0,t=setInterval(function(){todo();if(++k>20){clearInterval(t);setInterval(todo,5000);}},1000);
+    document.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('#tcRioFijo'))setTimeout(todo,300);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
