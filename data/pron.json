@@ -1,5 +1,5 @@
 {
- "actualizado": "25/12/2026, 06:15 h",
+ "actualizado": "25/12/2026, 06:22 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
@@ -103,12 +103,12 @@
  "ciudades": {
   "Corrientes Capital": {
    "hoy": {
-    "mm": 0.2,
+    "mm": 0.0,
     "horas": 0
    },
    "manana": {
-    "mm": 0.7,
-    "horas": 1
+    "mm": 0.5,
+    "horas": 0
    },
    "smn": "Parte del SMN para la ciudad (La Nación, 25/12/2026, 05:03 h): sábado 26/12 tormentas fuertes por la mañana (70 %), tormentas aisladas por la tarde (40 %). Alerta NARANJA del SMN por tormentas fuertes a severas para la Capital el sábado 26/12/2026 de 09:00 a 14:59 h (70 a 120 mm, ráfagas de más de 100 km/h y granizo). Fuente: SMN, canal oficial de alertas, consulta del 25/12/2026, 05:59 h.",
    "modelos": {
@@ -123,7 +123,7 @@
      ],
      [
       "ECMWF",
-      0.7
+      0.0
      ]
     ],
     "manana": [
@@ -137,21 +137,21 @@
      ],
      [
       "ECMWF",
-      0.7
+      1.2
      ]
     ]
    },
-   "criterio": "Con tormentas fuertes y 70 % en el parte del SMN para mañana, se usa el modelo más alto (ECMWF, 0,7 mm); hoy, promedio de GFS, ICON y ECMWF. Estimación derivada, no una medición. El rango de la alerta (70 a 120 mm) se guarda aparte como escenario severo.",
-   "fuente": "Hoy 0,2 mm, mañana 0,4 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
+   "fuente": "Hoy 0,0 mm, mañana 0,5 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Goya": {
    "hoy": {
-    "mm": 12.6,
+    "mm": 8.9,
     "horas": 7
    },
    "manana": {
-    "mm": 37.8,
+    "mm": 40.7,
     "horas": 16
    },
    "smn": "Alerta naranja por tormentas hasta las 08:59 h del 22/12 y alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12. Los avisos rojos a corto plazo ya terminaron (último: 04:37 h). Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
@@ -167,7 +167,7 @@
      ],
      [
       "ECMWF",
-      27.2
+      16.2
      ]
     ],
     "manana": [
@@ -181,22 +181,22 @@
      ],
      [
       "ECMWF",
-      45.4
+      53.9
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 12,6 mm, mañana 37,8 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 8,9 mm, mañana 40,7 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Esquina": {
    "hoy": {
-    "mm": 24.2,
-    "horas": 12
+    "mm": 17.1,
+    "horas": 11
    },
    "manana": {
-    "mm": 24.9,
-    "horas": 12
+    "mm": 22.4,
+    "horas": 10
    },
    "smn": "Alerta naranja por tormentas hasta las 08:59 h del 22/12 y alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12. Los avisos rojos a corto plazo ya terminaron (último: 04:37 h). Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
    "modelos": {
@@ -211,7 +211,7 @@
      ],
      [
       "ECMWF",
-      40.1
+      18.8
      ]
     ],
     "manana": [
@@ -225,22 +225,22 @@
      ],
      [
       "ECMWF",
-      41.3
+      34.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 24,2 mm, mañana 24,9 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 17,1 mm, mañana 22,4 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Bella Vista": {
    "hoy": {
-    "mm": 5.2,
-    "horas": 6
+    "mm": 2.5,
+    "horas": 3
    },
    "manana": {
-    "mm": 6.2,
-    "horas": 12
+    "mm": 10.7,
+    "horas": 15
    },
    "smn": "Alerta naranja por tormentas hasta las 08:59 h del 22/12 y alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12. Los avisos rojos a corto plazo ya terminaron. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
    "modelos": {
@@ -255,7 +255,7 @@
      ],
      [
       "ECMWF",
-      14.3
+      6.1
      ]
     ],
     "manana": [
@@ -269,21 +269,21 @@
      ],
      [
       "ECMWF",
-      9.4
+      23.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 5,2 mm, mañana 6,2 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 2,5 mm, mañana 10,7 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Mercedes": {
    "hoy": {
-    "mm": 6.7,
-    "horas": 7
+    "mm": 5.2,
+    "horas": 5
    },
    "manana": {
-    "mm": 17.2,
+    "mm": 16.9,
     "horas": 12
    },
    "smn": "Alerta naranja por tormentas hasta las 08:59 h del 22/12 y alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12. Los avisos rojos a corto plazo ya terminaron. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
@@ -299,7 +299,7 @@
      ],
      [
       "ECMWF",
-      13.3
+      8.7
      ]
     ],
     "manana": [
@@ -313,21 +313,21 @@
      ],
      [
       "ECMWF",
-      14.1
+      13.4
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 6,7 mm, mañana 17,2 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 5,2 mm, mañana 16,9 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Curuzú Cuatiá": {
    "hoy": {
-    "mm": 12.3,
+    "mm": 16.7,
     "horas": 8
    },
    "manana": {
-    "mm": 32.9,
+    "mm": 39.5,
     "horas": 16
    },
    "smn": "Alerta naranja por tormentas hasta las 08:59 h del 22/12 y alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12. Los avisos rojos a corto plazo ya terminaron. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
@@ -343,7 +343,7 @@
      ],
      [
       "ECMWF",
-      15.6
+      28.8
      ]
     ],
     "manana": [
@@ -357,21 +357,21 @@
      ],
      [
       "ECMWF",
-      24.7
+      44.4
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 12,3 mm, mañana 32,9 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 16,7 mm, mañana 39,5 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Paso de los Libres": {
    "hoy": {
-    "mm": 10.5,
-    "horas": 10
+    "mm": 10.6,
+    "horas": 11
    },
    "manana": {
-    "mm": 20.7,
+    "mm": 20.0,
     "horas": 12
    },
    "smn": "Alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12, con tormentas algunas localmente fuertes y actividad eléctrica frecuente. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
@@ -387,7 +387,7 @@
      ],
      [
       "ECMWF",
-      19.6
+      19.8
      ]
     ],
     "manana": [
@@ -401,21 +401,21 @@
      ],
      [
       "ECMWF",
-      17.5
+      15.2
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 10,5 mm, mañana 20,7 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 10,6 mm, mañana 20,0 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Santo Tomé": {
    "hoy": {
-    "mm": 1.1,
-    "horas": 6
+    "mm": 0.7,
+    "horas": 3
    },
    "manana": {
-    "mm": 2.7,
+    "mm": 2.5,
     "horas": 7
    },
    "smn": "Alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12, con tormentas algunas localmente fuertes y actividad eléctrica frecuente. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
@@ -431,7 +431,7 @@
      ],
      [
       "ECMWF",
-      3.3
+      2.0
      ]
     ],
     "manana": [
@@ -445,22 +445,22 @@
      ],
      [
       "ECMWF",
-      3.7
+      3.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 1,1 mm, mañana 2,7 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 0,7 mm, mañana 2,5 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Gobernador Virasoro": {
    "hoy": {
-    "mm": 0.6,
-    "horas": 3
+    "mm": 0.3,
+    "horas": 0
    },
    "manana": {
-    "mm": 3.8,
-    "horas": 7
+    "mm": 4.1,
+    "horas": 6
    },
    "smn": "Alertas amarillas por tormentas (40 a 70 mm) hasta las 15:00 h del 22/12, con tormentas algunas localmente fuertes y actividad eléctrica frecuente. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
    "modelos": {
@@ -475,7 +475,7 @@
      ],
      [
       "ECMWF",
-      1.8
+      0.8
      ]
     ],
     "manana": [
@@ -489,22 +489,22 @@
      ],
      [
       "ECMWF",
-      4.3
+      5.1
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,6 mm, mañana 3,8 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 0,3 mm, mañana 4,1 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Ituzaingó": {
    "hoy": {
-    "mm": 0.1,
+    "mm": 0.0,
     "horas": 0
    },
    "manana": {
-    "mm": 2.2,
-    "horas": 6
+    "mm": 2.1,
+    "horas": 7
    },
    "smn": "Sin alerta vigente ni prevista para este departamento. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
    "modelos": {
@@ -519,7 +519,7 @@
      ],
      [
       "ECMWF",
-      0.2
+      0.0
      ]
     ],
     "manana": [
@@ -533,21 +533,21 @@
      ],
      [
       "ECMWF",
-      5.2
+      5.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 0,1 mm, mañana 2,2 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 0,0 mm, mañana 2,1 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Monte Caseros": {
    "hoy": {
-    "mm": 25.8,
-    "horas": 13
+    "mm": 16.7,
+    "horas": 10
    },
    "manana": {
-    "mm": 34.6,
+    "mm": 40.7,
     "horas": 12
    },
    "smn": "Alerta naranja por tormentas hasta las 08:59 h y otra de 06:00 a 13:00 h del 22/12, y alerta amarilla (40 a 70 mm) hasta las 15:00 h del 22/12. Los avisos rojos a corto plazo ya terminaron. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
@@ -563,7 +563,7 @@
      ],
      [
       "ECMWF",
-      39.9
+      12.7
      ]
     ],
     "manana": [
@@ -577,22 +577,22 @@
      ],
      [
       "ECMWF",
-      32.6
+      51.0
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 25,8 mm, mañana 34,6 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 16,7 mm, mañana 40,7 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   },
   "Saladas": {
    "hoy": {
-    "mm": 4.0,
+    "mm": 2.5,
     "horas": 3
    },
    "manana": {
-    "mm": 2.7,
-    "horas": 7
+    "mm": 2.5,
+    "horas": 6
    },
    "smn": "Alerta amarilla por tormentas (40 a 70 mm) de 00:00 a 13:00 h del 22/12. Fuente: COE de Corrientes (partes del SMN), consulta del 22/12/2026, 05:55 h.",
    "modelos": {
@@ -607,7 +607,7 @@
      ],
      [
       "ECMWF",
-      9.9
+      5.4
      ]
     ],
     "manana": [
@@ -621,13 +621,13 @@
      ],
      [
       "ECMWF",
-      2.2
+      1.4
      ]
     ]
    },
    "criterio": "Promedio de los modelos GFS (NOAA), ICON (DWD), ECMWF (Open-Meteo), calculado automáticamente. Estimación derivada, no una medición.",
-   "fuente": "Hoy 4,0 mm, mañana 2,7 mm, promedio de modelos (Open-Meteo, 25/12/2026, 05:45 h)",
-   "act": "25/12, 05:45 h"
+   "fuente": "Hoy 2,5 mm, mañana 2,5 mm, promedio de modelos (Open-Meteo, 25/12/2026, 06:22 h)",
+   "act": "25/12, 06:22 h"
   }
  },
  "horario_capital": {
@@ -636,9 +636,9 @@
    0.0,
    0.0,
    0.0,
-   0.08,
-   0.08,
-   0.08,
+   0.0,
+   0.0,
+   0.0,
    0.0,
    0.0,
    0.0,
@@ -665,18 +665,18 @@
    0.0,
    0.0,
    0.0,
-   0.0,
+   0.02,
+   0.06,
+   0.06,
    0.03,
-   0.03,
-   0.11,
-   0.08,
-   0.08,
    0.0,
    0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
+   0.04,
+   0.04,
+   0.04,
+   0.07,
+   0.07,
+   0.07,
    0.0,
    0.0,
    0.0,
@@ -685,42 +685,42 @@
   ],
   "2026-12-27": [
    0.0,
-   0.1,
-   0.33,
+   0.0,
    0.23,
-   0.08,
-   0.21,
-   0.28,
-   0.44,
-   0.94,
-   1.48,
-   1.77,
-   0.77,
-   1.0,
+   0.13,
+   0.07,
+   0.2,
+   0.27,
+   0.53,
+   1.03,
    1.57,
-   0.73,
-   0.67,
-   0.21,
-   0.14,
-   0.14,
+   1.98,
+   0.98,
+   1.21,
+   1.52,
+   0.69,
+   0.62,
+   0.27,
+   0.2,
+   0.2,
    0.0,
    0.0,
    0.0,
-   0.0,
-   0.0
+   0.13,
+   0.13
   ]
  },
- "horario_act": "25/12/2026, 05:45 h",
+ "horario_act": "25/12/2026, 06:22 h",
  "consultado": "25/12/2026, 06:15 h",
  "consulta_resultado": "datos nuevos",
  "extendido": {
-  "actualizado": "25/12/2026, 05:44 h",
+  "actualizado": "25/12/2026, 06:21 h",
   "aviso": "Pronóstico extendido informativo. No se usa en los cálculos del simulador.",
   "ciudades": {
    "Corrientes Capital": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -787,18 +787,18 @@
      "tmin": 30,
      "tmax": 36,
      "rafaga": 52,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 30,
-     "hora": "05:30",
-     "resumen": "Parcialmente nublado"
+     "hora": "06:15",
+     "resumen": "Mayormente despejado"
     }
    },
    "Goya": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -865,18 +865,18 @@
      "tmin": 24,
      "tmax": 36,
      "rafaga": 62,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 24,
-     "hora": "05:30",
-     "resumen": "Nublado, con posibles lloviznas"
+     "hora": "06:15",
+     "resumen": "Parcialmente nublado"
     }
    },
    "Esquina": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -943,18 +943,18 @@
      "tmin": 24,
      "tmax": 36,
      "rafaga": 51,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 24,
-     "hora": "05:30",
-     "resumen": "Nublado, con posibles lloviznas"
+     "hora": "06:15",
+     "resumen": "Chaparrones"
     }
    },
    "Bella Vista": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1021,18 +1021,18 @@
      "tmin": 24,
      "tmax": 37,
      "rafaga": 58,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
-     "temp": 23,
-     "hora": "05:30",
-     "resumen": "Nublado, con posibles lloviznas"
+     "temp": 24,
+     "hora": "06:15",
+     "resumen": "Parcialmente nublado"
     }
    },
    "Mercedes": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1099,18 +1099,18 @@
      "tmin": 23,
      "tmax": 36,
      "rafaga": 58,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
-     "temp": 23,
-     "hora": "05:30",
-     "resumen": "Chaparrones"
+     "temp": 24,
+     "hora": "06:15",
+     "resumen": "Nublado, con posibles lloviznas"
     }
    },
    "Curuzú Cuatiá": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1177,18 +1177,18 @@
      "tmin": 23,
      "tmax": 36,
      "rafaga": 52,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 23,
-     "hora": "05:30",
-     "resumen": "Chaparrones"
+     "hora": "06:15",
+     "resumen": "Nublado, con posibles lloviznas"
     }
    },
    "Paso de los Libres": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1255,18 +1255,18 @@
      "tmin": 23,
      "tmax": 36,
      "rafaga": 50,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 24,
-     "hora": "05:30",
-     "resumen": "Chaparrones"
+     "hora": "06:15",
+     "resumen": "Nublado, con posibles lloviznas"
     }
    },
    "Santo Tomé": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1333,18 +1333,18 @@
      "tmin": 24,
      "tmax": 36,
      "rafaga": 48,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 25,
-     "hora": "05:30",
-     "resumen": "Nublado"
+     "hora": "06:15",
+     "resumen": "Nublado, con posibles lloviznas"
     }
    },
    "Gobernador Virasoro": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1411,18 +1411,18 @@
      "tmin": 25,
      "tmax": 36,
      "rafaga": 53,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 25,
-     "hora": "05:30",
+     "hora": "06:15",
      "resumen": "Nublado, con posibles lloviznas"
     }
    },
    "Ituzaingó": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1489,18 +1489,18 @@
      "tmin": 29,
      "tmax": 36,
      "rafaga": 52,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 29,
-     "hora": "05:30",
+     "hora": "06:15",
      "resumen": "Nublado"
     }
    },
    "Monte Caseros": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1567,18 +1567,18 @@
      "tmin": 24,
      "tmax": 36,
      "rafaga": 49,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
      "temp": 24,
-     "hora": "05:30",
+     "hora": "06:15",
      "resumen": "Nublado, con posibles lloviznas"
     }
    },
    "Saladas": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
     "url": "https://open-meteo.com",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1645,12 +1645,12 @@
      "tmin": 24,
      "tmax": 37,
      "rafaga": 59,
-     "emision": "25/12/2026, 05:44 h"
+     "emision": "25/12/2026, 06:21 h"
     },
     "actual": {
-     "temp": 26,
-     "hora": "05:30",
-     "resumen": "Chaparrones"
+     "temp": 24,
+     "hora": "06:15",
+     "resumen": "Nublado, con posibles lloviznas"
     }
    }
   },
@@ -1696,7 +1696,7 @@
   "localidades": {
    "9 de Julio": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1726,7 +1726,7 @@
    },
    "Alvear": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1756,7 +1756,7 @@
    },
    "Berón de Astrada": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1786,7 +1786,7 @@
    },
    "Bonpland": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1816,7 +1816,7 @@
    },
    "Cazadores Correntinos": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1846,7 +1846,7 @@
    },
    "Caá Catí": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1876,7 +1876,7 @@
    },
    "Chavarría": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1906,7 +1906,7 @@
    },
    "Colonia Carlos Pellegrini": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1936,7 +1936,7 @@
    },
    "Colonia Carolina": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1966,7 +1966,7 @@
    },
    "Colonia Libertad": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -1996,7 +1996,7 @@
    },
    "Colonia Liebig": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2026,7 +2026,7 @@
    },
    "Concepción": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2056,7 +2056,7 @@
    },
    "Cruz de los Milagros": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2086,7 +2086,7 @@
    },
    "El Sombrero": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2116,7 +2116,7 @@
    },
    "Empedrado": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2146,7 +2146,7 @@
    },
    "Estación Torrent": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2176,7 +2176,7 @@
    },
    "Felipe Yofre": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2206,7 +2206,7 @@
    },
    "Garruchos": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2236,7 +2236,7 @@
    },
    "Gobernador Juan E. Martínez": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2266,7 +2266,7 @@
    },
    "Guaviraví": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2296,7 +2296,7 @@
    },
    "Herlitzka": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2326,7 +2326,7 @@
    },
    "Itatí": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2356,7 +2356,7 @@
    },
    "Itá Ibaté": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2386,7 +2386,7 @@
    },
    "Juan Pujol": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2416,7 +2416,7 @@
    },
    "La Cruz": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2446,7 +2446,7 @@
    },
    "Lavalle": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2476,7 +2476,7 @@
    },
    "Lomas de Vallejos": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2506,7 +2506,7 @@
    },
    "Loreto": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2536,7 +2536,7 @@
    },
    "Mariano I. Loza": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2566,7 +2566,7 @@
    },
    "Mburucuyá": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2596,7 +2596,7 @@
    },
    "Mocoretá": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2626,7 +2626,7 @@
    },
    "Palmar Grande": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2656,7 +2656,7 @@
    },
    "Parada Pucheta": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2686,7 +2686,7 @@
    },
    "Pedro R. Fernández": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2716,7 +2716,7 @@
    },
    "Perugorría": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2746,7 +2746,7 @@
    },
    "Pueblo Libertador": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2776,7 +2776,7 @@
    },
    "Ramada Paso": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2806,7 +2806,7 @@
    },
    "Riachuelo": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2836,7 +2836,7 @@
    },
    "San Carlos": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2866,7 +2866,7 @@
    },
    "San Cosme": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2896,7 +2896,7 @@
    },
    "San Lorenzo": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2926,7 +2926,7 @@
    },
    "San Luis del Palmar": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2956,7 +2956,7 @@
    },
    "San Miguel": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -2986,7 +2986,7 @@
    },
    "San Roque": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3016,7 +3016,7 @@
    },
    "Santa Ana": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3046,7 +3046,7 @@
    },
    "Santa Lucía": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3076,7 +3076,7 @@
    },
    "Santa Rosa": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3106,7 +3106,7 @@
    },
    "Sauce": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3136,7 +3136,7 @@
    },
    "Tabay": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3166,7 +3166,7 @@
    },
    "Tapebicuá": {
     "fuente": "Modelo Open-Meteo (estimación de modelo, no es el pronóstico oficial del SMN)",
-    "emision": "25/12/2026, 05:44 h",
+    "emision": "25/12/2026, 06:21 h",
     "dias": [
      {
       "fecha": "2026-12-26",
@@ -3318,7 +3318,7 @@
  },
  "nota_alertas": "Rige una alerta amarilla por tormentas del SMN para Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque, Santo Tomé y Sauce hasta las 08:59 h del 25/12 (no incluye la Capital). Para la Capital el SMN mantiene una alerta NARANJA por tormentas fuertes a severas para el sábado 26/12/2026 de 09:00 a 14:59 h, con 70 a 120 mm acumulados, ráfagas que pueden superar los 100 km/h y granizo, precedida por una alerta amarilla de 03:00 a 08:59 h que no incluye a la Capital. Fuente: SMN, canal oficial de alertas, emisión del 25/12/2026, 03:33 h, consulta de las 05:59 h.",
  "riesgo_horario": {
-  "actualizado": "25/12/2026, 05:45 h",
+  "actualizado": "25/12/2026, 06:22 h",
   "modelos": [
    "GFS",
    "ICON",
@@ -3328,7 +3328,6 @@
   "ciudades": {
    "Corrientes Capital": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -3377,12 +3376,11 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     0.2,
-     0.2,
-     0.2,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -3410,31 +3408,30 @@
      0.0,
      0.1,
      0.1,
+     0.1,
+     0.1,
+     0.0,
+     0.0,
+     0.1,
+     0.1,
+     0.1,
      0.2,
      0.2,
      0.2,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
      0.0,
      0.0,
      0.0,
      0.0,
      0.1,
      0.0,
-     0.3,
+     0.0,
      0.7,
      0.4,
      0.2,
-     0.6
+     0.6,
+     0.7
     ],
     "lluvia_prom": [
-     0.1,
-     0.1,
-     0.1,
      0.0,
      0.0,
      0.0,
@@ -3464,6 +3461,14 @@
      0.0,
      0.1,
      0.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1,
+     0.1,
      0.1,
      0.0,
      0.0,
@@ -3472,19 +3477,13 @@
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.1,
-     0.3,
      0.2,
      0.1,
-     0.2
+     0.1,
+     0.2,
+     0.3
     ],
     "rafaga_max": [
-     61,
      60,
      56,
      56,
@@ -3492,14 +3491,14 @@
      55,
      54,
      51,
+     53,
+     54,
+     54,
+     53,
+     51,
      49,
-     48,
-     48,
-     47,
      46,
-     45,
      44,
-     42,
      46,
      53,
      55,
@@ -3521,11 +3520,11 @@
      49,
      49,
      42,
-     39,
-     36,
-     36,
-     36,
-     35,
+     44,
+     47,
+     44,
+     37,
+     34,
      36,
      44,
      42,
@@ -3533,7 +3532,8 @@
      32,
      40,
      43,
-     33
+     33,
+     37
     ],
     "modelos_con_lluvia": [
      0,
@@ -3590,7 +3590,6 @@
    },
    "Goya": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -3639,15 +3638,13 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     2.0,
-     2.2,
-     2.7,
+     3.6,
+     3.6,
      0.3,
-     0.1,
-     0.1,
      0.0,
      0.0,
      0.0,
@@ -3663,22 +3660,25 @@
      0.0,
      0.0,
      0.0,
-     0.3,
-     0.3,
-     0.4,
+     0.0,
+     0.0,
+     4.8,
+     4.8,
+     4.8,
      7.9,
      7.9,
      9.4,
      6.5,
-     5.6,
-     5.6,
-     1.1,
+     3.5,
+     4.8,
+     1.7,
      4.2,
      12.4,
      3.5,
      1.3,
-     0.5,
      0.3,
+     0.3,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -3694,9 +3694,8 @@
      0.0
     ],
     "lluvia_prom": [
-     1.2,
-     1.2,
-     1.4,
+     1.9,
+     2.1,
      0.1,
      0.0,
      0.0,
@@ -3715,22 +3714,23 @@
      0.0,
      0.0,
      0.0,
-     0.1,
-     0.1,
-     0.2,
+     1.6,
+     1.6,
+     1.7,
      3.3,
      4.9,
      5.8,
-     4.0,
-     2.9,
-     4.5,
-     1.0,
+     3.3,
      2.2,
-     5.9,
-     1.6,
-     1.0,
-     0.3,
+     3.8,
+     1.3,
+     2.5,
+     6.2,
+     1.4,
+     0.8,
      0.1,
+     0.1,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -3746,7 +3746,6 @@
      0.0
     ],
     "rafaga_max": [
-     67,
      68,
      58,
      60,
@@ -3756,8 +3755,8 @@
      47,
      45,
      44,
-     45,
      46,
+     47,
      44,
      43,
      42,
@@ -3782,46 +3781,46 @@
      36,
      32,
      36,
-     33,
+     27,
      35,
+     31,
      29,
-     24,
-     17,
-     14,
-     16,
-     21,
-     25,
      26,
-     25,
-     25,
+     23,
+     23,
+     22,
+     23,
+     23,
      24,
-     24
+     24,
+     24,
+     23,
+     23
     ],
     "modelos_con_lluvia": [
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
      1,
      1,
      1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
      2,
      2,
      2,
@@ -3847,12 +3846,12 @@
      0,
      0,
      0,
+     0,
      0
     ]
    },
    "Esquina": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -3901,15 +3900,15 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     2.0,
      4.0,
-     2.0,
-     4.4,
-     4.4,
-     4.4,
+     1.0,
+     3.8,
+     2.9,
+     1.7,
      0.4,
      0.2,
      0.2,
@@ -3922,21 +3921,22 @@
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
-     4.2,
-     4.2,
+     0.1,
+     0.1,
+     0.1,
+     3.0,
+     3.0,
      5.3,
-     8.5,
-     8.5,
-     8.5,
+     6.6,
+     6.6,
+     6.6,
      3.2,
      1.9,
      3.4,
      0.8,
-     0.3,
-     0.3,
+     0.2,
+     0.2,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -3956,12 +3956,11 @@
      0.0
     ],
     "lluvia_prom": [
-     1.3,
-     2.0,
-     0.8,
-     2.7,
-     2.4,
-     2.0,
+     1.7,
+     0.5,
+     1.4,
+     1.1,
+     0.7,
      0.2,
      0.1,
      0.1,
@@ -3977,15 +3976,15 @@
      0.0,
      0.0,
      0.0,
-     1.4,
-     1.4,
-     3.3,
-     5.1,
-     4.6,
-     3.8,
-     1.5,
-     1.4,
-     1.6,
+     1.0,
+     1.0,
+     2.9,
+     4.4,
+     3.9,
+     3.1,
+     1.7,
+     1.7,
+     1.9,
      0.5,
      0.1,
      0.1,
@@ -4005,91 +4004,92 @@
      0.0,
      0.0,
      0.0,
+     0.0,
      0.0
     ],
     "rafaga_max": [
-     42,
      54,
      51,
      52,
      52,
      51,
      51,
-     45,
-     38,
-     39,
-     45,
+     47,
      49,
+     51,
+     52,
+     52,
      48,
-     45,
      41,
-     34,
+     36,
+     32,
      40,
      48,
      54,
      54,
      57,
-     47,
+     45,
      62,
      56,
-     48,
+     46,
      49,
      55,
      57,
      48,
      41,
      37,
-     28,
-     31,
+     32,
+     38,
+     39,
+     37,
+     35,
+     38,
+     38,
      34,
-     35,
-     36,
-     38,
-     38,
-     35,
-     33,
-     30,
-     28,
+     32,
+     29,
+     26,
      36,
      22,
+     20,
+     20,
+     20,
+     20,
+     20,
      21,
-     21,
-     23,
-     23,
-     21,
-     19
+     22
     ],
     "modelos_con_lluvia": [
      1,
-     2,
-     1,
-     2,
-     2,
-     1,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
      0,
      1,
      1,
-     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
      2,
      2,
+     2,
      1,
      1,
      0,
      1,
+     0,
      0,
      0,
      0,
@@ -4114,7 +4114,6 @@
    },
    "Bella Vista": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -4163,15 +4162,12 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     1.3,
-     1.0,
-     1.0,
-     0.1,
-     0.1,
-     0.1,
+     2.0,
+     2.0,
      0.0,
      0.0,
      0.0,
@@ -4190,23 +4186,27 @@
      0.0,
      0.0,
      0.0,
-     0.6,
+     0.0,
+     0.0,
+     0.0,
+     0.5,
      0.6,
      1.6,
      1.5,
      1.3,
      2.8,
+     2.7,
+     2.7,
+     2.7,
+     2.8,
+     2.8,
+     2.8,
      1.1,
      1.1,
      1.1,
-     0.6,
-     0.6,
-     0.6,
      0.1,
      0.1,
      0.1,
-     0.0,
-     0.0,
      0.0,
      0.0,
      0.0,
@@ -4218,9 +4218,8 @@
      0.0
     ],
     "lluvia_prom": [
-     0.8,
-     0.4,
-     0.3,
+     0.7,
+     0.7,
      0.0,
      0.0,
      0.0,
@@ -4245,17 +4244,18 @@
      0.2,
      0.4,
      0.7,
-     0.8,
      0.7,
-     1.4,
+     0.6,
+     1.3,
+     0.9,
+     0.9,
+     0.9,
+     1.0,
+     1.0,
+     1.0,
      0.4,
      0.4,
      0.4,
-     0.3,
-     0.3,
-     0.2,
-     0.0,
-     0.0,
      0.0,
      0.0,
      0.0,
@@ -4270,7 +4270,6 @@
      0.0
     ],
     "rafaga_max": [
-     55,
      53,
      53,
      58,
@@ -4278,11 +4277,11 @@
      53,
      50,
      48,
-     44,
-     42,
+     47,
+     49,
+     49,
+     48,
      45,
-     45,
-     44,
      44,
      41,
      43,
@@ -4307,24 +4306,24 @@
      40,
      39,
      36,
-     36,
-     34,
+     32,
+     26,
      31,
      33,
-     20,
-     20,
      22,
-     25,
+     22,
+     23,
+     24,
+     26,
+     26,
+     27,
      28,
-     31,
-     32,
-     32,
-     30
+     28,
+     28
     ],
     "modelos_con_lluvia": [
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      0,
      0,
@@ -4352,11 +4351,12 @@
      0,
      0,
      1,
-     0,
-     0,
-     0,
-     0,
-     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
      0,
      0,
      0,
@@ -4376,7 +4376,6 @@
    },
    "Mercedes": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -4425,12 +4424,12 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     1.6,
-     1.5,
-     1.5,
+     2.6,
+     2.6,
      0.1,
      0.1,
      0.1,
@@ -4452,21 +4451,22 @@
      0.0,
      0.0,
      0.0,
-     1.0,
+     0.9,
      3.6,
      5.6,
      6.3,
      5.5,
      4.4,
-     1.7,
-     2.0,
-     1.7,
-     0.7,
-     0.7,
-     0.7,
-     0.1,
-     0.1,
-     0.1,
+     2.1,
+     2.1,
+     2.1,
+     0.8,
+     0.8,
+     0.8,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -4480,42 +4480,42 @@
      0.0
     ],
     "lluvia_prom": [
-     1.0,
+     0.9,
+     0.9,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
      0.5,
-     0.5,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.6,
      1.6,
      2.2,
-     2.7,
-     2.4,
-     2.4,
-     1.1,
-     1.5,
+     2.3,
+     2.1,
+     2.1,
      1.4,
+     1.8,
+     1.7,
      0.5,
-     0.4,
+     0.5,
      0.3,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -4532,7 +4532,6 @@
      0.0
     ],
     "rafaga_max": [
-     74,
      56,
      56,
      56,
@@ -4542,9 +4541,9 @@
      58,
      56,
      54,
-     49,
+     50,
+     51,
      48,
-     47,
      45,
      46,
      53,
@@ -4565,28 +4564,28 @@
      58,
      44,
      37,
+     30,
+     31,
+     30,
+     31,
      32,
-     31,
-     31,
-     31,
-     31,
      44,
-     26,
-     21,
+     28,
+     22,
      18,
      18,
-     19,
-     21,
+     20,
      23,
-     26,
+     25,
+     27,
      28,
      28,
+     27,
      27
     ],
     "modelos_con_lluvia": [
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      0,
      0,
@@ -4614,7 +4613,8 @@
      1,
      1,
      1,
-     0,
+     1,
+     2,
      1,
      0,
      0,
@@ -4638,7 +4638,6 @@
    },
    "Curuzú Cuatiá": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -4687,14 +4686,14 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     1.5,
-     1.5,
-     1.5,
-     0.2,
-     0.2,
+     3.9,
+     3.9,
+     0.1,
+     0.1,
      1.2,
      0.0,
      0.0,
@@ -4711,18 +4710,18 @@
      0.0,
      0.0,
      0.0,
-     0.3,
-     0.3,
+     0.5,
+     0.5,
      0.9,
-     5.5,
+     6.3,
      9.0,
      9.7,
      7.0,
      6.6,
-     4.9,
+     5.2,
      4.6,
      11.7,
-     1.8,
+     2.6,
      1.7,
      2.0,
      0.2,
@@ -4739,46 +4738,47 @@
      0.0,
      0.0,
      0.0,
+     0.0,
      0.0
     ],
     "lluvia_prom": [
-     0.5,
-     0.5,
-     0.5,
-     0.1,
-     0.1,
-     0.5,
+     1.3,
+     1.3,
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.1,
-     0.1,
      0.4,
-     2.6,
-     3.7,
-     4.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2,
+     0.2,
+     0.5,
      4.0,
+     5.1,
+     5.6,
+     4.3,
+     4.1,
+     3.5,
      3.8,
-     3.2,
-     3.3,
-     4.7,
-     1.2,
+     5.1,
+     1.7,
      0.7,
      0.7,
      0.1,
      0.1,
+     0.0,
      0.0,
      0.0,
      0.0,
@@ -4794,9 +4794,8 @@
      0.0
     ],
     "rafaga_max": [
-     36,
-     36,
-     36,
+     42,
+     41,
      47,
      58,
      61,
@@ -4806,8 +4805,8 @@
      53,
      50,
      49,
-     47,
      45,
+     43,
      47,
      52,
      58,
@@ -4826,61 +4825,62 @@
      56,
      53,
      34,
+     24,
      27,
-     28,
-     28,
      30,
-     30,
+     32,
+     32,
      34,
-     31,
+     30,
      28,
+     26,
      24,
-     21,
-     21,
-     22,
-     23,
+     20,
+     17,
+     15,
+     18,
      24,
+     27,
+     27,
      24,
-     24,
-     24,
-     23
+     22
     ],
     "modelos_con_lluvia": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     2,
-     2,
-     2,
-     2,
-     2,
-     2,
-     2,
+     1,
      1,
      0,
      0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     2,
      1,
+     0,
+     1,
+     0,
      0,
      0,
      0,
@@ -4900,7 +4900,6 @@
    },
    "Paso de los Libres": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -4949,13 +4948,13 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     1.0,
-     1.0,
-     1.0,
-     0.0,
+     4.1,
+     4.1,
+     0.3,
      0.7,
      0.5,
      1.4,
@@ -4976,20 +4975,21 @@
      0.0,
      0.0,
      0.0,
-     0.6,
+     1.9,
      4.2,
      3.8,
      13.2,
      7.5,
-     3.0,
-     1.7,
-     1.7,
+     2.0,
+     1.3,
+     1.4,
      1.8,
      4.8,
      1.4,
-     0.5,
+     0.8,
      0.1,
-     0.0,
+     0.1,
+     0.1,
      0.0,
      0.0,
      0.0,
@@ -5004,12 +5004,11 @@
      0.0
     ],
     "lluvia_prom": [
+     1.4,
+     1.4,
+     0.1,
      0.3,
      0.3,
-     0.3,
-     0.0,
-     0.2,
-     0.2,
      0.5,
      0.0,
      0.0,
@@ -5028,18 +5027,19 @@
      0.0,
      0.0,
      0.0,
-     0.3,
-     1.6,
-     1.5,
-     5.4,
-     3.6,
-     1.8,
-     1.0,
+     0.7,
+     2.0,
+     1.9,
+     4.8,
+     2.9,
      1.2,
-     1.3,
-     1.8,
      0.9,
-     0.2,
+     1.1,
+     1.2,
+     1.9,
+     1.0,
+     0.3,
+     0.1,
      0.0,
      0.0,
      0.0,
@@ -5056,7 +5056,6 @@
      0.0
     ],
     "rafaga_max": [
-     41,
      44,
      38,
      36,
@@ -5089,28 +5088,28 @@
      55,
      49,
      31,
-     27,
-     28,
-     30,
-     35,
-     30,
+     25,
+     29,
      31,
-     26,
-     23,
+     35,
+     31,
+     31,
+     24,
+     19,
+     14,
+     16,
      20,
-     21,
      23,
-     25,
-     26,
-     25,
      24,
      23,
-     22
+     23,
+     22,
+     21,
+     21
     ],
     "modelos_con_lluvia": [
-     0,
-     0,
-     0,
+     1,
+     1,
      0,
      0,
      0,
@@ -5135,13 +5134,14 @@
      0,
      1,
      1,
-     2,
-     2,
-     2,
+     1,
+     1,
+     1,
      0,
      0,
      0,
      1,
+     0,
      0,
      0,
      0,
@@ -5162,7 +5162,6 @@
    },
    "Santo Tomé": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -5211,10 +5210,10 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     0.4,
      0.4,
      0.4,
      0.0,
@@ -5263,10 +5262,10 @@
      0.0,
      0.0,
      0.2,
+     0.2,
      0.2
     ],
     "lluvia_prom": [
-     0.1,
      0.1,
      0.1,
      0.0,
@@ -5315,10 +5314,10 @@
      0.0,
      0.0,
      0.1,
+     0.1,
      0.1
     ],
     "rafaga_max": [
-     38,
      38,
      43,
      53,
@@ -5367,7 +5366,8 @@
      44,
      44,
      34,
-     27
+     27,
+     31
     ],
     "modelos_con_lluvia": [
      0,
@@ -5424,7 +5424,6 @@
    },
    "Gobernador Virasoro": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -5473,10 +5472,10 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     0.2,
      0.2,
      0.2,
      0.0,
@@ -5525,10 +5524,10 @@
      0.6,
      0.6,
      0.3,
-     0.3
+     0.3,
+     1.6
     ],
     "lluvia_prom": [
-     0.1,
      0.1,
      0.1,
      0.0,
@@ -5577,10 +5576,10 @@
      0.2,
      0.2,
      0.1,
-     0.1
+     0.1,
+     0.7
     ],
     "rafaga_max": [
-     48,
      50,
      53,
      55,
@@ -5629,10 +5628,10 @@
      36,
      34,
      27,
-     29
+     29,
+     31
     ],
     "modelos_con_lluvia": [
-     0,
      0,
      0,
      0,
@@ -5681,12 +5680,12 @@
      0,
      0,
      0,
+     0,
      0
     ]
    },
    "Ituzaingó": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -5735,7 +5734,8 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
      0.0,
@@ -5769,7 +5769,6 @@
      0.0,
      0.0,
      0.0,
-     0.0,
      0.4,
      1.1,
      1.1,
@@ -5787,7 +5786,8 @@
      0.2,
      0.2,
      0.4,
-     2.1
+     2.1,
+     3.3
     ],
     "lluvia_prom": [
      0.0,
@@ -5821,7 +5821,6 @@
      0.0,
      0.0,
      0.0,
-     0.0,
      0.1,
      0.5,
      0.5,
@@ -5839,10 +5838,10 @@
      0.1,
      0.1,
      0.2,
-     1.2
+     1.2,
+     1.4
     ],
     "rafaga_max": [
-     51,
      54,
      54,
      54,
@@ -5891,7 +5890,8 @@
      34,
      34,
      38,
-     35
+     35,
+     39
     ],
     "modelos_con_lluvia": [
      0,
@@ -5942,13 +5942,12 @@
      0,
      0,
      0,
-     0,
+     1,
      1
     ]
    },
    "Monte Caseros": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -5997,10 +5996,10 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     1.7,
      4.5,
      5.0,
      0.1,
@@ -6049,10 +6048,10 @@
      0.0,
      0.0,
      0.0,
+     0.0,
      0.0
     ],
     "lluvia_prom": [
-     0.8,
      2.1,
      2.2,
      0.0,
@@ -6101,10 +6100,10 @@
      0.0,
      0.0,
      0.0,
+     0.0,
      0.0
     ],
     "rafaga_max": [
-     36,
      41,
      43,
      41,
@@ -6153,10 +6152,10 @@
      23,
      23,
      23,
+     23,
      23
     ],
     "modelos_con_lluvia": [
-     0,
      1,
      1,
      0,
@@ -6205,12 +6204,12 @@
      0,
      0,
      0,
+     0,
      0
     ]
    },
    "Saladas": {
     "horas": [
-     "2026-12-25T04",
      "2026-12-25T05",
      "2026-12-25T06",
      "2026-12-25T07",
@@ -6259,10 +6258,10 @@
      "2026-12-27T02",
      "2026-12-27T03",
      "2026-12-27T04",
-     "2026-12-27T05"
+     "2026-12-27T05",
+     "2026-12-27T06"
     ],
     "lluvia_max": [
-     1.7,
      1.7,
      1.7,
      0.1,
@@ -6311,10 +6310,10 @@
      0.1,
      0.2,
      0.2,
-     0.1
+     0.1,
+     0.0
     ],
     "lluvia_prom": [
-     0.8,
      1.0,
      0.6,
      0.0,
@@ -6363,10 +6362,10 @@
      0.0,
      0.1,
      0.1,
+     0.0,
      0.0
     ],
     "rafaga_max": [
-     60,
      60,
      58,
      58,
@@ -6415,7 +6414,8 @@
      32,
      25,
      29,
-     33
+     33,
+     27
     ],
     "modelos_con_lluvia": [
      0,
@@ -6448,8 +6448,8 @@
      0,
      0,
      0,
-     0,
      1,
+     0,
      0,
      0,
      0,
