@@ -1,8 +1,5 @@
 {
  "enviados": {
-  "fin|smn|alerta|amarilla|tormentas|2026-12-09T06|2026-12-09T21": "2026-12-09T21:00-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-08T08|2026-12-09T21": "2026-12-09T21:00-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-08T18|2026-12-09T21": "2026-12-09T21:00-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-08T20|2026-12-09T23": "2026-12-09T23:59-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T00|2026-12-11T12": "2026-12-10T06:49-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-09T20|2026-12-10T07": "2026-12-10T07:01-03:00",
@@ -1205,7 +1202,8 @@
   "pron|Paso de los Libres|20261224|1": "2026-12-24T18:22-03:00",
   "peor-todos|2026122419": "2026-12-24T19:03-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T08|10a8adfa|00": "2026-12-24T20:35-03:00",
-  "peor|Mercedes|2026122422": "2026-12-24T20:35-03:00"
+  "peor|Mercedes|2026122422": "2026-12-24T20:35-03:00",
+  "riesgo|Santo Tomé|2026122503": "2026-12-24T21:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1226,7 +1224,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "24/12/2026, 20:56 h",
+ "actualizado": "24/12/2026, 21:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1511,9 +1509,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "24/12/2026, 20:35 h",
+  "fecha": "24/12/2026, 21:05 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 16 dispositivos"
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h: 7 dispositivos"
   ]
  },
  "pron": {
@@ -1535,7 +1533,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-24T20:56-03:00",
+ "subs_ok": "2026-12-24T21:05-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1544,10 +1542,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230120|a": {
-   "hora": "2026-12-23T01:20-03:00",
-   "dispositivos": 46
-  },
   "202612230240|a": {
    "hora": "2026-12-23T02:40-03:00",
    "dispositivos": 53
@@ -1783,6 +1777,10 @@
   "202612242035|a": {
    "hora": "2026-12-24T20:35-03:00",
    "dispositivos": 16
+  },
+  "202612242105|a": {
+   "hora": "2026-12-24T21:05-03:00",
+   "dispositivos": 7
   }
  },
  "pend": {
@@ -1888,20 +1886,6 @@
      "n": 1,
      "ult": "2026-12-24T20:56-03:00"
     },
-    "2c52f9277f5f609a": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 21:00 h hasta mañana 25/12, 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-10a8adfa|00-a1b9c6",
-      "grave": false,
-      "envio": "202612242035|a",
-      "dev": "2c52f9277f5f609a"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-24T20:56-03:00"
-    },
     "843eac8f788a98fc": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -1915,6 +1899,96 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-24T20:56-03:00"
+    }
+   }
+  },
+  "202612242105|a": {
+   "hora": "2026-12-24T21:05-03:00",
+   "vence": "2026-12-25T05:05-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "3414c409342b283c"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 03 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-e7f88e",
+      "grave": true,
+      "envio": "202612242105|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
     }
    }
   }
@@ -2162,7 +2236,7 @@
    "Saladas": 2
   },
   "2026-12-24": {
-   "todos": 245,
+   "todos": 250,
    "Capital": 379,
    "San Luis del Palmar": 18,
    "San Cosme": 16,
@@ -2174,7 +2248,7 @@
    "Mburucuyá": 10,
    "Monte Caseros": 15,
    "Curuzú Cuatiá": 7,
-   "Santo Tomé": 6,
+   "Santo Tomé": 8,
    "General Alvear": 3,
    "Bella Vista": 3
   }
