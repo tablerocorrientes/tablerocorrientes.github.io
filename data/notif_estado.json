@@ -1223,7 +1223,8 @@
   "riesgo|Monte Caseros|2026122500": "2026-12-25T01:23-03:00",
   "peor|Bella Vista|2026122503": "2026-12-25T01:31-03:00",
   "peor|Saladas|2026122504": "2026-12-25T02:30-03:00",
-  "peor|Corrientes Capital|2026122504": "2026-12-25T02:56-03:00"
+  "peor|Corrientes Capital|2026122504": "2026-12-25T02:56-03:00",
+  "peorpaso|Monte Caseros|2026122502": "2026-12-25T03:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1244,7 +1245,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 02:56 h",
+ "actualizado": "25/12/2026, 03:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1540,10 +1541,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 02:56 h",
+  "fecha": "25/12/2026, 03:05 h",
   "detalle": [
-   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital: 56 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "🟠 Sigue la alerta en Monte Caseros: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1565,8 +1565,8 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T02:56-03:00",
- "subs_n": 79,
+ "subs_ok": "2026-12-25T03:05-03:00",
+ "subs_n": 78,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1574,10 +1574,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230703|a": {
-   "hora": "2026-12-23T07:03-03:00",
-   "dispositivos": 2
-  },
   "202612230728|a": {
    "hora": "2026-12-23T07:28-03:00",
    "dispositivos": 11
@@ -1813,6 +1809,10 @@
   "202612250256|a": {
    "hora": "2026-12-25T02:56-03:00",
    "dispositivos": 56
+  },
+  "202612250305|a": {
+   "hora": "2026-12-25T03:05-03:00",
+   "dispositivos": 1
   }
  },
  "pend": {
@@ -1832,8 +1832,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-25T02:45-03:00"
+     "n": 2,
+     "ult": "2026-12-25T03:05-03:00"
     }
    }
   },
@@ -1906,32 +1906,6 @@
      },
      "max": 3
     },
-    "05b2892bf12f10f1": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "05b2892bf12f10f1",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "4f8086a8180362a7": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "4f8086a8180362a7",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "f566ba44fca9e563": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -1941,19 +1915,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "f566ba44fca9e563",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "b11183d09b222852",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2010,19 +1971,6 @@
      },
      "max": 3
     },
-    "ccf627fb134d9884": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "ccf627fb134d9884",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "5cc76b79ee5247f8": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -2032,32 +1980,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "5cc76b79ee5247f8",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "46df3a631943fdbf": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "46df3a631943fdbf",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "222c33b6d6adc22c": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "222c33b6d6adc22c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2075,19 +1997,6 @@
      },
      "max": 3
     },
-    "08f238c0e333e014": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "08f238c0e333e014",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "fe31d8da3d9c5c17": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -2097,32 +2006,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "fe31d8da3d9c5c17",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "19d948eb2ae9f782": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "19d948eb2ae9f782",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "b52dc9103157fcb3": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "b52dc9103157fcb3",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2140,32 +2023,6 @@
      },
      "max": 3
     },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "2288f81221c35ada",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "267b021b637fd03d": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "267b021b637fd03d",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "06a88c90b1ad699d": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -2175,45 +2032,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "06a88c90b1ad699d",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "d6dcff051fe84d23": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "d6dcff051fe84d23",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "051a9758e5ceb068": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "051a9758e5ceb068",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "f40692cd5d896590": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "f40692cd5d896590",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2231,32 +2049,6 @@
      },
      "max": 3
     },
-    "f470bbbe511838d4": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "f470bbbe511838d4",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "7aa46790206b6c47": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "7aa46790206b6c47",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "a2b57d8df1d4e8ae": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -2266,19 +2058,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "a2b57d8df1d4e8ae",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "2437d1f9a15af4df": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "2437d1f9a15af4df",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2335,32 +2114,6 @@
      },
      "max": 3
     },
-    "6293259f41452101": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "6293259f41452101",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "e5500e689c4f1403": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "e5500e689c4f1403",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "abb17a3934c4d3b2": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -2400,19 +2153,6 @@
      },
      "max": 3
     },
-    "9fb7ad3ac59d3d3a": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "9fb7ad3ac59d3d3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "66695f43ea971ee3": {
      "d": {
       "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
@@ -2435,19 +2175,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "49f22651f6a6d578",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "ef59f882773f2f2c": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "ef59f882773f2f2c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2513,32 +2240,6 @@
       "grave": true,
       "envio": "202612250256|a",
       "dev": "dd52664cee3b9c7b",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "30d96a2851f9d1c2": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "30d96a2851f9d1c2",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "32d5be32039f3556": {
-     "d": {
-      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-5d9fd0",
-      "grave": true,
-      "envio": "202612250256|a",
-      "dev": "32d5be32039f3556",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2756,7 +2457,8 @@
   },
   "Monte Caseros|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 17.1,
-   "t": "2026-12-25T02:00:00-03:00"
+   "t": "2026-12-25T02:00:00-03:00",
+   "paso": true
   },
   "Bella Vista|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 3.7,
@@ -2851,7 +2553,7 @@
   },
   "2026-12-25": {
    "todos": 40,
-   "Monte Caseros": 5,
+   "Monte Caseros": 6,
    "Goya": 17,
    "Santo Tomé": 6,
    "San Roque": 4,
