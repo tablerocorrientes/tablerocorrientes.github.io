@@ -1666,7 +1666,7 @@ window.tcEstadoAlerta=function(P,loc){
       ['.tc-2f','#rPasoB','#rPaso','#verGraf'].forEach(function(q){var e=document.querySelector(q);if(e)inn.appendChild(e);});var y0=window.scrollY;setTimeout(function(){var rp=document.getElementById('rPaso'),b0=document.querySelector('#rPasoB button');if(b0&&rp&&!rp.children.length){var sT=window.scrollTo,sI=Element.prototype.scrollIntoView,sB=window.scrollBy;window.scrollTo=function(){};window.scrollBy=function(){};Element.prototype.scrollIntoView=function(){};try{b0.click();}catch(x){}setTimeout(function(){window.scrollTo=sT;window.scrollBy=sB;Element.prototype.scrollIntoView=sI;},1500);}},1200);}
     var ag=[].filter.call(top.children,function(c){return c.classList&&c.classList.contains('ag');})[0];
     var nav=document.getElementById('tc-nav'),hero=document.querySelector('.hero');if(tb&&nav&&nav.parentNode&&nav.nextElementSibling!==tb)nav.parentNode.insertBefore(tb,nav.nextElementSibling);else if(tb&&!nav&&hero&&tb.nextElementSibling!==hero)hero.parentNode.insertBefore(tb,hero);
-    var L=[ag,document.getElementById('alertasDet'),rt,document.getElementById('tc-hoy'),document.getElementById('tcLluFija'),document.getElementById('capVid'),document.getElementById('satTop'),
+    var L=[ag,document.getElementById('alertasDet'),rt,document.getElementById('tc-hoy'),document.getElementById('tcLluFija'),document.getElementById('satTop'),document.getElementById('capVid'),
            document.getElementById('temas'),document.getElementById('novPub'),document.getElementById('tcc-2'),document.getElementById('tc-regTop')].filter(Boolean);
     ORD=true;for(var i=L.length-2;i>=0;i--){if(L[i].nextElementSibling!==L[i+1])top.insertBefore(L[i],L[i+1]);}if(L.length&&L[L.length-1].parentNode!==top)top.appendChild(L[L.length-1]);ORD=false;
     [['tc-hoy','clima','🎬 Ver el clima de todas las ciudades en video'],['satTop','lluvia','🎬 Ver la lluvia caída en video'],['tcRiosTop','rios','🎬 Ver todos los ríos en video'],['capEva','evacuados','🎬 Ver los evacuados en video: total, evolución, localidades y zonas']].forEach(function(x){var el=document.getElementById(x[0]);if(!el||el.querySelector(':scope > .tc-avid'))return;var b=document.createElement('button');b.type='button';b.className='tc-avid';b.textContent=x[2];b.onclick=function(){var t=document.querySelector('.tc-vtabs button[data-v="'+x[1]+'"]');if(t)t.click();var cv=document.getElementById('capVid');if(cv)cv.scrollIntoView({behavior:'smooth',block:'start'});};var cb=x[0]==='capEva'?el.querySelector('.capb'):null;if(cb)cb.insertBefore(b,cb.firstChild);else el.appendChild(b);});
@@ -1874,4 +1874,41 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
   function cargar(){Promise.all([J('/data/puertos.json'),J('/data/lluvia.json'),J('/data/prov.json'),MP?Promise.resolve(MP):J('/data/deptos_mapa.json')]).then(function(z){PR=z[0];LL=z[1];PV=z[2];MP=z[3];todo();});}
   var IN=0;function ini(){if(!$('inicioTop')){if(++IN<40)setTimeout(ini,500);return;}cargar();var k=0,t=setInterval(function(){todo();if(++k>20)clearInterval(t);},1000);setInterval(cargar,5*6e4);document.addEventListener('tc-zona',function(){var a=$('tcRioFijo'),b=$('tcLluFija');if(a)a.dataset.ok='';if(b)b.dataset.ok='';todo();});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
+})();
+
+/* Portada (25/12/2026, tarde): fuentes en un desplegable de una línea; menú por temas arriba, que dispara para cada
+   tema su formato fijo y su micro video; al bajar, primero todo lo fijo y después las animaciones. */
+(function(){
+  function $(i){return document.getElementById(i);}
+  var st=document.createElement('style');st.textContent='#tcFuen{margin:8px 0 2px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}#tcFuen>summary{list-style:none;cursor:pointer;padding:7px 10px;font-size:.8rem;font-weight:700;color:#d9eef5}#tcFuen>summary::-webkit-details-marker{display:none}#tcFuen>summary b{color:#9be7b0}#tcFuen[open]>summary{border-bottom:1px solid rgba(255,255,255,.15)}#tcFuen>#upd{padding:4px 8px 8px;margin:0!important}'+
+    '#tcMenu{margin:10px 0;padding:10px;border-radius:16px;background:var(--card);border:2px solid #12a594}#tcMenu h2{font-size:1.02rem;margin:0 0 8px;font-weight:900}#tcMenu .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#tcMenu .g button{font:inherit;font-size:.78rem;font-weight:800;line-height:1.15;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}#tcMenu .g button i{font-style:normal;font-size:1.35rem}#tcMenu .g button[aria-pressed=true]{background:#12a594;color:#fff;border-color:#12a594}'+
+    '#tcMenu .o{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}#tcMenu .o.on{display:flex}#tcMenu .o button{flex:1 1 120px;font:inherit;font-weight:900;font-size:.9rem;padding:11px 8px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:#0c3f52}#tcMenu .o button.v{background:#f0a020;color:#0b2530}#tcMenu .o button.t{background:transparent;color:var(--ink);border:1px solid var(--line);flex-basis:100%;font-size:.82rem;padding:8px}#tcMenu .o p{flex-basis:100%;margin:0;font-size:.82rem;font-weight:800}';
+  document.head.appendChild(st);
+  function irA(el){if(!el)return false;el.scrollIntoView({behavior:'smooth',block:'start'});el.animate&&el.animate([{boxShadow:'0 0 0 0 rgba(18,165,148,.9)'},{boxShadow:'0 0 0 10px rgba(18,165,148,0)'}],{duration:1200,iterations:2});return true;}
+  function vid(v){var t=document.querySelector('.tc-vtabs button[data-v="'+v+'"]');if(t)t.click();irA($('capVid'));}
+  function tema(t){var b=document.querySelector('#temabar button[data-t="'+t+'"]');if(b)b.click();}
+  var T=[['alertas','⚠️','Alertas',function(){return irA(document.querySelector('#inicioTop > .ag'))||irA($('alertasDet'));},null],
+    ['rios','🌊','Ríos',function(){irA($('tcRiosTop'));},'capRio'],
+    ['clima','🌤️','Clima',function(){irA($('tc-hoy'));},'blkPrn'],
+    ['lluvia','🌧️','Lluvia caída',function(){irA($('tcLluFija'));},'blkMed'],
+    ['proyeccion','📈','Proyección de ríos',function(){if(window.tcIrEst)tcIrEst();else tema('capRio');},null],
+    ['satelites','🛰️','Satélites',function(){irA($('satTop'));},'__nasa'],
+    ['evacuados','🏠','Evacuados',function(){tema('capEva');},null],
+    ['todo','📋','Todos los temas',null,null]];
+  function menu(){var top=$('inicioTop');if(!top)return;var m=$('tcMenu');
+    if(!m){m=document.createElement('section');m.id='tcMenu';m.innerHTML='<h2>¿Qué querés ver?</h2><div class="g">'+T.map(function(x){return '<button type="button" data-k="'+x[0]+'" aria-pressed="false"><i>'+x[1]+'</i>'+x[2]+'</button>';}).join('')+'</div><div class="o"></div>';
+      var o=m.querySelector('.o');
+      [].forEach.call(m.querySelectorAll('.g button'),function(b){b.onclick=function(){var x=T.filter(function(q){return q[0]===b.dataset.k;})[0];
+        if(x[0]==='todo'){var tq=$('temas');if(tq)irA(tq);else tema('todo');return;}
+        var on=b.getAttribute('aria-pressed')==='true';[].forEach.call(m.querySelectorAll('.g button'),function(z){z.setAttribute('aria-pressed','false');});
+        if(on){o.className='o';return;}b.setAttribute('aria-pressed','true');
+        o.innerHTML='<p>'+x[1]+' '+x[2]+': elegí cómo verlo</p><button type="button" class="f">📌 Dato fijo</button><button type="button" class="v">🎬 Micro video</button>'+(x[4]?'<button type="button" class="t">Toda la información de '+x[2].toLowerCase()+' ›</button>':'');o.className='o on';
+        o.querySelector('.f').onclick=x[3];o.querySelector('.v').onclick=function(){vid(x[0]);};var tb=o.querySelector('.t');if(tb)tb.onclick=function(){if(x[4]==='__nasa'){if(window.tcIrNasa)tcIrNasa();}else tema(x[4]);};};});}
+    var ag=top.querySelector(':scope > .ag');var ref=ag||top.firstElementChild;if(m.parentNode!==top||m.nextElementSibling!==ref)top.insertBefore(m,ref);}
+  function fuentes(){var u=$('upd');if(!u)return;var d=$('tcFuen');if(!d){d=document.createElement('details');d.id='tcFuen';d.innerHTML='<summary></summary>';u.parentNode.insertBefore(d,u);d.appendChild(u);}
+    var tx=u.textContent||'',t0=(u.firstElementChild&&u.firstElementChild.textContent)||tx,al=/MODO ALERTA/i.test(tx),hs=(t0.match(/\d{1,2}:\d{2}\s*h/g)||[]).sort(function(a,b){var f=function(x){var p=x.split(':');return +p[0]*60+parseInt(p[1],10);};return f(b)-f(a);});
+    var s=d.querySelector('summary'),nv='✅ <b>Fuentes oficiales</b>, consultadas en forma constante'+(al?', cada 10 minutos (modo alerta)':'')+(hs[0]?'. Última: '+hs[0].replace(/\s*h/,' h'):'')+' ▾';if(s.innerHTML!==nv)s.innerHTML=nv;}
+  function abajo(){var top=$('inicioTop'),cv=$('capVid');if(!top||!cv||cv.parentNode!==top)return;var ref=cv;['tc-nove','tc-navi','tc-inst','tc-sug-top'].forEach(function(i){var e=$(i);if(e&&ref.nextElementSibling!==e)top.insertBefore(e,ref.nextSibling);if(e)ref=e;});}
+  function todo(){fuentes();menu();}
+  var k=0,t=setInterval(function(){todo();if(++k>30){clearInterval(t);setInterval(todo,15000);}},700);
 })();
