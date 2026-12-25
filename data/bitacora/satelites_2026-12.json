@@ -1027,7 +1027,7 @@
    ]
   },
   "2026-12-25": {
-   "actualizado": "2026-12-25 06:21",
+   "actualizado": "2026-12-25 06:56",
    "agua_viirs": {
     "fecha": "2026-12-24",
     "km2_fuera_de_lo_normal": 5146,
@@ -1671,20 +1671,19 @@
      }
     },
     "Goya": {
-     "fecha": "2026-12-12",
+     "fecha": "2026-12-24",
      "referencia": "2025-09-29",
-     "km2_agua_nueva": 13.5,
+     "km2_agua_nueva": 23.1,
      "donde": [
       "al suroeste",
-      "al oeste",
-      "al noroeste"
+      "al oeste"
      ],
      "rio": {
       "puerto": "Goya",
-      "altura_pasada": 5.48,
+      "altura_pasada": 6.18,
       "altura_hoy": 6.29,
       "lectura_hoy": "2026-12-25T03:00",
-      "diferencia": 0.81,
+      "diferencia": 0.11,
       "alerta": 5.2,
       "evacuacion": 5.7
      }
@@ -1724,12 +1723,11 @@
      }
     },
     "San Isidro": {
-     "fecha": "2026-12-19",
+     "fecha": "2026-12-24",
      "referencia": "2025-09-29",
-     "km2_agua_nueva": 30.1,
+     "km2_agua_nueva": 40.8,
      "donde": [
-      "al noreste",
-      "al este"
+      "al noreste"
      ],
      "rio": null
     },
@@ -1787,10 +1785,11 @@
      "rio": null
     },
     "Santa Lucía": {
-     "fecha": "2026-12-19",
+     "fecha": "2026-12-24",
      "referencia": "2025-09-18",
-     "km2_agua_nueva": 16.1,
+     "km2_agua_nueva": 22.0,
      "donde": [
+      "al noroeste",
       "al este"
      ],
      "rio": null
@@ -1874,7 +1873,7 @@
     ]
    },
    "calibracion_lluvia": {
-    "actualizado": "2026-12-25 06:21",
+    "actualizado": "2026-12-25 06:56",
     "ventana_dias": 30,
     "minimo_pares": 15,
     "nota": "Factor = lluvia medida por estaciones / lluvia estimada por satélite. Solo se aplica en localidades sin estación.",
@@ -2000,6 +1999,14 @@
     },
     {
      "tema": "agua",
+     "localidad": "Goya",
+     "dato": 23.1,
+     "cambio": 9.6,
+     "texto": "Goya: el agua nueva pasó de 13,5 a 23,1 km² entre las pasadas del radar del 12/12 y del 24/12 (crece).",
+     "base": "Sentinel-1 (ESA, NASA OPERA), data/registro/satelite_radar.csv"
+    },
+    {
+     "tema": "agua",
      "localidad": "Itatí",
      "dato": 35.1,
      "cambio": -17.9,
@@ -2055,9 +2062,17 @@
     {
      "tema": "agua",
      "localidad": "San Isidro",
-     "dato": 30.1,
-     "cambio": 21.8,
-     "texto": "San Isidro: el agua nueva pasó de 8,3 a 30,1 km² entre las pasadas del radar del 13/12 y del 19/12 (crece).",
+     "dato": 40.8,
+     "cambio": 10.7,
+     "texto": "San Isidro: el agua nueva pasó de 30,1 a 40,8 km² entre las pasadas del radar del 19/12 y del 24/12 (crece).",
+     "base": "Sentinel-1 (ESA, NASA OPERA), data/registro/satelite_radar.csv"
+    },
+    {
+     "tema": "agua",
+     "localidad": "Santa Lucía",
+     "dato": 22.0,
+     "cambio": 9.1,
+     "texto": "Santa Lucía: el agua nueva pasó de 12,9 a 22,0 km² entre las pasadas del radar del 19/12 y del 24/12 (crece).",
      "base": "Sentinel-1 (ESA, NASA OPERA), data/registro/satelite_radar.csv"
     },
     {
