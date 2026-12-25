@@ -1221,7 +1221,8 @@
   "smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|2b37229a|33": "2026-12-25T01:23-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|2b37229a|33": "2026-12-25T01:23-03:00",
   "riesgo|Monte Caseros|2026122500": "2026-12-25T01:23-03:00",
-  "peor|Bella Vista|2026122503": "2026-12-25T01:31-03:00"
+  "peor|Bella Vista|2026122503": "2026-12-25T01:31-03:00",
+  "peor|Saladas|2026122504": "2026-12-25T02:30-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1242,7 +1243,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 02:22 h",
+ "actualizado": "25/12/2026, 02:30 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1538,9 +1539,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 01:31 h",
+  "fecha": "25/12/2026, 02:30 h",
   "detalle": [
-   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Bella Vista: 2 dispositivos"
+   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1562,7 +1563,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T02:22-03:00",
+ "subs_ok": "2026-12-25T02:30-03:00",
  "subs_n": 79,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1571,10 +1572,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230604|a": {
-   "hora": "2026-12-23T06:04-03:00",
-   "dispositivos": 4
-  },
   "202612230647|a": {
    "hora": "2026-12-23T06:47-03:00",
    "dispositivos": 7
@@ -1810,9 +1807,46 @@
   "202612250131|a": {
    "hora": "2026-12-25T01:31-03:00",
    "dispositivos": 2
+  },
+  "202612250230|a": {
+   "hora": "2026-12-25T02:30-03:00",
+   "dispositivos": 2
   }
  },
- "pend": {},
+ "pend": {
+  "202612250230|a": {
+   "hora": "2026-12-25T02:30-03:00",
+   "vence": "2026-12-25T04:30-03:00",
+   "items": {
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "En 1 h y 30 min, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-d49979",
+      "grave": true,
+      "envio": "202612250230|a",
+      "dev": "8d50ac829c2e1bbc",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "En 1 h y 30 min, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 60 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-d49979",
+      "grave": true,
+      "envio": "202612250230|a",
+      "dev": "7aab327e637a361e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -2002,6 +2036,10 @@
   "Bella Vista|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 3.7,
    "t": "2026-12-25T03:00:00-03:00"
+  },
+  "Saladas|naranja|2026-12-26T09|2026-12-26T14": {
+   "mm": 2.9,
+   "t": "2026-12-25T04:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-25T01:05-03:00",
@@ -2091,7 +2129,8 @@
    "General Alvear": 2,
    "Sauce": 2,
    "Curuzú Cuatiá": 2,
-   "Bella Vista": 3
+   "Bella Vista": 3,
+   "Mburucuyá": 2
   }
  },
  "rio_hito": {
