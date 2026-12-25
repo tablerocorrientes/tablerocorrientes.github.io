@@ -1233,7 +1233,9 @@
   "riesgo|San Roque|2026122503": "2026-12-25T03:27-03:00",
   "peorpaso|Bella Vista|2026122503": "2026-12-25T04:01-03:00",
   "peor-todos|2026122504": "2026-12-25T04:12-03:00",
-  "pron|Esquina|20261225|1": "2026-12-25T04:35-03:00"
+  "pron|Esquina|20261225|1": "2026-12-25T04:35-03:00",
+  "peor|Saladas|2026122506": "2026-12-25T05:05-03:00",
+  "peorpaso|Corrientes Capital|2026122504": "2026-12-25T05:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1254,7 +1256,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 04:58 h",
+ "actualizado": "25/12/2026, 05:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1550,9 +1552,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 04:35 h",
+  "fecha": "25/12/2026, 05:05 h",
   "detalle": [
-   "📈 Subió el pronóstico de lluvia para Esquina: 5 dispositivos"
+   "🟠 Sigue la alerta en Corrientes Capital: 55 dispositivos",
+   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Saladas: 2 dispositivos",
+   "suscripciones vencidas borradas: 1"
   ]
  },
  "pron": {
@@ -1574,7 +1578,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T04:58-03:00",
+ "subs_ok": "2026-12-25T05:05-03:00",
  "subs_n": 78,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1583,10 +1587,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230905|d": {
-   "hora": "2026-12-23T09:05-03:00",
-   "dispositivos": 71
-  },
   "202612230913|a": {
    "hora": "2026-12-23T09:13-03:00",
    "dispositivos": 43
@@ -1822,72 +1822,42 @@
   "202612250435|a": {
    "hora": "2026-12-25T04:35-03:00",
    "dispositivos": 5
+  },
+  "202612250505|a": {
+   "hora": "2026-12-25T05:05-03:00",
+   "dispositivos": 57
   }
  },
  "pend": {
-  "202612250412|a": {
-   "hora": "2026-12-25T04:12-03:00",
-   "vence": "2026-12-25T07:12-03:00",
+  "202612250505|a": {
+   "hora": "2026-12-25T05:05-03:00",
+   "vence": "2026-12-25T07:05-03:00",
    "items": {
-    "11dddce8f477af37": {
+    "8d50ac829c2e1bbc": {
      "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 2 ciudades",
-      "cuerpo": "Lo más intenso se espera cerca de las 5 h en Corrientes Capital y Saladas. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En una hora, cerca de las 6 h, se prevé la lluvia más intensa en tu zona (ráfagas de 58 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-a6841c",
+      "tag": "peor-Saladas-ff27a1",
       "grave": true,
-      "envio": "202612250412|a",
-      "dev": "11dddce8f477af37",
+      "envio": "202612250505|a",
+      "dev": "8d50ac829c2e1bbc",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-25T04:58-03:00"
+     "max": 3
     },
-    "3414c409342b283c": {
+    "7aab327e637a361e": {
      "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 2 ciudades",
-      "cuerpo": "Lo más intenso se espera cerca de las 5 h en Corrientes Capital y Saladas. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En una hora, cerca de las 6 h, se prevé la lluvia más intensa en tu zona (ráfagas de 58 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-a6841c",
+      "tag": "peor-Saladas-ff27a1",
       "grave": true,
-      "envio": "202612250412|a",
-      "dev": "3414c409342b283c",
+      "envio": "202612250505|a",
+      "dev": "7aab327e637a361e",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-25T04:58-03:00"
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 2 ciudades",
-      "cuerpo": "Lo más intenso se espera cerca de las 5 h en Corrientes Capital y Saladas. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-a6841c",
-      "grave": true,
-      "envio": "202612250412|a",
-      "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-25T04:58-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 2 ciudades",
-      "cuerpo": "Lo más intenso se espera cerca de las 5 h en Corrientes Capital y Saladas. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-a6841c",
-      "grave": true,
-      "envio": "202612250412|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-25T04:58-03:00"
+     "max": 3
     }
    }
   }
@@ -2086,11 +2056,12 @@
   },
   "Saladas|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 2.9,
-   "t": "2026-12-25T04:00:00-03:00"
+   "t": "2026-12-25T06:00:00-03:00"
   },
   "Corrientes Capital|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 0.2,
-   "t": "2026-12-25T04:00:00-03:00"
+   "t": "2026-12-25T04:00:00-03:00",
+   "paso": true
   }
  },
  "peor_todos": "2026-12-25T04:12-03:00",
@@ -2181,12 +2152,12 @@
    "Sauce": 3,
    "Curuzú Cuatiá": 3,
    "Bella Vista": 5,
-   "Mburucuyá": 2,
-   "Capital": 49,
-   "San Luis del Palmar": 3,
-   "San Cosme": 2,
-   "General Paz": 1,
-   "Itatí": 1
+   "Mburucuyá": 4,
+   "Capital": 97,
+   "San Luis del Palmar": 6,
+   "San Cosme": 4,
+   "General Paz": 2,
+   "Itatí": 2
   }
  },
  "rio_hito": {
