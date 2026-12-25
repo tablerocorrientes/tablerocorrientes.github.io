@@ -1,0 +1,167 @@
+{
+ "actualizado": "25/12/2026, 18:36 h",
+ "umbral_kmh": 65,
+ "ciudades": {
+  "Corrientes Capital": {
+   "p65_24h": 5,
+   "p90_24h": 0,
+   "mediana_kmh": 50,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 5
+  },
+  "Goya": {
+   "p65_24h": 15,
+   "p90_24h": 0,
+   "mediana_kmh": 56,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 15
+  },
+  "Esquina": {
+   "p65_24h": 2,
+   "p90_24h": 0,
+   "mediana_kmh": 52,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 2
+  },
+  "Bella Vista": {
+   "p65_24h": 7,
+   "p90_24h": 0,
+   "mediana_kmh": 51,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 7
+  },
+  "Saladas": {
+   "p65_24h": 10,
+   "p90_24h": 0,
+   "mediana_kmh": 49,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 10
+  },
+  "Mercedes": {
+   "p65_24h": 20,
+   "p90_24h": 0,
+   "mediana_kmh": 54,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 20
+  },
+  "Curuzú Cuatiá": {
+   "p65_24h": 30,
+   "p90_24h": 0,
+   "mediana_kmh": 56,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 30
+  },
+  "Paso de los Libres": {
+   "p65_24h": 23,
+   "p90_24h": 0,
+   "mediana_kmh": 54,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 23
+  },
+  "Santo Tomé": {
+   "p65_24h": 9,
+   "p90_24h": 0,
+   "mediana_kmh": 51,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 9
+  },
+  "Gobernador Virasoro": {
+   "p65_24h": 4,
+   "p90_24h": 0,
+   "mediana_kmh": 51,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 4
+  },
+  "Ituzaingó": {
+   "p65_24h": 4,
+   "p90_24h": 0,
+   "mediana_kmh": 46,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 4
+  },
+  "Monte Caseros": {
+   "p65_24h": 21,
+   "p90_24h": 0,
+   "mediana_kmh": 59,
+   "escenarios": 82,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 21
+  }
+ },
+ "rayos_ok": true,
+ "ensamble_ok": true,
+ "verificacion": {
+  "n": 0
+ },
+ "caso": {
+  "fecha": "9/12/2026",
+  "titulo": "Reconstrucción: la tormenta del 8 y 9 de diciembre",
+  "puntos": [
+   "El SMN tenía alerta naranja por tormentas para la Capital desde las 18 h del 8/12, unas 21 horas antes de lo peor.",
+   "Paso de los Libres: el satélite GOES-19 registró un salto de rayos a las 15:20 h del 9/12; la ráfaga de 113 km/h (61 nudos) llegó a las 16 h. El aviso por rayos daba 40 minutos de anticipación.",
+   "Capital: ráfaga de 67 km/h a las 15:05 h, con pocos rayos cerca (23 en dos horas a 50 km). El frente de ráfagas llegó antes que la tormenta: los rayos solos no alcanzaban; el aviso tenía que venir de los modelos y del avance del frente.",
+   "Resistencia: turbonada con ráfaga de 65 km/h a las 15 h."
+  ],
+  "fuentes": "Rayos: GLM del GOES-19 (NOAA). Ráfagas: partes METAR del SMN (archivo de la Universidad Estatal de Iowa). Alertas: SMN."
+ },
+ "fuente": "Probabilidad: ensambles GFS (NOAA) y ECMWF vía Open-Meteo. Rayos: sensor GLM del satélite GOES-19 (NOAA). Verificación: ráfagas medidas por el SMN. Estimación propia, no oficial: las alertas oficiales son las del SMN."
+}

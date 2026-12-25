@@ -2,6 +2,37 @@
  "nota": "Novedades del tablero, de la más nueva a la más antigua. Para anunciar una función: agregar un elemento arriba. Las acciones posibles están en site.js (NOVEDADES DEL TABLERO).",
  "items": [
   {
+   "id": "viento",
+   "fecha": "2026-12-25",
+   "ic": "🌪️",
+   "titulo": "Tormentas con viento: probabilidad por zona",
+   "breve": "Cuánta chance hay de ráfagas fuertes en las próximas 24 horas, y aviso si el satélite detecta un salto de rayos.",
+   "partes": [
+    [
+     "Cómo funciona",
+     [
+      "<b>Próximas 24 horas</b>: 82 escenarios de los modelos GFS y ECMWF; el porcentaje es cuántos dan ráfagas de 65 km/h o más.",
+      "<b>En el momento</b>: los rayos del satélite GOES-19. Un salto brusco de rayos suele anticipar viento fuerte o granizo entre 10 y 40 minutos.",
+      "<b>Error medido</b>: cada pronóstico se compara con las ráfagas que mide el SMN en los aeropuertos, y el resultado se publica."
+     ]
+    ],
+    [
+     "El caso del 9 de diciembre",
+     "En Paso de los Libres, el salto de rayos se vio a las 15:20 h y la ráfaga de 113 km/h llegó a las 16 h: 40 minutos de anticipación."
+    ],
+    [
+     "Tené en cuenta",
+     "Es una estimación propia, no oficial. Las alertas oficiales son las del SMN."
+    ]
+   ],
+   "acciones": [
+    [
+     "Ver la probabilidad",
+     "ir:tcViento"
+    ]
+   ]
+  },
+  {
    "id": "portada-25",
    "fecha": "2026-12-25",
    "ic": "🆕",
