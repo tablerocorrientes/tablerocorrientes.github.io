@@ -2136,3 +2136,9 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
   var IN=0;function ini(){if(!$('inicioTop')){if(++IN<40)setTimeout(ini,500);return;}cargar();setInterval(cargar,10*6e4);setInterval(function(){fetch('/data/viento_tormenta.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j){V=j;viento();excep();}}).catch(function(){});},2*6e4);setInterval(function(){K+=2;dest();},8000);var k=0,t=setInterval(function(){todo();if(++k>20){clearInterval(t);setInterval(todo,4000);}},1000);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
+
+/* Menú: accesos directos a Tormentas con viento y a Proyección de ríos (25/12/2026). */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#temas button[data-x]');if(!b)return;e.preventDefault();
+  if(b.dataset.x==='proy'){if(window.tcIrEst)tcIrEst();return;}
+  if(b.dataset.x==='viento'){var p=document.querySelector('#temabar [data-t="blkPrn"]')||document.querySelector('#temas button[data-t="blkPrn"]');window.__tcPasa=1;try{if(p)p.click();}finally{window.__tcPasa=0;}
+    var n=0,iv=setInterval(function(){var v=document.getElementById('tcViento');if(v&&v.offsetParent){clearInterval(iv);var nv=document.getElementById('tc-nav'),tb=document.getElementById('temabar'),off=(nv?nv.offsetHeight:0)+(tb&&!tb.hidden?tb.offsetHeight:0)+8;window.scrollTo({top:v.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});}else if(++n>20)clearInterval(iv);},250);}},true);
