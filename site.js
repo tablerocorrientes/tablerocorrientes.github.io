@@ -1,3 +1,5 @@
+/* Ventanas de invitación (instalar, activar alertas): aparecen recién cuando la persona baja por la página. */
+window.tcAlBajar=function(fn){var h=false;function c(){if(h)return;if((window.scrollY||0)>Math.max(600,window.innerHeight*0.9)){h=true;window.removeEventListener('scroll',c);setTimeout(fn,1500);}}window.addEventListener('scroll',c,{passive:true});};
 /* Alertas del SMN siempre al día: cada lectura de data/pron.json se combina con la última lectura oficial del canal de alertas del SMN
    (data/fuentes/smn_alertas_local.json), que se actualiza más seguido que el pronóstico. Así ninguna parte del tablero muestra alertas viejas. */
 (function(){var of=window.fetch;if(!of||of.tcSMN)return;
@@ -550,7 +552,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
     window.addEventListener('appinstalled',function(){instalada=true;setTimeout(function(){regInst(true);},1000);});
     /* desde el navegador, sin instalar: invitación a instalar el tablero, como máximo una vez por día */
     (function(){if(instalada||inApp)return;var ui=lsG('tc-inst-inv');if(ui&&Date.now()-ui<864e5)return;
-      setTimeout(function(){if(instalada||document.getElementById('tc-push'))return;lsS('tc-inst-inv',Date.now());
+      tcAlBajar(function(){if(instalada||document.getElementById('tc-push'))return;lsS('tc-inst-inv',Date.now());
         var m=document.createElement('div');m.id='tc-push';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
         m.innerHTML='<div class="cx"><h2>📲 Instalá el Tablero Ciudadano</h2><p>Tenelo a un toque, como una aplicación, sin tienda ni registro.</p><ul style="margin:6px 0 10px;padding-left:18px;line-height:1.45"><li><b>Abre directo</b> desde tu pantalla de inicio, con los datos oficiales del río, la lluvia y las alertas de toda la provincia.</li><li><b>Alertas en tu celular o computadora</b>: el SMN, el río, la lluvia intensa y el riesgo de anegamiento de tu barrio o zona, aunque no tengas el tablero abierto.</li><li><b>Registrá lo que pasa</b> en tu barrio con fotos o video y ayudá a que el análisis sea más preciso.</li></ul><p style="font-size:.85rem;color:var(--ink2)">Gratis. Ocupa muy poco espacio y se actualiza solo.</p><button type="button" id="tc-ii-si">Instalar ahora</button><button type="button" class="sec2" id="tc-ii-no">Ahora no</button><div id="tc-ii-msg" style="margin-top:8px;font-size:.9rem"></div></div>';
         document.body.appendChild(m);
@@ -558,7 +560,7 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
         document.getElementById('tc-ii-si').onclick=function(){var msg=document.getElementById('tc-ii-msg');
           if(dPrompt){var dp=dPrompt;dPrompt=null;dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==='accepted'){m.remove();}else msg.textContent='Instalación cancelada. Podés hacerlo cuando quieras desde el cartel amarillo de arriba.';});return;}
           m.remove();var d=document.getElementById('tc-inst');if(d){d.open=true;window.scrollTo({top:d.getBoundingClientRect().top+scrollY-50,behavior:'smooth'});}};
-      },25000);})();
+      });})();
     if(!pushSoportado()){if(esIOS&&!instalada)pintarEstado(false);return;}
     suscActual().then(function(x){
       var b=document.getElementById('tc-push-btn');
@@ -579,17 +581,17 @@ function pushSoportado(){return 'serviceWorker' in navigator&&'PushManager' in w
             var t=document.createElement('div');t.innerHTML='🔔 <b>Alertas activadas para Corrientes Capital.</b><br><small>Podés cambiar la zona cuando quieras desde "Cambiar zona".</small>';
             t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:1002;background:#13262d;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.35);max-width:90vw;text-align:center';document.body.appendChild(t);setTimeout(function(){t.remove();},7000);});}).catch(function(){});}
       /* quien tuvo alertas y las desactivó: invitación a volver a activarlas, o a contarnos qué no le gustó */
-      setTimeout(function(){if(document.getElementById('tc-push')||document.getElementById('tc-rev'))return;
+      tcAlBajar(function(){if(document.getElementById('tc-push')||document.getElementById('tc-rev'))return;
         var vis=+localStorage.getItem('tc-rev-vis')||0,veces=+localStorage.getItem('tc-rev-n')||0;if(veces>=3||Date.now()-vis<3*864e5)return;
         var tuvo=localStorage.getItem('tc-baja')?Promise.resolve(true):(window.caches?caches.open('tc-avisos').then(function(c){return c.match('/avisos.json');}).then(function(r){return r?r.json():[];}).then(function(l){return l&&l.length>0;}).catch(function(){return false;}):Promise.resolve(false));
-        tuvo.then(function(t){if(t&&!suscripto&&!document.getElementById('tc-push'))reactivar(false);});},6000);
+        tuvo.then(function(t){if(t&&!suscripto&&!document.getElementById('tc-push'))reactivar(false);});});
       /* llegó desde el botón "Activar alertas" de Facebook o Instagram: se abre la activación enseguida */
       if(/[?&]alertas=1/.test(location.search)){try{sessionStorage.setItem('tc-desde-fb','1');history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
         if(Notification.permission!=='denied')setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT='botón Activar alertas desde Facebook o Instagram';abrirP(false);}},700);}
       /* al usar el tablero instalado sin alertas: invitación a activarlas, como máximo una vez por día */
       var pq=lsG('tc-push-preg'),hayAl=!!document.querySelector('#inicioTop > .ag'),cada=hayAl?6*36e5:864e5,vis=(+lsG('tc-visitas')||0)+1;lsS('tc-visitas',vis);
       /* invitación automática: en el tablero instalado a los 5 s; en el navegador desde la segunda visita, a los 20 s; con alerta, cada 6 h */
-      if(Notification.permission==='default'&&(!pq||Date.now()-pq>cada)&&(instalada||vis>=2||hayAl))setTimeout(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT=instalada?'pregunta automática al usar el tablero instalado':'pregunta automática en el navegador';abrirP(true);}},instalada?5000:20000);
+      if(Notification.permission==='default'&&(!pq||Date.now()-pq>cada)&&(instalada||vis>=2||hayAl))tcAlBajar(function(){if(!document.getElementById('tc-push')){ORIGEN_ACT=instalada?'pregunta automática al usar el tablero instalado':'pregunta automática en el navegador';abrirP(true);}});
       /* franja fija arriba, siempre visible hasta activar (se puede ocultar unas horas) */
       (function(){var oc=+lsG('tc-banda-oc')||0;if(/FBAN|FBAV|Instagram|FB_IAB|Line\//i.test(navigator.userAgent)||Date.now()-oc<(hayAl?3:12)*36e5||document.getElementById('tc-banda-al'))return;
         var den=Notification.permission==='denied',b=document.createElement('div');b.id='tc-banda-al';
