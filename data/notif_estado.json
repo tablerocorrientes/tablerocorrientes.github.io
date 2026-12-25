@@ -1248,7 +1248,8 @@
   "rio-ev|Paraná|Bella Vista|20261225|t": "2026-12-25T18:00-03:00",
   "rio-ev|Paraná|Goya|20261225|t": "2026-12-25T18:08-03:00",
   "rio-ev|Paraná|Esquina|20261225|t": "2026-12-25T18:08-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": "2026-12-25T19:48-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": "2026-12-25T19:48-03:00",
+  "viento1|Curuzú Cuatiá|20261225-3": "2026-12-25T20:01-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1269,7 +1270,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 19:53 h",
+ "actualizado": "25/12/2026, 20:01 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1546,7 +1547,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-25T19:53-03:00",
+ "subs_ok": "2026-12-25T20:01-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1813,18 +1814,6 @@
      },
      "max": 3
     },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 20:00 h hasta las 23:59 h. Monte Caseros. Fuente oficial: COE de la Provincia de Corrientes.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-da757899|00-128273",
-      "grave": false,
-      "envio": "202612251948|a",
-      "dev": "88d7319b9a8199ba"
-     },
-     "max": 3
-    },
     "6fac078758580441": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2045,7 +2034,22 @@
   }
  },
  "peor_todos": "2026-12-25T04:12-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "viento1|Curuzú Cuatiá|20261225-3",
+   "tipo": "alertas",
+   "deps": [
+    "Curuzú Cuatiá"
+   ],
+   "grave": false,
+   "titulo": "🌪️ Posible tormenta con viento fuerte en Curuzú Cuatiá",
+   "cuerpo": "Hay 81 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.",
+   "url": "https://tablerocorrientes.github.io/#blkPrn",
+   "tag": "viento1-Curuzú Cuatiá",
+   "ttl": 21600,
+   "_t": "2026-12-25T20:01-03:00"
+  }
+ ],
  "informe_intento": "2026-12-25 08",
  "lluvia_epis": {},
  "zona_dia": {
