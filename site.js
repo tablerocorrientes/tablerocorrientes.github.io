@@ -1174,7 +1174,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
       return '<button type="button" class="tc-pv-r" data-c="'+esc(x[0])+'"><span>'+esc(x[0].replace('Corrientes Capital','Capital').replace('Gobernador Virasoro','Virasoro'))+'</span><b'+(A?cTmp(parseFloat(String(A.t).replace(',','.'))):'')+'>'+(A?A.t+'°'+(A.of?'<sup class="tc-of">✓</sup>':''):'–')+'</b><i'+cTmp(h.tmax)+'>'+h.tmax+'°</i><small>'+h.tmin+'°</small><span style="color:'+icono(h.resumen,h.mm,h.prob)[1]+'">'+icoC(h.resumen,h.mm,h.prob,20)+'</span></button>';}).join('')+'</div>'+
       '<p class="tc-hoy-u">✓ Temperatura medida por el SMN (oficial, estación propia o a menos de 60 km). Sin ✓: estimación externa (MET Norway), porque no hay estación oficial cercana o su último dato tiene más de 3 horas. Máxima y mínima: pronóstico de modelos, no oficial. Las alertas son oficiales del SMN. Tocá una ciudad para ver el detalle y los 5 días.</p>';}
 
-  function ubicar(){var b=BOX,top=document.getElementById('inicioTop'),st=document.getElementById('satTop');if(!b||!top)return;
+  function ubicar(){var b=BOX,top=document.getElementById('inicioTop'),st=document.getElementById('satTop');if(!b||!top)return;var rt0=document.getElementById('tcRiosTop');if(rt0&&rt0.parentNode===top){if(rt0.nextElementSibling!==b)top.insertBefore(b,rt0.nextSibling);return;}
     if(st&&st.parentNode===top){if(st.previousElementSibling!==b)top.insertBefore(b,st);}else{var ag=top.querySelector(':scope > .ag'),rg=top.querySelector(':scope > #tc-regTop'),tq=top.querySelector(':scope > #temas'),ref=ag||tq||rg;var dest=ref?ref.nextSibling:top.firstChild;if(b.parentNode!==top||b.previousElementSibling!==ref)top.insertBefore(b,dest);}}
   function pintar(){if(!P)return;var b=caja(),hoy=new Date(),f=hoy.getFullYear()+'-'+('0'+(hoy.getMonth()+1)).slice(-2)+'-'+('0'+hoy.getDate()).slice(-2);
     if(loc===PROV){var nA=(P.smn||[]).filter(function(a){var h=a.hasta_iso?Date.parse(a.hasta_iso):NaN;return a.incluye_corrientes!==false&&(isNaN(h)||h>Date.now());}).length;
@@ -1202,7 +1202,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
       (h.fecha===f?'<div class="tc-hoy-m"><span class="tc-hoy-i" style="color:'+ic[1]+'">'+ic[0]+'</span><div>'+(function(){var A=actual(ex);return A?'<div class="tc-hoy-tt"><b>'+A.t+'°</b><small>ahora</small></div><div class="tc-hoy-mm">Máx <b>'+h.tmax+'°</b>, mín <b>'+h.tmin+'°</b><span>Temperatura '+A.f+'</span></div>':'<div class="tc-hoy-tt"><b>'+h.tmax+'°</b><small>máx</small><span>'+h.tmin+'°</span><small>mín</small></div>';})()+'<div class="tc-hoy-c">'+esc(h.resumen||'')+'</div></div></div>'+
       (function(){var al=((P.smn||[]).filter(function(x){var z=String(x.zonas||'')+' '+(x.departamentos||[]).join(' ');return /toda la provincia/i.test(z)||z.indexOf(String(loc).replace('Corrientes Capital','Capital'))>=0;}));var q=window.tcCuandoLlueve?window.tcCuandoLlueve(P,loc,al):'';return q?'<div class="tc-hoy-ll" style="margin:8px 0 6px;padding:8px 10px;border-radius:10px;background:rgba(127,211,230,.14);font-size:.98rem;line-height:1.35">'+q+'</div>':'';})()+
       '<div class="tc-chs"><span class="tc-ch">Lluvia: <b>'+llv+'</b></span>'+((h.rafaga||0)>=50?'<span class="tc-ch warn">Ráfagas '+h.rafaga+' km/h</span>':'')+rioC+alC+'</div>':'<p class="tc-hoy-x">El pronóstico de hoy se está actualizando.</p>')+
-      tira(ex,h,f)+'<p class="tc-hoy-u">Se actualiza durante el día: estate atento a los cambios'+(h.emision?' (último: '+esc(String(h.emision).replace(/^.*, /,''))+')':'')+'.</p>'+
+      '<p class="tc-hoy-u">Se actualiza durante el día: estate atento a los cambios'+(h.emision?' (último: '+esc(String(h.emision).replace(/^.*, /,''))+')':'')+'.</p>'+
       (sus?'':'<button type="button" class="tc-push-btn tc-hoy-cta">🔔 Activá las alertas: te llegan al instante a tu celular</button>');
     b.querySelector('select').onchange=function(){loc=this.value;try{localStorage.setItem('tc_hoyloc',loc);}catch(e){}pintar();try{document.dispatchEvent(new CustomEvent('tc-zona',{detail:window.tcZonaElegida()}));}catch(e){}};
     ubicar();if(window.tcCdTic)tcCdTic();}
@@ -1666,7 +1666,7 @@ window.tcEstadoAlerta=function(P,loc){
       ['.tc-2f','#rPasoB','#rPaso','#verGraf'].forEach(function(q){var e=document.querySelector(q);if(e)inn.appendChild(e);});var y0=window.scrollY;setTimeout(function(){var rp=document.getElementById('rPaso'),b0=document.querySelector('#rPasoB button');if(b0&&rp&&!rp.children.length){var sT=window.scrollTo,sI=Element.prototype.scrollIntoView,sB=window.scrollBy;window.scrollTo=function(){};window.scrollBy=function(){};Element.prototype.scrollIntoView=function(){};try{b0.click();}catch(x){}setTimeout(function(){window.scrollTo=sT;window.scrollBy=sB;Element.prototype.scrollIntoView=sI;},1500);}},1200);}
     var ag=[].filter.call(top.children,function(c){return c.classList&&c.classList.contains('ag');})[0];
     var nav=document.getElementById('tc-nav'),hero=document.querySelector('.hero');if(tb&&nav&&nav.parentNode&&nav.nextElementSibling!==tb)nav.parentNode.insertBefore(tb,nav.nextElementSibling);else if(tb&&!nav&&hero&&tb.nextElementSibling!==hero)hero.parentNode.insertBefore(tb,hero);
-    var L=[ag,document.getElementById('alertasDet'),rt,document.getElementById('tc-hoy'),document.getElementById('satTop'),document.getElementById('capVid'),
+    var L=[ag,document.getElementById('alertasDet'),rt,document.getElementById('tc-hoy'),document.getElementById('tcLluFija'),document.getElementById('capVid'),document.getElementById('satTop'),
            document.getElementById('temas'),document.getElementById('novPub'),document.getElementById('tcc-2'),document.getElementById('tc-regTop')].filter(Boolean);
     ORD=true;for(var i=L.length-2;i>=0;i--){if(L[i].nextElementSibling!==L[i+1])top.insertBefore(L[i],L[i+1]);}if(L.length&&L[L.length-1].parentNode!==top)top.appendChild(L[L.length-1]);ORD=false;
     [['tc-hoy','clima','🎬 Ver el clima de todas las ciudades en video'],['satTop','lluvia','🎬 Ver la lluvia caída en video'],['tcRiosTop','rios','🎬 Ver todos los ríos en video'],['capEva','evacuados','🎬 Ver los evacuados en video: total, evolución, localidades y zonas']].forEach(function(x){var el=document.getElementById(x[0]);if(!el||el.querySelector(':scope > .tc-avid'))return;var b=document.createElement('button');b.type='button';b.className='tc-avid';b.textContent=x[2];b.onclick=function(){var t=document.querySelector('.tc-vtabs button[data-v="'+x[1]+'"]');if(t)t.click();var cv=document.getElementById('capVid');if(cv)cv.scrollIntoView({behavior:'smooth',block:'start'});};var cb=x[0]==='capEva'?el.querySelector('.capb'):null;if(cb)cb.insertBefore(b,cb.firstChild);else el.appendChild(b);});
@@ -1772,4 +1772,106 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
    '<div class="pie"><p><b>Todo lo demás está en el menú</b>, o bajando por la pantalla, en tiempo real. Acá te vamos a ir anunciando las novedades a medida que las agreguemos.</p><p>Nuestra intención es seguir avanzando, para que este sea un lugar donde encuentres la información que necesites y entre todos podamos pasar este fenómeno.</p></div></div>';
   d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-ac]');if(!a)return;e.preventDefault();accion(a.dataset.ac,a);});
   C.unshift(d);empezar();}).catch(function(){});
+})();
+
+/* Portada en dos formatos (25/12/2026): arriba, información fija por elección (río por puerto, clima de hoy,
+   lluvia caída por localidad con gráfico, mapa de calor y ranking, compartible como imagen); las animaciones de
+   todos los puertos, ciudades y localidades quedan juntas en el recuadro de micro videos. */
+(function(){
+  function $(i){return document.getElementById(i);}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nf(v,d){return (+v).toLocaleString('es-AR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d});}
+  function up(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();}
+  function zona(){try{return (window.tcZonaElegida&&window.tcZonaElegida())||{};}catch(e){return {};}}
+  function irVideo(v){var t=document.querySelector('.tc-vtabs button[data-v="'+v+'"]');if(t)t.click();var cv=$('capVid');if(cv)cv.scrollIntoView({behavior:'smooth',block:'start'});}
+  var CSS='#tcRiosTop.tc-fijo>.gauge,#tcRiosTop.tc-fijo>.tc-rios-in{display:none}#tcRiosTop.tc-fijo.tc-vertodo>.gauge,#tcRiosTop.tc-fijo.tc-vertodo>.tc-rios-in{display:block}'+
+    '.tc-fx{margin:8px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.tc-fx-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tc-fx-h b{font-weight:900;font-size:1.05rem}.tc-fx select{font:inherit;font-weight:900;font-size:1.05rem;padding:6px 10px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);max-width:70%}'+
+    '.tc-fx-v{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 2px}.tc-fx-v big{font-size:2.4rem;font-weight:900;line-height:1}.tc-fx-p{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:900;font-size:.85rem;color:#fff}.tc-fx-s{font-size:.78rem;color:var(--soft);margin:4px 0}'+
+    '.tc-fx-bar{position:relative;height:12px;border-radius:6px;margin-top:22px!important;background:linear-gradient(90deg,#2f9e5b 0 var(--a),#e0b416 var(--a) var(--e),#c0392b var(--e) 100%);margin:12px 0 18px}.tc-fx-bar i{position:absolute;top:-5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid #13262d}.tc-fx-bar span{position:absolute;top:14px;font-size:.66rem;color:var(--soft);transform:translateX(-50%)}'+
+    '.tc-fx-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tc-fx-b button{flex:1 1 140px;font:inherit;font-weight:800;font-size:.88rem;padding:9px 10px;border-radius:10px;border:0;cursor:pointer;background:#0c3f52;color:#fff}.tc-fx-b button.w{background:#25d366;color:#0b2530}'+
+    '.tc-rk{display:flex;flex-direction:column;gap:3px;margin-top:6px}.tc-rk button{display:grid;grid-template-columns:22px 1fr 64px;align-items:center;gap:6px;font:inherit;font-size:.86rem;color:var(--ink);background:none;border:0;padding:2px 0;cursor:pointer;text-align:left}.tc-rk em{font-style:normal;font-weight:900;text-align:right}.tc-rk u{display:block;height:8px;border-radius:4px;text-decoration:none}'+
+    '.tc-ley{display:flex;gap:4px;flex-wrap:wrap;font-size:.68rem;color:var(--soft);margin:4px 0}.tc-ley span{display:inline-flex;align-items:center;gap:3px}.tc-ley i{width:12px;height:12px;border-radius:3px;display:inline-block}.tc-fx h3{font-size:.95rem;margin:12px 0 2px}';
+  var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+  var PR=null,LL=null,PV=null,MP=null;
+  function J(u){return fetch(u+'?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  /* ---------- Río: dato puntual del puerto elegido ---------- */
+  var CP={'Corrientes Capital':'Corrientes','Goya':'Goya','Esquina':'Esquina','Bella Vista':'Bella Vista','Ituzaingó':'Ituzaingó','Santo Tomé':'Santo Tomé','Gobernador Virasoro':'Santo Tomé','Paso de los Libres':'Paso de los Libres','Monte Caseros':'Monte Caseros','Saladas':'Bella Vista','Mercedes':'Paso de los Libres','Curuzú Cuatiá':'Paso de los Libres','Capital':'Corrientes','Empedrado':'Empedrado','Itatí':'Itatí','San Cosme':'Paso de la Patria','General Alvear':'Alvear','San Martín':'La Cruz'};
+  function puertos(){var A=[];(PR.puertos||[]).forEach(function(p){A.push(['Paraná',p]);});(PR.puertos_uruguay||[]).forEach(function(p){A.push(['Uruguay',p]);});return A.filter(function(x){return x[1].altura!=null;});}
+  function rio(){var rt=$('tcRiosTop');if(!rt||!PR)return;rt.classList.add('tc-fijo');var h=rt.querySelector('.tc-bt');if(h&&!h.dataset.fx){h.dataset.fx=1;h.textContent='🌊 Altura del río';}
+    var c=$('tcRioFijo');if(!c){c=document.createElement('div');c.id='tcRioFijo';c.className='tc-fx';var ref=h?h.nextSibling:rt.firstChild;rt.insertBefore(c,ref);}
+    else if(h&&c.previousElementSibling!==h)rt.insertBefore(c,h.nextSibling);
+    if(c.dataset.ok&&c.dataset.ok===String(PR.actualizado))return;c.dataset.ok=String(PR.actualizado);
+    var A=puertos(),sel=null;try{sel=localStorage.getItem('tc_rioport');}catch(e){}var z=zona();
+    if(!A.some(function(x){return x[1].puerto===sel;}))sel=CP[z.loc]||CP[z.dep]||'Corrientes';
+    var x=A.filter(function(q){return q[1].puerto===sel;})[0]||A[0];if(!x)return;var p=x[1];
+    var ev=p.evacuacion!=null?p.evacuacion:p.evac,al=p.alerta,est=ev!=null&&p.altura>=ev?['EVACUACIÓN','#c0392b']:al!=null&&p.altura>=al?['ALERTA','#ef7d12']:['NORMAL','#2f9e5b'];
+    var v=p.variacion,vt=v==null?'':Math.abs(v)<0.015?'= estable':(v>0?'▲ subió ':'▼ bajó ')+Math.abs(Math.round(v*100))+' cm';
+    var mx=Math.max((ev||p.altura)*1.25,p.altura+0.5),pc=function(y){return Math.max(0,Math.min(100,y/mx*100));};
+    var falta=ev!=null&&p.altura<ev?'Faltan '+Math.round((ev-p.altura)*100)+' cm para la cota de evacuación ('+nf(ev)+' m).':ev!=null?'Supera la cota de evacuación ('+nf(ev)+' m) por '+Math.round((p.altura-ev)*100)+' cm.':'';
+    if(al!=null&&p.altura<al)falta='Faltan '+Math.round((al-p.altura)*100)+' cm para la cota de alerta ('+nf(al)+' m).';
+    c.innerHTML='<div class="tc-fx-h"><b>Puerto</b><select aria-label="Elegí el puerto">'+A.map(function(q){return '<option value="'+esc(q[1].puerto)+'"'+(q[1].puerto===p.puerto?' selected':'')+'>'+esc(q[1].puerto)+' (río '+q[0]+')</option>';}).join('')+'</select></div>'+
+      '<div class="tc-fx-v"><big>'+nf(p.altura)+' m</big><span class="tc-fx-p" style="background:'+est[1]+'">'+est[0]+'</span><b style="color:'+(v>0.015?'#c0392b':v<-0.015?'#2f9e5b':'var(--soft)')+'">'+vt+'</b></div>'+
+      '<div class="tc-fx-bar" style="--a:'+pc(al||0)+'%;--e:'+pc(ev||mx)+'%"><i style="left:'+pc(p.altura)+'%"></i>'+(al!=null?'<span style="left:'+pc(al)+'%;top:-18px">alerta '+nf(al,1)+'</span>':'')+(ev!=null?'<span style="left:'+pc(ev)+'%">evac. '+nf(ev,1)+'</span>':'')+'</div>'+
+      '<div style="font-size:.92rem;font-weight:700">'+falta+'</div><p class="tc-fx-s">Lectura oficial: '+esc(p.registro||'')+'. Fuente: Prefectura Naval Argentina.</p>'+
+      '<div class="tc-fx-b"><button type="button" data-a="todo">'+(rt.classList.contains('tc-vertodo')?'Ocultar':'Ver')+' todos los puertos y gráficos</button></div>';
+    c.querySelector('select').onchange=function(){try{localStorage.setItem('tc_rioport',this.value);}catch(e){}c.dataset.ok='';rio();};
+    c.querySelector('[data-a="todo"]').onclick=function(){rt.classList.toggle('tc-vertodo');c.dataset.ok='';rio();};}
+  /* ---------- Lluvia caída por localidad ---------- */
+  function col(mm){return mm==null?'#c9d1d4':mm<1?'#eef5f8':mm<5?'#a8d4ef':mm<20?'#5aa9e6':mm<50?'#2b6cc4':mm<100?'#6a3fb5':'#a3218f';}
+  var ESC=[['0',0],['1',1],['5',5],['20',20],['50',50],['100+',100]];
+  function locs(){var M={};(LL.estaciones||[]).forEach(function(s){if(s.total==null||s.sospechosa)return;var n=String(s.localidad).replace(/\s*\(.*$/,'');if(!M[n]||s.total>M[n].total)M[n]={n:n,total:+s.total,ultimo:s.ultimo,est:s.estacion};});
+    return Object.keys(M).map(function(k){return M[k];}).sort(function(a,b){return b.total-a.total||a.n.localeCompare(b.n);});}
+  function depDe(n){if(n==='Corrientes Capital')return 'Capital';var l=((PV&&PV.localidades)||[]).filter(function(x){return x.n===n;})[0];return l?l.dep:n;}
+  function mapa(Ls){if(!MP||!MP.deps)return '';var D={};Ls.forEach(function(l){var d=up(depDe(l.n));if(MP.deps[d]&&(D[d]==null||l.total>D[d]))D[d]=l.total;});
+    return '<svg viewBox="0 0 '+MP.w+' '+MP.h+'" style="width:100%;max-width:420px;display:block;margin:4px auto" role="img" aria-label="Mapa de calor de la lluvia caída por departamento">'+Object.keys(MP.deps).map(function(d){return '<path d="'+MP.deps[d]+'" fill="'+col(D[d])+'" stroke="#fff" stroke-width="1.2"><title>'+d+(D[d]!=null?': '+nf(D[d],1)+' mm':': sin dato')+'</title></path>';}).join('')+'</svg>'+
+      '<div class="tc-ley">'+ESC.map(function(e){return '<span><i style="background:'+col(e[1]+0.01)+'"></i>'+e[0]+' mm</span>';}).join('')+'<span><i style="background:#c9d1d4"></i>sin estación</span></div>';}
+  function llu(){var top=$('inicioTop');if(!top||!LL)return;var c=$('tcLluFija');if(!c){c=document.createElement('section');c.id='tcLluFija';c.className='tc-fx';var h=$('tc-hoy');if(h&&h.parentNode===top)top.insertBefore(c,h.nextSibling);else top.appendChild(c);}
+    if(c.dataset.ok&&c.dataset.ok===String(LL.actualizado))return;c.dataset.ok=String(LL.actualizado);
+    var Ls=locs();if(!Ls.length){c.innerHTML='<div class="tc-fx-h"><b>🌧️ Lluvia caída</b></div><p class="tc-fx-s">Los datos de lluvia se están actualizando.</p>';return;}
+    var sel=null;try{sel=localStorage.getItem('tc_llufija');}catch(e){}var z=zona();if(!Ls.some(function(l){return l.n===sel;}))sel=Ls.some(function(l){return l.n===z.loc;})?z.loc:'Corrientes Capital';
+    var L0=Ls.filter(function(l){return l.n===sel;})[0]||Ls[0],mx=Math.max(1,Ls[0].total),rk=Ls.slice(0,10);if(rk.indexOf(L0)<0)rk.push(L0);
+    c.innerHTML='<div class="tc-fx-h"><b>🌧️ Lluvia caída en</b><select aria-label="Elegí la localidad">'+Ls.slice().sort(function(a,b){return a.n.localeCompare(b.n);}).map(function(l){return '<option'+(l.n===L0.n?' selected':'')+'>'+esc(l.n)+'</option>';}).join('')+'</select></div>'+
+      '<div class="tc-fx-v"><big>'+nf(L0.total,1)+' mm</big><span>en las últimas 24 horas</span></div><p class="tc-fx-s">'+esc(L0.ultimo||'')+'. Estación '+esc(L0.est||'')+'. Fuente oficial: SNIH, actualizado '+esc(LL.actualizado||'')+'.</p>'+
+      '<div id="tcLluG"></div>'+
+      '<h3>Mapa de calor: lluvia de las últimas 24 h por departamento</h3>'+mapa(Ls)+
+      '<h3>Ranking de localidades (24 h)</h3><div class="tc-rk">'+rk.map(function(l,i){return '<button type="button" data-n="'+esc(l.n)+'"'+(l===L0?' style="font-weight:900"':'')+'><span>'+(Ls.indexOf(l)+1)+'</span><span>'+esc(l.n)+'<u style="width:'+Math.max(2,l.total/mx*100)+'%;background:'+col(l.total)+'"></u></span><em>'+nf(l.total,1)+' mm</em></button>';}).join('')+'</div>'+
+      '<div class="tc-fx-b"><button type="button" class="w" data-a="img">📷 Compartir imagen</button><button type="button" data-a="vid">🎬 Ver la lluvia en video</button></div>';
+    var g=$('tcLluG');if(window.tcLluviaComp)tcLluviaComp(g,{n:L0.n,dep:depDe(L0.n),ref:L0.n});
+    var pon=function(n){try{localStorage.setItem('tc_llufija',n);}catch(e){}c.dataset.ok='';llu();};
+    c.querySelector('select').onchange=function(){pon(this.value);};
+    [].forEach.call(c.querySelectorAll('.tc-rk button'),function(b){b.onclick=function(){pon(b.dataset.n);};});
+    c.querySelector('[data-a="vid"]').onclick=function(){irVideo('lluvia');};
+    c.querySelector('[data-a="img"]').onclick=function(){imagen(L0,Ls,this);};}
+  function svgImg(svg){var cs=getComputedStyle(document.body),t=svg.outerHTML.replace(/var\((--[a-z0-9-]+)\)/gi,function(m,v){return (cs.getPropertyValue(v)||'').trim()||'#333';});
+    if(t.indexOf('xmlns=')<0)t=t.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');var vb=(svg.getAttribute('viewBox')||'0 0 600 300').split(/\s+/);
+    try{var dd=new DOMParser().parseFromString(t,'image/svg+xml'),r0=dd.documentElement;r0.setAttribute('width',vb[2]);r0.setAttribute('height',vb[3]);r0.removeAttribute('style');var bg=dd.createElementNS('http://www.w3.org/2000/svg','rect');bg.setAttribute('width','100%');bg.setAttribute('height','100%');bg.setAttribute('fill','#fff');r0.insertBefore(bg,r0.firstChild);t=new XMLSerializer().serializeToString(dd);}catch(e){}
+    return new Promise(function(ok){var im=new Image();im.onload=function(){ok([im,+vb[2],+vb[3]]);};im.onerror=function(){ok(null);};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t);});}
+  function imagen(L0,Ls,btn){var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d'),txt=btn.textContent;btn.textContent='Armando la imagen…';
+    var gs=null,ga=0;[].forEach.call(($('tcLluG')||document.createElement('i')).querySelectorAll('svg'),function(s){var v=(s.getAttribute('viewBox')||'').split(/\s+/),a=(+v[2]||0)*(+v[3]||0);if(a>ga){ga=a;gs=s;}});
+    var ax=null,sc=gs&&gs.parentNode,sx=0,sw=0;[].forEach.call(($('tcLluG')||document.createElement('i')).querySelectorAll('svg'),function(s){if(s!==gs&&!ax){var v=(s.getAttribute('viewBox')||'').split(/\s+/);if(+v[3]>100&&+v[2]<80)ax=s;}});
+    while(sc&&sc!==document.body&&sc.scrollWidth<=sc.clientWidth+2)sc=sc.parentNode;
+    if(gs){var vbw=+(gs.getAttribute('viewBox')||'0 0 1 1').split(/\s+/)[2],k=vbw/(gs.getBoundingClientRect().width||vbw);if(sc&&sc!==document.body){sx=sc.scrollLeft*k;sw=sc.clientWidth*k;}else{sx=0;sw=vbw;}}
+    if(gs){var tA=[].filter.call(gs.querySelectorAll('text'),function(x){return /AHORA/.test(x.textContent);})[0];if(tA){var vw=+(gs.getAttribute('viewBox')).split(/\s+/)[2];sw=Math.min(vw,600);sx=Math.max(0,Math.min(vw-sw,+tA.getAttribute('x')-sw*0.62));}}
+    Promise.all([gs?svgImg(gs):null,ax?svgImg(ax):null]).then(function(RR){var r=RR[0],ra=RR[1];
+      g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#0b2530';g.fillRect(0,0,W,190);
+      g.fillStyle='#ffd27a';g.font='900 34px Arial';g.fillText('LLUVIA CAÍDA, ÚLTIMAS 24 HORAS',50,70);
+      g.fillStyle='#fff';g.font='900 64px Arial';g.fillText(L0.n.toUpperCase(),50,150);
+      g.fillStyle='#13262d';g.font='900 110px Arial';g.fillText(nf(L0.total,1)+' mm',50,320);
+      g.font='28px Arial';g.fillStyle='#4a5d63';g.fillText((L0.ultimo||'')+' · Estación '+(L0.est||''),50,370);
+      var y=410;if(r){var hh=460,aw=ra?Math.round(ra[1]*hh/ra[2]):0;if(ra)g.drawImage(ra[0],40,y,aw,hh);var cw=W-80-aw;g.drawImage(r[0],sx,0,Math.min(sw,r[1]-sx),r[2],40+aw,y,cw,hh);
+        g.fillStyle='#2c6e8f';g.fillRect(50,y+hh+18,22,22);g.fillStyle='#13262d';g.font='24px Arial';g.fillText('Lluvia caída (oficial)',82,y+hh+38);g.fillStyle='#7b4fc9';g.fillRect(420,y+hh+18,22,22);g.fillStyle='#13262d';g.fillText('Lluvia esperada (pronóstico)',452,y+hh+38);y+=hh+70;}
+      g.fillStyle='#13262d';g.font='900 34px Arial';g.fillText('RANKING DE LOCALIDADES',50,y+30);y+=50;
+      var rk=Ls.slice(0,Math.max(3,Math.min(8,Math.floor((H-120-y)/46)))),mx=Math.max(1,Ls[0].total);
+      rk.forEach(function(l,i){var yy=y+i*46;g.fillStyle=l.n===L0.n?'#13262d':'#2c3e45';g.font=(l.n===L0.n?'900 ':'700 ')+'28px Arial';g.fillText((i+1)+'. '+l.n,50,yy+28);
+        g.fillStyle=col(l.total);g.fillRect(470,yy+8,Math.max(6,l.total/mx*400),24);g.fillStyle='#13262d';g.font='900 28px Arial';g.textAlign='right';g.fillText(nf(l.total,1)+' mm',W-50,yy+30);g.textAlign='left';});
+      g.fillStyle='#0b2530';g.fillRect(0,H-110,W,110);g.fillStyle='#fff';g.font='900 30px Arial';g.fillText('TABLERO CIUDADANO DE CORRIENTES',50,H-62);
+      g.font='24px Arial';g.fillStyle='#bfe3ee';g.fillText('tablerocorrientes.github.io · Datos oficiales SNIH, '+(LL.actualizado||''),50,H-26);
+      cv.toBlob(function(b){btn.textContent=txt;if(!b)return;var nom='lluvia_'+up(L0.n).replace(/[^A-Z0-9]+/g,'_').toLowerCase()+'.png',f=null;try{f=new File([b],nom,{type:'image/png'});}catch(e){}
+        var t='Lluvia caída en '+L0.n+' en las últimas 24 horas: '+nf(L0.total,1)+' mm (datos oficiales SNIH). Seguilo en el Tablero Ciudadano de Corrientes: https://tablerocorrientes.github.io';
+        if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:t}).catch(function(){});
+        else{var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u);},3000);}},'image/png');});}
+  function todo(){rio();llu();}
+  function cargar(){Promise.all([J('/data/puertos.json'),J('/data/lluvia.json'),J('/data/prov.json'),MP?Promise.resolve(MP):J('/data/deptos_mapa.json')]).then(function(z){PR=z[0];LL=z[1];PV=z[2];MP=z[3];todo();});}
+  var IN=0;function ini(){if(!$('inicioTop')){if(++IN<40)setTimeout(ini,500);return;}cargar();var k=0,t=setInterval(function(){todo();if(++k>20)clearInterval(t);},1000);setInterval(cargar,5*6e4);document.addEventListener('tc-zona',function(){var a=$('tcRioFijo'),b=$('tcLluFija');if(a)a.dataset.ok='';if(b)b.dataset.ok='';todo();});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
