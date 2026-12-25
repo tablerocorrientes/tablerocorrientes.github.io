@@ -1209,7 +1209,14 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T23|2026-12-25T01|f368e983|10": "2026-12-24T23:20-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T23|2026-12-25T01|f368e983|10": "2026-12-24T23:20-03:00",
   "pron|Monte Caseros|20261225|1": "2026-12-25T00:09-03:00",
-  "peor|Monte Caseros|2026122502": "2026-12-25T00:37-03:00"
+  "peor|Monte Caseros|2026122502": "2026-12-25T00:37-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|381ca6f0|33": "2026-12-25T01:05-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|381ca6f0|33": "2026-12-25T01:05-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T09|10a8adfa|00": "2026-12-25T01:05-03:00",
+  "peor-todos|2026122501": "2026-12-25T01:05-03:00",
+  "riesgo|Goya|2026122500": "2026-12-25T01:05-03:00",
+  "riesgo|Lavalle|2026122500": "2026-12-25T01:05-03:00",
+  "riesgo|San Roque|2026122500": "2026-12-25T01:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1230,7 +1237,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "25/12/2026, 00:56 h",
+ "actualizado": "25/12/2026, 01:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1399,27 +1406,22 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T08|10a8adfa|00": {
+  "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-25T08|556b0218|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-24T21:00:00-03:00",
+   "desde": "2026-12-25T03:00:00-03:00",
    "hasta": "2026-12-25T08:59:59-03:00",
    "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "San Roque",
-    "Sauce"
+    "General Alvear",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
-   "faltas": 0
+   "faltas": 1,
+   "falta_en": "2026-12-25T01:04:16-03:00"
   },
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-24T23|2026-12-25T01|f368e983|10": {
    "nivel": "naranja",
@@ -1435,17 +1437,26 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-25T08|556b0218|00": {
+  "smn|alerta|amarilla|tormentas|2026-12-25T00|2026-12-25T08|381ca6f0|33": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-25T03:00:00-03:00",
+   "desde": "2026-12-25T00:33:39-03:00",
    "hasta": "2026-12-25T08:59:59-03:00",
    "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
     "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
     "Paso de los Libres",
     "San Martín",
-    "Santo Tomé"
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -1537,6 +1548,28 @@
    "origen": "COE",
    "faltas": 0
   },
+  "smn|alerta|amarilla|tormentas|2026-12-24T21|2026-12-25T09|10a8adfa|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-24T21:00:00-03:00",
+   "hasta": "2026-12-25T09:00:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-25T20|2026-12-25T23|da757899|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1552,9 +1585,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "25/12/2026, 00:37 h",
+  "fecha": "25/12/2026, 01:05 h",
   "detalle": [
-   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Monte Caseros: 1 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 18 dispositivos",
+   "⚠️ Alerta amarilla por tormentas: 16 dispositivos",
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 00 a 09 h: 10 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 00 a 09 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 00 a 09 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1576,7 +1614,7 @@
  },
  "informe_usuarios": "2026-12-24",
  "diario": "2026-12-24",
- "subs_ok": "2026-12-25T00:56-03:00",
+ "subs_ok": "2026-12-25T01:05-03:00",
  "subs_n": 79,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1585,10 +1623,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612230508|a": {
-   "hora": "2026-12-23T05:08-03:00",
-   "dispositivos": 53
-  },
   "202612230532|a": {
    "hora": "2026-12-23T05:32-03:00",
    "dispositivos": 53
@@ -1824,6 +1858,10 @@
   "202612250037|a": {
    "hora": "2026-12-25T00:37-03:00",
    "dispositivos": 1
+  },
+  "202612250105|a": {
+   "hora": "2026-12-25T01:05-03:00",
+   "dispositivos": 40
   }
  },
  "pend": {
@@ -1845,6 +1883,245 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-25T00:56-03:00"
+    }
+   }
+  },
+  "202612250105|a": {
+   "hora": "2026-12-25T01:05-03:00",
+   "vence": "2026-12-25T03:05-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 2 y las 4 h en Monte Caseros, Bella Vista y Saladas. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-c2aaf9",
+      "grave": true,
+      "envio": "202612250105|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "3414c409342b283c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 2 y las 4 h en Monte Caseros, Bella Vista y Saladas. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-c2aaf9",
+      "grave": true,
+      "envio": "202612250105|a",
+      "dev": "3414c409342b283c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 2 y las 4 h en Monte Caseros, Bella Vista y Saladas. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-c2aaf9",
+      "grave": true,
+      "envio": "202612250105|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-381ca6f0|33-269b2d",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-381ca6f0|33-269b2d",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 2 y las 4 h en Monte Caseros, Bella Vista y Saladas. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-c2aaf9",
+      "grave": true,
+      "envio": "202612250105|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "bb861c2c8d1c9b8c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-381ca6f0|33-269b2d",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "bb861c2c8d1c9b8c"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en 3 ciudades: Lo más intenso se espera entre las 2 y las 4 h en Monte Caseros, Bella Vista y Saladas. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-c2aaf9",
+      "grave": true,
+      "envio": "202612250105|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "En curso. Desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros, San Roque, Sauce. Fuente oficial: COE de la Provincia de Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-10a8adfa|00-681e51",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "2c52f9277f5f609a": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "2c52f9277f5f609a"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "083c2060b6e85f80"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 2 departamentos más: en curso, desde jueves 24/12, 21:00 h hasta hoy 25/12, 09:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:33 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN y COE Corrientes.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612250105-8723c7",
+      "grave": false,
+      "envio": "202612250105|a",
+      "dev": "843eac8f788a98fc"
+     },
+     "max": 3
     }
    }
   }
@@ -2036,7 +2313,7 @@
    "t": "2026-12-25T02:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-24T22:05-03:00",
+ "peor_todos": "2026-12-25T01:05-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-24 08",
  "lluvia_epis": {},
@@ -2115,8 +2392,15 @@
    "Bella Vista": 3
   },
   "2026-12-25": {
-   "todos": 5,
-   "Monte Caseros": 2
+   "todos": 25,
+   "Monte Caseros": 3,
+   "Goya": 11,
+   "Santo Tomé": 2,
+   "San Roque": 2,
+   "General Alvear": 1,
+   "Sauce": 1,
+   "Curuzú Cuatiá": 1,
+   "Bella Vista": 1
   }
  },
  "rio_hito": {
