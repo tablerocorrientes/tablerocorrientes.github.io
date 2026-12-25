@@ -1,5 +1,5 @@
 {
- "actualizado": "25/12/2026, 03:10 h",
+ "actualizado": "25/12/2026, 03:18 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -69,7 +69,7 @@
    "smn": {
     "mm": 0.0,
     "horas": 24,
-    "hasta": "24/12 21 h",
+    "hasta": "25/12 03 h",
     "estacion": "Corrientes Aero (SMN)"
    }
   },
@@ -203,11 +203,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 02 h"
+   "ultimo": "0 mm a las 03 h"
   },
   {
    "localidad": "Santa Lucía",
@@ -237,11 +237,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0.25,
-   "ultimo": "0 mm a las 02 h"
+   "ultimo": "0 mm a las 03 h"
   },
   {
    "localidad": "La Palmira",
@@ -417,11 +417,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0.2,
-   "ultimo": "Sin estación propia. En Santa Lucía, a 23 km: 0,2 mm en 24 h; 0 mm a las 02 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En Santa Lucía, a 23 km: 0,2 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Santa Lucía",
     "km": 23
@@ -628,11 +628,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 02 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "San Carlos",
     "km": 36
@@ -710,13 +710,13 @@
     null
    ],
    "total": 4.0,
-   "ultimo": "4 mm en 24 h hasta las 21 h del 24/12 (parte oficial del SMN, Monte Caseros Aero (SMN))",
+   "ultimo": "4 mm en 24 h hasta las 03 h del 25/12 (parte oficial del SMN, Monte Caseros Aero (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Monte Caseros Aero (SMN)",
    "smn": {
     "mm": 4.0,
     "horas": 24,
-    "hasta": "24/12 21 h",
+    "hasta": "25/12 03 h",
     "estacion": "Monte Caseros Aero (SMN)"
    }
   },
@@ -1445,41 +1445,6 @@
   },
   {
    "localidad": "Bella Vista",
-   "estacion": "Bella Vista - EEA Bella Vista",
-   "codigo": 111951,
-   "valores": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    0.0,
-    0.0,
-    0.0,
-    null,
-    null,
-    null,
-    null,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    null,
-    null,
-    null,
-    null
-   ],
-   "total": 0.0,
-   "ultimo": "0 mm a las 00 h",
-   "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
-  },
-  {
-   "localidad": "Bella Vista",
    "estacion": "RMA08_BVI - Bella Vista",
    "codigo": 220262,
    "valores": [
@@ -1511,7 +1476,47 @@
    ],
    "total": 0,
    "ultimo": "0 mm a las 03 h",
-   "sospechosa": true,
+   "sospechosa": true
+  },
+  {
+   "localidad": "Bella Vista",
+   "estacion": "Bella Vista - EEA Bella Vista",
+   "codigo": 111951,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "total": null,
+   "ultimo": "estimación satelital: entre 0 y 5 mm en 24 h (NOAA, no es medición)",
+   "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
+   "sat_rango": {
+    "mm": 0.0,
+    "rango": "entre 0 y 5",
+    "horas": 23
+   },
    "secundaria": true
   },
   {
@@ -1790,6 +1795,6 @@
    "secundaria": true
   }
  ],
- "consultado": "25/12/2026, 03:10 h",
+ "consultado": "25/12/2026, 03:18 h",
  "consulta_resultado": "datos nuevos"
 }
