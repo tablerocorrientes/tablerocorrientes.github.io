@@ -1533,6 +1533,63 @@ def reenviar(estado, subs, vapid, fuente, webpush):
 
 
 
+VIENTO_DEP = {'Corrientes Capital': 'Capital', 'Gobernador Virasoro': 'Santo Tomé'}
+def ev_viento():
+    """Tormentas con viento (estimación propia, data/viento_tormenta.json), con los textos aprobados el 25/12/2026.
+    Nivel 1: 50 % o más de ráfagas de 65 km/h en 24 h, a la zona. Nivel 2: salto de rayos a menos de 50 km, alerta
+    temprana a la zona. Nivel 3: salto de rayos y chance alta de viento muy fuerte (30 % o más de 90 km/h, o 60 % o
+    más de 65 km/h), alerta temprana excepcional a todos. Como máximo un aviso por nivel y ciudad cada 6 horas.
+    Todo lo que se genera queda registrado en data/registro/viento_avisos.csv."""
+    out = []
+    v = leer('data/viento_tormenta.json') or {}
+    try:
+        act = datetime.strptime(v.get('actualizado', ''), '%d/%m/%Y, %H:%M h').replace(tzinfo=ART)
+    except Exception:
+        return out
+    if (AHORA - act).total_seconds() > 90 * 60:
+        return out
+    franja = AHORA.strftime('%Y%m%d') + '-%d' % (AHORA.hour // 6)
+    for c, x in (v.get('ciudades') or {}).items():
+        dep = VIENTO_DEP.get(c, c)
+        p = x.get('prob_combinada') or 0; p65 = x.get('p65_24h') or 0; p90 = x.get('p90_24h') or 0
+        r = x.get('rayos') or {}; salto = r.get('nivel') == 'salto' and v.get('rayos_ok')
+        h1 = (AHORA + timedelta(minutes=10)).strftime('%H:%M'); h2 = (AHORA + timedelta(minutes=40)).strftime('%H:%M')
+        if salto and (p90 >= 30 or p65 >= 60):
+            out.append({'clave': 'viento3|%s|%s' % (c, franja), 'tipo': 'alertas', 'deps': [dep], 'a_todos': True, 'grave': True, 'urgente': True,
+                        'titulo': '🚨 Alerta temprana excepcional: viento muy fuerte posible en %s' % c,
+                        'cuerpo': 'Tormenta en rápida intensificación a menos de 50 km de %s, con chance alta de ráfagas de 90 km/h o más en los próximos 10 a 40 minutos (entre las %s y las %s h). Refugiate bajo techo ahora, lejos de ventanas, árboles y cables. Estimación del Tablero Ciudadano, no oficial. Seguí las indicaciones del SMN y Defensa Civil.' % (c, h1, h2),
+                        'url': SITIO + '#blkPrn', 'tag': 'viento3-' + c, 'ttl': 3600, '_nivel': 3, '_p': p, '_r': r.get('nivel')})
+        elif salto:
+            out.append({'clave': 'viento2|%s|%s' % (c, franja), 'tipo': 'alertas', 'deps': [dep], 'grave': True, 'urgente': True,
+                        'titulo': '⚡ Alerta temprana: tormenta intensificándose cerca de %s' % c,
+                        'cuerpo': 'El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. Puede haber viento fuerte o granizo en los próximos 10 a 40 minutos (entre las %s y las %s h). Buscá refugio bajo techo y alejate de árboles y cables. Estimación del tablero, no oficial.' % (h1, h2),
+                        'url': SITIO + '#blkPrn', 'tag': 'viento2-' + c, 'ttl': 3600, '_nivel': 2, '_p': p, '_r': r.get('nivel')})
+        if p >= 50:
+            out.append({'clave': 'viento1|%s|%s' % (c, franja), 'tipo': 'alertas', 'deps': [dep], 'grave': False,
+                        'titulo': '🌪️ Posible tormenta con viento fuerte en %s' % c,
+                        'cuerpo': 'Hay %d %% de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.' % p,
+                        'url': SITIO + '#blkPrn', 'tag': 'viento1-' + c, 'ttl': 6 * 3600, '_nivel': 1, '_p': p, '_r': r.get('nivel')})
+    # registro de todo lo generado (una fila por clave)
+    try:
+        f = 'data/registro/viento_avisos.csv'
+        ya = set()
+        if os.path.exists(f):
+            ya = {l.split(',')[1] for l in open(f, encoding='utf-8').read().splitlines()[1:] if ',' in l}
+        nuevo = not os.path.exists(f)
+        with open(f, 'a', encoding='utf-8') as fh:
+            if nuevo:
+                fh.write('generado,clave,ciudad,nivel,prob_combinada,p65_24h,p90_24h,rayos,a_todos\n')
+            for e in out:
+                if e['clave'] not in ya:
+                    c = e['clave'].split('|')[1]; x = (v.get('ciudades') or {}).get(c, {})
+                    fh.write('%s,%s,%s,%d,%s,%s,%s,%s,%s\n' % (AHORA.isoformat(timespec='minutes'), e['clave'], c, e['_nivel'], e['_p'], x.get('p65_24h'), x.get('p90_24h'), e['_r'] or '', 'si' if e.get('a_todos') else 'no'))
+    except Exception as ex:
+        print('viento: no se pudo registrar', ex)
+    for e in out:
+        for k in ('_nivel', '_p', '_r'):
+            e.pop(k, None)
+    return out
+
 def ev_manual():
     """Avisos que el autor pide enviar a mano: data/avisos_manuales.json, lista "avisos" con id, titulo, cuerpo,
     deps (lista de departamentos o "todos") y vence (ISO). Cada uno se envía una sola vez."""
@@ -1632,7 +1689,7 @@ def main():
             pass
     for k in silenciar:
         enviados.setdefault(k, AHORA.isoformat(timespec='minutes'))
-    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_synop() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg() + ev_manual()
+    eventos = alertas + cambios + ev_peor_hora(alertas, estado) + ev_rio(estado) + ev_lluvia(estado) + ev_synop() + ev_pron(estado) + ev_riesgo_aneg(estado) + ev_aneg() + ev_manual() + ev_viento()
     # paso a las claves nuevas: de las alertas que compartían la clave vieja, la que se avisó fue la que empezaba antes
     grupos = {}
     for e in eventos:
