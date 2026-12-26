@@ -1282,7 +1282,10 @@
   "riesgo|Mburucuyá|2026122609": "2026-12-26T03:13-03:00",
   "riesgo|San Cosme|2026122609": "2026-12-26T03:13-03:00",
   "viento1|Monte Caseros|20261226-0": "2026-12-26T03:54-03:00",
-  "viento2|Monte Caseros|20261226-0": "2026-12-26T03:54-03:00"
+  "viento2|Monte Caseros|20261226-0": "2026-12-26T03:54-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T05|505202e0|48": "2026-12-26T04:04-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T05|505202e0|48": "2026-12-26T04:04-03:00",
+  "peorpaso|Esquina|2026122603": "2026-12-26T04:04-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1303,7 +1306,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 03:54 h",
+ "actualizado": "26/12/2026, 04:04 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1480,21 +1483,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T04|7b58fca6|00": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-26T03:00:00-03:00",
-   "hasta": "2026-12-26T04:00:00-03:00",
-   "deps": [
-    "Esquina",
-    "Goya",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|03": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1518,6 +1506,25 @@
     "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T05|505202e0|48": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-26T03:48:00-03:00",
+   "hasta": "2026-12-26T05:48:00-03:00",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1597,10 +1604,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 03:54 h",
+  "fecha": "26/12/2026, 04:04 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: 5 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Monte Caseros: 5 dispositivos"
+   "⏰ Comienza el aviso por tormentas fuertes: 13 dispositivos"
   ]
  },
  "pron": {
@@ -1622,7 +1628,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T03:54-03:00",
+ "subs_ok": "2026-12-26T04:04-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1631,10 +1637,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240707|a": {
-   "hora": "2026-12-24T07:07-03:00",
-   "dispositivos": 13
-  },
   "202612240804|a": {
    "hora": "2026-12-24T08:04-03:00",
    "dispositivos": 57
@@ -1870,6 +1872,10 @@
   "202612260354|a": {
    "hora": "2026-12-26T03:54-03:00",
    "dispositivos": 5
+  },
+  "202612260404|a": {
+   "hora": "2026-12-26T04:04-03:00",
+   "dispositivos": 13
   }
  },
  "pend": {
@@ -1888,8 +1894,8 @@
       "dev": "77a425e2f2c44bc3"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -1902,8 +1908,8 @@
       "dev": "bee6c500fb590a20"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "503baf9c81fc0e3a": {
      "d": {
@@ -1916,8 +1922,8 @@
       "dev": "503baf9c81fc0e3a"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "3918cf82abb1fe91": {
      "d": {
@@ -1930,8 +1936,8 @@
       "dev": "3918cf82abb1fe91"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -1944,8 +1950,8 @@
       "dev": "4fed04d8501ad783"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1958,8 +1964,8 @@
       "dev": "fe3e16abd0c12495"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1972,8 +1978,8 @@
       "dev": "d1e71c2db5bd16ac"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1986,8 +1992,8 @@
       "dev": "5cc76b79ee5247f8"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "46df3a631943fdbf": {
      "d": {
@@ -2000,8 +2006,8 @@
       "dev": "46df3a631943fdbf"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "74456c2490de87eb": {
      "d": {
@@ -2014,8 +2020,8 @@
       "dev": "74456c2490de87eb"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "05feb3c02feddf34": {
      "d": {
@@ -2028,8 +2034,8 @@
       "dev": "05feb3c02feddf34"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -2042,8 +2048,8 @@
       "dev": "4aac95389e15c63d"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "d6dcff051fe84d23": {
      "d": {
@@ -2056,8 +2062,8 @@
       "dev": "d6dcff051fe84d23"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "10874cdd9bbe0833": {
      "d": {
@@ -2070,8 +2076,8 @@
       "dev": "10874cdd9bbe0833"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "f40692cd5d896590": {
      "d": {
@@ -2084,8 +2090,8 @@
       "dev": "f40692cd5d896590"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "f470bbbe511838d4": {
      "d": {
@@ -2098,8 +2104,8 @@
       "dev": "f470bbbe511838d4"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "7aa46790206b6c47": {
      "d": {
@@ -2112,8 +2118,8 @@
       "dev": "7aa46790206b6c47"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -2126,8 +2132,8 @@
       "dev": "a2b57d8df1d4e8ae"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "bcadaa464b35a331": {
      "d": {
@@ -2140,8 +2146,8 @@
       "dev": "bcadaa464b35a331"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -2154,8 +2160,8 @@
       "dev": "573c27d495467b35"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "e5500e689c4f1403": {
      "d": {
@@ -2168,8 +2174,8 @@
       "dev": "e5500e689c4f1403"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -2182,8 +2188,8 @@
       "dev": "abb17a3934c4d3b2"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2196,8 +2202,8 @@
       "dev": "a1130450701d860b"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "f6f343e11e5e3681": {
      "d": {
@@ -2210,8 +2216,8 @@
       "dev": "f6f343e11e5e3681"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2224,8 +2230,8 @@
       "dev": "49f22651f6a6d578"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "4d2e9f814de78140": {
      "d": {
@@ -2238,8 +2244,8 @@
       "dev": "4d2e9f814de78140"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -2252,8 +2258,8 @@
       "dev": "6fac078758580441"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "391407a5cb2d023f": {
      "d": {
@@ -2266,8 +2272,8 @@
       "dev": "391407a5cb2d023f"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "f7e18858211a4b70": {
      "d": {
@@ -2280,8 +2286,8 @@
       "dev": "f7e18858211a4b70"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "5536e5c359620d2e": {
      "d": {
@@ -2294,8 +2300,8 @@
       "dev": "5536e5c359620d2e"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     },
     "ade08417b24154a4": {
      "d": {
@@ -2308,8 +2314,8 @@
       "dev": "ade08417b24154a4"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T03:44-03:00"
+     "n": 3,
+     "ult": "2026-12-26T04:04-03:00"
     }
    }
   },
@@ -2447,6 +2453,168 @@
       "dev": "6fac078758580441"
      },
      "max": 3
+    }
+   }
+  },
+  "202612260404|a": {
+   "hora": "2026-12-26T04:04-03:00",
+   "vence": "2026-12-26T06:04-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "083c2060b6e85f80"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "⏰ Comienza el aviso por tormentas fuertes",
+      "cuerpo": "Rige desde las 03:48 h (ya comenzó) hasta las 05:48 h. Curuzú Cuatiá, Esquina, Goya, Mercedes, Monte Caseros, Paso de los Libres, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-505202e0|48-d4c93f",
+      "grave": false,
+      "envio": "202612260404|a",
+      "dev": "ec95fbf75764154e"
+     },
+     "max": 1
     }
    }
   }
@@ -2660,7 +2828,8 @@
   },
   "Esquina|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 12.9,
-   "t": "2026-12-26T03:00:00-03:00"
+   "t": "2026-12-26T03:00:00-03:00",
+   "paso": true
   }
  },
  "peor_todos": "2026-12-26T03:13-03:00",
@@ -2759,10 +2928,10 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 109,
-   "Goya": 28,
-   "Monte Caseros": 7,
-   "Curuzú Cuatiá": 4,
+   "todos": 113,
+   "Goya": 34,
+   "Monte Caseros": 8,
+   "Curuzú Cuatiá": 5,
    "Capital": 104,
    "San Luis del Palmar": 4,
    "San Cosme": 4,
@@ -2770,7 +2939,7 @@
    "Santo Tomé": 8,
    "San Roque": 4,
    "Mburucuyá": 4,
-   "Sauce": 3,
+   "Sauce": 4,
    "Itatí": 1,
    "Bella Vista": 2,
    "Saladas": 1
