@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "peor-todos|2026121105": "2026-12-11T05:54-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-11T00|2026-12-11T07": "2026-12-11T07:03-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:44-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:44-03:00",
@@ -1293,7 +1292,9 @@
   "viento2|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00",
   "peor|Monte Caseros|2026122607": "2026-12-26T05:30-03:00",
   "viento1|Goya|20261226-0": "2026-12-26T05:39-03:00",
-  "viento2|Goya|20261226-0": "2026-12-26T05:39-03:00"
+  "viento2|Goya|20261226-0": "2026-12-26T05:39-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|e8885955|47": "2026-12-26T05:57-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|e8885955|47": "2026-12-26T05:57-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1314,7 +1315,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 05:53 h",
+ "actualizado": "26/12/2026, 05:57 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1517,6 +1518,31 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|e8885955|47": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-26T05:47:00-03:00",
+   "hasta": "2026-12-26T07:47:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "Saladas",
+    "San Martín",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1556,10 +1582,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 05:39 h",
+  "fecha": "26/12/2026, 05:57 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: 10 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Goya: 10 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 16 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 16 dispositivos"
   ]
  },
  "pron": {
@@ -1581,7 +1607,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T05:53-03:00",
+ "subs_ok": "2026-12-26T05:57-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1590,10 +1616,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240913|a": {
-   "hora": "2026-12-24T09:13-03:00",
-   "dispositivos": 36
-  },
   "202612240918|a": {
    "hora": "2026-12-24T09:18-03:00",
    "dispositivos": 12
@@ -1829,6 +1851,10 @@
   "202612260539|a": {
    "hora": "2026-12-26T05:39-03:00",
    "dispositivos": 10
+  },
+  "202612260557|a": {
+   "hora": "2026-12-26T05:57-03:00",
+   "dispositivos": 16
   }
  },
  "pend": {
@@ -1901,7 +1927,9 @@
       "envio": "202612260539|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:57-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -1913,7 +1941,9 @@
       "envio": "202612260539|a",
       "dev": "4aac95389e15c63d"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:57-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1925,7 +1955,9 @@
       "envio": "202612260539|a",
       "dev": "ab38108d05f815b7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:57-03:00"
     },
     "d67c324ccdcb7f7f": {
      "d": {
@@ -1937,7 +1969,9 @@
       "envio": "202612260539|a",
       "dev": "d67c324ccdcb7f7f"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:57-03:00"
     },
     "391407a5cb2d023f": {
      "d": {
@@ -1948,6 +1982,222 @@
       "grave": true,
       "envio": "202612260539|a",
       "dev": "391407a5cb2d023f"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:57-03:00"
+    }
+   }
+  },
+  "202612260557|a": {
+   "hora": "2026-12-26T05:57-03:00",
+   "vence": "2026-12-26T11:57-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "4aac95389e15c63d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "f7eb62838885f084",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "d67c324ccdcb7f7f",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "0e5695e4ae0f5fef",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "e809f4392b6d6e54",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "6fac078758580441",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "028cb6836b25e92c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "391407a5cb2d023f",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "083c2060b6e85f80",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "843eac8f788a98fc",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "c79eaf8462272975": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "c79eaf8462272975",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260557-c43b42",
+      "grave": false,
+      "envio": "202612260557|a",
+      "dev": "ec95fbf75764154e",
+      "alarma": "naranja"
      },
      "max": 3
     }
@@ -2262,21 +2512,21 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 125,
-   "Goya": 46,
-   "Monte Caseros": 10,
-   "Curuzú Cuatiá": 6,
+   "todos": 129,
+   "Goya": 52,
+   "Monte Caseros": 11,
+   "Curuzú Cuatiá": 7,
    "Capital": 104,
    "San Luis del Palmar": 4,
    "San Cosme": 4,
    "General Paz": 1,
    "Santo Tomé": 10,
-   "San Roque": 5,
+   "San Roque": 6,
    "Mburucuyá": 4,
-   "Sauce": 5,
+   "Sauce": 6,
    "Itatí": 1,
-   "Bella Vista": 3,
-   "Saladas": 1
+   "Bella Vista": 4,
+   "Saladas": 2
   }
  },
  "rio_hito": {
