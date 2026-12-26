@@ -1259,7 +1259,10 @@
   "smn|alerta|amarilla|tormentas|2026-12-27T09|2026-12-27T14|23a72f90|00": "2026-12-26T01:05-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T00|2026-12-26T02|7b58fca6|57": "2026-12-26T01:05-03:00",
   "riesgo|Goya|2026122600": "2026-12-26T01:05-03:00",
-  "riesgo|Lavalle|2026122600": "2026-12-26T01:05-03:00"
+  "riesgo|Lavalle|2026122600": "2026-12-26T01:05-03:00",
+  "riesgo|Monte Caseros|2026122600": "2026-12-26T01:06-03:00",
+  "riesgo|San Roque|2026122600": "2026-12-26T01:06-03:00",
+  "riesgo|Santo Tomé|2026122600": "2026-12-26T01:06-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1280,7 +1283,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 01:05 h",
+ "actualizado": "26/12/2026, 01:06 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1573,16 +1576,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 01:05 h",
+  "fecha": "26/12/2026, 01:06 h",
   "detalle": [
-   "⚠️ Alerta amarilla por tormentas: 80 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 16 dispositivos",
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 10 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Mercedes: 4 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 10 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Goya, de 00 a 09 h: 8 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Lavalle, de 00 a 09 h: 4 dispositivos",
-   "suscripciones vencidas borradas: 2"
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 00 a 09 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 00 a 09 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1604,8 +1602,8 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T01:05-03:00",
- "subs_n": 82,
+ "subs_ok": "2026-12-26T01:06-03:00",
+ "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1613,10 +1611,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240510|a": {
-   "hora": "2026-12-24T05:10-03:00",
-   "dispositivos": 6
-  },
   "202612240518|a": {
    "hora": "2026-12-24T05:18-03:00",
    "dispositivos": 6
@@ -1852,30 +1846,13 @@
   "202612260105|a": {
    "hora": "2026-12-26T01:05-03:00",
    "dispositivos": 92
+  },
+  "202612260106|a": {
+   "hora": "2026-12-26T01:06-03:00",
+   "dispositivos": 16
   }
  },
  "pend": {
-  "202612260011|a": {
-   "hora": "2026-12-26T00:11-03:00",
-   "vence": "2026-12-26T03:11-03:00",
-   "items": {
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
-      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Esquina. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-3daca3",
-      "grave": true,
-      "envio": "202612260011|a",
-      "dev": "1a7a0d962b26c89d",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T01:05-03:00"
-    }
-   }
-  },
   "202612260105|a": {
    "hora": "2026-12-26T01:05-03:00",
    "vence": "2026-12-26T07:05-03:00",
@@ -1940,18 +1917,6 @@
      },
      "max": 3
     },
-    "05b2892bf12f10f1": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "05b2892bf12f10f1"
-     },
-     "max": 3
-    },
     "4f8086a8180362a7": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -1976,30 +1941,6 @@
      },
      "max": 3
     },
-    "b11183d09b222852": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "b11183d09b222852"
-     },
-     "max": 3
-    },
-    "4fed04d8501ad783": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "4fed04d8501ad783"
-     },
-     "max": 3
-    },
     "fe3e16abd0c12495": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2009,19 +1950,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "fe3e16abd0c12495"
-     },
-     "max": 3
-    },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso, amarilla",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 00:57 h hasta hoy 26/12, 02:57 h. Alerta amarilla por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: comienza en 31 h y 54 min, desde mañana 27/12, 09:00 h hasta mañana 27/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:03 h (ya comenzó) hasta las 08:59 h. 🌪️ Po Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260105-50091d",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "11dddce8f477af37",
-      "alarma": "naranja"
      },
      "max": 3
     },
@@ -2046,18 +1974,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "51d8e10d4ee3cb93"
-     },
-     "max": 3
-    },
-    "ccf627fb134d9884": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "ccf627fb134d9884"
      },
      "max": 3
     },
@@ -2109,18 +2025,6 @@
      },
      "max": 3
     },
-    "08f238c0e333e014": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "08f238c0e333e014"
-     },
-     "max": 3
-    },
     "fe31d8da3d9c5c17": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2130,18 +2034,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "fe31d8da3d9c5c17"
-     },
-     "max": 3
-    },
-    "19d948eb2ae9f782": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "19d948eb2ae9f782"
      },
      "max": 3
     },
@@ -2157,30 +2049,6 @@
      },
      "max": 3
     },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "05feb3c02feddf34"
-     },
-     "max": 3
-    },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "2288f81221c35ada"
-     },
-     "max": 3
-    },
     "267b021b637fd03d": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2190,19 +2058,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "267b021b637fd03d"
-     },
-     "max": 3
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso, amarilla",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 00:57 h hasta hoy 26/12, 02:57 h. Alerta amarilla por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: comienza en 31 h y 54 min, desde mañana 27/12, 09:00 h hasta mañana 27/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:03 h (ya comenzó) hasta las 08:59 h. 🌪️ Po Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260105-50091d",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "88d7319b9a8199ba",
-      "alarma": "naranja"
      },
      "max": 3
     },
@@ -2240,18 +2095,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "d6dcff051fe84d23"
-     },
-     "max": 3
-    },
-    "051a9758e5ceb068": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "051a9758e5ceb068"
      },
      "max": 3
     },
@@ -2303,18 +2146,6 @@
      },
      "max": 3
     },
-    "f470bbbe511838d4": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "f470bbbe511838d4"
-     },
-     "max": 3
-    },
     "7aa46790206b6c47": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2339,30 +2170,6 @@
      },
      "max": 3
     },
-    "2437d1f9a15af4df": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "2437d1f9a15af4df"
-     },
-     "max": 3
-    },
-    "15d43873bf5765e8": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "15d43873bf5765e8"
-     },
-     "max": 3
-    },
     "bcadaa464b35a331": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: amarilla",
@@ -2384,18 +2191,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "be088a3774de048c"
-     },
-     "max": 3
-    },
-    "8d50ac829c2e1bbc": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "8d50ac829c2e1bbc"
      },
      "max": 3
     },
@@ -2434,30 +2229,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "573c27d495467b35"
-     },
-     "max": 3
-    },
-    "d358359b22066a5b": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "d358359b22066a5b"
-     },
-     "max": 3
-    },
-    "6293259f41452101": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "6293259f41452101"
      },
      "max": 3
     },
@@ -2510,18 +2281,6 @@
      },
      "max": 3
     },
-    "f6f343e11e5e3681": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "f6f343e11e5e3681"
-     },
-     "max": 3
-    },
     "9fb7ad3ac59d3d3a": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2543,19 +2302,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "66695f43ea971ee3"
-     },
-     "max": 3
-    },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso, amarilla",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 00:57 h hasta hoy 26/12, 02:57 h. Alerta amarilla por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: comienza en 31 h y 54 min, desde mañana 27/12, 09:00 h hasta mañana 27/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:03 h (ya comenzó) hasta las 08:59 h. ⏰ Com Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260105-8eb65b",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "e809f4392b6d6e54",
-      "alarma": "naranja"
      },
      "max": 3
     },
@@ -2644,18 +2390,6 @@
      },
      "max": 3
     },
-    "73bdd813a134a0fb": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "73bdd813a134a0fb"
-     },
-     "max": 3
-    },
     "90b6aae18309b6d2": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2680,19 +2414,6 @@
      },
      "max": 3
     },
-    "028cb6836b25e92c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso, amarilla",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 00:57 h hasta hoy 26/12, 02:57 h. Alerta amarilla por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: comienza en 31 h y 54 min, desde mañana 27/12, 09:00 h hasta mañana 27/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:03 h (ya comenzó) hasta las 08:59 h. ⏰ Com Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260105-8eb65b",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "028cb6836b25e92c",
-      "alarma": "naranja"
-     },
-     "max": 3
-    },
     "391407a5cb2d023f": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: aviso, amarilla",
@@ -2706,42 +2427,6 @@
      },
      "max": 3
     },
-    "30d96a2851f9d1c2": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "30d96a2851f9d1c2"
-     },
-     "max": 3
-    },
-    "083c2060b6e85f80": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: comienza en 31 h y 54 min, desde mañana 27/12, 09:00 h hasta mañana 27/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:03 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260105-df8bcd",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "083c2060b6e85f80"
-     },
-     "max": 3
-    },
-    "843eac8f788a98fc": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: amarilla",
-      "cuerpo": "Alerta amarilla por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: comienza en 31 h y 54 min, desde mañana 27/12, 09:00 h hasta mañana 27/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 00:03 h (ya comenzó) hasta las 08:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260105-df8bcd",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "843eac8f788a98fc"
-     },
-     "max": 3
-    },
     "32d5be32039f3556": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2751,18 +2436,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "32d5be32039f3556"
-     },
-     "max": 3
-    },
-    "f7e18858211a4b70": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "f7e18858211a4b70"
      },
      "max": 3
     },
@@ -2790,18 +2463,6 @@
      },
      "max": 1
     },
-    "c79eaf8462272975": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "c79eaf8462272975"
-     },
-     "max": 1
-    },
     "5536e5c359620d2e": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2813,18 +2474,6 @@
       "dev": "5536e5c359620d2e"
      },
      "max": 3
-    },
-    "f872baf63fd24aec": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "f872baf63fd24aec"
-     },
-     "max": 1
     },
     "77759ea851a2c9dc": {
      "d": {
@@ -2849,6 +2498,108 @@
       "dev": "ade08417b24154a4"
      },
      "max": 1
+    }
+   }
+  },
+  "202612260106|a": {
+   "hora": "2026-12-26T01:06-03:00",
+   "vence": "2026-12-26T09:06-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-352396",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-352396",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-2574ba",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en San Roque, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Costa del río Santa Lucía: campos deportivos. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-San Roque-af4247",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Santo Tomé-2574ba",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-352396",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-352396",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-352396",
+      "grave": true,
+      "envio": "202612260106|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
     }
    }
   }
@@ -2958,6 +2709,7 @@
   "be088a3774de048c",
   "be42062553499c7e",
   "bee6c500fb590a20",
+  "c79eaf8462272975",
   "ccf627fb134d9884",
   "d1e71c2db5bd16ac",
   "d358359b22066a5b",
@@ -2980,6 +2732,7 @@
   "f71956aadaa5f73b",
   "f7e18858211a4b70",
   "f7eb62838885f084",
+  "f872baf63fd24aec",
   "faaba79ae3e53270",
   "fe31d8da3d9c5c17",
   "fe3e16abd0c12495"
@@ -3153,16 +2906,16 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 37,
+   "todos": 49,
    "Goya": 14,
-   "Monte Caseros": 2,
+   "Monte Caseros": 3,
    "Curuzú Cuatiá": 2,
    "Capital": 53,
    "San Luis del Palmar": 4,
    "San Cosme": 2,
    "General Paz": 1,
-   "Santo Tomé": 2,
-   "San Roque": 1,
+   "Santo Tomé": 4,
+   "San Roque": 2,
    "Mburucuyá": 2,
    "Sauce": 1,
    "Itatí": 1,
