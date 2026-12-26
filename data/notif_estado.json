@@ -1,8 +1,5 @@
 {
  "enviados": {
-  "pron|Santo Tomé|20261211|1": "2026-12-11T00:13-03:00",
-  "pron|Gobernador Virasoro|20261211|1": "2026-12-11T00:13-03:00",
-  "pron|Ituzaingó|20261211|1": "2026-12-11T00:13-03:00",
   "peor|Corrientes Capital|2026121102": "2026-12-11T00:36-03:00",
   "peor-todos|2026121102": "2026-12-11T02:49-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11": "2026-12-11T03:36-03:00",
@@ -1251,7 +1248,11 @@
   "riesgo|Monte Caseros|2026122603": "2026-12-25T21:02-03:00",
   "riesgo|San Roque|2026122603": "2026-12-25T21:02-03:00",
   "riesgo|Santo Tomé|2026122603": "2026-12-25T21:02-03:00",
-  "peor-todos|2026122600": "2026-12-26T00:11-03:00"
+  "peor-todos|2026122600": "2026-12-26T00:11-03:00",
+  "pron|Goya|20261226|1": "2026-12-26T00:13-03:00",
+  "pron|Esquina|20261226|1": "2026-12-26T00:13-03:00",
+  "pron|Curuzú Cuatiá|20261226|1": "2026-12-26T00:13-03:00",
+  "pron|Monte Caseros|20261226|1": "2026-12-26T00:13-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1272,7 +1273,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 00:11 h",
+ "actualizado": "26/12/2026, 00:13 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1513,23 +1514,27 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 00:11 h",
+  "fecha": "26/12/2026, 00:13 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: 5 dispositivos"
+   "📈 Subió el pronóstico de lluvia para Goya: 10 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Esquina: 5 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Curuzú Cuatiá: 6 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Monte Caseros: 6 dispositivos",
+   "suscripciones vencidas borradas: 1"
   ]
  },
  "pron": {
   "Corrientes Capital|20261226": 0,
-  "Goya|20261226": 0,
-  "Esquina|20261226": 0,
+  "Goya|20261226": 1,
+  "Esquina|20261226": 1,
   "Bella Vista|20261226": 0,
   "Mercedes|20261226": 0,
-  "Curuzú Cuatiá|20261226": 0,
+  "Curuzú Cuatiá|20261226": 1,
   "Paso de los Libres|20261226": 0,
   "Santo Tomé|20261226": 0,
   "Gobernador Virasoro|20261226": 0,
   "Ituzaingó|20261226": 0,
-  "Monte Caseros|20261226": 0,
+  "Monte Caseros|20261226": 1,
   "Saladas|20261226": 0
  },
  "planilla": {
@@ -1537,7 +1542,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T00:11-03:00",
+ "subs_ok": "2026-12-26T00:13-03:00",
  "subs_n": 83,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1546,10 +1551,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240405|a": {
-   "hora": "2026-12-24T04:05-03:00",
-   "dispositivos": 10
-  },
   "202612240434|a": {
    "hora": "2026-12-24T04:34-03:00",
    "dispositivos": 5
@@ -1785,6 +1786,10 @@
   "202612260011|a": {
    "hora": "2026-12-26T00:11-03:00",
    "dispositivos": 5
+  },
+  "202612260013|a": {
+   "hora": "2026-12-26T00:13-03:00",
+   "dispositivos": 27
   }
  },
  "pend": {
@@ -1792,58 +1797,6 @@
    "hora": "2026-12-26T00:11-03:00",
    "vence": "2026-12-26T03:11-03:00",
    "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
-      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Esquina. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-3daca3",
-      "grave": true,
-      "envio": "202612260011|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "3414c409342b283c": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
-      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Esquina. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-3daca3",
-      "grave": true,
-      "envio": "202612260011|a",
-      "dev": "3414c409342b283c",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
-      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Esquina. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-3daca3",
-      "grave": true,
-      "envio": "202612260011|a",
-      "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
-      "cuerpo": "Lo más intenso se espera cerca de las 3 h en Esquina. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-3daca3",
-      "grave": true,
-      "envio": "202612260011|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "1a7a0d962b26c89d": {
      "d": {
       "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina",
@@ -2160,7 +2113,10 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 5
+   "todos": 25,
+   "Goya": 5,
+   "Monte Caseros": 1,
+   "Curuzú Cuatiá": 1
   }
  },
  "rio_hito": {
