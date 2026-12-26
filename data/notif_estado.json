@@ -1275,7 +1275,13 @@
   "riesgo|Monte Caseros|2026122609": "2026-12-26T03:04-03:00",
   "riesgo|San Roque|2026122609": "2026-12-26T03:04-03:00",
   "riesgo|Santo Tomé|2026122609": "2026-12-26T03:04-03:00",
-  "riesgo|Capital|2026122609|3232": "2026-12-26T03:04-03:00"
+  "riesgo|Capital|2026122609|3232": "2026-12-26T03:04-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T04|7b58fca6|00": "2026-12-26T03:13-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T04|7b58fca6|00": "2026-12-26T03:13-03:00",
+  "peor-todos|2026122603": "2026-12-26T03:13-03:00",
+  "riesgo|Ituzaingó|2026122609": "2026-12-26T03:13-03:00",
+  "riesgo|Mburucuyá|2026122609": "2026-12-26T03:13-03:00",
+  "riesgo|San Cosme|2026122609": "2026-12-26T03:13-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1296,7 +1302,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 03:04 h",
+ "actualizado": "26/12/2026, 03:13 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1485,6 +1491,21 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T04|7b58fca6|00": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-26T03:00:00-03:00",
+   "hasta": "2026-12-26T04:00:00-03:00",
+   "deps": [
+    "Esquina",
+    "Goya",
+    "Sauce"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|03": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1587,37 +1608,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 03:04 h",
+  "fecha": "26/12/2026, 03:13 h",
   "detalle": [
-   "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h: 29 dispositivos",
-   "🚨 Pirayui: Calle anegada, de 09 a 15 h: 2 dispositivos",
-   "🚨 San Marcelo: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Luz y Fuerza: El agua puede entrar a las casas bajas, de 09 a 15 h: 1 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 16 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Goya, de 09 a 15 h: 8 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Lavalle, de 09 a 15 h: 4 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 09 a 15 h: 5 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Roque, de 09 a 15 h: 5 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 09 a 15 h: 6 dispositivos",
-   "🚨 Sol de Mayo: Calle anegada, de 09 a 15 h: 2 dispositivos",
-   "🚨 Santa Teresita: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Pujol: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Serantes: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Primera Junta: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Belgrano: Calle anegada, de 09 a 15 h: 2 dispositivos",
-   "🚨 Galvan: El agua puede entrar a las casas bajas, de 09 a 15 h: 1 dispositivos",
-   "🚨 Juan XXIII: El agua puede entrar a las casas bajas, de 09 a 15 h: 1 dispositivos",
-   "🚨 Villa Chiquita: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Lomas del Mirador: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Sur: El agua puede entrar a las casas bajas, de 09 a 15 h: 1 dispositivos",
-   "🚨 La Rosada: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Irupe: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Ciudad de Estepa: Calle anegada, de 09 a 15 h: 1 dispositivos",
-   "🚨 Popular: Calle anegada, de 09 a 15 h: 2 dispositivos",
-   "🚨 Anahi: Calle anegada, de 09 a 15 h: 2 dispositivos",
-   "🚨 Asentamiento Punta Taitalo: El agua puede entrar a las casas bajas, de 09 a 15 h: 1 dispositivos",
-   "🚨 San Benito: El agua puede entrar a las casas bajas, de 09 a 15 h: 1 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 10 dispositivos",
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: 4 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 10 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 09 a 15 h: 4 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Mburucuyá, de 09 a 15 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1639,8 +1637,8 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T03:04-03:00",
- "subs_n": 80,
+ "subs_ok": "2026-12-26T03:13-03:00",
+ "subs_n": 79,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1648,10 +1646,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240636|a": {
-   "hora": "2026-12-24T06:36-03:00",
-   "dispositivos": 14
-  },
   "202612240644|a": {
    "hora": "2026-12-24T06:44-03:00",
    "dispositivos": 6
@@ -1887,6 +1881,10 @@
   "202612260304|a": {
    "hora": "2026-12-26T03:04-03:00",
    "dispositivos": 99
+  },
+  "202612260313|a": {
+   "hora": "2026-12-26T03:13-03:00",
+   "dispositivos": 26
   }
  },
  "pend": {
@@ -1906,8 +1904,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T02:50-03:00"
+     "n": 3,
+     "ult": "2026-12-26T03:13-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1921,8 +1919,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T02:50-03:00"
+     "n": 3,
+     "ult": "2026-12-26T03:13-03:00"
     }
    }
   },
@@ -1941,8 +1939,8 @@
       "dev": "ab38108d05f815b7"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T02:50-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:13-03:00"
     }
    }
   },
@@ -2010,30 +2008,6 @@
      },
      "max": 3
     },
-    "05b2892bf12f10f1": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "05b2892bf12f10f1"
-     },
-     "max": 3
-    },
-    "4f8086a8180362a7": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "4f8086a8180362a7"
-     },
-     "max": 3
-    },
     "4fed04d8501ad783": {
      "d": {
       "titulo": "🚨 Luz y Fuerza: El agua puede entrar a las casas bajas, de 09 a 15 h",
@@ -2058,18 +2032,6 @@
      },
      "max": 3
     },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3
-    },
     "d1e71c2db5bd16ac": {
      "d": {
       "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
@@ -2079,18 +2041,6 @@
       "grave": true,
       "envio": "202612260304|a",
       "dev": "d1e71c2db5bd16ac"
-     },
-     "max": 3
-    },
-    "ccf627fb134d9884": {
-     "d": {
-      "titulo": "🚨 Sol de Mayo: Calle anegada, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona norte): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-891bda",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "ccf627fb134d9884"
      },
      "max": 3
     },
@@ -2142,18 +2092,6 @@
      },
      "max": 3
     },
-    "08f238c0e333e014": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "08f238c0e333e014"
-     },
-     "max": 3
-    },
     "fe31d8da3d9c5c17": {
      "d": {
       "titulo": "🚨 Santa Teresita: Calle anegada, de 09 a 15 h",
@@ -2202,30 +2140,6 @@
      },
      "max": 3
     },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "2288f81221c35ada"
-     },
-     "max": 3
-    },
-    "267b021b637fd03d": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "267b021b637fd03d"
-     },
-     "max": 3
-    },
     "88d7319b9a8199ba": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2262,18 +2176,6 @@
      },
      "max": 3
     },
-    "051a9758e5ceb068": {
-     "d": {
-      "titulo": "🚨 Belgrano: Calle anegada, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona norte): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-22ef18",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "051a9758e5ceb068"
-     },
-     "max": 3
-    },
     "10874cdd9bbe0833": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2307,18 +2209,6 @@
       "grave": true,
       "envio": "202612260304|a",
       "dev": "af6dfde40be905b0"
-     },
-     "max": 3
-    },
-    "f7eb62838885f084": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "f7eb62838885f084"
      },
      "max": 3
     },
@@ -2382,18 +2272,6 @@
      },
      "max": 3
     },
-    "be088a3774de048c": {
-     "d": {
-      "titulo": "🚨 Sur: El agua puede entrar a las casas bajas, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona ribereña): el agua puede entrar a las casas bajas. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-a895f3",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "be088a3774de048c"
-     },
-     "max": 3
-    },
     "ab38108d05f815b7": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2427,18 +2305,6 @@
       "grave": true,
       "envio": "202612260304|a",
       "dev": "573c27d495467b35"
-     },
-     "max": 3
-    },
-    "6293259f41452101": {
-     "d": {
-      "titulo": "🚨 La Rosada: Calle anegada, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (Centro): calle anegada. Lo atraviesa el arroyo Poncho Verde, entubado entre 1957 y 1959 bajo la avenida Gobernador Pujol. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-f22a2f",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "6293259f41452101"
      },
      "max": 3
     },
@@ -2478,18 +2344,6 @@
      },
      "max": 3
     },
-    "0e5695e4ae0f5fef": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "0e5695e4ae0f5fef"
-     },
-     "max": 3
-    },
     "f6f343e11e5e3681": {
      "d": {
       "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
@@ -2526,18 +2380,6 @@
      },
      "max": 3
     },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "e809f4392b6d6e54"
-     },
-     "max": 3
-    },
     "49f22651f6a6d578": {
      "d": {
       "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
@@ -2562,30 +2404,6 @@
      },
      "max": 3
     },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3
-    },
-    "b264c685903270b3": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "b264c685903270b3"
-     },
-     "max": 3
-    },
     "6fac078758580441": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2598,42 +2416,6 @@
      },
      "max": 3
     },
-    "73bdd813a134a0fb": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 180 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6a6e5c",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "73bdd813a134a0fb"
-     },
-     "max": 3
-    },
-    "dd52664cee3b9c7b": {
-     "d": {
-      "titulo": "🚨 Popular: Calle anegada, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona norte): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-d3dfd6",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "dd52664cee3b9c7b"
-     },
-     "max": 3
-    },
-    "028cb6836b25e92c": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "028cb6836b25e92c"
-     },
-     "max": 3
-    },
     "391407a5cb2d023f": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2643,54 +2425,6 @@
       "grave": false,
       "envio": "202612260304|a",
       "dev": "391407a5cb2d023f"
-     },
-     "max": 3
-    },
-    "30d96a2851f9d1c2": {
-     "d": {
-      "titulo": "🚨 Anahi: Calle anegada, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona norte): calle anegada. El Zanjón del barrio Anahí figura entre los cuerpos de agua vinculados a anegamientos. Acá funciona el centro de evacuación de la zona norte. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-431471",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "30d96a2851f9d1c2"
-     },
-     "max": 3
-    },
-    "083c2060b6e85f80": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "083c2060b6e85f80"
-     },
-     "max": 3
-    },
-    "843eac8f788a98fc": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-2b37229a|03-793207",
-      "grave": false,
-      "envio": "202612260304|a",
-      "dev": "843eac8f788a98fc"
-     },
-     "max": 3
-    },
-    "32d5be32039f3556": {
-     "d": {
-      "titulo": "🚨 Asentamiento Punta Taitalo: El agua puede entrar a las casas bajas, de 09 a 15 h",
-      "cuerpo": "Según el simulador, si caen los 180 mm de la alerta, en tu barrio (zona ribereña): el agua puede entrar a las casas bajas. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: el agua puede entrar a las casas bajas; zona norte: calle anegada; zona sur: calle anegada. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-4b4209",
-      "grave": true,
-      "envio": "202612260304|a",
-      "dev": "32d5be32039f3556"
      },
      "max": 3
     },
@@ -2751,6 +2485,194 @@
       "grave": true,
       "envio": "202612260304|a",
       "dev": "ade08417b24154a4"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612260313|a": {
+   "hora": "2026-12-26T03:13-03:00",
+   "vence": "2026-12-26T09:13-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: Lo más intenso se espera cerca de las 6 h en Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-067b41",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h",
+      "cuerpo": "Con hasta 180 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-San Cosme-442ee5",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: Lo más intenso se espera cerca de las 6 h en Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-067b41",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-e4cfa5",
+      "grave": false,
+      "envio": "202612260313|a",
+      "dev": "4aac95389e15c63d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Mburucuyá, de 09 a 15 h",
+      "cuerpo": "Con hasta 180 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Mburucuyá-a9a91d",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "8d50ac829c2e1bbc"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: Lo más intenso se espera cerca de las 6 h en Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-067b41",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-e4cfa5",
+      "grave": false,
+      "envio": "202612260313|a",
+      "dev": "d67c324ccdcb7f7f",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-e4cfa5",
+      "grave": false,
+      "envio": "202612260313|a",
+      "dev": "0e5695e4ae0f5fef",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-e4cfa5",
+      "grave": false,
+      "envio": "202612260313|a",
+      "dev": "e809f4392b6d6e54",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ef59f882773f2f2c": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h",
+      "cuerpo": "Con hasta 180 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-San Cosme-442ee5",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "ef59f882773f2f2c"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. 🔴 URGENTE: se acerca lo más intenso de la lluvia en Esquina: Lo más intenso se espera cerca de las 6 h en Esquina. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-067b41",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Mburucuyá, de 09 a 15 h",
+      "cuerpo": "Con hasta 180 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Mburucuyá-a9a91d",
+      "grave": true,
+      "envio": "202612260313|a",
+      "dev": "7aab327e637a361e"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-e4cfa5",
+      "grave": false,
+      "envio": "202612260313|a",
+      "dev": "028cb6836b25e92c",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Esquina, Goya, Sauce: en curso, desde hoy 26/12, 03:00 h hasta hoy 26/12, 04:00 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 03:00 h (ya comenzó) hasta las 04:00 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260313-e4cfa5",
+      "grave": false,
+      "envio": "202612260313|a",
+      "dev": "391407a5cb2d023f",
+      "alarma": "naranja"
      },
      "max": 3
     }
@@ -2969,7 +2891,7 @@
    "t": "2026-12-26T03:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-26T00:11-03:00",
+ "peor_todos": "2026-12-26T03:13-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-25 08",
  "lluvia_epis": {},
@@ -3065,18 +2987,18 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 89,
-   "Goya": 23,
+   "todos": 105,
+   "Goya": 28,
    "Monte Caseros": 6,
    "Curuzú Cuatiá": 4,
    "Capital": 104,
    "San Luis del Palmar": 4,
-   "San Cosme": 2,
+   "San Cosme": 4,
    "General Paz": 1,
    "Santo Tomé": 8,
    "San Roque": 4,
-   "Mburucuyá": 2,
-   "Sauce": 2,
+   "Mburucuyá": 4,
+   "Sauce": 3,
    "Itatí": 1,
    "Bella Vista": 2,
    "Saladas": 1
