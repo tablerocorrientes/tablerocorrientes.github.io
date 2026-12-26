@@ -2267,14 +2267,17 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    para quien no ve bien o no lee con facilidad. Lo graba la tarea voz_novedades.py en cada actualización. */
 (function(){var st=document.createElement('style');st.textContent=
   '#tcVoz{margin:10px 0 12px;padding:12px;border-radius:14px;background:#0b2530;color:#fff;border:2px solid #ffd27a}#tcVoz button.tv{font:inherit;font-weight:900;font-size:1.08rem;width:100%;padding:14px;border:0;border-radius:12px;background:#ffd27a;color:#0b2530;cursor:pointer}'+
-  '#tcVoz .s{font-size:.8rem;color:#bfe3ee;margin-top:6px;text-align:center}#tcVoz audio{width:100%;margin-top:8px}#tcVoz details{margin-top:6px;font-size:.88rem;line-height:1.45}#tcVoz summary{cursor:pointer;color:#ffd27a;font-weight:800}#tcVoz p{margin:6px 0}';
+  '#tcVoz .s{font-size:.78rem;color:#bfe3ee;margin-top:6px;text-align:center}#tcVoz .h{font-weight:900;font-size:1.1rem;color:#ffd27a;margin-bottom:2px}#tcVoz .nv{background:#e53935;color:#fff;border-radius:6px;padding:1px 6px;font-size:.7rem;vertical-align:2px}#tcVoz .s0{font-size:.78rem;color:#bfe3ee;margin-bottom:8px}#tcVoz audio{width:100%;margin-top:8px}#tcVoz details{margin-top:6px;font-size:.88rem;line-height:1.45}#tcVoz summary{cursor:pointer;color:#ffd27a;font-weight:800}#tcVoz p{margin:6px 0}';
   document.head.appendChild(st);var V=null;
   function poner(){var t=document.getElementById('temas');if(!t||!V||!V.audio)return;var el=document.getElementById('tcVoz');
     if(!el){el=document.createElement('div');el.id='tcVoz';var ref=t.querySelector('.temas-s');if(ref)ref.parentNode.insertBefore(el,ref.nextSibling);else t.insertBefore(el,t.firstChild);}
     if(el.dataset.v===V.actualizado)return;el.dataset.v=V.actualizado;var m=Math.max(1,Math.round((V.total||60)/60));
-    el.innerHTML='<button type="button" class="tv" aria-label="Escuchar en voz alta las novedades">🔊 Escuchar las novedades (unos '+m+' min)</button><audio preload="none" controls hidden></audio>'+
-      '<div class="s">Alertas, clima, ríos y lluvia esperada. Voz sintética. Actualizado '+V.actualizado+'</div>'+
-      '<details><summary>Leer el texto</summary>'+(V.secciones||[]).map(function(s){return '<p>'+String(s.texto).replace(/[<>&]/g,'')+'</p>';}).join('')+'</details>';
+    var es=function(x){return String(x).replace(/[<>&]/g,'');},SS=(V.secciones||[]).filter(function(x){return x.titulo;});
+    el.innerHTML='<div class="h">🗞️ RESUMEN DEL DÍA <span class="nv">NUEVO</span></div><div class="s0">Se arma solo con los datos oficiales del momento. Actualizado '+es(V.actualizado)+'</div>'+
+      '<button type="button" class="tv" aria-label="Escuchar en voz alta el resumen del día">🔊 Escuchar el resumen ('+(m>1?'unos '+m+' minutos':'1 minuto')+')</button><audio preload="none" controls hidden></audio>'+
+      SS.slice(0,2).map(function(x){return '<p><b>'+es(x.titulo)+'.</b> '+es(x.texto.replace(/^Evacuados:\s*(.)/,function(_,c){return c.toUpperCase();}))+'</p>';}).join('')+
+      (SS.length>2?'<details><summary>Ver todo el resumen ('+SS.slice(2).map(function(x){return es(x.titulo).toLowerCase();}).join(', ')+')</summary>'+SS.slice(2).map(function(x){return '<p><b>'+es(x.titulo)+'.</b> '+es(x.texto.replace(/^Evacuados:\s*(.)/,function(_,c){return c.toUpperCase();}))+'</p>';}).join('')+'</details>':'')+
+      '<div class="s">Voz sintética. Las estimaciones de lluvia son de modelos, no oficiales.</div>';
     var b=el.querySelector('.tv'),au=el.querySelector('audio');au.src=V.audio+'?v='+encodeURIComponent(V.actualizado);
     b.onclick=function(){au.hidden=false;if(au.paused){au.play().catch(function(){});b.textContent='⏸ Pausar';}else{au.pause();b.textContent='🔊 Seguir escuchando';}};
     au.onended=function(){b.textContent='🔊 Escuchar de nuevo';};}

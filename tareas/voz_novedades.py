@@ -10,6 +10,7 @@ DIR_VOZ = os.environ.get('PIPER_VOZ_DIR', os.path.join(os.path.expanduser('~'), 
 URL = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/'
 DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+TIT = {'alertas': 'Alertas', 'clima': 'Clima', 'rios': 'Ríos', 'evacuados': 'Evacuados', 'lluvia': 'Lluvia esperada'}
 NIV = {'rojo': 'roja', 'naranja': 'naranja', 'amarillo': 'amarilla'}
 
 
@@ -94,6 +95,20 @@ def guion():
         if sobre: t += ' Todos por encima de la cota de evacuación.' if len(sobre) == len(R) else ' %d de estos puertos están por encima de la cota de evacuación.' % len(sobre)
         if U: t += ' Río Uruguay sobre la evacuación: ' + '. '.join(U[:3]) + '.'
         S.append(('rios', t))
+    # evacuados: último parte oficial
+    EV = J('evac.json'); tot = EV.get('total') or {}
+    L2 = sorted([x for x in EV.get('situacion') or [] if x.get('personas')], key=lambda x: -x['personas'])
+    if tot.get('valor') or L2:
+        t = 'Evacuados: según el último parte de Defensa Civil'
+        if tot.get('fecha'):
+            try:
+                d0 = datetime.datetime.strptime(tot['fecha'], '%d/%m/%Y'); t += ', del %d de %s' % (d0.day, MESES[d0.month - 1])
+            except Exception: pass
+        m = re.search(r'en al menos (\d+) localidades', tot.get('texto') or '')
+        if tot.get('valor'): t += ', hay %s personas fuera de sus casas' % format(tot['valor'], ',').replace(',', '.') + (' en al menos %s localidades' % m.group(1) if m else '')
+        t += '.'
+        if L2: t += ' Las localidades más afectadas son ' + '. '.join('%s, %s%s' % (x['n'], format(x['personas'], ',').replace(',', '.'), ' personas' if k == 0 else '') for k, x in enumerate(L2[:4])) + '.'
+        S.append(('evacuados', t))
     # lluvia esperada en la Capital
     D = E.get('dias') or []; L = []
     for k, d in enumerate(D[:3]):
@@ -140,10 +155,10 @@ def main():
     tmp = tempfile.mkdtemp(); partes = []; secs = []; t0 = 0.0
     for i, (sid, txt) in enumerate(S):
         w = os.path.join(tmp, '%02d.wav' % i)
-        subprocess.run([sys.executable, '-m', 'piper', '-m', modelo, '-f', w], input=txt.encode('utf-8'), check=True, capture_output=True)
+        subprocess.run([sys.executable, '-m', 'piper', '-m', modelo, '-f', w], input=re.sub(r'(\d)\.(\d{3})', r'\1\2', txt).encode('utf-8'), check=True, capture_output=True)
         with wave.open(w) as f: dur = f.getnframes() / f.getframerate()
         dur += 0.6  # pausa entre secciones
-        secs.append({'id': sid, 'texto': txt, 'ini': round(t0, 2), 'dur': round(dur, 2)}); t0 += dur; partes.append(w)
+        secs.append({'id': sid, 'titulo': TIT.get(sid, ''), 'texto': txt, 'ini': round(t0, 2), 'dur': round(dur, 2)}); t0 += dur; partes.append(w)
     lista = os.path.join(tmp, 'l.txt')
     open(lista, 'w').write(''.join("file '%s'\nfile '%s'\n" % (p, os.path.join(tmp, 'sil.wav')) for p in partes))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=22050:cl=mono', '-t', '0.6', os.path.join(tmp, 'sil.wav')], check=True)
