@@ -1262,7 +1262,9 @@
   "riesgo|Lavalle|2026122600": "2026-12-26T01:05-03:00",
   "riesgo|Monte Caseros|2026122600": "2026-12-26T01:06-03:00",
   "riesgo|San Roque|2026122600": "2026-12-26T01:06-03:00",
-  "riesgo|Santo Tomé|2026122600": "2026-12-26T01:06-03:00"
+  "riesgo|Santo Tomé|2026122600": "2026-12-26T01:06-03:00",
+  "viento1|Curuzú Cuatiá|20261226-0": "2026-12-26T01:36-03:00",
+  "peor|Esquina|2026122603": "2026-12-26T01:36-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1283,7 +1285,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 01:28 h",
+ "actualizado": "26/12/2026, 01:36 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1576,11 +1578,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 01:06 h",
+  "fecha": "26/12/2026, 01:36 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 00 a 09 h: 5 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Roque, de 00 a 09 h: 5 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 00 a 09 h: 6 dispositivos"
+   "🌪️ Posible tormenta con viento fuerte en Curuzú Cuatiá: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1602,7 +1602,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T01:28-03:00",
+ "subs_ok": "2026-12-26T01:36-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1611,10 +1611,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240518|a": {
-   "hora": "2026-12-24T05:18-03:00",
-   "dispositivos": 6
-  },
   "202612240531|a": {
    "hora": "2026-12-24T05:31-03:00",
    "dispositivos": 57
@@ -1850,6 +1846,10 @@
   "202612260106|a": {
    "hora": "2026-12-26T01:06-03:00",
    "dispositivos": 16
+  },
+  "202612260136|a": {
+   "hora": "2026-12-26T01:36-03:00",
+   "dispositivos": 5
   }
  },
  "pend": {
@@ -1880,20 +1880,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "bee6c500fb590a20"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T01:23-03:00"
-    },
-    "f71956aadaa5f73b": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "f71956aadaa5f73b"
      },
      "max": 3,
      "n": 1,
@@ -2011,20 +1997,6 @@
      "n": 1,
      "ult": "2026-12-26T01:23-03:00"
     },
-    "222c33b6d6adc22c": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "222c33b6d6adc22c"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T01:23-03:00"
-    },
     "74456c2490de87eb": {
      "d": {
       "titulo": "⚠️ Alerta amarilla por tormentas",
@@ -2048,20 +2020,6 @@
       "grave": false,
       "envio": "202612260105|a",
       "dev": "fe31d8da3d9c5c17"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T01:23-03:00"
-    },
-    "b52dc9103157fcb3": {
-     "d": {
-      "titulo": "⚠️ Alerta amarilla por tormentas",
-      "cuerpo": "Comienza en 31 h y 54 min. Ráfagas de hasta 90 km/h, 40 a 70 mm de lluvia, posible granizo. Desde mañana 27/12, 09:00 h hasta 14:59 h. Departamentos: Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear, General Paz, Goya, Itatí, Ituzaingó y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-23a72f90|00-08ff78",
-      "grave": false,
-      "envio": "202612260105|a",
-      "dev": "b52dc9103157fcb3"
      },
      "max": 3,
      "n": 1,
@@ -2677,6 +2635,10 @@
    "mm": 0.2,
    "t": "2026-12-25T04:00:00-03:00",
    "paso": true
+  },
+  "Esquina|naranja|2026-12-26T09|2026-12-26T14": {
+   "mm": 12.9,
+   "t": "2026-12-26T03:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-26T00:11-03:00",
@@ -2775,10 +2737,10 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 49,
+   "todos": 53,
    "Goya": 14,
    "Monte Caseros": 3,
-   "Curuzú Cuatiá": 2,
+   "Curuzú Cuatiá": 3,
    "Capital": 53,
    "San Luis del Palmar": 4,
    "San Cosme": 2,
