@@ -1298,7 +1298,13 @@
   "viento1|Goya|20261226-1": "2026-12-26T06:01-03:00",
   "viento1|Esquina|20261226-1": "2026-12-26T06:01-03:00",
   "viento2|Goya|20261226-1": "2026-12-26T06:01-03:00",
-  "viento2|Esquina|20261226-1": "2026-12-26T06:01-03:00"
+  "viento2|Esquina|20261226-1": "2026-12-26T06:01-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|69256bf1|52": "2026-12-26T06:10-03:00",
+  "viento1|Mercedes|20261226-1": "2026-12-26T06:10-03:00",
+  "viento1|Curuzú Cuatiá|20261226-1": "2026-12-26T06:10-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|69256bf1|52": "2026-12-26T06:10-03:00",
+  "viento2|Mercedes|20261226-1": "2026-12-26T06:10-03:00",
+  "viento2|Curuzú Cuatiá|20261226-1": "2026-12-26T06:10-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1319,7 +1325,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 06:01 h",
+ "actualizado": "26/12/2026, 06:10 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1547,6 +1553,19 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|69256bf1|52": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-26T05:52:00-03:00",
+   "hasta": "2026-12-26T07:52:00-03:00",
+   "deps": [
+    "Bella Vista"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1586,12 +1605,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 06:01 h",
+  "fecha": "26/12/2026, 06:10 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: 10 dispositivos",
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: 4 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Goya: 10 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Esquina: 4 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 5 dispositivos",
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: 4 dispositivos",
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Curuzú Cuatiá: 5 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 5 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Mercedes: 4 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Curuzú Cuatiá: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1613,7 +1634,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T06:01-03:00",
+ "subs_ok": "2026-12-26T06:10-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1622,10 +1643,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240925|a": {
-   "hora": "2026-12-24T09:25-03:00",
-   "dispositivos": 75
-  },
   "202612241114|a": {
    "hora": "2026-12-24T11:14-03:00",
    "dispositivos": 10
@@ -1861,6 +1878,10 @@
   "202612260601|a": {
    "hora": "2026-12-26T06:01-03:00",
    "dispositivos": 10
+  },
+  "202612260610|a": {
+   "hora": "2026-12-26T06:10-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1879,8 +1900,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T05:53-03:00"
+     "n": 3,
+     "ult": "2026-12-26T06:10-03:00"
     }
    }
   },
@@ -1900,8 +1921,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T05:53-03:00"
+     "n": 2,
+     "ult": "2026-12-26T06:10-03:00"
     }
    }
   },
@@ -2107,18 +2128,6 @@
      },
      "max": 3
     },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). 🌪️ Posible tormenta con viento fuerte en Esq Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260601-6d1305",
-      "grave": true,
-      "envio": "202612260601|a",
-      "dev": "88d7319b9a8199ba"
-     },
-     "max": 3
-    },
     "4aac95389e15c63d": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: varias",
@@ -2155,42 +2164,6 @@
      },
      "max": 3
     },
-    "0e5695e4ae0f5fef": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260601-213f56",
-      "grave": true,
-      "envio": "202612260601|a",
-      "dev": "0e5695e4ae0f5fef"
-     },
-     "max": 3
-    },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). 🌪️ Posible tormenta con viento fuerte en Esq Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260601-6d1305",
-      "grave": true,
-      "envio": "202612260601|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3
-    },
-    "028cb6836b25e92c": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260601-213f56",
-      "grave": true,
-      "envio": "202612260601|a",
-      "dev": "028cb6836b25e92c"
-     },
-     "max": 3
-    },
     "391407a5cb2d023f": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: varias",
@@ -2202,16 +2175,87 @@
       "dev": "391407a5cb2d023f"
      },
      "max": 3
+    }
+   }
+  },
+  "202612260610|a": {
+   "hora": "2026-12-26T06:10-03:00",
+   "vence": "2026-12-26T12:10-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista: en curso, desde hoy 26/12, 05:52 h hasta hoy 26/12, 07:52 h. ⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Curuzú Cuatiá: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:52 h (ya comenzó) Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260610-e53d14",
+      "grave": true,
+      "envio": "202612260610|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
+     "max": 3
     },
-    "ec95fbf75764154e": {
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista: en curso, desde hoy 26/12, 05:52 h hasta hoy 26/12, 07:52 h. ⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Curuzú Cuatiá: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:52 h (ya comenzó) Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260610-e53d14",
+      "grave": true,
+      "envio": "202612260610|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista: en curso, desde hoy 26/12, 05:52 h hasta hoy 26/12, 07:52 h. ⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Curuzú Cuatiá: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:52 h (ya comenzó) Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260610-e53d14",
+      "grave": true,
+      "envio": "202612260610|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista: en curso, desde hoy 26/12, 05:52 h hasta hoy 26/12, 07:52 h. ⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Curuzú Cuatiá: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:52 h (ya comenzó) Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260610-e53d14",
+      "grave": true,
+      "envio": "202612260610|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Curuzú Cuatiá: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Curuzú Cuatiá: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260601-213f56",
+      "tag": "smn-grupo-202612260610-de0074",
       "grave": true,
-      "envio": "202612260601|a",
-      "dev": "ec95fbf75764154e"
+      "envio": "202612260610|a",
+      "dev": "083c2060b6e85f80"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista: en curso, desde hoy 26/12, 05:52 h hasta hoy 26/12, 07:52 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:52 h (ya comenzó) hasta las 07:52 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260610-30b4bc",
+      "grave": false,
+      "envio": "202612260610|a",
+      "dev": "843eac8f788a98fc",
+      "alarma": "naranja"
      },
      "max": 3
     }
@@ -2526,10 +2570,10 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 133,
+   "todos": 137,
    "Goya": 58,
    "Monte Caseros": 11,
-   "Curuzú Cuatiá": 7,
+   "Curuzú Cuatiá": 8,
    "Capital": 104,
    "San Luis del Palmar": 4,
    "San Cosme": 4,
@@ -2539,7 +2583,7 @@
    "Mburucuyá": 4,
    "Sauce": 6,
    "Itatí": 1,
-   "Bella Vista": 4,
+   "Bella Vista": 5,
    "Saladas": 2
   }
  },
