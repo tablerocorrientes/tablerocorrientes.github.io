@@ -1,6 +1,34 @@
 {
- "actualizado": "2026-12-26T05:30-03:00",
+ "actualizado": "2026-12-26T05:39-03:00",
  "avisos": [
+  {
+   "id": "viento1|Goya|20261226-0",
+   "t": "2026-12-26T05:39-03:00",
+   "titulo": "🌪️ Posible tormenta con viento fuerte en Goya",
+   "cuerpo": "Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.",
+   "url": "https://tablerocorrientes.github.io/#blkPrn",
+   "tag": "viento1-Goya",
+   "deps": [
+    "Goya"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-26T11:39-03:00"
+  },
+  {
+   "id": "viento2|Goya|20261226-0",
+   "t": "2026-12-26T05:39-03:00",
+   "titulo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya",
+   "cuerpo": "El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. Puede haber viento fuerte o granizo en los próximos 10 a 40 minutos (entre las 05:49 y las 06:19 h). Buscá refugio bajo techo y alejate de árboles y cables. Estimación del tablero, no oficial.",
+   "url": "https://tablerocorrientes.github.io/#blkPrn",
+   "tag": "viento2-Goya",
+   "deps": [
+    "Goya"
+   ],
+   "grave": true,
+   "imagen": null,
+   "vence": "2026-12-26T06:39-03:00"
+  },
   {
    "id": "peor|Monte Caseros|2026122607",
    "t": "2026-12-26T05:30-03:00",
@@ -635,40 +663,6 @@
    "grave": false,
    "imagen": null,
    "vence": "2026-12-25T05:27-03:00"
-  },
-  {
-   "id": "peorpaso|Monte Caseros|2026122502",
-   "t": "2026-12-25T03:05-03:00",
-   "titulo": "🟠 Sigue la alerta en Monte Caseros",
-   "cuerpo": "Pasó el horario de lluvia más intensa previsto para Monte Caseros (cerca de las 2 h). La alerta amarilla sigue vigente hasta las 8 h: puede volver a llover fuerte, seguí atento. Fuente oficial: SMN.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "peorpaso-Monte Caseros",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-25T06:05-03:00"
-  },
-  {
-   "id": "peor|Corrientes Capital|2026122504",
-   "t": "2026-12-25T02:56-03:00",
-   "titulo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Corrientes Capital",
-   "cuerpo": "En una hora, cerca de las 4 h, se prevé la lluvia más intensa en tu zona (ráfagas de 61 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "peor-Corrientes Capital",
-   "deps": [
-    "Capital",
-    "San Cosme",
-    "Itatí",
-    "Berón de Astrada",
-    "General Paz",
-    "San Luis del Palmar",
-    "Empedrado"
-   ],
-   "grave": true,
-   "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
-   "vence": "2026-12-25T04:56-03:00"
   }
  ]
 }

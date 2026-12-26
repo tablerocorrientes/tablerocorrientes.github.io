@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "peor|Ituzaingó|2026121107": "2026-12-11T05:35-03:00",
   "peor-todos|2026121105": "2026-12-11T05:54-03:00",
   "fin|smn|alerta|naranja|tormentas|2026-12-11T00|2026-12-11T07": "2026-12-11T07:03-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:44-03:00",
@@ -1292,7 +1291,9 @@
   "peor|Esquina|2026122606": "2026-12-26T04:35-03:00",
   "viento1|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00",
   "viento2|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00",
-  "peor|Monte Caseros|2026122607": "2026-12-26T05:30-03:00"
+  "peor|Monte Caseros|2026122607": "2026-12-26T05:30-03:00",
+  "viento1|Goya|20261226-0": "2026-12-26T05:39-03:00",
+  "viento2|Goya|20261226-0": "2026-12-26T05:39-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1313,7 +1314,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 05:30 h",
+ "actualizado": "26/12/2026, 05:39 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1574,9 +1575,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 05:30 h",
+  "fecha": "26/12/2026, 05:39 h",
   "detalle": [
-   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Monte Caseros: 1 dispositivos"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: 10 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Goya: 10 dispositivos"
   ]
  },
  "pron": {
@@ -1598,7 +1600,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T05:30-03:00",
+ "subs_ok": "2026-12-26T05:39-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1607,10 +1609,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240905|a": {
-   "hora": "2026-12-24T09:05-03:00",
-   "dispositivos": 66
-  },
   "202612240913|a": {
    "hora": "2026-12-24T09:13-03:00",
    "dispositivos": 36
@@ -1846,6 +1844,10 @@
   "202612260530|a": {
    "hora": "2026-12-26T05:30-03:00",
    "dispositivos": 1
+  },
+  "202612260539|a": {
+   "hora": "2026-12-26T05:39-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -1897,6 +1899,132 @@
       "envio": "202612260530|a",
       "dev": "6fac078758580441",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612260539|a": {
+   "hora": "2026-12-26T05:39-03:00",
+   "vence": "2026-12-26T11:39-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260539-213f56",
+      "grave": true,
+      "envio": "202612260539|a",
+      "dev": "ec95fbf75764154e"
      },
      "max": 3
     }
@@ -2211,8 +2339,8 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 121,
-   "Goya": 40,
+   "todos": 125,
+   "Goya": 46,
    "Monte Caseros": 10,
    "Curuzú Cuatiá": 6,
    "Capital": 104,
