@@ -1,5 +1,5 @@
 {
- "actualizado": "26/12/2026, 00:28 h",
+ "actualizado": "26/12/2026, 00:40 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -169,11 +169,11 @@
     null,
     null,
     null,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 00 h"
   },
   {
    "localidad": "San Carlos",
@@ -347,7 +347,7 @@
    "sat_rango": {
     "mm": 0.1,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -386,7 +386,7 @@
    "sat_rango": {
     "mm": 1.0,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -477,7 +477,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -553,10 +553,10 @@
     0.0,
     0.0,
     0.0,
-    null
+    0.0
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 00 h",
+   "ultimo": "0 mm a las 01 h",
    "sat_version": 2,
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
    "smn": {
@@ -926,11 +926,11 @@
     null,
     null,
     null,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 00 h"
   },
   {
    "localidad": "Pueblo Libertador",
@@ -968,7 +968,7 @@
    "sat_rango": {
     "mm": 0.5,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -1177,7 +1177,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -1252,11 +1252,11 @@
     null,
     null,
     null,
-    null,
+    0.25,
     null
    ],
-   "total": 0.25,
-   "ultimo": "0 mm a las 20 h"
+   "total": 0.5,
+   "ultimo": "0,25 mm a las 00 h"
   },
   {
    "localidad": "Santa Rosa",
@@ -1302,7 +1302,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    }
   },
   {
@@ -1445,41 +1445,6 @@
   },
   {
    "localidad": "Bella Vista",
-   "estacion": "Bella Vista - EEA Bella Vista",
-   "codigo": 111951,
-   "valores": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "total": 0.0,
-   "ultimo": "0 mm a las 11 h",
-   "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
-  },
-  {
-   "localidad": "Bella Vista",
    "estacion": "RMA08_BVI - Bella Vista",
    "codigo": 220262,
    "valores": [
@@ -1511,7 +1476,47 @@
    ],
    "total": 0,
    "ultimo": "0 mm a las 00 h",
-   "sospechosa": true,
+   "sospechosa": true
+  },
+  {
+   "localidad": "Bella Vista",
+   "estacion": "Bella Vista - EEA Bella Vista",
+   "codigo": 111951,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "total": null,
+   "ultimo": "estimación satelital: entre 0 y 5 mm en 24 h (NOAA, no es medición)",
+   "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
+   "sat_rango": {
+    "mm": 0.0,
+    "rango": "entre 0 y 5",
+    "horas": 24
+   },
    "secundaria": true
   },
   {
@@ -1551,7 +1556,7 @@
    "sat_rango": {
     "mm": 0.1,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1670,7 +1675,7 @@
    "sat_rango": {
     "mm": 0.7,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1710,7 +1715,7 @@
    "sat_rango": {
     "mm": 0.7,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1750,7 +1755,7 @@
    "sat_rango": {
     "mm": 0.7,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   },
@@ -1790,11 +1795,11 @@
    "sat_rango": {
     "mm": 0.7,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "secundaria": true
   }
  ],
- "consultado": "26/12/2026, 00:28 h",
+ "consultado": "26/12/2026, 00:40 h",
  "consulta_resultado": "datos nuevos"
 }
