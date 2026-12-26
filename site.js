@@ -2249,3 +2249,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function ini(){mo.observe(document.body,{childList:true,subtree:true});todo();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
+
+/* Sin mapas de alertas repetidos (25/12/2026): el mapa del recuadro de alertas resumido reemplaza al mini mapa
+   debajo del satélite y al mapa del detalle por zona. */
+(function(){var st=document.createElement('style');st.textContent='#tc-mapa-mini,#alertMapC{display:none!important}';document.head.appendChild(st);})();
