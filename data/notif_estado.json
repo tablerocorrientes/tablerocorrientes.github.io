@@ -1251,7 +1251,8 @@
   "pron|Goya|20261226|1": "2026-12-26T00:13-03:00",
   "pron|Esquina|20261226|1": "2026-12-26T00:13-03:00",
   "pron|Curuzú Cuatiá|20261226|1": "2026-12-26T00:13-03:00",
-  "pron|Monte Caseros|20261226|1": "2026-12-26T00:13-03:00"
+  "pron|Monte Caseros|20261226|1": "2026-12-26T00:13-03:00",
+  "viento1|Mercedes|20261226-0": "2026-12-26T00:50-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1272,7 +1273,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 00:45 h",
+ "actualizado": "26/12/2026, 00:50 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1541,7 +1542,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T00:45-03:00",
+ "subs_ok": "2026-12-26T00:50-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1808,8 +1809,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T00:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T00:50-03:00"
     }
    }
   }
@@ -2019,7 +2020,22 @@
   }
  },
  "peor_todos": "2026-12-26T00:11-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "viento1|Mercedes|20261226-0",
+   "tipo": "alertas",
+   "deps": [
+    "Mercedes"
+   ],
+   "grave": false,
+   "titulo": "🌪️ Posible tormenta con viento fuerte en Mercedes",
+   "cuerpo": "Hay 100 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.",
+   "url": "https://tablerocorrientes.github.io/#blkPrn",
+   "tag": "viento1-Mercedes",
+   "ttl": 21600,
+   "_t": "2026-12-26T00:50-03:00"
+  }
+ ],
  "informe_intento": "2026-12-25 08",
  "lluvia_epis": {},
  "zona_dia": {
