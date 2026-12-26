@@ -1325,7 +1325,9 @@
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T07|2026-12-26T09|fbb8eae3|57": "2026-12-26T08:03-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": "2026-12-26T08:03-03:00",
   "peor|Monte Caseros|2026122609": "2026-12-26T08:03-03:00",
-  "ll|Mercedes|20261226-08": "2026-12-26T08:25-03:00"
+  "ll|Mercedes|20261226-08": "2026-12-26T08:25-03:00",
+  "viento1|Saladas|20261226-1": "2026-12-26T08:36-03:00",
+  "viento2|Saladas|20261226-1": "2026-12-26T08:36-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1346,7 +1348,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 08:25 h",
+ "actualizado": "26/12/2026, 08:36 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1636,9 +1638,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 08:25 h",
+  "fecha": "26/12/2026, 08:36 h",
   "detalle": [
-   "🌧️ Lluvia intensa en Mercedes ahora: 4 dispositivos"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: 6 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Saladas: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1660,7 +1663,7 @@
  },
  "informe_usuarios": "2026-12-26",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T08:25-03:00",
+ "subs_ok": "2026-12-26T08:36-03:00",
  "subs_n": 81,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1669,10 +1672,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612241808|a": {
-   "hora": "2026-12-24T18:08-03:00",
-   "dispositivos": 16
-  },
   "202612241816|a": {
    "hora": "2026-12-24T18:16-03:00",
    "dispositivos": 77
@@ -1908,6 +1907,10 @@
   "202612260825|a": {
    "hora": "2026-12-26T08:25-03:00",
    "dispositivos": 4
+  },
+  "202612260836|a": {
+   "hora": "2026-12-26T08:36-03:00",
+   "dispositivos": 6
   }
  },
  "pend": {
@@ -1927,8 +1930,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:15-03:00"
+     "n": 3,
+     "ult": "2026-12-26T08:36-03:00"
     },
     "d67c324ccdcb7f7f": {
      "d": {
@@ -1942,8 +1945,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:15-03:00"
+     "n": 3,
+     "ult": "2026-12-26T08:36-03:00"
     },
     "0e5695e4ae0f5fef": {
      "d": {
@@ -1957,8 +1960,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:15-03:00"
+     "n": 3,
+     "ult": "2026-12-26T08:36-03:00"
     },
     "e809f4392b6d6e54": {
      "d": {
@@ -1972,8 +1975,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:15-03:00"
+     "n": 3,
+     "ult": "2026-12-26T08:36-03:00"
     },
     "391407a5cb2d023f": {
      "d": {
@@ -1987,8 +1990,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:15-03:00"
+     "n": 3,
+     "ult": "2026-12-26T08:36-03:00"
     },
     "ec95fbf75764154e": {
      "d": {
@@ -2002,8 +2005,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:15-03:00"
+     "n": 3,
+     "ult": "2026-12-26T08:36-03:00"
     }
    }
   },
@@ -2020,20 +2023,6 @@
       "grave": true,
       "envio": "202612260745|a",
       "dev": "ab38108d05f815b7"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T08:25-03:00"
-    },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Bella Vista: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Bella Vista: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260745-0f6994",
-      "grave": true,
-      "envio": "202612260745|a",
-      "dev": "1a7a0d962b26c89d"
      },
      "max": 3,
      "n": 2,
@@ -2186,22 +2175,6 @@
      "n": 1,
      "ult": "2026-12-26T08:25-03:00"
     },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Capital, Concepción, Curuzú Cuatiá, Empedrado, Goya, Ituzaingó, Lavalle y 4 departamentos más: en curso, desde hoy 26/12, 07:57 h hasta hoy 26/12, 09:57 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 07:57 h (ya comenzó) hasta las 09:57 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260803-9162e1",
-      "grave": false,
-      "envio": "202612260803|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T08:25-03:00"
-    },
     "d1e71c2db5bd16ac": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: aviso",
@@ -2322,22 +2295,6 @@
       "grave": false,
       "envio": "202612260803|a",
       "dev": "05feb3c02feddf34",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T08:25-03:00"
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Capital, Concepción, Curuzú Cuatiá, Empedrado, Goya, Ituzaingó, Lavalle y 4 departamentos más: en curso, desde hoy 26/12, 07:57 h hasta hoy 26/12, 09:57 h. ⏰ Comienza la alerta naranja por tormentas: Rige desde las 09:00 h hasta las 14:59 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 07:57 h (ya comenzó) hasta las 09:57 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260803-9162e1",
-      "grave": false,
-      "envio": "202612260803|a",
-      "dev": "88d7319b9a8199ba",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
       "alarma": "naranja"
      },
@@ -2870,18 +2827,6 @@
      },
      "max": 3
     },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
-      "cuerpo": "19,6 mm en la hora de las 08 h y 19,6 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Mercedes-b4292d",
-      "grave": false,
-      "envio": "202612260825|a",
-      "dev": "88d7319b9a8199ba"
-     },
-     "max": 3
-    },
     "ab38108d05f815b7": {
      "d": {
       "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
@@ -2905,6 +2850,84 @@
       "dev": "1a7a0d962b26c89d"
      },
      "max": 3
+    }
+   }
+  },
+  "202612260836|a": {
+   "hora": "2026-12-26T08:36-03:00",
+   "vence": "2026-12-26T14:36-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260836-f385c2",
+      "grave": true,
+      "envio": "202612260836|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260836-f385c2",
+      "grave": true,
+      "envio": "202612260836|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260836-f385c2",
+      "grave": true,
+      "envio": "202612260836|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260836-f385c2",
+      "grave": true,
+      "envio": "202612260836|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "c79eaf8462272975": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260836-f385c2",
+      "grave": true,
+      "envio": "202612260836|a",
+      "dev": "c79eaf8462272975"
+     },
+     "max": 3
+    },
+    "f6ce8a5eeedfdaab": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260836-f385c2",
+      "grave": true,
+      "envio": "202612260836|a",
+      "dev": "f6ce8a5eeedfdaab"
+     },
+     "max": 1
     }
    }
   }
@@ -3236,7 +3259,7 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 169,
+   "todos": 173,
    "Goya": 76,
    "Monte Caseros": 14,
    "Curuzú Cuatiá": 11,
@@ -3250,7 +3273,7 @@
    "Sauce": 9,
    "Itatí": 3,
    "Bella Vista": 9,
-   "Saladas": 4
+   "Saladas": 6
   }
  },
  "rio_hito": {
