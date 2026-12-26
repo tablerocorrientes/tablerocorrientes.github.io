@@ -2262,3 +2262,22 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* Sin mapas de alertas repetidos (25/12/2026): el mapa del recuadro de alertas resumido reemplaza al mini mapa
    debajo del satélite y al mapa del detalle por zona. */
 (function(){var st=document.createElement('style');st.textContent='#tc-mapa-mini,#alertMapC{display:none!important}';document.head.appendChild(st);})();
+
+/* Escuchar las novedades (26/12/2026): audio con voz de las alertas, el clima, los ríos y la lluvia esperada,
+   para quien no ve bien o no lee con facilidad. Lo graba la tarea voz_novedades.py en cada actualización. */
+(function(){var st=document.createElement('style');st.textContent=
+  '#tcVoz{margin:10px 0 12px;padding:12px;border-radius:14px;background:#0b2530;color:#fff;border:2px solid #ffd27a}#tcVoz button.tv{font:inherit;font-weight:900;font-size:1.08rem;width:100%;padding:14px;border:0;border-radius:12px;background:#ffd27a;color:#0b2530;cursor:pointer}'+
+  '#tcVoz .s{font-size:.8rem;color:#bfe3ee;margin-top:6px;text-align:center}#tcVoz audio{width:100%;margin-top:8px}#tcVoz details{margin-top:6px;font-size:.88rem;line-height:1.45}#tcVoz summary{cursor:pointer;color:#ffd27a;font-weight:800}#tcVoz p{margin:6px 0}';
+  document.head.appendChild(st);var V=null;
+  function poner(){var t=document.getElementById('temas');if(!t||!V||!V.audio)return;var el=document.getElementById('tcVoz');
+    if(!el){el=document.createElement('div');el.id='tcVoz';var ref=t.querySelector('.temas-s');if(ref)ref.parentNode.insertBefore(el,ref.nextSibling);else t.insertBefore(el,t.firstChild);}
+    if(el.dataset.v===V.actualizado)return;el.dataset.v=V.actualizado;var m=Math.max(1,Math.round((V.total||60)/60));
+    el.innerHTML='<button type="button" class="tv" aria-label="Escuchar en voz alta las novedades">🔊 Escuchar las novedades (unos '+m+' min)</button><audio preload="none" controls hidden></audio>'+
+      '<div class="s">Alertas, clima, ríos y lluvia esperada. Voz sintética. Actualizado '+V.actualizado+'</div>'+
+      '<details><summary>Leer el texto</summary>'+(V.secciones||[]).map(function(s){return '<p>'+String(s.texto).replace(/[<>&]/g,'')+'</p>';}).join('')+'</details>';
+    var b=el.querySelector('.tv'),au=el.querySelector('audio');au.src=V.audio+'?v='+encodeURIComponent(V.actualizado);
+    b.onclick=function(){au.hidden=false;if(au.paused){au.play().catch(function(){});b.textContent='⏸ Pausar';}else{au.pause();b.textContent='🔊 Seguir escuchando';}};
+    au.onended=function(){b.textContent='🔊 Escuchar de nuevo';};}
+  function cargar(){fetch('/data/voz.json?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d){var el=document.getElementById('tcVoz'),au=el&&el.querySelector('audio');if(au&&!au.paused)return;V=d;poner();}}).catch(function(){});}
+  function ini(){cargar();setInterval(cargar,3e5);setInterval(poner,4000);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();

@@ -1,0 +1,159 @@
+"""Voz de las novedades: arma un guion corto (alertas, clima, ríos y lluvia esperada) con los datos del tablero
+y lo graba con una voz sintética en español rioplatense (Piper, voz es_AR daniela).
+Salida: data/voz.json (texto por sección, inicio y duración) y assets/voz/novedades.mp3.
+Solo vuelve a grabar si el guion cambió."""
+import json, os, re, subprocess, sys, tempfile, wave, datetime, urllib.request
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AR = datetime.timezone(datetime.timedelta(hours=-3))
+VOZ = 'es_AR-daniela-high'
+DIR_VOZ = os.environ.get('PIPER_VOZ_DIR', os.path.join(os.path.expanduser('~'), '.piper'))
+URL = 'https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_AR/daniela/high/'
+DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+NIV = {'rojo': 'roja', 'naranja': 'naranja', 'amarillo': 'amarilla'}
+
+
+def J(n):
+    try:
+        return json.load(open(os.path.join(RAIZ, 'data', n), encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def metros(h):
+    m = int(h); c = int(round((h - m) * 100))
+    if c == 100: m, c = m + 1, 0
+    return '%d metros' % m + (' con %d centímetros' % c if c else '')
+
+
+def hora(iso):
+    try:
+        d = datetime.datetime.fromisoformat(iso)
+        h = d.hour + (1 if d.minute >= 55 else 0)
+        return 'las %d horas' % (h % 24) if h % 24 != 1 else 'la 1 de la madrugada'
+    except Exception:
+        return None
+
+
+def zonas(z, n=4):
+    L = [x.strip() for x in (z or '').split(' - ') if x.strip()]
+    PRI = ['Capital', 'Itatí', 'San Cosme', 'Goya', 'Esquina', 'Empedrado', 'Bella Vista', 'Ituzaingó', 'Lavalle']
+    L = [x for x in PRI if x in L] + [x for x in L if x not in PRI]
+    if len(L) <= n: return ', '.join(L[:-1]) + (' y ' if len(L) > 1 else '') + L[-1] if L else ''
+    return '%d departamentos, entre ellos %s y %s' % (len(L), ', '.join(L[:n - 1]), L[n - 1])
+
+
+def guion():
+    ahora = datetime.datetime.now(AR)
+    S = []
+    S.append(('intro', 'Tablero Ciudadano de Corrientes. Novedades del %s %d de %s.' % (DIAS[ahora.weekday()], ahora.day, MESES[ahora.month - 1])))
+    # alertas vigentes del SMN
+    P = J('pron.json'); A = []
+    for a in P.get('smn') or []:
+        try:
+            if datetime.datetime.fromisoformat(a.get('hasta_iso')) < ahora: continue
+        except Exception:
+            continue
+        if a.get('nivel') not in NIV: continue
+        t = 'Rige alerta %s por %s' % (NIV[a['nivel']], a.get('fenomeno') or 'tormentas')
+        h = hora(a.get('hasta_iso'))
+        if h: t += ' hasta %s' % h
+        t += ', para %s.' % zonas(a.get('zonas'))
+        r = a.get('rango_mm')
+        if r: t += ' Se esperan entre %d y %d milímetros.' % (r[0], r[1])
+        A.append(t)
+    S.append(('alertas', ' '.join(A[:3]) if A else 'En este momento no hay alertas vigentes del Servicio Meteorológico Nacional para Corrientes.'))
+    # clima en la Capital
+    T = (J('temp_actual.json').get('ciudades') or {}).get('Corrientes Capital') or {}
+    E = ((P.get('extendido') or {}).get('ciudades') or {}).get('Corrientes Capital') or {}
+    if T.get('temp') is not None:
+        t = 'En la Capital hay %d grados' % round(T['temp'])
+        if T.get('st') is not None and abs(T['st'] - T['temp']) >= 2: t += ', con sensación térmica de %d' % round(T['st'])
+        t += '.'
+        if T.get('cielo'): t += ' Cielo %s.' % T['cielo'].lower()
+        hoy = E.get('hoy') or {}
+        mx = hoy.get('tmax') or T.get('max_med')
+        if mx: t += ' La máxima de hoy ronda los %d grados.' % round(mx)
+        S.append(('clima', t))
+    # ríos
+    PU = J('puertos.json'); R = []; sobre = []
+    for p in PU.get('puertos') or []:
+        if p.get('puerto') not in ('Itatí', 'Paso de la Patria', 'Corrientes', 'Goya', 'Esquina') or p.get('altura') is None: continue
+        t = '%s, %s' % ('Corrientes Capital' if p['puerto'] == 'Corrientes' else p['puerto'], metros(p['altura']))
+        ev = p.get('evacuacion')
+        if ev and p['altura'] > ev: sobre.append(1)
+        v = p.get('variacion')
+        if v is not None: t += ', en ascenso' if v > 0.01 else (', en descenso' if v < -0.01 else ', estable')
+        R.append(t)
+    U = []
+    for p in PU.get('puertos_uruguay') or []:
+        if p.get('altura') is None or not p.get('evacuacion') or p['altura'] <= p['evacuacion']: continue
+        U.append('%s, %s' % (p.get('puerto'), metros(p['altura'])))
+    if R:
+        t = 'Río Paraná: ' + '. '.join(R) + '.'
+        if sobre: t += ' Todos por encima de la cota de evacuación.' if len(sobre) == len(R) else ' %d de estos puertos están por encima de la cota de evacuación.' % len(sobre)
+        if U: t += ' Río Uruguay sobre la evacuación: ' + '. '.join(U[:3]) + '.'
+        S.append(('rios', t))
+    # lluvia esperada en la Capital
+    D = E.get('dias') or []; L = []
+    for k, d in enumerate(D[:3]):
+        try: f = datetime.date.fromisoformat(d['fecha'])
+        except Exception: continue
+        if (d.get('prob') or 0) < 40 and (d.get('mm') or 0) < 2: continue
+        nom = 'Mañana %s' % DIAS[f.weekday()] if k == 0 else 'El %s %d' % (DIAS[f.weekday()], f.day)
+        t = '%s, %s, probabilidad %d por ciento' % (nom, (d.get('resumen') or 'lluvias').lower(), d.get('prob') or 0)
+        if (d.get('mm') or 0) >= 1: t += ', unos %d milímetros' % round(d['mm'])
+        L.append(t)
+    S.append(('lluvia', ('Lluvia esperada en la Capital: ' + '. '.join(L) + '.') if L else 'No se espera lluvia importante en la Capital en los próximos días, según los modelos.'))
+    S.append(('cierre', 'Seguí el Tablero Ciudadano y activá las alertas gratuitas en tu celular. Ante una emergencia, llamá al 103.'))
+    return S
+
+
+def asegurar_voz():
+    os.makedirs(DIR_VOZ, exist_ok=True)
+    for e in ('onnx', 'onnx.json'):
+        f = os.path.join(DIR_VOZ, '%s.%s' % (VOZ, e))
+        if not os.path.exists(f) or os.path.getsize(f) < 1000:
+            urllib.request.urlretrieve(URL + '%s.%s' % (VOZ, e), f)
+    return os.path.join(DIR_VOZ, VOZ + '.onnx')
+
+
+def main():
+    S = guion()
+    ruta = os.path.join(RAIZ, 'data', 'voz.json')
+    try: prev = json.load(open(ruta, encoding='utf-8'))
+    except Exception: prev = {}
+    clave = [t for _, t in S]
+    mp3 = os.path.join(RAIZ, 'assets', 'voz', 'novedades.mp3')
+    if prev.get('clave') == clave and os.path.exists(mp3):
+        print('Voz: sin cambios'); return
+    # para no engordar el repositorio: se regraba a lo sumo cada hora, salvo que cambien las alertas
+    try:
+        edad = (datetime.datetime.now(AR) - datetime.datetime.strptime(prev.get('actualizado', ''), '%d/%m/%Y, %H:%M h').replace(tzinfo=AR)).total_seconds()
+        al_prev = [x['texto'] for x in prev.get('secciones', []) if x['id'] == 'alertas']
+        al_hoy = [t for i, t in S if i == 'alertas']
+        if os.path.exists(mp3) and edad < 3300 and al_prev == al_hoy:
+            print('Voz: cambios menores, se regraba en la próxima hora'); return
+    except Exception:
+        pass
+    modelo = asegurar_voz()
+    tmp = tempfile.mkdtemp(); partes = []; secs = []; t0 = 0.0
+    for i, (sid, txt) in enumerate(S):
+        w = os.path.join(tmp, '%02d.wav' % i)
+        subprocess.run([sys.executable, '-m', 'piper', '-m', modelo, '-f', w], input=txt.encode('utf-8'), check=True, capture_output=True)
+        with wave.open(w) as f: dur = f.getnframes() / f.getframerate()
+        dur += 0.6  # pausa entre secciones
+        secs.append({'id': sid, 'texto': txt, 'ini': round(t0, 2), 'dur': round(dur, 2)}); t0 += dur; partes.append(w)
+    lista = os.path.join(tmp, 'l.txt')
+    open(lista, 'w').write(''.join("file '%s'\nfile '%s'\n" % (p, os.path.join(tmp, 'sil.wav')) for p in partes))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=22050:cl=mono', '-t', '0.6', os.path.join(tmp, 'sil.wav')], check=True)
+    os.makedirs(os.path.dirname(mp3), exist_ok=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lista, '-ar', '44100', '-ac', '1', '-b:a', '32k', mp3], check=True)
+    json.dump({'actualizado': datetime.datetime.now(AR).strftime('%d/%m/%Y, %H:%M h'), 'voz': 'Piper, voz es_AR daniela (sintética)',
+               'audio': '/assets/voz/novedades.mp3', 'total': round(t0, 2), 'secciones': secs, 'clave': clave},
+              open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('Voz: %d secciones, %.0f s' % (len(secs), t0))
+
+
+if __name__ == '__main__':
+    main()

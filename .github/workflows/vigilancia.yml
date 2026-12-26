@@ -21,6 +21,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      - name: Voz de las novedades (modelo guardado entre corridas)
+        uses: actions/cache@v4
+        with:
+          path: ~/.piper
+          key: piper-es_AR-daniela-high
       - name: Ciclo continuo
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -31,7 +36,8 @@ jobs:
           EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
           EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
         run: |
-          pip install -q pillow pypdf googlenewsdecoder pywebpush h5py || true
+          pip install -q pillow pypdf googlenewsdecoder pywebpush h5py piper-tts || true
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"
           INICIO=$(date +%s); N=0
@@ -62,10 +68,11 @@ jobs:
               if [ $HACER_RI = 1 ]; then timeout 900 python3 tareas/actualizar_rios.py || true; fi
               timeout 300 python3 tareas/resumenes_rios.py || true
               timeout 300 python3 tareas/esperado_dia.py || true
+              timeout 240 python3 tareas/voz_novedades.py || true
               timeout 300 python3 tareas/registro.py || true
               timeout 300 python3 tareas/notificar.py || true
               [ -f data/notif_estado.json ] && git add data/notif_estado.json; [ -f data/avisos_feed.json ] && git add data/avisos_feed.json
-              git add data/nasa_mapas.json data/inferencia_satelital.json data/registro/satelite_*.csv assets/nasa_agua.jpg assets/nasa_suelo.jpg assets/nasa_radar_*.jpg assets/nasa_calor.jpg assets/sat_lluvia_cmorph.jpg assets/sat_lluvia_imerg.jpg data/publicaciones.json data/esperado_dia.json data/bitacora data/registro data/lluvia.json data/obs.json data/sat.json assets/sat.jpg assets/sat data/observacion_lluvia.json data/anegamientos_lluvia.json data/lluvia_synop.json data/tiempo_presente.json data/temp_actual.json data/viento_tormenta.json data/escenarios_rio.json assets/sim data/fuentes data/pron.json data/barrio.json data/prov.json data/puertos.json data/hist.json data/nino.json data/evac.json data/estimacion_rios.json
+              git add data/nasa_mapas.json data/inferencia_satelital.json data/registro/satelite_*.csv assets/nasa_agua.jpg assets/nasa_suelo.jpg assets/nasa_radar_*.jpg assets/nasa_calor.jpg assets/sat_lluvia_cmorph.jpg assets/sat_lluvia_imerg.jpg data/publicaciones.json data/esperado_dia.json data/bitacora data/registro data/lluvia.json data/obs.json data/sat.json assets/sat.jpg assets/sat data/observacion_lluvia.json data/anegamientos_lluvia.json data/lluvia_synop.json data/tiempo_presente.json data/temp_actual.json data/viento_tormenta.json data/escenarios_rio.json assets/sim data/voz.json assets/voz data/fuentes data/pron.json data/barrio.json data/prov.json data/puertos.json data/hist.json data/nino.json data/evac.json data/estimacion_rios.json
               if git diff --cached --quiet; then echo "Ciclo $N ($MODO): sin cambios"; break; fi
               git commit -qm "Ciclo continuo ($MODO): lluvia, satélite, pronóstico, fuentes y ríos, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h"
               git push -q origin HEAD:main && { echo "Ciclo $N ($MODO) publicado"; break; }
