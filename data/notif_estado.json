@@ -1280,7 +1280,9 @@
   "peor-todos|2026122603": "2026-12-26T03:13-03:00",
   "riesgo|Ituzaingó|2026122609": "2026-12-26T03:13-03:00",
   "riesgo|Mburucuyá|2026122609": "2026-12-26T03:13-03:00",
-  "riesgo|San Cosme|2026122609": "2026-12-26T03:13-03:00"
+  "riesgo|San Cosme|2026122609": "2026-12-26T03:13-03:00",
+  "viento1|Monte Caseros|20261226-0": "2026-12-26T03:54-03:00",
+  "viento2|Monte Caseros|20261226-0": "2026-12-26T03:54-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1301,7 +1303,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 03:44 h",
+ "actualizado": "26/12/2026, 03:54 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1478,19 +1480,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T01|2026-12-26T03|da757899|52": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-26T01:52:00-03:00",
-   "hasta": "2026-12-26T03:52:00-03:00",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T03|2026-12-26T04|7b58fca6|00": {
    "nivel": "naranja",
    "fen": "tormentas fuertes",
@@ -1608,9 +1597,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 03:22 h",
+  "fecha": "26/12/2026, 03:54 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: 5 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Monte Caseros: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1632,7 +1622,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T03:44-03:00",
+ "subs_ok": "2026-12-26T03:54-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1641,10 +1631,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240644|a": {
-   "hora": "2026-12-24T06:44-03:00",
-   "dispositivos": 6
-  },
   "202612240707|a": {
    "hora": "2026-12-24T07:07-03:00",
    "dispositivos": 13
@@ -1880,6 +1866,10 @@
   "202612260313|a": {
    "hora": "2026-12-26T03:13-03:00",
    "dispositivos": 26
+  },
+  "202612260354|a": {
+   "hora": "2026-12-26T03:54-03:00",
+   "dispositivos": 5
   }
  },
  "pend": {
@@ -2339,8 +2329,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T03:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:54-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -2355,8 +2345,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T03:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:54-03:00"
     },
     "d67c324ccdcb7f7f": {
      "d": {
@@ -2370,8 +2360,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T03:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:54-03:00"
     },
     "ef59f882773f2f2c": {
      "d": {
@@ -2384,8 +2374,8 @@
       "dev": "ef59f882773f2f2c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T03:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:54-03:00"
     },
     "7aab327e637a361e": {
      "d": {
@@ -2398,8 +2388,8 @@
       "dev": "7aab327e637a361e"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T03:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:54-03:00"
     },
     "391407a5cb2d023f": {
      "d": {
@@ -2413,8 +2403,74 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T03:31-03:00"
+     "n": 2,
+     "ult": "2026-12-26T03:54-03:00"
+    }
+   }
+  },
+  "202612260354|a": {
+   "hora": "2026-12-26T03:54-03:00",
+   "vence": "2026-12-26T09:54-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Monte Caseros: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260354-2a3950",
+      "grave": true,
+      "envio": "202612260354|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Monte Caseros: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260354-2a3950",
+      "grave": true,
+      "envio": "202612260354|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Monte Caseros: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260354-2a3950",
+      "grave": true,
+      "envio": "202612260354|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Monte Caseros: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260354-2a3950",
+      "grave": true,
+      "envio": "202612260354|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Monte Caseros: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Monte Caseros: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260354-2a3950",
+      "grave": true,
+      "envio": "202612260354|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
     }
    }
   }
@@ -2727,9 +2783,9 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 105,
+   "todos": 109,
    "Goya": 28,
-   "Monte Caseros": 6,
+   "Monte Caseros": 7,
    "Curuzú Cuatiá": 4,
    "Capital": 104,
    "San Luis del Palmar": 4,
