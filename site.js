@@ -2010,7 +2010,7 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
     var key=JSON.stringify(slides.map(function(s){return s.img||s.t;}))+titulo;if(MINI[id]&&MINI[id].key===key){MINI[id].slides=slides;return;}
     if(MINI[id])clearTimeout(MINI[id].to),clearInterval(MINI[id].fi);
     var S={key:key,slides:slides,k:0,pausa:false};MINI[id]=S;
-    el.innerHTML='<div class="tc-sm-h"><span>🛰️ '+esc(titulo)+'</span><button type="button" data-a="p">⏸</button><button type="button" data-a="n">›</button></div><div class="tc-sm-i"><img alt=""><b></b></div><div class="tc-sm-p"></div><div class="tc-sm-l"></div><div class="tc-sm-d"></div>';
+    el.innerHTML='<div class="tc-sm-h"><span>🛰️ '+esc(titulo)+'</span><button type="button" data-a="z">⛶ Ampliar</button><button type="button" data-a="p">⏸</button><button type="button" data-a="n">›</button></div><div class="tc-sm-i"><img alt="" style="cursor:zoom-in"><b></b></div><div class="tc-sm-p"></div><div class="tc-sm-l"></div><div class="tc-sm-d"></div>';
     var im=el.querySelector('img'),lb=el.querySelector('.tc-sm-i b'),pp=el.querySelector('.tc-sm-p'),ll=el.querySelector('.tc-sm-l'),dd=el.querySelector('.tc-sm-d');
     function ver(){clearTimeout(S.to);clearInterval(S.fi);var s=S.slides[S.k%S.slides.length];if(!s)return;
       dd.innerHTML=S.slides.map(function(x,i){return '<i class="'+(i===S.k%S.slides.length?'on':'')+'"></i>';}).join('');
@@ -2019,6 +2019,15 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
       else{im.src=s.img;lb.textContent=s.tit||'';if(!S.pausa)S.to=setTimeout(function(){S.k++;ver();},s.dur||8000);}}
     el.querySelector('[data-a="p"]').onclick=function(){S.pausa=!S.pausa;this.textContent=S.pausa?'▶':'⏸';ver();};
     el.querySelector('[data-a="n"]').onclick=function(){S.k++;ver();};
+    var M=null,MT=null;function cerrar(){if(!M)return;clearInterval(MT);M.remove();M=null;document.removeEventListener('keydown',tecla);document.body.style.overflow='';}
+    function tecla(e){if(e.key==='Escape')cerrar();else if(e.key==='ArrowRight'){S.k++;ver();}else if(e.key==='ArrowLeft'){S.k=(S.k-1+S.slides.length)%S.slides.length;ver();}}
+    function abrir(){if(M)return;M=document.createElement('div');M.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#05141a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;color:#fff;overflow:auto';
+      M.innerHTML='<button type="button" aria-label="Cerrar" style="position:absolute;top:10px;right:12px;font:inherit;font-size:1.4rem;font-weight:900;background:#fff;color:#05141a;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer">✕</button><div style="font-weight:900;font-size:1.05rem;margin:0 50px 8px;text-align:center"></div><img alt="" style="max-width:100%;max-height:72vh;object-fit:contain;border-radius:10px;background:#000"><div style="max-width:900px;margin-top:8px;font-size:.92rem;line-height:1.4;color:#d6eef5;text-align:center"></div><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-m="a" style="font:inherit;font-weight:900;padding:8px 16px;border-radius:10px;border:0;cursor:pointer">‹ Anterior</button><button type="button" data-m="s" style="font:inherit;font-weight:900;padding:8px 16px;border-radius:10px;border:0;cursor:pointer">Siguiente ›</button></div>';
+      document.body.appendChild(M);document.body.style.overflow='hidden';var mi=M.querySelector('img'),mt=M.children[1],mp=M.children[3];
+      M.firstChild.onclick=cerrar;M.onclick=function(e){if(e.target===M)cerrar();};
+      M.querySelector('[data-m="s"]').onclick=function(){S.k++;ver();};M.querySelector('[data-m="a"]').onclick=function(){S.k=(S.k-1+S.slides.length)%S.slides.length;ver();};
+      var sync=function(){if(mi.src!==im.src)mi.src=im.src;mt.textContent=lb.textContent;mp.innerHTML=pp.innerHTML;};sync();MT=setInterval(sync,200);document.addEventListener('keydown',tecla);}
+    el.querySelector('[data-a="z"]').onclick=abrir;im.onclick=abrir;
     S.ver=ver;ver();}
   function animSlide(pie){return {t:'anim',tit:'GOES-19 (NOAA): nubes de tormenta',pie:pie||'<strong>Animación de las últimas horas.</strong> Verde, amarillo y rojo: nubes de tormenta; cuanto más rojo, más intensa.'};}
   /* ---- por tema ---- */
