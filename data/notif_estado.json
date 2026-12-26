@@ -1365,7 +1365,13 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-26T10|2026-12-26T20|f072d99f|31": "2026-12-26T11:09-03:00",
   "smn|alerta|naranja|tormentas|2026-12-26T07|2026-12-26T13|23a72f90|00": "2026-12-26T11:09-03:00",
   "peor|Goya|2026122612": "2026-12-26T11:09-03:00",
-  "peor|Bella Vista|2026122612": "2026-12-26T11:09-03:00"
+  "peor|Bella Vista|2026122612": "2026-12-26T11:09-03:00",
+  "smn|alerta|roja|tormentas|2026-12-26T11|2026-12-26T12|9599c04a|01": "2026-12-26T11:14-03:00",
+  "inicio|smn|alerta|roja|tormentas|2026-12-26T11|2026-12-26T12|9599c04a|01": "2026-12-26T11:14-03:00",
+  "peor|Ituzaingó|2026122612": "2026-12-26T11:14-03:00",
+  "riesgo|Goya|2026122610": "2026-12-26T11:14-03:00",
+  "riesgo|Lavalle|2026122610": "2026-12-26T11:14-03:00",
+  "riesgo|San Roque|2026122610": "2026-12-26T11:14-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1386,7 +1392,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 11:09 h",
+ "actualizado": "26/12/2026, 11:14 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1614,6 +1620,20 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|roja|tormentas|2026-12-26T11|2026-12-26T12|9599c04a|01": {
+   "nivel": "roja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-26T11:01:00-03:00",
+   "hasta": "2026-12-26T12:01:00-03:00",
+   "deps": [
+    "Ituzaingó",
+    "Santo Tomé"
+   ],
+   "titulo": "🚨 Alerta roja por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-26T07|2026-12-26T13|23a72f90|00": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1690,14 +1710,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 11:09 h",
+  "fecha": "26/12/2026, 11:14 h",
   "detalle": [
-   "⚠️ Alerta naranja por tormentas: 81 dispositivos",
-   "⏰ Comienza la alerta amarilla por tormentas: 84 dispositivos",
-   "⚠️ Alerta amarilla por tormentas: 16 dispositivos",
-   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Goya: 6 dispositivos",
-   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Bella Vista: 2 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "🚨 Alerta roja por tormentas: 81 dispositivos",
+   "⏰ Comienza la alerta roja por tormentas: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Goya, de 10 a 15 h: 9 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 10 a 15 h: 4 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 10 a 15 h: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1719,8 +1738,8 @@
  },
  "informe_usuarios": "2026-12-26",
  "diario": "2026-12-26",
- "subs_ok": "2026-12-26T11:09-03:00",
- "subs_n": 82,
+ "subs_ok": "2026-12-26T11:14-03:00",
+ "subs_n": 81,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1728,10 +1747,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612250037|a": {
-   "hora": "2026-12-25T00:37-03:00",
-   "dispositivos": 1
-  },
   "202612250105|a": {
    "hora": "2026-12-25T01:05-03:00",
    "dispositivos": 7
@@ -1967,43 +1982,13 @@
   "202612261109|a": {
    "hora": "2026-12-26T11:09-03:00",
    "dispositivos": 81
+  },
+  "202612261114|a": {
+   "hora": "2026-12-26T11:14-03:00",
+   "dispositivos": 99
   }
  },
  "pend": {
-  "202612261016|a": {
-   "hora": "2026-12-26T10:16-03:00",
-   "vence": "2026-12-26T12:16-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Mercedes",
-      "cuerpo": "+0,2 mm en la hora de las 10 h. Acumulado desde que empezó la lluvia intensa: 26,2 mm (estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA), SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Mercedes-617ca0",
-      "grave": false,
-      "envio": "202612261016|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T11:09-03:00"
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Mercedes",
-      "cuerpo": "+0,2 mm en la hora de las 10 h. Acumulado desde que empezó la lluvia intensa: 26,2 mm (estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA), SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Mercedes-617ca0",
-      "grave": false,
-      "envio": "202612261016|a",
-      "dev": "88d7319b9a8199ba"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T11:09-03:00"
-    }
-   }
-  },
   "202612261035|a": {
    "hora": "2026-12-26T10:35-03:00",
    "vence": "2026-12-26T12:35-03:00",
@@ -2172,21 +2157,6 @@
      "n": 2,
      "ult": "2026-12-26T11:09-03:00"
     },
-    "5cc76b79ee5247f8": {
-     "d": {
-      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 20 min, cerca de las 12 h, se prevé la lluvia más intensa en tu zona (ráfagas de 44 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-54ca37",
-      "grave": true,
-      "envio": "202612261035|a",
-      "dev": "5cc76b79ee5247f8",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T11:09-03:00"
-    },
     "46df3a631943fdbf": {
      "d": {
       "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Corrientes Capital",
@@ -2315,21 +2285,6 @@
       "grave": true,
       "envio": "202612261035|a",
       "dev": "573c27d495467b35",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T11:09-03:00"
-    },
-    "e5500e689c4f1403": {
-     "d": {
-      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Corrientes Capital",
-      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 20 min, cerca de las 12 h, se prevé la lluvia más intensa en tu zona (ráfagas de 44 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Corrientes Capital-54ca37",
-      "grave": true,
-      "envio": "202612261035|a",
-      "dev": "e5500e689c4f1403",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
@@ -2560,19 +2515,6 @@
      },
      "max": 3
     },
-    "05b2892bf12f10f1": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "05b2892bf12f10f1",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "4f8086a8180362a7": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -2664,19 +2606,6 @@
      },
      "max": 3
     },
-    "51d8e10d4ee3cb93": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "51d8e10d4ee3cb93",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "ccf627fb134d9884": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -2690,19 +2619,6 @@
      },
      "max": 3
     },
-    "5cc76b79ee5247f8": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "5cc76b79ee5247f8",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "46df3a631943fdbf": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -2712,19 +2628,6 @@
       "grave": false,
       "envio": "202612261109|a",
       "dev": "46df3a631943fdbf",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "222c33b6d6adc22c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "222c33b6d6adc22c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -2807,19 +2710,6 @@
      },
      "max": 3
     },
-    "2288f81221c35ada": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "2288f81221c35ada",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "267b021b637fd03d": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -2846,19 +2736,6 @@
      },
      "max": 3
     },
-    "06a88c90b1ad699d": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "06a88c90b1ad699d",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "4aac95389e15c63d": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: naranja, amarilla",
@@ -2868,19 +2745,6 @@
       "grave": true,
       "envio": "202612261109|a",
       "dev": "4aac95389e15c63d",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "d6dcff051fe84d23": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "d6dcff051fe84d23",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -2911,19 +2775,6 @@
      },
      "max": 3
     },
-    "f40692cd5d896590": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "f40692cd5d896590",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "af6dfde40be905b0": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -2933,32 +2784,6 @@
       "grave": false,
       "envio": "202612261109|a",
       "dev": "af6dfde40be905b0",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "f7eb62838885f084": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: naranja, amarilla",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes y 5 departamentos más: en curso, desde hoy 26/12, 10:31 h hasta hoy 26/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-4e0a90",
-      "grave": true,
-      "envio": "202612261109|a",
-      "dev": "f7eb62838885f084",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "f470bbbe511838d4": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "f470bbbe511838d4",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -2985,32 +2810,6 @@
       "grave": false,
       "envio": "202612261109|a",
       "dev": "a2b57d8df1d4e8ae",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "2437d1f9a15af4df": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "2437d1f9a15af4df",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "15d43873bf5765e8": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "15d43873bf5765e8",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -3054,19 +2853,6 @@
      },
      "max": 3
     },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja, amarilla",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes y 5 departamentos más: en curso, desde hoy 26/12, 10:31 h hasta hoy 26/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-9b063e",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "d67c324ccdcb7f7f": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: naranja, amarilla",
@@ -3089,45 +2875,6 @@
       "grave": false,
       "envio": "202612261109|a",
       "dev": "573c27d495467b35",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "d358359b22066a5b": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "d358359b22066a5b",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "6293259f41452101": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "6293259f41452101",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "e5500e689c4f1403": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "e5500e689c4f1403",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -3171,45 +2918,6 @@
      },
      "max": 3
     },
-    "f6f343e11e5e3681": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "f6f343e11e5e3681",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "9fb7ad3ac59d3d3a": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "9fb7ad3ac59d3d3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "66695f43ea971ee3": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "66695f43ea971ee3",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "e809f4392b6d6e54": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja, amarilla",
@@ -3232,32 +2940,6 @@
       "grave": false,
       "envio": "202612261109|a",
       "dev": "49f22651f6a6d578",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "ef59f882773f2f2c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "ef59f882773f2f2c",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "4d2e9f814de78140": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "4d2e9f814de78140",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -3314,32 +2996,6 @@
      },
      "max": 3
     },
-    "73bdd813a134a0fb": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "73bdd813a134a0fb",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "90b6aae18309b6d2": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "90b6aae18309b6d2",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "dd52664cee3b9c7b": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -3353,19 +3009,6 @@
      },
      "max": 3
     },
-    "028cb6836b25e92c": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: naranja, amarilla",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes y 5 departamentos más: en curso, desde hoy 26/12, 10:31 h hasta hoy 26/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-4e0a90",
-      "grave": true,
-      "envio": "202612261109|a",
-      "dev": "028cb6836b25e92c",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "391407a5cb2d023f": {
      "d": {
       "titulo": "🚨 Alertas para tu zona: naranja, amarilla",
@@ -3375,71 +3018,6 @@
       "grave": true,
       "envio": "202612261109|a",
       "dev": "391407a5cb2d023f",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "30d96a2851f9d1c2": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "30d96a2851f9d1c2",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "083c2060b6e85f80": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja, amarilla",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes y 5 departamentos más: en curso, desde hoy 26/12, 10:31 h hasta hoy 26/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-9b063e",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "083c2060b6e85f80",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "843eac8f788a98fc": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: naranja, amarilla",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. Alerta amarilla por tormentas en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes y 5 departamentos más: en curso, desde hoy 26/12, 10:31 h hasta hoy 26/12, 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-4e0a90",
-      "grave": true,
-      "envio": "202612261109|a",
-      "dev": "843eac8f788a98fc",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "32d5be32039f3556": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "32d5be32039f3556",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "f7e18858211a4b70": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "f7e18858211a4b70",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -3470,19 +3048,6 @@
      },
      "max": 3
     },
-    "c79eaf8462272975": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "c79eaf8462272975",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "5536e5c359620d2e": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: naranja",
@@ -3492,19 +3057,6 @@
       "grave": false,
       "envio": "202612261109|a",
       "dev": "5536e5c359620d2e",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "f872baf63fd24aec": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
-      "dev": "f872baf63fd24aec",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
@@ -3534,17 +3086,1144 @@
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
+    }
+   }
+  },
+  "202612261114|a": {
+   "hora": "2026-12-26T11:14-03:00",
+   "vence": "2026-12-26T17:14-03:00",
+   "items": {
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "77a425e2f2c44bc3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "bee6c500fb590a20",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f71956aadaa5f73b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "503baf9c81fc0e3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "3918cf82abb1fe91",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "05b2892bf12f10f1",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "4f8086a8180362a7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f566ba44fca9e563",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "b11183d09b222852",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "4fed04d8501ad783",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "fe3e16abd0c12495",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por tormentas en Ituzaingó, Santo Tomé: en curso, desde hoy 26/12, 11:01 h hasta hoy 26/12, 12:01 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 11:01 h (ya comenzó) hasta las 12:01 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612261114-a069c6",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "d1e71c2db5bd16ac",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "51d8e10d4ee3cb93",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "ccf627fb134d9884",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "5cc76b79ee5247f8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "46df3a631943fdbf",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "222c33b6d6adc22c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "74456c2490de87eb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "08f238c0e333e014",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "fe31d8da3d9c5c17",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "19d948eb2ae9f782",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "b52dc9103157fcb3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "05feb3c02feddf34",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "2288f81221c35ada",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "267b021b637fd03d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por tormentas en Ituzaingó, Santo Tomé: en curso, desde hoy 26/12, 11:01 h hasta hoy 26/12, 12:01 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 11:01 h (ya comenzó) hasta las 12:01 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612261114-a069c6",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "06a88c90b1ad699d": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "06a88c90b1ad699d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "d6dcff051fe84d23",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "051a9758e5ceb068",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por tormentas en Ituzaingó, Santo Tomé: en curso, desde hoy 26/12, 11:01 h hasta hoy 26/12, 12:01 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 11:01 h (ya comenzó) hasta las 12:01 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612261114-a069c6",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "10874cdd9bbe0833",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f40692cd5d896590",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "af6dfde40be905b0": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "af6dfde40be905b0",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f470bbbe511838d4": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f470bbbe511838d4",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "7aa46790206b6c47": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "7aa46790206b6c47",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "a2b57d8df1d4e8ae": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "a2b57d8df1d4e8ae",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "2437d1f9a15af4df": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "2437d1f9a15af4df",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "15d43873bf5765e8": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "15d43873bf5765e8",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por tormentas en Ituzaingó, Santo Tomé: en curso, desde hoy 26/12, 11:01 h hasta hoy 26/12, 12:01 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 11:01 h (ya comenzó) hasta las 12:01 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612261114-a069c6",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "bcadaa464b35a331",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "be088a3774de048c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "be088a3774de048c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "8d50ac829c2e1bbc",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por tormentas en Ituzaingó, Santo Tomé: en curso, desde hoy 26/12, 11:01 h hasta hoy 26/12, 12:01 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 11:01 h (ya comenzó) hasta las 12:01 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612261114-a069c6",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "573c27d495467b35": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "573c27d495467b35",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "d358359b22066a5b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "d358359b22066a5b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "6293259f41452101": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "6293259f41452101",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "e5500e689c4f1403": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "e5500e689c4f1403",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "abb17a3934c4d3b2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "abb17a3934c4d3b2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "a1130450701d860b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "a1130450701d860b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f6f343e11e5e3681": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f6f343e11e5e3681",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "9fb7ad3ac59d3d3a": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "9fb7ad3ac59d3d3a",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "66695f43ea971ee3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "66695f43ea971ee3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "e809f4392b6d6e54",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "49f22651f6a6d578": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "49f22651f6a6d578",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ef59f882773f2f2c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "ef59f882773f2f2c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "4d2e9f814de78140": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "4d2e9f814de78140",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: roja",
+      "cuerpo": "Alerta roja por tormentas en Ituzaingó, Santo Tomé: en curso, desde hoy 26/12, 11:01 h hasta hoy 26/12, 12:01 h. ⏰ Comienza la alerta roja por tormentas: Rige desde las 11:01 h (ya comenzó) hasta las 12:01 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612261114-a069c6",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "7aab327e637a361e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "b264c685903270b3": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "b264c685903270b3",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "6fac078758580441",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "73bdd813a134a0fb": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "73bdd813a134a0fb",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "90b6aae18309b6d2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "90b6aae18309b6d2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "dd52664cee3b9c7b": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "dd52664cee3b9c7b",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "028cb6836b25e92c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "391407a5cb2d023f",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "30d96a2851f9d1c2": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "30d96a2851f9d1c2",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "083c2060b6e85f80",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "843eac8f788a98fc",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "32d5be32039f3556": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "32d5be32039f3556",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f7e18858211a4b70": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f7e18858211a4b70",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "c03314222183525c": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "c03314222183525c",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 1
+    },
+    "3bffb943da2196bc": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "3bffb943da2196bc",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "c79eaf8462272975": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "c79eaf8462272975",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "5536e5c359620d2e": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "5536e5c359620d2e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "f872baf63fd24aec": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "f872baf63fd24aec",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ade08417b24154a4": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "ade08417b24154a4",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
+      "dev": "ec95fbf75764154e",
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
+     },
+     "max": 3
     },
     "37ee098d696ee3e5": {
      "d": {
-      "titulo": "⚠️ Alertas para tu zona: naranja",
-      "cuerpo": "Alerta naranja por tormentas en Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Alvear y 17 departamentos más: en curso, desde hoy 26/12, 07:00 h hasta hoy 26/12, 13:00 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 10:31 h (ya comenzó) hasta las 20:59 h. Fuente oficial: SMN y COE Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "titulo": "🚨 Alerta roja por tormentas",
+      "cuerpo": "En curso. Desde hoy 26/12, 11:01 h hasta 12:01 h. Departamentos: Ituzaingó, Santo Tomé. Fuente oficial: COE de la Provincia de Corrientes. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612261109-e452c7",
-      "grave": false,
-      "envio": "202612261109|a",
+      "tag": "smn-9599c04a|01-ba0ca7",
+      "grave": true,
+      "envio": "202612261114|a",
       "dev": "37ee098d696ee3e5",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
+      "imagen": "https://tablerocorrientes.github.io/icons/alerta-roja.png",
+      "alarma": "roja"
      },
      "max": 3
     }
@@ -3814,6 +4493,14 @@
   "Saladas|naranja|2026-12-26T07|2026-12-26T13": {
    "mm": 2.3,
    "t": "2026-12-26T12:00:00-03:00"
+  },
+  "Santo Tomé|roja|2026-12-26T11|2026-12-26T12": {
+   "mm": 4.5,
+   "t": "2026-12-26T12:00:00-03:00"
+  },
+  "Ituzaingó|roja|2026-12-26T11|2026-12-26T12": {
+   "mm": 3.4,
+   "t": "2026-12-26T12:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-26T09:28-03:00",
@@ -3920,21 +4607,21 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 253,
-   "Goya": 100,
-   "Monte Caseros": 17,
-   "Curuzú Cuatiá": 14,
-   "Capital": 463,
-   "San Luis del Palmar": 22,
-   "San Cosme": 14,
-   "General Paz": 5,
-   "Santo Tomé": 20,
-   "San Roque": 11,
-   "Mburucuyá": 12,
-   "Sauce": 12,
-   "Itatí": 6,
-   "Bella Vista": 12,
-   "Saladas": 9
+   "todos": 269,
+   "Goya": 111,
+   "Monte Caseros": 18,
+   "Curuzú Cuatiá": 15,
+   "Capital": 515,
+   "San Luis del Palmar": 27,
+   "San Cosme": 16,
+   "General Paz": 6,
+   "Santo Tomé": 22,
+   "San Roque": 13,
+   "Mburucuyá": 14,
+   "Sauce": 13,
+   "Itatí": 7,
+   "Bella Vista": 13,
+   "Saladas": 10
   }
  },
  "rio_hito": {
