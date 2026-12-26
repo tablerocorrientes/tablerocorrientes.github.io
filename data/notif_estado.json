@@ -1289,7 +1289,9 @@
   "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|45": "2026-12-26T04:18-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|45": "2026-12-26T04:18-03:00",
   "viento2|Curuzú Cuatiá|20261226-0": "2026-12-26T04:18-03:00",
-  "peor|Esquina|2026122606": "2026-12-26T04:35-03:00"
+  "peor|Esquina|2026122606": "2026-12-26T04:35-03:00",
+  "viento1|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00",
+  "viento2|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1310,7 +1312,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 04:58 h",
+ "actualizado": "26/12/2026, 05:07 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1571,9 +1573,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 04:35 h",
+  "fecha": "26/12/2026, 05:07 h",
   "detalle": [
-   "1 hechos nuevos, ningún dispositivo suscripto para esas zonas"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: 4 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Paso de los Libres: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1595,7 +1598,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T04:58-03:00",
+ "subs_ok": "2026-12-26T05:07-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1604,10 +1607,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240904|a": {
-   "hora": "2026-12-24T09:04-03:00",
-   "dispositivos": 21
-  },
   "202612240904|d": {
    "hora": "2026-12-24T09:04-03:00",
    "dispositivos": 75
@@ -1843,6 +1842,10 @@
   "202612260418|a": {
    "hora": "2026-12-26T04:18-03:00",
    "dispositivos": 17
+  },
+  "202612260507|a": {
+   "hora": "2026-12-26T05:07-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1861,8 +1864,8 @@
       "dev": "4aac95389e15c63d"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T04:49-03:00"
+     "n": 3,
+     "ult": "2026-12-26T05:07-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1875,8 +1878,8 @@
       "dev": "ab38108d05f815b7"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T04:49-03:00"
+     "n": 3,
+     "ult": "2026-12-26T05:07-03:00"
     },
     "d67c324ccdcb7f7f": {
      "d": {
@@ -1889,8 +1892,8 @@
       "dev": "d67c324ccdcb7f7f"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T04:49-03:00"
+     "n": 3,
+     "ult": "2026-12-26T05:07-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1903,8 +1906,8 @@
       "dev": "6fac078758580441"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T04:49-03:00"
+     "n": 3,
+     "ult": "2026-12-26T05:07-03:00"
     },
     "391407a5cb2d023f": {
      "d": {
@@ -1917,8 +1920,8 @@
       "dev": "391407a5cb2d023f"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T04:49-03:00"
+     "n": 3,
+     "ult": "2026-12-26T05:07-03:00"
     }
    }
   },
@@ -2037,6 +2040,60 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-26T04:58-03:00"
+    }
+   }
+  },
+  "202612260507|a": {
+   "hora": "2026-12-26T05:07-03:00",
+   "vence": "2026-12-26T11:07-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Paso de los Libres: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260507-5701d6",
+      "grave": true,
+      "envio": "202612260507|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Paso de los Libres: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260507-5701d6",
+      "grave": true,
+      "envio": "202612260507|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Paso de los Libres: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260507-5701d6",
+      "grave": true,
+      "envio": "202612260507|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Paso de los Libres: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260507-5701d6",
+      "grave": true,
+      "envio": "202612260507|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
     }
    }
   }
@@ -2350,7 +2407,7 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 117,
+   "todos": 121,
    "Goya": 40,
    "Monte Caseros": 9,
    "Curuzú Cuatiá": 6,
