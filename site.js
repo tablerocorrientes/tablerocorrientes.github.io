@@ -2274,7 +2274,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     if(el.dataset.v===V.actualizado)return;el.dataset.v=V.actualizado;var m=Math.max(1,Math.round((V.total||60)/60));
     var es=function(x){return String(x).replace(/[<>&]/g,'');},SS=(V.secciones||[]).filter(function(x){return x.titulo;});
     el.innerHTML='<div class="h">🗞️ RESUMEN DEL DÍA <span class="nv">NUEVO</span></div><div class="s0">Se arma solo con los datos oficiales del momento. Actualizado '+es(V.actualizado)+'</div>'+
-      '<button type="button" class="tv" aria-label="Escuchar en voz alta el resumen del día">🔊 Escuchar el resumen ('+(m>1?'unos '+m+' minutos':'1 minuto')+')</button><audio preload="none" controls hidden></audio>'+
+      '<button type="button" class="tv" aria-label="Escuchar en voz alta el resumen del día">🔊 Escuchar el resumen ('+((V.total||60)<75?'1 minuto':(V.total||60)<105?'un minuto y medio':'unos '+m+' minutos')+')</button><audio preload="none" controls hidden></audio>'+
       SS.slice(0,2).map(function(x){return '<p><b>'+es(x.titulo)+'.</b> '+es(x.texto.replace(/^Evacuados:\s*(.)/,function(_,c){return c.toUpperCase();}))+'</p>';}).join('')+
       (SS.length>2?'<details><summary>Ver todo el resumen ('+SS.slice(2).map(function(x){return es(x.titulo).toLowerCase();}).join(', ')+')</summary>'+SS.slice(2).map(function(x){return '<p><b>'+es(x.titulo)+'.</b> '+es(x.texto.replace(/^Evacuados:\s*(.)/,function(_,c){return c.toUpperCase();}))+'</p>';}).join('')+'</details>':'')+
       '<div class="s">Voz sintética. Las estimaciones de lluvia son de modelos, no oficiales.</div>';
