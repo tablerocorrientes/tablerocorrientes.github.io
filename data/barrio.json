@@ -1,5 +1,5 @@
 {
- "actualizado": "25/12/2026, 20:52 h",
+ "actualizado": "25/12/2026, 21:12 h",
  "dias": {
   "2026-11-02": [
    0,
@@ -1413,12 +1413,12 @@
    0.0,
    0.0,
    0.0,
-   0.01,
-   0.08,
-   0.08,
-   0.41,
-   0.41,
-   0.04,
+   0.0,
+   0.1,
+   0.0,
+   1.1,
+   1.1,
+   0.1,
    0.0,
    0.0,
    0.0,
@@ -1428,8 +1428,8 @@
    0.0,
    0.0,
    0.0,
-   0.03,
-   0.07
+   0.0,
+   0.0
   ],
   "2026-12-27": [
    0.03,
@@ -1860,11 +1860,11 @@
    "hasta": "26/12/2026, 14:59 h",
    "desde_iso": "2026-12-26T09:00:00-03:00",
    "hasta_iso": "2026-12-26T14:59:59-03:00",
-   "emision": "25/12/2026, 06:21 h",
-   "emision_iso": "2026-12-25T06:21:00-03:00",
+   "emision": "25/12/2026, 19:52 h",
+   "emision_iso": "2026-12-25T19:52:00-03:00",
    "min": 70,
-   "max": 120,
-   "texto": "Alerta naranja por tormentas del Servicio Meteorológico Nacional para la Capital el sábado 26/12 de 09:00 a 14:59 h, con 70 a 120 mm posibles. Emitida el 25/12 a las 06:21 h, consultada en el canal oficial del SMN el 25/12 a las 08:52 h. Rige además una alerta amarilla por tormentas, con 40 a 70 mm, de 03:00 a 08:59 h del 26/12 en 14 departamentos que no incluyen a la Capital."
+   "max": 180,
+   "texto": "Alerta naranja por tormentas del Servicio Meteorológico Nacional para la Capital el sábado 26/12 de 09:00 a 14:59 h, con 70 a 180 mm posibles (antes 70 a 120 mm). Reemitida el 25/12 a las 19:52 h, consultada en el canal oficial del SMN el 25/12 a las 21:00 h. Rige además una alerta amarilla por tormentas, con 40 a 70 mm, de 03:00 a 08:59 h del 26/12 en 14 departamentos que no incluyen a la Capital."
   }
  },
  "rio": {
@@ -2680,12 +2680,41 @@
    ],
    "usado": 0.0,
    "criterio": "El SMN no prevé lluvia para hoy y los tres modelos coinciden en 0,0 mm: se usa el promedio."
+  },
+  "2026-12-26": {
+   "smn": {
+    "texto": "Parte del SMN difundido por La Nación (20:23 h del 25/12): sábado tormentas fuertes por la mañana (70 %) y aisladas por la tarde (40 %). Alerta naranja para la Capital de 09:00 a 14:59 h, con 70 a 180 mm.",
+    "mm": [
+     70,
+     180
+    ],
+    "u": "https://www.lanacion.com.ar/clima/corrientes/"
+   },
+   "modelos": [
+    {
+     "n": "GFS (NOAA)",
+     "mm": 0.8,
+     "act": "25/12, 20:52 h"
+    },
+    {
+     "n": "ICON (DWD)",
+     "mm": 2.4,
+     "act": "25/12, 20:52 h"
+    },
+    {
+     "n": "ECMWF",
+     "mm": 0.2,
+     "act": "25/12, 20:52 h"
+    }
+   ],
+   "usado": 2.4,
+   "criterio": "El SMN prevé tormentas fuertes con 70 %: se usa el modelo más alto (ICON, 2,4 mm). Los modelos están muy por debajo del rango de la alerta (70 a 180 mm), que se guarda aparte como escenario severo; las tormentas pueden ser aisladas."
   }
  },
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
- "nota_alertas": "Rige una alerta amarilla por tormentas del SMN para Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque, Santo Tomé y Sauce hasta las 08:59 h del 25/12 (no incluye la Capital). Para la Capital el SMN mantiene una alerta NARANJA por tormentas fuertes a severas para el sábado 26/12/2026 de 09:00 a 14:59 h, con 70 a 120 mm acumulados, ráfagas que pueden superar los 100 km/h y granizo, precedida por una alerta amarilla de 03:00 a 08:59 h que no incluye a la Capital. Fuente: SMN, canal oficial de alertas, emisión del 25/12/2026, 03:33 h, consulta de las 05:59 h.",
+ "nota_alertas": "Rige una alerta amarilla por tormentas del SMN para Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque, Santo Tomé y Sauce el sábado 26/12/2026 de 03:00 a 08:59 h (no incluye la Capital). Para la Capital el SMN mantiene una alerta NARANJA por tormentas fuertes a severas para el sábado 26/12/2026 de 09:00 a 14:59 h, ahora con 70 a 180 mm acumulados (antes 70 a 120 mm), ráfagas que pueden superar los 100 km/h y granizo. Fuente: SMN, canal oficial de alertas, emisión del 25/12/2026, 19:52 h, consulta de las 21:00 h.",
  "estado_verificado": {
-  "fecha": "25/12/2026, 05:59 h",
-  "fuente": "SMN, canal oficial de alertas (CAP)"
+  "fecha": "25/12/2026, 21:00 h",
+  "fuente": "SMN, canal oficial de alertas (CAP), y COE de Corrientes"
  }
 }
