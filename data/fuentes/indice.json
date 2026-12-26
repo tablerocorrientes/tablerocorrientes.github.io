@@ -1,6 +1,6 @@
 {
- "consultado": "26/12/2026, 02:59 h",
- "consultado_iso": "2026-12-26T02:59-03:00",
+ "consultado": "26/12/2026, 03:31 h",
+ "consultado_iso": "2026-12-26T03:31-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0248-CP",
     "https://coe.corrientes.gob.ar/a/2026-0247-CP",
     "https://coe.corrientes.gob.ar/a/2026-0246-CP",
     "https://coe.corrientes.gob.ar/a/2026-0245-CP",
@@ -31,7 +32,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0002-A"
    ],
    "estado": 200,
-   "caracteres": 4159,
+   "caracteres": 4311,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -87,7 +88,7 @@
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261226.txt",
    "estado": 200,
-   "caracteres": 44,
+   "caracteres": 323,
    "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
@@ -95,6 +96,12 @@
    "estado": 200,
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
+  },
+  "coe_a_2026_0248_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0248-CP",
+   "estado": 200,
+   "caracteres": 2821,
+   "archivo": "data/fuentes/coe_a_2026_0248_CP.txt"
   },
   "coe_a_2026_0247_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0247-CP",
@@ -125,12 +132,6 @@
    "estado": 200,
    "caracteres": 2465,
    "archivo": "data/fuentes/coe_a_2026_0155_AT.txt"
-  },
-  "coe_a_2026_0154_AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0154-AT",
-   "estado": 200,
-   "caracteres": 2323,
-   "archivo": "data/fuentes/coe_a_2026_0154_AT.txt"
   }
  },
  "portales": {
@@ -161,7 +162,7 @@
   "epoca_jp_valdes": {
    "url": "https://www.diarioepoca.com/t68271-jp-valdes",
    "estado": 200,
-   "notas": 11,
+   "notas": 18,
    "archivo": "data/fuentes/portales/epoca_jp_valdes.txt"
   },
   "norte_corrientes": {
