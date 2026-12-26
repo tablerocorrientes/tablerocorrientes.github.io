@@ -1406,7 +1406,13 @@
   "peorpaso|Ituzaingó|2026122614": "2026-12-26T15:00-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-26T10|2026-12-26T22|4424dc8f|30": "2026-12-26T15:10-03:00",
   "smn|alerta|naranja|temperaturas extremas \"calor\"|2026-12-25T18|2026-12-26T18|b4911867|00": "2026-12-26T15:10-03:00",
-  "synop|87173|2026122615": "2026-12-26T15:20-03:00"
+  "synop|87173|2026122615": "2026-12-26T15:20-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261226|t": "2026-12-26T18:04-03:00",
+  "rio-ev|Paraná|Itatí|20261226|t": "2026-12-26T18:04-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261226|t": "2026-12-26T18:04-03:00",
+  "rio-ev|Paraná|Corrientes|20261226|t": "2026-12-26T18:04-03:00",
+  "rio-ev|Paraná|Empedrado|20261226|t": "2026-12-26T18:04-03:00",
+  "rio-ev|Paraná|Bella Vista|20261226|t": "2026-12-26T18:04-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1427,7 +1433,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 17:58 h",
+ "actualizado": "26/12/2026, 18:04 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1669,28 +1675,17 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "COE",
    "faltas": 0
-  },
-  "smn|alerta|naranja|temperaturas extremas \"calor\"|2026-12-25T18|2026-12-26T18|b4911867|00": {
-   "nivel": "naranja",
-   "fen": "temperaturas extremas \"calor\"",
-   "corto": false,
-   "desde": "2026-12-25T18:00:00-03:00",
-   "hasta": "2026-12-26T18:00:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
-   ],
-   "titulo": "⚠️ Alerta naranja por temperaturas extremas \"calor\"",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 15:20 h",
+  "fecha": "26/12/2026, 18:04 h",
   "detalle": [
-   "🌧️ Lluvia fuerte en Ituzaingó: 4 dispositivos"
+   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 8,18 m: 51 dispositivos",
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,83 m: 4 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,81 m: 5 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,74 m: 6 dispositivos",
+   "🌊 Paraná en Empedrado sigue sobre la evacuación: 6,77 m: 4 dispositivos",
+   "🌊 Paraná en Bella Vista sigue sobre la evacuación: 7,00 m: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1712,7 +1707,7 @@
  },
  "informe_usuarios": "2026-12-26",
  "diario": "2026-12-26",
- "subs_ok": "2026-12-26T17:58-03:00",
+ "subs_ok": "2026-12-26T18:04-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1721,10 +1716,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612250900|d": {
-   "hora": "2026-12-25T09:00-03:00",
-   "dispositivos": 79
-  },
   "202612250901|a": {
    "hora": "2026-12-25T09:01-03:00",
    "dispositivos": 16
@@ -1960,6 +1951,10 @@
   "202612261520|a": {
    "hora": "2026-12-26T15:20-03:00",
    "dispositivos": 4
+  },
+  "202612261804|a": {
+   "hora": "2026-12-26T18:04-03:00",
+   "dispositivos": 75
   }
  },
  "pend": {},
@@ -2246,16 +2241,6 @@
    "t": "2026-12-26T12:00:00-03:00",
    "paso": true
   },
-  "Santo Tomé|roja|2026-12-26T11|2026-12-26T12": {
-   "mm": 4.5,
-   "t": "2026-12-26T12:00:00-03:00",
-   "paso": true
-  },
-  "Ituzaingó|roja|2026-12-26T11|2026-12-26T12": {
-   "mm": 3.4,
-   "t": "2026-12-26T12:00:00-03:00",
-   "paso": true
-  },
   "Paso de los Libres|naranja|2026-12-26T07|2026-12-26T13": {
    "mm": 3.6,
    "t": "2026-12-26T13:00:00-03:00",
@@ -2366,20 +2351,20 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 369,
+   "todos": 393,
    "Goya": 148,
    "Monte Caseros": 20,
    "Curuzú Cuatiá": 19,
-   "Capital": 767,
+   "Capital": 814,
    "San Luis del Palmar": 42,
-   "San Cosme": 26,
+   "San Cosme": 28,
    "General Paz": 9,
    "Santo Tomé": 44,
    "San Roque": 19,
    "Mburucuyá": 24,
    "Sauce": 17,
-   "Itatí": 10,
-   "Bella Vista": 18,
+   "Itatí": 11,
+   "Bella Vista": 19,
    "Saladas": 13
   }
  },
