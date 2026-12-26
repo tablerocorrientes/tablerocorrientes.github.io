@@ -1267,7 +1267,9 @@
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T01|2026-12-26T03|da757899|52": "2026-12-26T02:10-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T01|2026-12-26T03|da757899|52": "2026-12-26T02:10-03:00",
   "viento1|Esquina|20261226-0": "2026-12-26T02:28-03:00",
-  "viento2|Esquina|20261226-0": "2026-12-26T02:28-03:00"
+  "viento2|Esquina|20261226-0": "2026-12-26T02:28-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|03": "2026-12-26T02:59-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|03": "2026-12-26T02:59-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1288,7 +1290,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 02:50 h",
+ "actualizado": "26/12/2026, 02:59 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1464,11 +1466,24 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-26T00|2026-12-26T08|2b37229a|03": {
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T01|2026-12-26T03|da757899|52": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-26T01:52:00-03:00",
+   "hasta": "2026-12-26T03:52:00-03:00",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|03": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-26T00:03:20-03:00",
+   "desde": "2026-12-26T03:03:20-03:00",
    "hasta": "2026-12-26T08:59:59-03:00",
    "deps": [
     "Bella Vista",
@@ -1487,34 +1502,6 @@
     "Sauce"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T00|2026-12-26T02|7b58fca6|57": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-26T00:57:00-03:00",
-   "hasta": "2026-12-26T02:57:00-03:00",
-   "deps": [
-    "Esquina",
-    "Goya",
-    "Sauce"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T01|2026-12-26T03|da757899|52": {
-   "nivel": "naranja",
-   "fen": "tormentas fuertes",
-   "corto": true,
-   "desde": "2026-12-26T01:52:00-03:00",
-   "hasta": "2026-12-26T03:52:00-03:00",
-   "deps": [
-    "Monte Caseros"
-   ],
-   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1619,7 +1606,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T02:50-03:00",
+ "subs_ok": "2026-12-26T02:59-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -2140,7 +2127,38 @@
   }
  },
  "peor_todos": "2026-12-26T00:11-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08|2b37229a|03",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-26T03|2026-12-26T08",
+   "orden": "2026-12-26T03:03:20-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 03:03 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-2b37229a|03",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-26T02:59-03:00"
+  }
+ ],
  "informe_intento": "2026-12-25 08",
  "lluvia_epis": {},
  "zona_dia": {
