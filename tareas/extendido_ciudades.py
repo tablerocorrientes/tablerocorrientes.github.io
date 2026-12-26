@@ -15,7 +15,7 @@ CIUDADES = {
     'Ituzaingó': (-27.59, -56.69), 'Monte Caseros': (-30.25, -57.64), 'Saladas': (-28.25, -58.62)}
 WMO = {0: 'Despejado', 1: 'Mayormente despejado', 2: 'Parcialmente nublado', 3: 'Nublado', 45: 'Niebla', 48: 'Niebla',
        51: 'Llovizna débil', 53: 'Llovizna', 55: 'Llovizna intensa', 61: 'Lluvia débil', 63: 'Lluvia', 65: 'Lluvia fuerte',
-       80: 'Chaparrones', 81: 'Chaparrones', 82: 'Chaparrones fuertes', 95: 'Tormentas', 96: 'Tormentas con granizo', 99: 'Tormentas con granizo'}
+       80: 'Chaparrones', 81: 'Chaparrones', 82: 'Chaparrones fuertes', 95: 'Tormentas', 96: 'Tormentas fuertes', 99: 'Tormentas fuertes'}  # el código de granizo de los modelos no es confiable: el granizo lo anuncia el SMN
 
 def resumen_dia(code, mm, prob):
     """Descripción del día a partir del código del modelo, corregida con la lluvia y la probabilidad: el código
@@ -34,11 +34,12 @@ def resumen_dia(code, mm, prob):
 
 def bajar(lat, lon):
     u = ('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&timezone=America%%2FArgentina%%2FBuenos_Aires'
-         '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max&current=temperature_2m,weather_code') % (lat, lon)
+         '&forecast_days=8&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max&hourly=weather_code,precipitation&current=temperature_2m,weather_code') % (lat, lon)
     for i in range(3):
         try:
             j = json.load(urllib.request.urlopen(u, timeout=30))
             d = j['daily']
+            d['_horas'] = j.get('hourly') or {}
             c = j.get('current') or {}
             if c.get('temperature_2m') is not None:
                 d['_actual'] = {'temp': round(c['temperature_2m']), 'hora': str(c.get('time', ''))[-5:], 'resumen': ('Nublado, con posibles lloviznas' if c.get('weather_code') in (51, 53, 55, 56, 57) else WMO.get(c.get('weather_code'), ''))}
@@ -57,7 +58,15 @@ def dia_hoy(d):
     except (ValueError, KeyError):
         return None
     g = (d.get('wind_gusts_10m_max') or [None] * len(d['time']))[i]
-    return {'fecha': hoy, 'resumen': resumen_dia(d['weather_code'][i], d['precipitation_sum'][i], d['precipitation_probability_max'][i]), 'prob': r(d['precipitation_probability_max'][i]),
+    cod, mmr = d['weather_code'][i], d['precipitation_sum'][i]
+    try:   # lo que resta del día: a la noche no tiene sentido anunciar la tormenta que ya pasó o que no llegó
+        Hh = d.get('_horas') or {}; ah = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime('%Y-%m-%dT%H')
+        idx = [k for k, t in enumerate(Hh.get('time', [])) if t.startswith(hoy) and t[:13] >= ah]
+        if idx and len(idx) < 18:
+            cod = max(Hh['weather_code'][k] for k in idx if Hh['weather_code'][k] is not None); mmr = sum((Hh['precipitation'][k] or 0) for k in idx)
+    except Exception:
+        pass
+    return {'fecha': hoy, 'resumen': resumen_dia(cod, mmr, d['precipitation_probability_max'][i]), 'prob': r(d['precipitation_probability_max'][i]),
             'mm': None if d['precipitation_sum'][i] is None else round(d['precipitation_sum'][i], 1),
             'tmin': r(d['temperature_2m_min'][i]), 'tmax': r(d['temperature_2m_max'][i]), 'rafaga': r(g), 'emision': sello}
 
