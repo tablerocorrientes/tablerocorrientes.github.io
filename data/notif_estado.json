@@ -1340,7 +1340,13 @@
   "rio-ev|Paraná|Goya|20261226|m": "2026-12-26T09:02-03:00",
   "rio-ev|Paraná|Esquina|20261226|m": "2026-12-26T09:02-03:00",
   "ll-sigue|Mercedes|20261226-09": "2026-12-26T09:12-03:00",
-  "peor-todos|2026122609": "2026-12-26T09:28-03:00"
+  "peor-todos|2026122609": "2026-12-26T09:28-03:00",
+  "viento1|Santo Tomé|20261226-1": "2026-12-26T09:38-03:00",
+  "peor|Saladas|2026122611": "2026-12-26T09:38-03:00",
+  "synop|87270|2026122609": "2026-12-26T09:38-03:00",
+  "synop|87289|2026122609": "2026-12-26T09:38-03:00",
+  "synop|87393|2026122609": "2026-12-26T09:38-03:00",
+  "viento2|Santo Tomé|20261226-1": "2026-12-26T09:38-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1361,7 +1367,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 09:28 h",
+ "actualizado": "26/12/2026, 09:38 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1641,10 +1647,14 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 09:28 h",
+  "fecha": "26/12/2026, 09:38 h",
   "detalle": [
-   "bienvenida: 1 dispositivos",
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 9 ciudades: 4 dispositivos"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: 6 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Santo Tomé: 6 dispositivos",
+   "🌧️ Lluvia fuerte en Goya: 10 dispositivos",
+   "🌧️ Lluvia fuerte en Paso de los Libres: 4 dispositivos",
+   "🌧️ Lluvia fuerte en Monte Caseros: 5 dispositivos",
+   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Saladas: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1666,7 +1676,7 @@
  },
  "informe_usuarios": "2026-12-26",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T09:28-03:00",
+ "subs_ok": "2026-12-26T09:38-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1675,10 +1685,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612241903|d": {
-   "hora": "2026-12-24T19:03-03:00",
-   "dispositivos": 78
-  },
   "202612242035|a": {
    "hora": "2026-12-24T20:35-03:00",
    "dispositivos": 16
@@ -1914,49 +1920,13 @@
   "202612260928|a": {
    "hora": "2026-12-26T09:28-03:00",
    "dispositivos": 4
+  },
+  "202612260938|a": {
+   "hora": "2026-12-26T09:38-03:00",
+   "dispositivos": 29
   }
  },
  "pend": {
-  "202612260825|a": {
-   "hora": "2026-12-26T08:25-03:00",
-   "vence": "2026-12-26T11:25-03:00",
-   "items": {
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
-      "cuerpo": "19,6 mm en la hora de las 08 h y 19,6 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Mercedes-b4292d",
-      "grave": false,
-      "envio": "202612260825|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T09:28-03:00"
-    }
-   }
-  },
-  "202612260836|a": {
-   "hora": "2026-12-26T08:36-03:00",
-   "vence": "2026-12-26T14:36-03:00",
-   "items": {
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Saladas: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260836-f385c2",
-      "grave": true,
-      "envio": "202612260836|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T09:28-03:00"
-    }
-   }
-  },
   "202612260902|a": {
    "hora": "2026-12-26T09:02-03:00",
    "vence": "2026-12-26T15:02-03:00",
@@ -1970,21 +1940,6 @@
       "grave": false,
       "envio": "202612260902|a",
       "dev": "11dddce8f477af37",
-      "alarma": "naranja"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T09:28-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Mercedes, Paso de los Libres, San Martín: en curso, desde hoy 26/12, 08:44 h hasta hoy 26/12, 10:44 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:44 h (ya comenzó) hasta las 10:44 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260902-0341df",
-      "grave": false,
-      "envio": "202612260902|a",
-      "dev": "ab38108d05f815b7",
       "alarma": "naranja"
      },
      "max": 3,
@@ -2072,19 +2027,6 @@
      },
      "max": 3
     },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 9 ciudades",
-      "cuerpo": "Lo más intenso se espera entre las 10 y las 12 h en Goya, Esquina, Bella Vista, Mercedes, Curuzú Cuatiá, Monte Caseros, Saladas, Corrientes Capital y Santo Tomé. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-8746ae",
-      "grave": true,
-      "envio": "202612260928|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "1a7a0d962b26c89d": {
      "d": {
       "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 9 ciudades",
@@ -2094,6 +2036,220 @@
       "grave": true,
       "envio": "202612260928|a",
       "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612260938|a": {
+   "hora": "2026-12-26T09:38-03:00",
+   "vence": "2026-12-26T11:38-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Santo Tomé: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260938-eb3ffa",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Santo Tomé: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260938-eb3ffa",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Goya",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Reconquista Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya-a8cea9",
+      "grave": false,
+      "envio": "202612260938|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Santo Tomé: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260938-eb3ffa",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Santo Tomé: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260938-eb3ffa",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 20 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 49 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-d8d892",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "8d50ac829c2e1bbc",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Santo Tomé: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260938-eb3ffa",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Goya",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Reconquista Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya-a8cea9",
+      "grave": false,
+      "envio": "202612260938|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Goya",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Reconquista Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya-a8cea9",
+      "grave": false,
+      "envio": "202612260938|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Santo Tomé: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260938-eb3ffa",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 20 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 49 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-d8d892",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "7aab327e637a361e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "92 mm en las 6 horas previas a las 09 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-27481a",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Goya",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Reconquista Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya-a8cea9",
+      "grave": false,
+      "envio": "202612260938|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Goya",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Reconquista Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya-a8cea9",
+      "grave": false,
+      "envio": "202612260938|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "c79eaf8462272975": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 20 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 49 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-d8d892",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "c79eaf8462272975",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Goya",
+      "cuerpo": "40 mm en las 6 horas previas a las 09 h, según la estación del SMN Reconquista Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Goya-a8cea9",
+      "grave": false,
+      "envio": "202612260938|a",
+      "dev": "ec95fbf75764154e"
+     },
+     "max": 3
+    },
+    "f6ce8a5eeedfdaab": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Saladas",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 20 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (ráfagas de 49 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Saladas-d8d892",
+      "grave": true,
+      "envio": "202612260938|a",
+      "dev": "f6ce8a5eeedfdaab",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2299,9 +2455,8 @@
    "t": "2026-12-26T09:00:00-03:00"
   },
   "Saladas|naranja|2026-12-26T09|2026-12-26T14": {
-   "mm": 2.9,
-   "t": "2026-12-25T06:00:00-03:00",
-   "paso": true
+   "mm": 4.6,
+   "t": "2026-12-26T11:00:00-03:00"
   },
   "Corrientes Capital|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 0.2,
@@ -2429,21 +2584,21 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 217,
-   "Goya": 82,
-   "Monte Caseros": 14,
+   "todos": 233,
+   "Goya": 88,
+   "Monte Caseros": 15,
    "Curuzú Cuatiá": 11,
    "Capital": 359,
    "San Luis del Palmar": 12,
    "San Cosme": 10,
    "General Paz": 3,
-   "Santo Tomé": 14,
+   "Santo Tomé": 16,
    "San Roque": 9,
-   "Mburucuyá": 8,
+   "Mburucuyá": 10,
    "Sauce": 9,
    "Itatí": 4,
    "Bella Vista": 10,
-   "Saladas": 6
+   "Saladas": 8
   }
  },
  "rio_hito": {
