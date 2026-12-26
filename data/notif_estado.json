@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "fin|smn|alerta|naranja|tormentas|2026-12-11T00|2026-12-11T07": "2026-12-11T07:03-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:44-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-11T06|2026-12-11T12": "2026-12-11T07:44-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-11T04|2026-12-11T11": "2026-12-11T07:44-03:00",
@@ -1311,7 +1310,11 @@
   "viento2|Monte Caseros|20261226-1": "2026-12-26T06:10-03:00",
   "peor-todos|2026122606": "2026-12-26T06:19-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-26T06|2026-12-26T08|2b37229a|45": "2026-12-26T06:39-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-26T06|2026-12-26T08|2b37229a|45": "2026-12-26T06:39-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-26T06|2026-12-26T08|2b37229a|45": "2026-12-26T07:09-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-26T08|2b37229a|00": "2026-12-26T07:09-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-26T15|2026-12-26T20|f072d99f|00": "2026-12-26T07:09-03:00",
+  "peorpaso|Esquina|2026122606": "2026-12-26T07:09-03:00",
+  "riesgo|Capital|2026122609|3221": "2026-12-26T07:09-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1332,7 +1335,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 06:59 h",
+ "actualizado": "26/12/2026, 07:09 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1547,32 +1550,6 @@
    "origen": "SMN",
    "faltas": 0
   },
-  "smn|alerta|amarilla|tormentas|2026-12-26T06|2026-12-26T08|2b37229a|45": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-26T06:45:56-03:00",
-   "hasta": "2026-12-26T08:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|naranja|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1609,12 +1586,84 @@
    "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "SMN",
    "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-26T15|2026-12-26T20|f072d99f|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-26T15:00:00-03:00",
+   "hasta": "2026-12-26T20:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-26T08|2b37229a|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-25T03:00:00-03:00",
+   "hasta": "2026-12-26T08:59:00-03:00",
+   "deps": [
+    "Bella Vista",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Esquina",
+    "General Alvear",
+    "Goya",
+    "Lavalle",
+    "Mercedes",
+    "Monte Caseros",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 06:19 h",
+  "fecha": "26/12/2026, 07:09 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 5 ciudades: 4 dispositivos"
+   "⚠️ Alerta amarilla por tormentas: 67 dispositivos",
+   "🚨 Riesgo de anegamiento en Corrientes Capital, de 09 a 15 h: 29 dispositivos",
+   "🏘️ Pirayui: Agua en la calle, de 09 a 15 h: 2 dispositivos",
+   "🏘️ San Marcelo: Agua en la calle, de 09 a 15 h: 1 dispositivos",
+   "🚨 Luz y Fuerza: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "⏰ Comienza la alerta amarilla por tormentas: 17 dispositivos",
+   "🚨 Sol de Mayo: Calle anegada, de 09 a 15 h: 2 dispositivos",
+   "🚨 Santa Teresita: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 Pujol: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🏘️ Serantes: Agua en la calle, de 09 a 15 h: 1 dispositivos",
+   "🏘️ Primera Junta: Agua en la calle, de 09 a 15 h: 1 dispositivos",
+   "🚨 Belgrano: Calle anegada, de 09 a 15 h: 2 dispositivos",
+   "🚨 Galvan: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 Juan XXIII: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 Villa Chiquita: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 Lomas del Mirador: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 Sur: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 La Rosada: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🏘️ Irupe: Agua en la calle, de 09 a 15 h: 1 dispositivos",
+   "🏘️ Ciudad de Estepa: Agua en la calle, de 09 a 15 h: 1 dispositivos",
+   "🚨 Popular: Calle anegada, de 09 a 15 h: 2 dispositivos",
+   "🚨 Anahi: Calle anegada, de 09 a 15 h: 2 dispositivos",
+   "🚨 Asentamiento Punta Taitalo: Calle anegada, de 09 a 15 h: 1 dispositivos",
+   "🚨 San Benito: Calle anegada, de 09 a 15 h: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1636,7 +1685,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T06:59-03:00",
+ "subs_ok": "2026-12-26T07:09-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1645,10 +1694,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612241122|a": {
-   "hora": "2026-12-24T11:22-03:00",
-   "dispositivos": 41
-  },
   "202612241127|a": {
    "hora": "2026-12-24T11:27-03:00",
    "dispositivos": 6
@@ -1884,6 +1929,10 @@
   "202612260619|a": {
    "hora": "2026-12-26T06:19-03:00",
    "dispositivos": 4
+  },
+  "202612260709|a": {
+   "hora": "2026-12-26T07:09-03:00",
+   "dispositivos": 135
   }
  },
  "pend": {
@@ -1903,8 +1952,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T06:48-03:00"
+     "n": 3,
+     "ult": "2026-12-26T07:09-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1918,8 +1967,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T06:48-03:00"
+     "n": 3,
+     "ult": "2026-12-26T07:09-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -1932,8 +1981,8 @@
       "dev": "6fac078758580441"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T06:48-03:00"
+     "n": 3,
+     "ult": "2026-12-26T07:09-03:00"
     }
    }
   },
@@ -1970,6 +2019,972 @@
      "max": 3,
      "n": 2,
      "ult": "2026-12-26T06:56-03:00"
+    }
+   }
+  },
+  "202612260709|a": {
+   "hora": "2026-12-26T07:09-03:00",
+   "vence": "2026-12-26T09:09-03:00",
+   "items": {
+    "77a425e2f2c44bc3": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "77a425e2f2c44bc3"
+     },
+     "max": 3
+    },
+    "bee6c500fb590a20": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "bee6c500fb590a20"
+     },
+     "max": 3
+    },
+    "f71956aadaa5f73b": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f71956aadaa5f73b"
+     },
+     "max": 3
+    },
+    "503baf9c81fc0e3a": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "503baf9c81fc0e3a"
+     },
+     "max": 3
+    },
+    "3918cf82abb1fe91": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "3918cf82abb1fe91"
+     },
+     "max": 3
+    },
+    "05b2892bf12f10f1": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "05b2892bf12f10f1"
+     },
+     "max": 3
+    },
+    "4f8086a8180362a7": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "4f8086a8180362a7"
+     },
+     "max": 3
+    },
+    "f566ba44fca9e563": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f566ba44fca9e563"
+     },
+     "max": 3
+    },
+    "b11183d09b222852": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "b11183d09b222852"
+     },
+     "max": 3
+    },
+    "4fed04d8501ad783": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "4fed04d8501ad783"
+     },
+     "max": 3
+    },
+    "fe3e16abd0c12495": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "fe3e16abd0c12495"
+     },
+     "max": 3
+    },
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas y 3 departamentos más: comienza en 7 h y 50 min, desde hoy 26/12, 15:00 h hasta hoy 26/12, 20:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:45 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260709-05f94b",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "d1e71c2db5bd16ac": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "d1e71c2db5bd16ac"
+     },
+     "max": 3
+    },
+    "51d8e10d4ee3cb93": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "51d8e10d4ee3cb93"
+     },
+     "max": 3
+    },
+    "ccf627fb134d9884": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "ccf627fb134d9884"
+     },
+     "max": 3
+    },
+    "5cc76b79ee5247f8": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "5cc76b79ee5247f8"
+     },
+     "max": 3
+    },
+    "46df3a631943fdbf": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "46df3a631943fdbf"
+     },
+     "max": 3
+    },
+    "222c33b6d6adc22c": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "222c33b6d6adc22c"
+     },
+     "max": 3
+    },
+    "74456c2490de87eb": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "74456c2490de87eb"
+     },
+     "max": 3
+    },
+    "08f238c0e333e014": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "08f238c0e333e014"
+     },
+     "max": 3
+    },
+    "fe31d8da3d9c5c17": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "fe31d8da3d9c5c17"
+     },
+     "max": 3
+    },
+    "19d948eb2ae9f782": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "19d948eb2ae9f782"
+     },
+     "max": 3
+    },
+    "b52dc9103157fcb3": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "b52dc9103157fcb3"
+     },
+     "max": 3
+    },
+    "05feb3c02feddf34": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "05feb3c02feddf34"
+     },
+     "max": 3
+    },
+    "2288f81221c35ada": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "2288f81221c35ada"
+     },
+     "max": 3
+    },
+    "267b021b637fd03d": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "267b021b637fd03d"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas y 3 departamentos más: comienza en 7 h y 50 min, desde hoy 26/12, 15:00 h hasta hoy 26/12, 20:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:45 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260709-05f94b",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "06a88c90b1ad699d": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "06a88c90b1ad699d"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "d6dcff051fe84d23": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "d6dcff051fe84d23"
+     },
+     "max": 3
+    },
+    "051a9758e5ceb068": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "051a9758e5ceb068"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "f40692cd5d896590": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f40692cd5d896590"
+     },
+     "max": 3
+    },
+    "af6dfde40be905b0": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "af6dfde40be905b0"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "f470bbbe511838d4": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f470bbbe511838d4"
+     },
+     "max": 3
+    },
+    "7aa46790206b6c47": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "7aa46790206b6c47"
+     },
+     "max": 3
+    },
+    "a2b57d8df1d4e8ae": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "a2b57d8df1d4e8ae"
+     },
+     "max": 3
+    },
+    "2437d1f9a15af4df": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "2437d1f9a15af4df"
+     },
+     "max": 3
+    },
+    "15d43873bf5765e8": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "15d43873bf5765e8"
+     },
+     "max": 3
+    },
+    "bcadaa464b35a331": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "bcadaa464b35a331"
+     },
+     "max": 3
+    },
+    "be088a3774de048c": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "be088a3774de048c"
+     },
+     "max": 3
+    },
+    "8d50ac829c2e1bbc": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "8d50ac829c2e1bbc"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas y 3 departamentos más: comienza en 7 h y 50 min, desde hoy 26/12, 15:00 h hasta hoy 26/12, 20:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:45 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260709-05f94b",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "573c27d495467b35": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "573c27d495467b35"
+     },
+     "max": 3
+    },
+    "d358359b22066a5b": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "d358359b22066a5b"
+     },
+     "max": 3
+    },
+    "6293259f41452101": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "6293259f41452101"
+     },
+     "max": 3
+    },
+    "e5500e689c4f1403": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "e5500e689c4f1403"
+     },
+     "max": 3
+    },
+    "abb17a3934c4d3b2": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "abb17a3934c4d3b2"
+     },
+     "max": 3
+    },
+    "a1130450701d860b": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "a1130450701d860b"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "f6f343e11e5e3681": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f6f343e11e5e3681"
+     },
+     "max": 3
+    },
+    "9fb7ad3ac59d3d3a": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "9fb7ad3ac59d3d3a"
+     },
+     "max": 3
+    },
+    "66695f43ea971ee3": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "66695f43ea971ee3"
+     },
+     "max": 3
+    },
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "e809f4392b6d6e54"
+     },
+     "max": 3
+    },
+    "49f22651f6a6d578": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "49f22651f6a6d578"
+     },
+     "max": 3
+    },
+    "ef59f882773f2f2c": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "ef59f882773f2f2c"
+     },
+     "max": 3
+    },
+    "4d2e9f814de78140": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "4d2e9f814de78140"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: amarilla",
+      "cuerpo": "Alerta amarilla por tormentas en Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas y 3 departamentos más: comienza en 7 h y 50 min, desde hoy 26/12, 15:00 h hasta hoy 26/12, 20:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 06:45 h hasta las 08:59 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260709-05f94b",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "7aab327e637a361e": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "7aab327e637a361e"
+     },
+     "max": 3
+    },
+    "b264c685903270b3": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "b264c685903270b3"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "73bdd813a134a0fb": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "73bdd813a134a0fb"
+     },
+     "max": 3
+    },
+    "90b6aae18309b6d2": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "90b6aae18309b6d2"
+     },
+     "max": 3
+    },
+    "dd52664cee3b9c7b": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "dd52664cee3b9c7b"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "30d96a2851f9d1c2": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "30d96a2851f9d1c2"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "083c2060b6e85f80"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "843eac8f788a98fc"
+     },
+     "max": 3
+    },
+    "32d5be32039f3556": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "32d5be32039f3556"
+     },
+     "max": 3
+    },
+    "f7e18858211a4b70": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f7e18858211a4b70"
+     },
+     "max": 3
+    },
+    "c03314222183525c": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "c03314222183525c"
+     },
+     "max": 1
+    },
+    "3bffb943da2196bc": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "3bffb943da2196bc"
+     },
+     "max": 1
+    },
+    "c79eaf8462272975": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "c79eaf8462272975"
+     },
+     "max": 3
+    },
+    "5536e5c359620d2e": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "5536e5c359620d2e"
+     },
+     "max": 3
+    },
+    "f872baf63fd24aec": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "f872baf63fd24aec"
+     },
+     "max": 3
+    },
+    "ade08417b24154a4": {
+     "d": {
+      "titulo": "⚠️ Alerta amarilla por tormentas",
+      "cuerpo": "Comienza en 7 h y 50 min. Ráfagas de hasta 90 km/h, 20 a 60 mm de lluvia, posible granizo. Desde hoy 26/12, 15:00 h hasta 20:59 h. Departamentos: Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-f072d99f|00-6f6927",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "ade08417b24154a4"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-2b37229a|45-3386f7",
+      "grave": false,
+      "envio": "202612260709|a",
+      "dev": "ec95fbf75764154e"
+     },
+     "max": 3
     }
    }
   }
@@ -2183,42 +3198,12 @@
   },
   "Esquina|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 20.3,
-   "t": "2026-12-26T06:00:00-03:00"
+   "t": "2026-12-26T06:00:00-03:00",
+   "paso": true
   }
  },
  "peor_todos": "2026-12-26T06:19-03:00",
- "cola_menor": [
-  {
-   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-26T06|2026-12-26T08|2b37229a|45",
-   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-26T06|2026-12-26T08",
-   "orden": "2026-12-26T06:45:56-03:00",
-   "tipo": "alertas",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 06:45 h hasta las 08:59 h. Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-2b37229a|45",
-   "urgente": true,
-   "ttl": 7200,
-   "imagen": null,
-   "_t": "2026-12-26T06:39-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-25 08",
  "lluvia_epis": {},
  "zona_dia": {
@@ -2313,21 +3298,21 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 145,
-   "Goya": 58,
-   "Monte Caseros": 12,
-   "Curuzú Cuatiá": 8,
-   "Capital": 104,
-   "San Luis del Palmar": 4,
-   "San Cosme": 4,
-   "General Paz": 1,
-   "Santo Tomé": 10,
-   "San Roque": 6,
-   "Mburucuyá": 4,
-   "Sauce": 6,
-   "Itatí": 1,
-   "Bella Vista": 5,
-   "Saladas": 2
+   "todos": 153,
+   "Goya": 64,
+   "Monte Caseros": 13,
+   "Curuzú Cuatiá": 9,
+   "Capital": 207,
+   "San Luis del Palmar": 8,
+   "San Cosme": 6,
+   "General Paz": 2,
+   "Santo Tomé": 12,
+   "San Roque": 7,
+   "Mburucuyá": 6,
+   "Sauce": 7,
+   "Itatí": 2,
+   "Bella Vista": 6,
+   "Saladas": 3
   }
  },
  "rio_hito": {
