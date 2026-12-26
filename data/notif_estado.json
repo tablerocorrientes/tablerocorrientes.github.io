@@ -1327,7 +1327,13 @@
   "peor|Monte Caseros|2026122609": "2026-12-26T08:03-03:00",
   "ll|Mercedes|20261226-08": "2026-12-26T08:25-03:00",
   "viento1|Saladas|20261226-1": "2026-12-26T08:36-03:00",
-  "viento2|Saladas|20261226-1": "2026-12-26T08:36-03:00"
+  "viento2|Saladas|20261226-1": "2026-12-26T08:36-03:00",
+  "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T08|2026-12-26T10|8abaeb5a|44": "2026-12-26T09:02-03:00",
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T08|2026-12-26T10|8abaeb5a|44": "2026-12-26T09:02-03:00",
+  "peor|Esquina|2026122610": "2026-12-26T09:02-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261226|m": "2026-12-26T09:02-03:00",
+  "rio-ev|Paraná|Itatí|20261226|m": "2026-12-26T09:02-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261226|m": "2026-12-26T09:02-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1348,7 +1354,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 08:52 h",
+ "actualizado": "26/12/2026, 09:02 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1550,6 +1556,21 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T08|2026-12-26T10|8abaeb5a|44": {
+   "nivel": "naranja",
+   "fen": "tormentas fuertes",
+   "corto": true,
+   "desde": "2026-12-26T08:44:00-03:00",
+   "hasta": "2026-12-26T10:44:00-03:00",
+   "deps": [
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín"
+   ],
+   "titulo": "⛈️ Aviso a muy corto plazo por tormentas fuertes",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-26T09|2026-12-26T14|23a72f90|00": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1609,39 +1630,16 @@
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-25T03|2026-12-26T08|2b37229a|00": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-25T03:00:00-03:00",
-   "hasta": "2026-12-26T08:59:00-03:00",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "COE",
-   "faltas": 0
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 08:36 h",
+  "fecha": "26/12/2026, 09:02 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: 6 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Saladas: 6 dispositivos"
+   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 4 dispositivos",
+   "⏰ Comienza el aviso por tormentas fuertes: 4 dispositivos",
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,84 m: 4 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,81 m: 5 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,71 m: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1663,7 +1661,7 @@
  },
  "informe_usuarios": "2026-12-26",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T08:52-03:00",
+ "subs_ok": "2026-12-26T09:02-03:00",
  "subs_n": 81,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1672,10 +1670,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612241816|a": {
-   "hora": "2026-12-24T18:16-03:00",
-   "dispositivos": 77
-  },
   "202612241822|a": {
    "hora": "2026-12-24T18:22-03:00",
    "dispositivos": 5
@@ -1911,43 +1905,13 @@
   "202612260836|a": {
    "hora": "2026-12-26T08:36-03:00",
    "dispositivos": 6
+  },
+  "202612260902|a": {
+   "hora": "2026-12-26T09:02-03:00",
+   "dispositivos": 19
   }
  },
  "pend": {
-  "202612260745|a": {
-   "hora": "2026-12-26T07:45-03:00",
-   "vence": "2026-12-26T13:45-03:00",
-   "items": {
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Bella Vista: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Bella Vista: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260745-0f6994",
-      "grave": true,
-      "envio": "202612260745|a",
-      "dev": "ab38108d05f815b7"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T08:52-03:00"
-    },
-    "843eac8f788a98fc": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Bella Vista: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Bella Vista: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260745-0f6994",
-      "grave": true,
-      "envio": "202612260745|a",
-      "dev": "843eac8f788a98fc"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-26T08:52-03:00"
-    }
-   }
-  },
   "202612260803|a": {
    "hora": "2026-12-26T08:03-03:00",
    "vence": "2026-12-26T10:03-03:00",
@@ -2672,20 +2636,6 @@
    "hora": "2026-12-26T08:25-03:00",
    "vence": "2026-12-26T11:25-03:00",
    "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
-      "cuerpo": "19,6 mm en la hora de las 08 h y 19,6 mm en las últimas tres horas, según la estación Mercedes - EEA Mercedes, INTA, estaciones automáticas (SIGA) (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Mercedes-b4292d",
-      "grave": false,
-      "envio": "202612260825|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-26T08:52-03:00"
-    },
     "ab38108d05f815b7": {
      "d": {
       "titulo": "🌧️ Lluvia intensa en Mercedes ahora",
@@ -2747,6 +2697,64 @@
      "max": 3,
      "n": 1,
      "ult": "2026-12-26T08:52-03:00"
+    }
+   }
+  },
+  "202612260902|a": {
+   "hora": "2026-12-26T09:02-03:00",
+   "vence": "2026-12-26T15:02-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Mercedes, Paso de los Libres, San Martín: en curso, desde hoy 26/12, 08:44 h hasta hoy 26/12, 10:44 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:44 h (ya comenzó) hasta las 10:44 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260902-0341df",
+      "grave": false,
+      "envio": "202612260902|a",
+      "dev": "11dddce8f477af37",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Mercedes, Paso de los Libres, San Martín: en curso, desde hoy 26/12, 08:44 h hasta hoy 26/12, 10:44 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:44 h (ya comenzó) hasta las 10:44 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260902-0341df",
+      "grave": false,
+      "envio": "202612260902|a",
+      "dev": "88d7319b9a8199ba",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Mercedes, Paso de los Libres, San Martín: en curso, desde hoy 26/12, 08:44 h hasta hoy 26/12, 10:44 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:44 h (ya comenzó) hasta las 10:44 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260902-0341df",
+      "grave": false,
+      "envio": "202612260902|a",
+      "dev": "ab38108d05f815b7",
+      "alarma": "naranja"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⚠️ Alertas para tu zona: aviso",
+      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Mercedes, Paso de los Libres, San Martín: en curso, desde hoy 26/12, 08:44 h hasta hoy 26/12, 10:44 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 08:44 h (ya comenzó) hasta las 10:44 h. Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260902-0341df",
+      "grave": false,
+      "envio": "202612260902|a",
+      "dev": "1a7a0d962b26c89d",
+      "alarma": "naranja"
+     },
+     "max": 3
     }
    }
   }
@@ -2959,8 +2967,8 @@
    "paso": true
   },
   "Esquina|naranja|2026-12-26T09|2026-12-26T14": {
-   "mm": 12.5,
-   "t": "2026-12-26T08:00:00-03:00"
+   "mm": 1.8,
+   "t": "2026-12-26T10:00:00-03:00"
   },
   "Goya|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 9.2,
@@ -3079,19 +3087,19 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 173,
+   "todos": 189,
    "Goya": 76,
    "Monte Caseros": 14,
    "Curuzú Cuatiá": 11,
    "Capital": 310,
    "San Luis del Palmar": 12,
-   "San Cosme": 8,
+   "San Cosme": 10,
    "General Paz": 3,
    "Santo Tomé": 14,
    "San Roque": 9,
    "Mburucuyá": 8,
    "Sauce": 9,
-   "Itatí": 3,
+   "Itatí": 4,
    "Bella Vista": 9,
    "Saladas": 6
   }
