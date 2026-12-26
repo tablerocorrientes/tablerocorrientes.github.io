@@ -1294,7 +1294,11 @@
   "viento1|Goya|20261226-0": "2026-12-26T05:39-03:00",
   "viento2|Goya|20261226-0": "2026-12-26T05:39-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|e8885955|47": "2026-12-26T05:57-03:00",
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|e8885955|47": "2026-12-26T05:57-03:00"
+  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-26T05|2026-12-26T07|e8885955|47": "2026-12-26T05:57-03:00",
+  "viento1|Goya|20261226-1": "2026-12-26T06:01-03:00",
+  "viento1|Esquina|20261226-1": "2026-12-26T06:01-03:00",
+  "viento2|Goya|20261226-1": "2026-12-26T06:01-03:00",
+  "viento2|Esquina|20261226-1": "2026-12-26T06:01-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1315,7 +1319,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 05:57 h",
+ "actualizado": "26/12/2026, 06:01 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1582,10 +1586,12 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 05:57 h",
+  "fecha": "26/12/2026, 06:01 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 16 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 16 dispositivos"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: 10 dispositivos",
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: 4 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Goya: 10 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Esquina: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1607,7 +1613,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T05:57-03:00",
+ "subs_ok": "2026-12-26T06:01-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1616,10 +1622,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240918|a": {
-   "hora": "2026-12-24T09:18-03:00",
-   "dispositivos": 12
-  },
   "202612240925|a": {
    "hora": "2026-12-24T09:25-03:00",
    "dispositivos": 75
@@ -1855,6 +1857,10 @@
   "202612260557|a": {
    "hora": "2026-12-26T05:57-03:00",
    "dispositivos": 16
+  },
+  "202612260601|a": {
+   "hora": "2026-12-26T06:01-03:00",
+   "dispositivos": 10
   }
  },
  "pend": {
@@ -1871,20 +1877,6 @@
       "grave": true,
       "envio": "202612260507|a",
       "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-26T05:53-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Paso de los Libres: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260507-5701d6",
-      "grave": true,
-      "envio": "202612260507|a",
-      "dev": "ab38108d05f815b7"
      },
      "max": 3,
      "n": 2,
@@ -2006,19 +1998,6 @@
      },
      "max": 3
     },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "88d7319b9a8199ba",
-      "alarma": "naranja"
-     },
-     "max": 3
-    },
     "4aac95389e15c63d": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: aviso",
@@ -2028,19 +2007,6 @@
       "grave": false,
       "envio": "202612260557|a",
       "dev": "4aac95389e15c63d",
-      "alarma": "naranja"
-     },
-     "max": 3
-    },
-    "f7eb62838885f084": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "f7eb62838885f084",
       "alarma": "naranja"
      },
      "max": 3
@@ -2067,19 +2033,6 @@
       "grave": false,
       "envio": "202612260557|a",
       "dev": "d67c324ccdcb7f7f",
-      "alarma": "naranja"
-     },
-     "max": 3
-    },
-    "0e5695e4ae0f5fef": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "0e5695e4ae0f5fef",
       "alarma": "naranja"
      },
      "max": 3
@@ -2123,19 +2076,6 @@
      },
      "max": 3
     },
-    "028cb6836b25e92c": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "028cb6836b25e92c",
-      "alarma": "naranja"
-     },
-     "max": 3
-    },
     "391407a5cb2d023f": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: aviso",
@@ -2148,56 +2088,130 @@
       "alarma": "naranja"
      },
      "max": 3
-    },
-    "083c2060b6e85f80": {
+    }
+   }
+  },
+  "202612260601|a": {
+   "hora": "2026-12-26T06:01-03:00",
+   "vence": "2026-12-26T12:01-03:00",
+   "items": {
+    "11dddce8f477af37": {
      "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). 🌪️ Posible tormenta con viento fuerte en Esq Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "083c2060b6e85f80",
-      "alarma": "naranja"
+      "tag": "smn-grupo-202612260601-6d1305",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "11dddce8f477af37"
      },
      "max": 3
     },
-    "843eac8f788a98fc": {
+    "88d7319b9a8199ba": {
      "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). 🌪️ Posible tormenta con viento fuerte en Esq Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "843eac8f788a98fc",
-      "alarma": "naranja"
+      "tag": "smn-grupo-202612260601-6d1305",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "88d7319b9a8199ba"
      },
      "max": 3
     },
-    "c79eaf8462272975": {
+    "4aac95389e15c63d": {
      "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "c79eaf8462272975",
-      "alarma": "naranja"
+      "tag": "smn-grupo-202612260601-213f56",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). 🌪️ Posible tormenta con viento fuerte en Esq Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260601-6d1305",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260601-213f56",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260601-213f56",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. ⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). 🌪️ Posible tormenta con viento fuerte en Esq Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260601-6d1305",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260601-213f56",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "028cb6836b25e92c"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612260601-213f56",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "391407a5cb2d023f"
      },
      "max": 3
     },
     "ec95fbf75764154e": {
      "d": {
-      "titulo": "⚠️ Alertas para tu zona: aviso",
-      "cuerpo": "Aviso a muy corto plazo por tormentas fuertes en Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, Monte Caseros y 5 departamentos más: en curso, desde hoy 26/12, 05:47 h hasta hoy 26/12, 07:47 h. ⏰ Comienza el aviso por tormentas fuertes: Rige desde las 05:47 h (ya comenzó) hasta las 07:47 h. Fuente oficial: SMN.",
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Goya: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Goya: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
       "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612260557-c43b42",
-      "grave": false,
-      "envio": "202612260557|a",
-      "dev": "ec95fbf75764154e",
-      "alarma": "naranja"
+      "tag": "smn-grupo-202612260601-213f56",
+      "grave": true,
+      "envio": "202612260601|a",
+      "dev": "ec95fbf75764154e"
      },
      "max": 3
     }
@@ -2512,8 +2526,8 @@
    "Itatí": 4
   },
   "2026-12-26": {
-   "todos": 129,
-   "Goya": 52,
+   "todos": 133,
+   "Goya": 58,
    "Monte Caseros": 11,
    "Curuzú Cuatiá": 7,
    "Capital": 104,
