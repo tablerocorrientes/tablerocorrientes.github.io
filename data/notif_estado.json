@@ -1291,7 +1291,8 @@
   "viento2|Curuzú Cuatiá|20261226-0": "2026-12-26T04:18-03:00",
   "peor|Esquina|2026122606": "2026-12-26T04:35-03:00",
   "viento1|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00",
-  "viento2|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00"
+  "viento2|Paso de los Libres|20261226-0": "2026-12-26T05:07-03:00",
+  "peor|Monte Caseros|2026122607": "2026-12-26T05:30-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1312,7 +1313,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 05:29 h",
+ "actualizado": "26/12/2026, 05:30 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1573,10 +1574,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 05:07 h",
+  "fecha": "26/12/2026, 05:30 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Paso de los Libres: 4 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Paso de los Libres: 4 dispositivos"
+   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Monte Caseros: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1598,7 +1598,7 @@
  },
  "informe_usuarios": "2026-12-25",
  "diario": "2026-12-25",
- "subs_ok": "2026-12-26T05:20-03:00",
+ "subs_ok": "2026-12-26T05:30-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1607,10 +1607,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612240904|d": {
-   "hora": "2026-12-24T09:04-03:00",
-   "dispositivos": 75
-  },
   "202612240905|a": {
    "hora": "2026-12-24T09:05-03:00",
    "dispositivos": 66
@@ -1846,6 +1842,10 @@
   "202612260507|a": {
    "hora": "2026-12-26T05:07-03:00",
    "dispositivos": 4
+  },
+  "202612260530|a": {
+   "hora": "2026-12-26T05:30-03:00",
+   "dispositivos": 1
   }
  },
  "pend": {
@@ -1863,7 +1863,9 @@
       "envio": "202612260507|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:30-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1874,6 +1876,27 @@
       "grave": true,
       "envio": "202612260507|a",
       "dev": "ab38108d05f815b7"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-26T05:30-03:00"
+    }
+   }
+  },
+  "202612260530|a": {
+   "hora": "2026-12-26T05:30-03:00",
+   "vence": "2026-12-26T07:30-03:00",
+   "items": {
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Monte Caseros",
+      "cuerpo": "Actualización: los modelos corrieron el horario. En 1 h y 30 min, cerca de las 7 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 19,4 mm en una hora). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Monte Caseros-b99a0c",
+      "grave": true,
+      "envio": "202612260530|a",
+      "dev": "6fac078758580441",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -2069,9 +2092,8 @@
    "paso": true
   },
   "Monte Caseros|naranja|2026-12-26T09|2026-12-26T14": {
-   "mm": 17.1,
-   "t": "2026-12-25T02:00:00-03:00",
-   "paso": true
+   "mm": 19.4,
+   "t": "2026-12-26T07:00:00-03:00"
   },
   "Bella Vista|naranja|2026-12-26T09|2026-12-26T14": {
    "mm": 3.7,
@@ -2191,7 +2213,7 @@
   "2026-12-26": {
    "todos": 121,
    "Goya": 40,
-   "Monte Caseros": 9,
+   "Monte Caseros": 10,
    "Curuzú Cuatiá": 6,
    "Capital": 104,
    "San Luis del Palmar": 4,
@@ -2208,9 +2230,5 @@
  },
  "rio_hito": {
   "Paraná|Corrientes": 8.0
- },
- "subs_error": {
-  "fecha": "2026-12-26T05:29-03:00",
-  "detalle": "lectura vacía o fallida (NoneType)"
  }
 }
