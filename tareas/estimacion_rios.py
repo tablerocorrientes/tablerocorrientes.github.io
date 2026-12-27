@@ -263,22 +263,41 @@ def todos_los_puertos(F, B, hoy):
         out[k].sort(key=lambda x: orden[rio].index(x['puerto']) if x['puerto'] in orden[rio] else 99)
     return out
 
-def suav(fechas, pr, actual, vmax=0.06):
-    """Ancla la proyección a la altura real de hoy: se suma el cambio que indica el modelo desde hoy, solo fechas futuras,
-    con inercia los primeros días y un cambio diario máximo realista."""
+def tendencia_obs(puerto, dias=3):
+    """Cambio diario promedio real del puerto en los últimos días (registro diario de la Prefectura)."""
+    import csv
+    try:
+        v = {}
+        for x in csv.DictReader(open(os.path.join(RAIZ, 'data', 'registro', 'rios.csv'), encoding='utf-8')):
+            if (x.get('puerto') or '').strip() == puerto and x.get('altura_m'):
+                v[x['fecha_hora'][:10]] = float(x['altura_m'])
+        f = sorted(v)
+        if len(f) < dias + 1: return 0.0
+        a, b = dt.date.fromisoformat(f[-dias - 1]), dt.date.fromisoformat(f[-1])
+        return (v[f[-1]] - v[f[-dias - 1]]) / max(1, (b - a).days)
+    except Exception:
+        return 0.0
+
+def suav(fechas, pr, actual, vmax=0.06, puerto=None):
+    """Ancla la proyección a la altura real de hoy. Cada día suma un cambio que mezcla la tendencia real del río
+    (últimos 3 días, que se va apagando de a poco) con el cambio diario que indica el modelo: el primer día manda la
+    tendencia, desde el quinto manda el modelo. Se usa el cambio día a día del modelo, no su nivel, y se limita el
+    cambio diario a un valor realista. Solo fechas futuras."""
     if actual is None or not fechas: return fechas, pr
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
-    m0 = None
+    tend = tendencia_obs(puerto) if puerto else 0.0
+    tend = max(-vmax, min(vmax, tend))
+    F, H, hp, k, vp = [], [], float(actual), 0, None
     for f, v in zip(fechas, pr):
-        if f <= hoy: m0 = v
-    F, H, hp, k = [], [], float(actual), 0
-    for f, v in zip(fechas, pr):
-        if f <= hoy: continue
-        k += 1; h = float(actual) + (v - m0) if m0 is not None else v
-        w = min(1.0, k / 3.0); h = w * h + (1 - w) * float(actual)
-        h = max(hp - vmax, min(hp + vmax, h)); F.append(f); H.append(h); hp = h
+        if f <= hoy:
+            vp = v; continue
+        k += 1
+        dm = (v - vp) if vp is not None else 0.0
+        w = min(1.0, (k - 1) / 4.0)
+        paso = w * dm + (1 - w) * tend * 0.88 ** (k - 1)
+        h = max(hp - vmax, min(hp + vmax, hp + paso))
+        F.append(f); H.append(h); hp = h; vp = v
     return F, H
-
 
 def main():
     F = cargar(); hoy = dt.date.today()
@@ -336,7 +355,7 @@ def main():
         b, er, val, pr = modelo(y, [e, [v + 1 for v in p]], LAG_P, math.log)
         marg = round(max(0.2, val or er, er), 2)
         fechas = [str(d1 + dt.timedelta(k)) for k in range(1, LAG_P + 1)]
-        fechas, pr = suav(fechas, pr, act.get('Corrientes'))
+        fechas, pr = suav(fechas, pr, act.get('Corrientes'), puerto='Corrientes')
         if not pr: fechas, pr = [str(d1)], [act.get('Corrientes') or y[-1]]
         ip = max(range(len(pr)), key=lambda i: pr[i])
         cam = e[-1] - e[-4]
@@ -353,7 +372,7 @@ def main():
         b, er, val, pr = modelo(y, [s], LAG_U, lambda v: v)
         marg = round(max(0.3, val or er, er), 2)
         fechas = [str(d1 + dt.timedelta(k)) for k in range(1, LAG_U + 1)]
-        fechas, pr = suav(fechas, pr, act.get('Paso de los Libres'))
+        fechas, pr = suav(fechas, pr, act.get('Paso de los Libres'), puerto='Paso de los Libres')
     if S['paso_libres'] and S['santo_tome'] and len(dias) > 40 and pr:
         ip = max(range(len(pr)), key=lambda i: pr[i])
         out['uruguay'] = {'puerto': 'Paso de los Libres', 'actual': act.get('Paso de los Libres') or round(y[-1], 2), 'anticipacion_dias': LAG_U,
@@ -419,6 +438,31 @@ def main():
                     q['pronostico'] = pp['pronostico']; q['motor'] = 'Yacyretá y río Paraguay'; q['max'] = max(pp['pronostico'], key=lambda z: z['h']); q['ultimo'] = pp['pronostico'][-1]
         except Exception:
             pass
+        # Puertos del Paraná sin proyección vigente (el INA no publica los fines de semana y la demora del modelo ya pasó):
+        # Paso de la Patria, a 30 km aguas arriba de Corrientes, sigue los mismos cambios que Corrientes; los demás,
+        # su tendencia real de los últimos 3 días, que se va apagando. Se marcan como de menor confianza.
+        try:
+            pp = out.get('parana') or {}; cpr = pp.get('pronostico') or []; ca = pp.get('actual')
+            for q in out['puertos'].get('parana', []):
+                if q.get('pronostico') or q.get('actual') is None:
+                    continue
+                a0 = float(q['actual'])
+                if q.get('puerto') == 'Paso de la Patria' and cpr and ca is not None:
+                    q['pronostico'] = [{'fecha': z['fecha'], 'h': round(a0 + z['h'] - float(ca), 2)} for z in cpr]
+                    q['motor'] = 'mismos cambios que Corrientes'
+                elif q.get('puerto') in ('Ituzaingó', 'Itá Ibaté', 'Itatí'):
+                    hoy = dt.date.today(); fs = [str(hoy + dt.timedelta(k)) for k in range(0, 5)]
+                    f2, h2 = suav(fs, [a0] * len(fs), a0, puerto=q['puerto'])
+                    q['pronostico'] = [{'fecha': f, 'h': round(h, 2)} for f, h in zip(f2, h2)]
+                    q['motor'] = 'tendencia de los últimos días'
+                else:
+                    continue
+                q['confiable'] = False; q['margen_m'] = max(q.get('margen_m') or 0.2, 0.3)
+                if q['pronostico']:
+                    q['max'] = max(q['pronostico'], key=lambda z: z['h']); q['ultimo'] = q['pronostico'][-1]
+                    hu = q['ultimo']['h']; q['tendencia'] = 'sube' if hu - a0 > 0.1 else 'baja' if hu - a0 < -0.1 else 'estable'
+        except Exception as ex:
+            print('puertos sin proyección', ex, file=sys.stderr)
     except Exception as e:
         print('puertos', e, file=sys.stderr)
     pa = out.get('parana')
