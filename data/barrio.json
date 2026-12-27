@@ -1,5 +1,5 @@
 {
- "actualizado": "27/12/2026, 07:57 h",
+ "actualizado": "27/12/2026, 09:10 h",
  "dias": {
   "2026-11-02": [
    0,
@@ -1435,53 +1435,53 @@
    0.0,
    0.0,
    0.0,
-   0.03,
-   0.03,
+   0.06,
+   0.06,
    0.0,
    0.0,
-   0.07,
-   0.07,
+   0.13,
+   0.13,
    0.0,
-   0.03,
-   0.0,
-   0.0,
-   0.0,
-   0.6,
-   0.4,
-   0.53,
-   0.7,
-   0.1,
+   0.06,
    0.0,
    0.0,
    0.0,
-   0.48,
-   0.48
+   1.11,
+   0.74,
+   0.98,
+   1.29,
+   0.18,
+   0.0,
+   0.0,
+   0.0,
+   0.89,
+   0.89
   ],
   "2026-12-28": [
-   0.48,
-   0.53,
-   0.53,
-   0.8,
-   1.23,
-   1.5,
-   1.53,
-   1.92,
-   1.19,
-   1.69,
-   1.11,
-   0.54,
-   0.61,
-   0.84,
-   0.91,
-   0.64,
-   0.13,
-   0.3,
-   0.1,
+   0.69,
+   0.76,
+   0.76,
+   1.15,
+   1.77,
+   2.16,
+   2.2,
+   2.77,
+   1.71,
+   2.43,
+   1.6,
+   0.78,
+   0.88,
+   1.21,
+   1.31,
+   0.92,
+   0.19,
+   0.43,
+   0.14,
    0.0,
    0.0,
-   0.03,
-   0.56,
-   0.46
+   0.04,
+   0.81,
+   0.66
   ],
   "2026-12-29": [
    0.19,
@@ -2803,6 +2803,64 @@
    ],
    "usado": 2.4,
    "criterio": "El SMN prevé tormentas fuertes con 70 %: se usa el modelo más alto (ICON, 2,4 mm). Los modelos están muy por debajo del rango de la alerta (70 a 180 mm), que se guarda aparte como escenario severo; las tormentas pueden ser aisladas."
+  },
+  "2026-12-27": {
+   "smn": {
+    "texto": "Parte del SMN difundido por La Nación (08:22 h del 27/12): hoy tormentas fuertes por la mañana (70 %), tormentas por la tarde (70 %). Alerta amarilla para la Capital de 06:23 a 14:59 h (20 a 70 mm), según el SMN (canal oficial, 27/12, 08:36 h).",
+    "mm": [
+     20,
+     70
+    ],
+    "u": "https://www.lanacion.com.ar/clima/corrientes/"
+   },
+   "modelos": [
+    {
+     "n": "GFS (NOAA)",
+     "mm": 6.5,
+     "act": "27/12, 07:17 h"
+    },
+    {
+     "n": "ICON (DWD)",
+     "mm": 1.2,
+     "act": "27/12, 07:17 h"
+    },
+    {
+     "n": "ECMWF",
+     "mm": 2.9,
+     "act": "27/12, 07:17 h"
+    }
+   ],
+   "usado": 6.5,
+   "criterio": "El SMN prevé tormentas fuertes con 70 %: se usa el modelo más alto (GFS (NOAA), 6,5 mm; el promedio de los modelos es 3,5 mm). La distribución horaria se escaló en proporción. El rango de la alerta (20 a 70 mm) se guarda aparte como escenario severo."
+  },
+  "2026-12-28": {
+   "smn": {
+    "texto": "Parte del SMN difundido por La Nación (08:22 h del 27/12): mañana tormentas por la mañana (70 %) y tormentas fuertes por la tarde y la noche (70 %). Alerta amarilla para la Capital desde las 15:00 h del 28/12 hasta las 02:59 h del 29/12, según el SMN (canal oficial, 27/12, 08:36 h).",
+    "mm": [
+     20,
+     70
+    ],
+    "u": "https://www.lanacion.com.ar/clima/corrientes/"
+   },
+   "modelos": [
+    {
+     "n": "GFS (NOAA)",
+     "mm": 8.8,
+     "act": "27/12, 07:17 h"
+    },
+    {
+     "n": "ICON (DWD)",
+     "mm": 18.8,
+     "act": "27/12, 07:17 h"
+    },
+    {
+     "n": "ECMWF",
+     "mm": 25.4,
+     "act": "27/12, 07:17 h"
+    }
+   ],
+   "usado": 25.4,
+   "criterio": "El SMN prevé tormentas fuertes con 70 %: se usa el modelo más alto (ECMWF, 25,4 mm; el promedio de los modelos es 17,7 mm). La distribución horaria se escaló en proporción. El rango de la alerta (20 a 70 mm) se guarda aparte como escenario severo."
   }
  },
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
