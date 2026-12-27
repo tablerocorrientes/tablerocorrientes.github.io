@@ -94,6 +94,10 @@ def guion():
         t = 'Río Paraná: ' + '. '.join(R) + '.'
         if sobre: t += ' Todos por encima de la cota de evacuación.' if len(sobre) == len(R) else ' %d de estos puertos están por encima de la cota de evacuación.' % len(sobre)
         if U: t += ' Río Uruguay sobre la evacuación: ' + '. '.join(U[:3]) + '.'
+        EB = J('eby.json')
+        if (EB.get('dias_sin_parte') or 0) >= 2 and EB.get('ultimo_parte'):
+            f0 = datetime.date.fromisoformat(EB['ultimo_parte'])
+            t += ' La Entidad Binacional Yacyretá no publica su parte diario desde el %d de %s.' % (f0.day, MESES[f0.month - 1])
         S.append(('rios', t))
     # evacuados: último parte oficial
     EV = J('evac.json'); tot = EV.get('total') or {}

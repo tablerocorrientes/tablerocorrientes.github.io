@@ -292,10 +292,24 @@ def main():
     if not F:
         print('estimacion_rios: sin datos'); return
     guardar(F)
+    # Si el INA no publicó (fines de semana, feriados), se completan los días que faltan con el parte de Yacyretá:
+    # caudal afluente informado por la Entidad, como aproximación de lo que suelta la represa. No se guarda en el CSV del INA.
+    eby_usado = None
+    try:
+        EB = json.load(open(os.path.join(RAIZ, 'data', 'eby.json'), encoding='utf-8')).get('partes', {})
+        ult_ina = max(F)
+        for f in sorted(EB):
+            o = EB[f]; f2 = str(dt.date.fromisoformat(f) + dt.timedelta(1))
+            for fe, q in ((f, o.get('afluente_hoy_m3s')), (f2, o.get('afluente_manana_m3s'))):
+                if q and fe > ult_ina and fe not in F:
+                    F[fe] = {'fecha': fe, 'yac_efl': float(q), 'yac_afl': float(q)}; eby_usado = f
+    except Exception:
+        pass
     d0 = dt.date.fromisoformat(min(F)); d1 = dt.date.fromisoformat(max(F))
     dias = [d0 + dt.timedelta(i) for i in range((d1 - d0).days + 1)]
     S = {k: serie(F, k, dias) for k in COLS[1:]}
     out = {'actualizado': dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), 'datos_hasta': str(d1), 'dias_de_registro': len(dias),
+           'yacyreta_parte_eby': eby_usado,
            'aclaracion': 'Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.',
            'fuente_datos': 'Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).'}
     try:
