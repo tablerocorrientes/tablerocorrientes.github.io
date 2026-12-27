@@ -127,7 +127,7 @@ def main():
                     pass
     for x in nuevas:
         x.pop('_t', None)
-    hoy_ = datetime.date.today().isoformat()
+    hoy_ = ahora.date().isoformat()   # no usar datetime.date.today(): 'datetime' es la clase, no el módulo
     dest = [x for x in prensa if x.get('destacada') and (x.get('hasta') or '9') >= hoy_]
     resto = [x for x in (nuevas + prensa) if x not in dest]
     D['prensa'] = dest + resto[:60 - len(dest)]

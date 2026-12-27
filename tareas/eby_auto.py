@@ -66,6 +66,8 @@ def notas():
                     continue
                 if not (ES_EBY.search(tit + ' ' + desc) and ES_INFORME.search(tit + ' ' + desc)):
                     continue
+                if re.search(r'/(?:tag|tags|etiqueta|category|categoria|tema)/', enl) or re.fullmatch(r'(?:entidad binacional )?yacyreta(?: \(eby\))?', norm(tit).strip()):
+                    continue   # página índice de un medio, no una nota
                 medio = (it.findtext('source') or it.findtext('News_Source') or '').strip() or re.sub(r'^www\.', '', urllib.parse.urlparse(enl).netloc)
                 out.append({'titulo': tit, 'enlace': enl, 'desc': desc, 'fecha': f, 'medio': medio, 'fuente': fuente})
     out.sort(key=lambda x: x['fecha'], reverse=True)
@@ -92,7 +94,9 @@ def datos(texto):
     if m and 3000 <= num(m.group(1)) <= 60000:
         d['hoy'] = num(m.group(1))
     ni = norm(t)
-    if re.search(r'tendencia ascendente|ascenso|aumento de (?:los )?caudal|creciente|crecera|seguira creciendo|incremento', ni):
+    if re.search(r'tendencia descendente|descenso gradual|descenso de los (?:niveles|caudales)|descenso progresivo|comenzara a bajar', ni):
+        d['tend'] = 'en baja'
+    elif re.search(r'tendencia ascendente|ascenso|aumento de (?:los )?caudal|creciente|crecera|seguira creciendo|incremento', ni):
         d['tend'] = 'en suba'
     elif re.search(r'descenso|descendente|disminu|bajante', ni):
         d['tend'] = 'en baja'
@@ -117,6 +121,20 @@ def texto_nota(u):
     return html.unescape(' '.join(re.sub(r'<[^>]+>', ' ', p) for p in ps))
 
 
+def directo(u):
+    """Dirección real de una nota que llega como redirección de Google Noticias (si falla, devuelve la original)."""
+    if 'news.google.com' not in u:
+        return u
+    try:
+        from googlenewsdecoder import gnewsdecoder
+        r = gnewsdecoder(u, interval=1)
+        if r.get('success') and str(r.get('decoded_url', '')).startswith('http'):
+            return r['decoded_url']
+    except Exception:
+        pass
+    return u
+
+
 def fmt(n):
     return '{:,}'.format(n).replace(',', '.')
 
@@ -128,7 +146,8 @@ def main():
         print('eby: no se pudo leer puertos.json (%s)' % e)
         return 0
     po = D.get('partes_oficiales') or []
-    hechas = {x.get('fecha') for x in po if 'Yacyret' in (x.get('organismo') or '')}
+    # un informe automático que quedó sin cifras se vuelve a intentar, por si otra nota del mismo día las trae
+    hechas = {x.get('fecha') for x in po if 'Yacyret' in (x.get('organismo') or '') and not (x.get('auto') and 'm³/s' not in (x.get('resumen') or ''))}
     cand = notas()
     if not cand:
         print('eby: sin notas nuevas del informe de Yacyretá')
@@ -142,7 +161,8 @@ def main():
     del_dia = [x for x in cand if x['fecha'].strftime('%d/%m/%Y') == fecha]
     del_dia.sort(key=lambda x: x['fuente'] != 'bing')   # primero las de enlace directo, que se pueden leer
     for c in del_dia[:6]:
-        txt = c['titulo'] + '. ' + c['desc'] + ' ' + (texto_nota(c['enlace']) if c['fuente'] == 'bing' else '')
+        c['enlace'] = directo(c['enlace'])
+        txt = c['titulo'] + '. ' + c['desc'] + ' ' + (texto_nota(c['enlace']) if 'news.google.com' not in c['enlace'] else '')
         for k, v in datos(txt).items():
             d.setdefault(k, v)
         if base is None or (c['fuente'] == 'bing' and base['fuente'] != 'bing'):
@@ -165,7 +185,11 @@ def main():
     res += ' Detalle en la nota de %s.' % base['medio']
     nuevo = {'fecha': fecha, 'organismo': 'Entidad Binacional Yacyretá (EBY), informe hidrológico del río Paraná (difundido en redes)',
              'resumen': res, 'enlace': base['enlace'], 'breve': base['titulo'], 'auto': True}
-    D['partes_oficiales'] = [nuevo] + po
+    previo = [x for x in po if x.get('auto') and x.get('fecha') == fecha and 'Yacyret' in (x.get('organismo') or '')]
+    if previo and not partes:
+        print('eby: el informe del %s sigue sin cifras legibles' % fecha)
+        return 0
+    D['partes_oficiales'] = [nuevo] + [x for x in po if x not in previo]
     json.dump(D, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('eby: informe del %s agregado: %s' % (fecha, res))
     return 0

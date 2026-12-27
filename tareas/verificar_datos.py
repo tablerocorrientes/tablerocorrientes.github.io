@@ -75,6 +75,16 @@ for a in (leer('data/fuentes/smn_alertas_local.json').get('alertas') or []):
 Sl = leer('data/fuentes/smn_alertas_local.json'); ts = fecha(Sl.get('consultado'))
 if not ts or (AHORA - ts).total_seconds() > 6 * 3600:
     marcar('alertas', 'Alertas del SMN', 'La lectura del canal oficial de alertas tiene más de 6 horas (última: %s).' % Sl.get('consultado'), 'SMN (smn.gob.ar/alertas), COE de Corrientes, prensa')
+# 4. prensa, evacuados y Yacyretá: que no queden detenidos sin que nadie lo note
+tq = fecha(P.get('prensa_actualizada'))
+if not tq or (AHORA - tq).total_seconds() > 18 * 3600:
+    marcar('prensa', 'Prensa', 'Sin notas nuevas desde el %s: revisar tareas/prensa_auto.py.' % P.get('prensa_actualizada'), 'Google Noticias y medios locales; si el programa falla, repararlo')
+Ev = (leer('data/evac.json').get('total') or {}); te = fecha(Ev.get('fecha'))
+if not te or (AHORA - te).total_seconds() > 48 * 3600:
+    marcar('evacuados', 'Total provincial de evacuados', 'El último total es del %s: buscar un parte más nuevo, con detalle por localidad.' % Ev.get('fecha'), 'Defensa Civil de Corrientes (Lovinson), municipios, prensa que cite el parte')
+ty = max([t for t in (fecha(x.get('fecha')) for x in P.get('partes_oficiales') or [] if 'Yacyret' in (x.get('organismo') or '') and 'm³/s' in (x.get('resumen') or '')) if t], default=None)
+if not ty or (AHORA - ty).total_seconds() > 72 * 3600:
+    marcar('yacyreta', 'Informe de Yacyretá', 'Sin un informe con caudales en los últimos 3 días.', 'EBY (eby.gov.py), prensa que cite el informe hidrológico')
 json.dump({'generado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'items': items}, open(os.path.join(RAIZ, 'data', 'verificacion.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('Verificación: %d dato(s) para confirmar' % len(items))
 for x in items:

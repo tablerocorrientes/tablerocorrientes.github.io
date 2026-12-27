@@ -7,8 +7,11 @@ Corrientes y, si es un informe más nuevo que el publicado en data/evac.json, lo
 
 Para no publicar un número equivocado exige una de estas dos condiciones:
   a) dos medios distintos dan el mismo número, o
+     (con dos medios, el valor debe estar entre 50 % y 300 % del anterior; con tres o más, se acepta), o
   b) un medio da el número atribuyéndolo a Defensa Civil (o a su director) y el valor es razonable frente al
      anterior (entre 70 % y 300 %).
+Las cifras redondas dichas por el gobernador ("unas 2.000 personas") no son un parte de Defensa Civil: no reemplazan
+el total con detalle por localidad, se guardan aparte en total.declaracion, con fecha y fuente.
 Descarta las notas del Chaco y de otras provincias. No hace commit.
 """
 import json, os, re, sys, unicodedata
@@ -47,8 +50,22 @@ def candidatos():
             if re.search(r'capital|itati|paso de la patria|ituzaingo|goya|san luis|chaco|resistencia|familias', ctx) and 'provincia' not in ctx:
                 continue   # número de una localidad, no del total provincial
             out.append({'v': v, 'medio': n['medio'] or n['fuente'], 'enlace': n['enlace'], 'fecha': n['fecha'],
+                        'gob': v % 500 == 0 and bool(re.search(r'gobernador|valdes', ctx + ' ' + tn)),
                         'dc': bool(re.search(r'defensa civil|lovinson|lovison|coe\b', ctx + ' ' + tn))})
     return out
+
+
+def declaracion(D, tot, L):
+    if not L:
+        return
+    L = sorted(L, key=lambda x: x['fecha'], reverse=True)
+    x = L[0]; fs = x['fecha'].strftime('%d/%m/%Y'); ant = tot.get('declaracion') or {}
+    if ant.get('fecha') == fs:
+        return
+    tot['declaracion'] = {'fecha': fs, 'valor': x['v'], 'quien': 'el gobernador', 'medio': x['medio'], 'enlace': x['enlace']}
+    D['total'] = tot
+    json.dump(D, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('evacuados: cifra redonda del gobernador guardada aparte (%d, %s)' % (x['v'], fs))
 
 
 def main():
@@ -65,13 +82,15 @@ def main():
     C = [c for c in candidatos() if c['fecha'].date() >= f_act.date() and c['v'] != v_act]
     if not C:
         print('evacuados: sin un total provincial nuevo en la prensa'); return
+    declaracion(D, tot, [c for c in C if c['gob']])
+    C = [c for c in C if not c['gob']]
     por = {}
     for c in C:
         por.setdefault(c['v'], []).append(c)
     elegido = None
     for v, L in sorted(por.items(), key=lambda kv: max(x['fecha'] for x in kv[1]), reverse=True):
         medios = {norm(x['medio']) for x in L}
-        if len(medios) >= 2 or (any(x['dc'] for x in L) and (not v_act or 0.7 * v_act <= v <= 3 * v_act)):
+        if len(medios) >= 3 or (len(medios) == 2 and (not v_act or 0.5 * v_act <= v <= 3 * v_act)) or (any(x['dc'] for x in L) and (not v_act or 0.7 * v_act <= v <= 3 * v_act)):
             elegido = (v, sorted(L, key=lambda x: x['fecha'], reverse=True)); break
     if not elegido:
         print('evacuados: candidatos sin confirmar', {v: len(L) for v, L in por.items()}); return

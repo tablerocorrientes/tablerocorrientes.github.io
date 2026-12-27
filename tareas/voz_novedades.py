@@ -103,8 +103,14 @@ def guion():
         DM = (J('dmh_paraguay.json').get('estaciones') or {}).get('Asunción') or {}
         if DM.get('nivel') and DM.get('record'):
             t += ' Río Paraguay: Asunción marca un récord histórico de %s%s.' % (metros(DM['nivel']), ', en ascenso' if (DM.get('variacion') or 0) > 0.01 else '')
-        EB = J('eby.json')
-        if (EB.get('dias_sin_parte') or 0) >= 2 and EB.get('ultimo_parte'):
+        EB = J('eby.json'); inf = None
+        for x in PU.get('partes_oficiales') or []:
+            try: dx = (datetime.date.today() - datetime.datetime.strptime(x['fecha'], '%d/%m/%Y').date()).days
+            except Exception: continue
+            if 'Yacyret' in (x.get('organismo') or '') and 'm³/s' in (x.get('resumen') or '') and 0 <= dx <= 3: inf = x; break
+        if inf:
+            t += ' ' + inf['resumen'].split('. ')[0].rstrip('.').replace('La EBY', 'La Entidad Binacional Yacyretá').replace('m³/s', 'metros cúbicos por segundo').replace('el %s' % inf['fecha'][:5], 'el %d de %s' % (int(inf['fecha'][:2]), MESES[int(inf['fecha'][3:5]) - 1])) + '.'
+        elif (EB.get('dias_sin_parte') or 0) >= 2 and EB.get('ultimo_parte'):
             f0 = datetime.date.fromisoformat(EB['ultimo_parte'])
             t += ' La Entidad Binacional Yacyretá no publica su parte diario desde el %d de %s.' % (f0.day, MESES[f0.month - 1])
         S.append(('rios', t))
@@ -120,6 +126,10 @@ def guion():
         m = re.search(r'en al menos (\d+) localidades', tot.get('texto') or '')
         if tot.get('valor'): t += ', hay %s personas fuera de sus casas' % format(tot['valor'], ',').replace(',', '.') + (' en al menos %s localidades' % m.group(1) if m else '')
         t += '.'
+        dc = tot.get('declaracion') or {}
+        try: nueva = datetime.datetime.strptime(dc['fecha'], '%d/%m/%Y') > datetime.datetime.strptime(tot['fecha'], '%d/%m/%Y')
+        except Exception: nueva = False
+        if nueva: t += ' El %d de %s, %s habló de unas %s personas, sin detalle por localidad.' % (int(dc['fecha'][:2]), MESES[int(dc['fecha'][3:5]) - 1], dc.get('quien', 'el gobernador'), format(dc['valor'], ',').replace(',', '.'))
         if L2: t += ' Las localidades más afectadas son ' + '. '.join('%s, %s%s' % (x['n'], format(x['personas'], ',').replace(',', '.'), ' personas' if k == 0 else '') for k, x in enumerate(L2[:4])) + '.'
         S.append(('evacuados', t))
     # lluvia esperada en la Capital
