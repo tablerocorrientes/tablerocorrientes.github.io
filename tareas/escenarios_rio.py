@@ -57,8 +57,19 @@ def escenarios(E, ina):
                 S.append({'id': 'brasil', 'nombre': 'Con el agua de Brasil', 'pron': [[q['fecha'], q['h']] for q in br['pronostico']], 'margen': br.get('margen_m') or 0.4, 'datos_hasta': br.get('datos_hasta'),
                           'resumen': 'Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta %s m.' % str(max(q['h'] for q in br['pronostico'])).replace('.', ','),
                           'detalle': (br.get('regla') or '') + ' Datos de las represas hasta el %s.' % '/'.join(reversed(str(br.get('datos_hasta', '')).split('-')[1:]))})
-            if ina and ina.get('pron'):
-                S.append({'id': 'oficial', 'nombre': 'Pronóstico oficial del INA', 'pron': ina['pron'], 'margen': 0, 'resumen': ina.get('breve', ''), 'detalle': ina.get('texto', '') + ' ' + ina.get('fuente', '')})
+            # el pronóstico del INA solo se muestra si su informe tiene 7 días o menos y el río todavía no lo superó;
+            # siempre con la fecha del informe en el nombre
+            fi = None
+            try:
+                import re as _re
+                m = _re.search(r'informe del (\d{2})/(\d{2})(?:/(\d{4}))?', (ina or {}).get('texto', '') + ' ' + (ina or {}).get('fuente', ''))
+                if m: fi = dt.date(int(m.group(3) or dt.date.today().year), int(m.group(2)), int(m.group(1)))
+            except Exception:
+                fi = None
+            vieja = fi is not None and (dt.date.today() - fi).days > 7
+            superado = bool(ina and ina.get('pron') and p.get('actual') is not None and float(p['actual']) > max(x[1] for x in ina['pron']))
+            if ina and ina.get('pron') and not vieja and not superado:
+                S.append({'id': 'oficial', 'nombre': 'Pronóstico oficial del INA' + (' (informe del %s)' % fi.strftime('%d/%m') if fi else ''), 'pron': ina['pron'], 'margen': 0, 'resumen': ina.get('breve', ''), 'detalle': ina.get('texto', '') + ' ' + ina.get('fuente', '')})
         out[p['puerto']] = {'actual': p.get('actual'), 'alerta': p.get('alerta'), 'evacuacion': p.get('evacuacion'), 'escenarios': S}
     # trasladar el escenario de Brasil a los puertos cercanos a la Capital
     cor = out.get('Corrientes')
