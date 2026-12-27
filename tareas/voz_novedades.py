@@ -129,7 +129,7 @@ def guion():
         dc = tot.get('declaracion') or {}
         try: nueva = datetime.datetime.strptime(dc['fecha'], '%d/%m/%Y') > datetime.datetime.strptime(tot['fecha'], '%d/%m/%Y')
         except Exception: nueva = False
-        if nueva: t += ' El %d de %s, %s habló de unas %s personas, sin detalle por localidad.' % (int(dc['fecha'][:2]), MESES[int(dc['fecha'][3:5]) - 1], dc.get('quien', 'el gobernador'), format(dc['valor'], ',').replace(',', '.'))
+        if nueva: t += ' El %d de %s, %s habló de unas %s personas; es una declaración, no un parte de Defensa Civil.' % (int(dc['fecha'][:2]), MESES[int(dc['fecha'][3:5]) - 1], dc.get('quien', 'el gobernador'), format(dc['valor'], ',').replace(',', '.'))
         if L2: t += ' Las localidades más afectadas son ' + '. '.join('%s, %s%s' % (x['n'], format(x['personas'], ',').replace(',', '.'), ' personas' if k == 0 else '') for k, x in enumerate(L2[:4])) + '.'
         S.append(('evacuados', t))
     # lluvia esperada en la Capital

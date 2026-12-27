@@ -5,12 +5,10 @@ Defensa Civil de Corrientes no publica un parte propio: el total llega a través
 las notas de las últimas 48 horas, toma el número de "personas evacuadas y autoevacuadas" de la provincia de
 Corrientes y, si es un informe más nuevo que el publicado en data/evac.json, lo actualiza (total, serie y fuente).
 
-Para no publicar un número equivocado exige una de estas dos condiciones:
-  a) dos medios distintos dan el mismo número, o
-     (con dos medios, el valor debe estar entre 50 % y 300 % del anterior; con tres o más, se acepta), o
-  b) un medio da el número atribuyéndolo a Defensa Civil (o a su director) y el valor es razonable frente al
-     anterior (entre 70 % y 300 %).
-Las cifras redondas (por ejemplo, las "unas 2.000 personas" del gobernador) no son un parte de Defensa Civil: no reemplazan
+Solo acepta cifras oficiales: el número tiene que estar atribuido a Defensa Civil de Corrientes, su director o el
+COE provincial, y ser razonable frente al anterior (entre 70 % y 300 %), salvo que lo publiquen dos medios o más.
+Las cifras redondas y las dichas por funcionarios políticos (gobernador, ministros, intendentes) sin atribuirlas a
+Defensa Civil (por ejemplo, las "unas 2.000 personas" del gobernador) son declaraciones a verificar: no reemplazan
 el total con detalle por localidad, se guardan aparte en total.declaracion, con fecha y fuente.
 Descarta las notas del Chaco y de otras provincias. No hace commit.
 """
@@ -50,7 +48,9 @@ def candidatos():
             if re.search(r'capital|itati|paso de la patria|ituzaingo|goya|san luis|chaco|resistencia|familias', ctx) and 'provincia' not in ctx:
                 continue   # número de una localidad, no del total provincial
             out.append({'v': v, 'medio': n['medio'] or n['fuente'], 'enlace': n['enlace'], 'fecha': n['fecha'],
-                        'gob': v % 500 == 0,   # cifra redonda: nunca reemplaza un total con detalle
+                        # cifra redonda o dicha por un funcionario político (gobernador, ministro, intendente) sin atribuirla a
+                        # Defensa Civil: es una declaración a verificar, nunca reemplaza un total oficial
+                        'gob': v % 500 == 0 or (bool(re.search(r'gobernador|valdes|ministr|intendente|vicegobernador|karina|milei', ctx)) and not re.search(r'defensa civil|lovinson|lovison|coe\b', ctx)),
                         'quien': 'el gobernador' if re.search(r'gobernador|valdes', ctx + ' ' + tn) else 'la prensa',
                         'dc': bool(re.search(r'defensa civil|lovinson|lovison|coe\b', ctx + ' ' + tn))})
     return out
@@ -95,7 +95,10 @@ def main():
     elegido = None
     for v, L in sorted(por.items(), key=lambda kv: max(x['fecha'] for x in kv[1]), reverse=True):
         medios = {norm(x['medio']) for x in L}
-        if len(medios) >= 3 or (len(medios) == 2 and (not v_act or 0.5 * v_act <= v <= 3 * v_act)) or (any(x['dc'] for x in L) and (not v_act or 0.7 * v_act <= v <= 3 * v_act)):
+        # solo fuentes oficiales: el número tiene que estar atribuido a Defensa Civil, su director o el COE; que varios
+        # medios repitan una cifra sin esa atribución no la vuelve oficial
+        dc = any(x['dc'] for x in L)
+        if dc and (len(medios) >= 2 or not v_act or 0.7 * v_act <= v <= 3 * v_act):
             elegido = (v, sorted(L, key=lambda x: x['fecha'], reverse=True)); break
     if not elegido:
         print('evacuados: candidatos sin confirmar', {v: len(L) for v, L in por.items()}); return
