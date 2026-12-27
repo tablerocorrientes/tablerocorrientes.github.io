@@ -1450,4 +1450,9 @@ ol.s{padding-left:18px;margin:6px 0 0}
   })();
 })();
 
-</script></body></html>
+</script><script>
+/* control automático de coherencia (lo genera GitHub en cada vuelta): si hay observaciones, se muestran arriba */
+(function(){fetch('/data/control_coherencia.json?'+Date.now()).then(function(r){return r.json();}).then(function(c){if(!c||!(c.avisos||[]).length)return;var d=document.createElement('details');d.style.cssText='margin:8px;padding:8px 12px;border-radius:10px;background:#fff4e5;border:1px solid #ef7d12;color:#13262d;font:14px/1.4 system-ui';
+d.innerHTML='<summary style="cursor:pointer;font-weight:800">🔎 Control de datos: '+c.avisos.length+' observaci'+(c.avisos.length>1?'ones':'ón')+' antes de publicar</summary><ul style="margin:6px 0 0 18px;padding:0">'+c.avisos.map(function(a){return '<li>'+String(a).replace(/</g,'&lt;')+'</li>';}).join('')+'</ul><div style="font-size:12px;opacity:.7;margin-top:4px">Revisión automática del '+c.consultado+'</div>';document.body.insertBefore(d,document.body.firstChild);}).catch(function(){});})();
+</script>
+</body></html>

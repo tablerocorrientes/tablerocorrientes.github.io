@@ -70,6 +70,8 @@ jobs:
               timeout 300 python3 tareas/resumenes_rios.py || true
               timeout 60 python3 tareas/control_alertas.py || true
               timeout 300 python3 tareas/esperado_dia.py || true
+              timeout 60 python3 tareas/control_coherencia.py || true   # coherencia de evacuados, prensa, escenarios, alertas y proyección
+              git add data/control_coherencia.json 2>/dev/null || true
               timeout 120 python3 tareas/eby_partes.py || true
               timeout 240 python3 tareas/voz_novedades.py || true
               timeout 300 python3 tareas/registro.py || true
