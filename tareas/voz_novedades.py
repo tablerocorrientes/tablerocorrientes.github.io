@@ -94,6 +94,9 @@ def guion():
         t = 'Río Paraná: ' + '. '.join(R) + '.'
         if sobre: t += ' Todos por encima de la cota de evacuación.' if len(sobre) == len(R) else ' %d de estos puertos están por encima de la cota de evacuación.' % len(sobre)
         if U: t += ' Río Uruguay sobre la evacuación: ' + '. '.join(U[:3]) + '.'
+        DM = (J('dmh_paraguay.json').get('estaciones') or {}).get('Asunción') or {}
+        if DM.get('nivel') and DM.get('record'):
+            t += ' Río Paraguay: Asunción marca un récord histórico de %s%s.' % (metros(DM['nivel']), ', en ascenso' if (DM.get('variacion') or 0) > 0.01 else '')
         EB = J('eby.json')
         if (EB.get('dias_sin_parte') or 0) >= 2 and EB.get('ultimo_parte'):
             f0 = datetime.date.fromisoformat(EB['ultimo_parte'])

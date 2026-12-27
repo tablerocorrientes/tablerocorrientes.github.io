@@ -305,11 +305,25 @@ def main():
                     F[fe] = {'fecha': fe, 'yac_efl': float(q), 'yac_afl': float(q)}; eby_usado = f
     except Exception:
         pass
+    # Río Paraguay: si el INA no publicó, se completa con Asunción (DMH de Paraguay, publica todos los días).
+    # Puerto Pilcomayo (INA) y Asunción (DMH) están enfrentados; se usa la diferencia media de los días en común.
+    dmh_usado = None
+    try:
+        A = json.load(open(os.path.join(RAIZ, 'data', 'dmh_paraguay.json'), encoding='utf-8'))['estaciones']['Asunción']['serie']
+        com = [f for f in A if isinstance(F.get(f, {}).get('pilcomayo'), float)]
+        if len(com) >= 3:
+            com = sorted(com)[-7:]; off = sum(F[f]['pilcomayo'] - A[f] for f in com) / len(com)
+            upil = max(com)
+            for f in sorted(A):
+                if f > upil and not isinstance(F.get(f, {}).get('pilcomayo'), float):
+                    F.setdefault(f, {'fecha': f})['pilcomayo'] = round(A[f] + off, 2); dmh_usado = f
+    except Exception:
+        pass
     d0 = dt.date.fromisoformat(min(F)); d1 = dt.date.fromisoformat(max(F))
     dias = [d0 + dt.timedelta(i) for i in range((d1 - d0).days + 1)]
     S = {k: serie(F, k, dias) for k in COLS[1:]}
     out = {'actualizado': dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), 'datos_hasta': str(d1), 'dias_de_registro': len(dias),
-           'yacyreta_parte_eby': eby_usado,
+           'yacyreta_parte_eby': eby_usado, 'paraguay_dmh_hasta': dmh_usado,
            'aclaracion': 'Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.',
            'fuente_datos': 'Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).'}
     try:
@@ -396,6 +410,15 @@ def main():
                                         'regla': 'Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio.'}
     try:
         out['puertos'] = todos_los_puertos(F, B, dt.date.today())
+        # Corrientes está aguas abajo de la confluencia: si el modelo principal (Yacyretá más el río Paraguay) llega más lejos
+        # que el modelo del puerto, se usa el principal, porque incluye el agua que baja por el Paraguay.
+        try:
+            pp = out.get('parana') or {}
+            for q in out['puertos'].get('parana', []):
+                if q.get('puerto') == 'Corrientes' and len(pp.get('pronostico') or []) > len(q.get('pronostico') or []):
+                    q['pronostico'] = pp['pronostico']; q['motor'] = 'Yacyretá y río Paraguay'; q['max'] = max(pp['pronostico'], key=lambda z: z['h']); q['ultimo'] = pp['pronostico'][-1]
+        except Exception:
+            pass
     except Exception as e:
         print('puertos', e, file=sys.stderr)
     pa = out.get('parana')

@@ -1,5 +1,5 @@
 {
- "actualizado": "26/12/2026, 23:43 h",
+ "actualizado": "26/12/2026, 23:58 h",
  "puertos": {
   "Paso de la Patria": {
    "actual": 8.75,
@@ -18,51 +18,58 @@
      ],
      "margen": 0.21,
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 0,
-      "error_medio_cm": 27,
-      "sesgo_cm": -27
-     }
+     "detalle": "Usa la descarga de Yacyretá con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     },
     {
      "id": "brasil",
      "nombre": "Con el agua de Brasil",
      "pron": [
       [
-       "2026-12-30",
-       9.43
-      ],
-      [
-       "2026-12-31",
-       9.43
-      ],
-      [
-       "2027-01-01",
-       9.43
-      ],
-      [
        "2027-01-02",
-       9.43
+       9.21
       ]
      ],
-     "margen": 0.38,
+     "margen": 0.39,
      "datos_hasta": "2026-12-25",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 9,43 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (62 cm). Es una aproximación: este puerto responde parecido a la Capital."
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 9,21 m (traslado de lo calculado para Corrientes).",
+     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (40 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
     "id": "brasil",
     "nombre": "Con el agua de Brasil",
-    "h": 9.43,
-    "fecha": "2026-12-30",
-    "h_con_margen": 9.81
+    "h": 9.21,
+    "fecha": "2027-01-02",
+    "h_con_margen": 9.6
    },
    "simulacion": {
     "escenario": "Con el agua de Brasil",
-    "cuadros": [],
+    "cuadros": [
+     {
+      "fecha": "2026-12-24",
+      "h": 8.74,
+      "km2": 32.5,
+      "real": true,
+      "img": "/assets/sim/paso_de_la_patria_0.jpg",
+      "escenario": "imagen real"
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 8.81,
+      "km2": 33.2,
+      "real": false,
+      "img": "/assets/sim/paso_de_la_patria_1.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 9.21,
+      "km2": 37.2,
+      "real": false,
+      "img": "/assets/sim/paso_de_la_patria_2.jpg",
+      "escenario": "con el agua de Brasil"
+     }
+    ],
     "h_referencia": 5.5,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
@@ -75,26 +82,36 @@
     {
      "id": "base",
      "nombre": "Escenario base",
-     "motor": "Yacyretá",
+     "motor": "Yacyretá y río Paraguay",
      "pron": [
       [
        "2026-12-27",
-       8.16
+       8.22
       ],
       [
        "2026-12-28",
-       8.17
+       8.16
+      ],
+      [
+       "2026-12-29",
+       8.21
+      ],
+      [
+       "2026-12-30",
+       8.22
+      ],
+      [
+       "2026-12-31",
+       8.23
+      ],
+      [
+       "2027-01-01",
+       8.23
       ]
      ],
      "margen": 0.24,
-     "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 5 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 100,
-      "error_medio_cm": 1,
-      "sesgo_cm": -1
-     }
+     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
+     "detalle": "Usa la descarga de Yacyretá y río Paraguay con 5 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     },
     {
      "id": "regla",
@@ -102,51 +119,45 @@
      "pron": [
       [
        "2026-12-27",
-       8.2
+       8.22
       ],
       [
        "2026-12-28",
-       8.14
+       8.16
       ],
       [
        "2026-12-29",
-       8.14
+       8.21
+      ],
+      [
+       "2026-12-30",
+       8.22
+      ],
+      [
+       "2026-12-31",
+       8.23
+      ],
+      [
+       "2027-01-01",
+       8.23
       ]
      ],
-     "margen": 0.41,
-     "resumen": "Yacyretá más el río Paraguay: pico de 8,2 m el 27/12.",
-     "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 9 cm (a los caudales actuales).",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 100,
-      "error_medio_cm": 10,
-      "sesgo_cm": 10
-     }
+     "margen": 0.3,
+     "resumen": "Yacyretá más el río Paraguay: pico de 8,23 m el 01/01.",
+     "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales)."
     },
     {
      "id": "brasil",
      "nombre": "Con el agua de Brasil",
      "pron": [
       [
-       "2026-12-30",
-       8.76
-      ],
-      [
-       "2026-12-31",
-       8.79
-      ],
-      [
-       "2027-01-01",
-       8.78
-      ],
-      [
        "2027-01-02",
-       8.65
+       8.63
       ]
      ],
-     "margen": 0.38,
+     "margen": 0.39,
      "datos_hasta": "2026-12-25",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,79 m.",
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,63 m.",
      "detalle": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días. Datos de las represas hasta el 25/12."
     },
     {
@@ -166,13 +177,78 @@
    "peor": {
     "id": "brasil",
     "nombre": "Con el agua de Brasil",
-    "h": 8.79,
-    "fecha": "2026-12-31",
-    "h_con_margen": 9.17
+    "h": 8.63,
+    "fecha": "2027-01-02",
+    "h_con_margen": 9.02
    },
    "simulacion": {
     "escenario": "Con el agua de Brasil",
-    "cuadros": [],
+    "cuadros": [
+     {
+      "fecha": "2026-12-24",
+      "h": 8.18,
+      "km2": 17.7,
+      "real": true,
+      "img": "/assets/sim/corrientes_capital_0.jpg",
+      "escenario": "imagen real"
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 8.22,
+      "km2": 18.0,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_1.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 8.16,
+      "km2": 17.6,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_2.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-29",
+      "h": 8.21,
+      "km2": 17.9,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_3.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-30",
+      "h": 8.22,
+      "km2": 18.0,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_4.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-31",
+      "h": 8.23,
+      "km2": 18.0,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_5.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-01",
+      "h": 8.23,
+      "km2": 18.0,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_6.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 8.63,
+      "km2": 20.7,
+      "real": false,
+      "img": "/assets/sim/corrientes_capital_7.jpg",
+      "escenario": "con el agua de Brasil"
+     }
+    ],
     "h_referencia": 5.5,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
@@ -201,60 +277,99 @@
       ],
       [
        "2026-12-30",
-       6.79
+       6.8
       ],
       [
        "2026-12-31",
-       6.71
+       6.72
       ]
      ],
      "margen": 0.2,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Itaipú e Iguazú con 6 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 100,
-      "error_medio_cm": 6,
-      "sesgo_cm": 6
-     }
+     "detalle": "Usa la descarga de Itaipú e Iguazú con 6 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     },
     {
      "id": "brasil",
      "nombre": "Con el agua de Brasil",
      "pron": [
       [
-       "2026-12-30",
-       7.43
-      ],
-      [
-       "2026-12-31",
-       7.43
-      ],
-      [
-       "2027-01-01",
-       7.43
-      ],
-      [
        "2027-01-02",
-       7.43
+       7.21
       ]
      ],
-     "margen": 0.38,
+     "margen": 0.39,
      "datos_hasta": "2026-12-25",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 7,43 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (62 cm). Es una aproximación: este puerto responde parecido a la Capital."
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 7,21 m (traslado de lo calculado para Corrientes).",
+     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (40 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
     "id": "brasil",
     "nombre": "Con el agua de Brasil",
-    "h": 7.43,
-    "fecha": "2026-12-30",
-    "h_con_margen": 7.81
+    "h": 7.21,
+    "fecha": "2027-01-02",
+    "h_con_margen": 7.6
    },
    "simulacion": {
     "escenario": "Con el agua de Brasil",
-    "cuadros": [],
+    "cuadros": [
+     {
+      "fecha": "2026-12-24",
+      "h": 6.77,
+      "km2": 33.9,
+      "real": true,
+      "img": "/assets/sim/empedrado_0.jpg",
+      "escenario": "imagen real"
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 6.79,
+      "km2": 34.4,
+      "real": false,
+      "img": "/assets/sim/empedrado_1.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 6.8,
+      "km2": 34.7,
+      "real": false,
+      "img": "/assets/sim/empedrado_2.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-29",
+      "h": 6.81,
+      "km2": 35.0,
+      "real": false,
+      "img": "/assets/sim/empedrado_3.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-30",
+      "h": 6.8,
+      "km2": 34.7,
+      "real": false,
+      "img": "/assets/sim/empedrado_4.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-31",
+      "h": 6.72,
+      "km2": 32.6,
+      "real": false,
+      "img": "/assets/sim/empedrado_5.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 7.21,
+      "km2": 45.6,
+      "real": false,
+      "img": "/assets/sim/empedrado_6.jpg",
+      "escenario": "con el agua de Brasil"
+     }
+    ],
     "h_referencia": 5.5,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
@@ -303,34 +418,117 @@
       ],
       [
        "2027-01-04",
-       7.5
+       7.52
       ],
       [
        "2027-01-05",
-       7.43
+       7.45
       ]
      ],
      "margen": 0.28,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Itaipú e Iguazú con 11 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 100,
-      "error_medio_cm": 1,
-      "sesgo_cm": 1
-     }
+     "detalle": "Usa la descarga de Itaipú e Iguazú con 11 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 7.51,
-    "fecha": "2027-01-03",
-    "h_con_margen": 7.79
+    "h": 7.52,
+    "fecha": "2027-01-04",
+    "h_con_margen": 7.8
    },
    "simulacion": {
     "escenario": "Escenario base",
-    "cuadros": [],
+    "cuadros": [
+     {
+      "fecha": "2026-12-24",
+      "h": 7.0,
+      "km2": 30.5,
+      "real": true,
+      "img": "/assets/sim/bella_vista_0.jpg",
+      "escenario": "imagen real"
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 7.09,
+      "km2": 31.9,
+      "real": false,
+      "img": "/assets/sim/bella_vista_1.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 7.19,
+      "km2": 33.4,
+      "real": false,
+      "img": "/assets/sim/bella_vista_2.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-29",
+      "h": 7.29,
+      "km2": 34.9,
+      "real": false,
+      "img": "/assets/sim/bella_vista_3.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-30",
+      "h": 7.39,
+      "km2": 36.4,
+      "real": false,
+      "img": "/assets/sim/bella_vista_4.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-31",
+      "h": 7.45,
+      "km2": 37.4,
+      "real": false,
+      "img": "/assets/sim/bella_vista_5.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-01",
+      "h": 7.46,
+      "km2": 37.5,
+      "real": false,
+      "img": "/assets/sim/bella_vista_6.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 7.49,
+      "km2": 38.0,
+      "real": false,
+      "img": "/assets/sim/bella_vista_7.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 7.51,
+      "km2": 38.3,
+      "real": false,
+      "img": "/assets/sim/bella_vista_8.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-04",
+      "h": 7.52,
+      "km2": 38.4,
+      "real": false,
+      "img": "/assets/sim/bella_vista_9.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-05",
+      "h": 7.45,
+      "km2": 37.4,
+      "real": false,
+      "img": "/assets/sim/bella_vista_10.jpg",
+      "escenario": "escenario base"
+     }
+    ],
     "h_referencia": 5.0,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
@@ -384,13 +582,7 @@
      ],
      "margen": 0.3,
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 12 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 100,
-      "error_medio_cm": 11,
-      "sesgo_cm": -11
-     }
+     "detalle": "Usa la descarga de Yacyretá con 12 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     }
    ],
    "peor": {
@@ -402,7 +594,88 @@
    },
    "simulacion": {
     "escenario": "Escenario base",
-    "cuadros": [],
+    "cuadros": [
+     {
+      "fecha": "2026-12-24",
+      "h": 6.5,
+      "km2": 23.1,
+      "real": true,
+      "img": "/assets/sim/goya_0.jpg",
+      "escenario": "imagen real"
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 6.62,
+      "km2": 24.3,
+      "real": false,
+      "img": "/assets/sim/goya_1.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 6.72,
+      "km2": 25.3,
+      "real": false,
+      "img": "/assets/sim/goya_2.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-29",
+      "h": 6.82,
+      "km2": 26.3,
+      "real": false,
+      "img": "/assets/sim/goya_3.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-30",
+      "h": 6.89,
+      "km2": 27.0,
+      "real": false,
+      "img": "/assets/sim/goya_4.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-31",
+      "h": 6.9,
+      "km2": 27.1,
+      "real": false,
+      "img": "/assets/sim/goya_5.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-01",
+      "h": 6.91,
+      "km2": 27.2,
+      "real": false,
+      "img": "/assets/sim/goya_6.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 6.92,
+      "km2": 27.3,
+      "real": false,
+      "img": "/assets/sim/goya_7.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 6.85,
+      "km2": 26.6,
+      "real": false,
+      "img": "/assets/sim/goya_8.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-04",
+      "h": 6.9,
+      "km2": 27.1,
+      "real": false,
+      "img": "/assets/sim/goya_9.jpg",
+      "escenario": "escenario base"
+     }
+    ],
     "h_referencia": 4.2,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
@@ -455,7 +728,7 @@
       ],
       [
        "2027-01-05",
-       6.06
+       6.07
       ],
       [
        "2027-01-06",
@@ -464,13 +737,7 @@
      ],
      "margen": 0.2,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Itaipú e Iguazú con 12 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 0,
-      "error_medio_cm": 20,
-      "sesgo_cm": -20
-     }
+     "detalle": "Usa la descarga de Itaipú e Iguazú con 12 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     }
    ],
    "peor": {
@@ -482,7 +749,104 @@
    },
    "simulacion": {
     "escenario": "Escenario base",
-    "cuadros": [],
+    "cuadros": [
+     {
+      "fecha": "2026-12-18",
+      "h": 5.72,
+      "km2": 30.1,
+      "real": true,
+      "img": "/assets/sim/esquina_0.jpg",
+      "escenario": "imagen real"
+     },
+     {
+      "fecha": "2026-12-27",
+      "h": 5.82,
+      "km2": 31.8,
+      "real": false,
+      "img": "/assets/sim/esquina_1.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-28",
+      "h": 5.9,
+      "km2": 33.2,
+      "real": false,
+      "img": "/assets/sim/esquina_2.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-29",
+      "h": 5.95,
+      "km2": 34.1,
+      "real": false,
+      "img": "/assets/sim/esquina_3.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-30",
+      "h": 5.99,
+      "km2": 34.8,
+      "real": false,
+      "img": "/assets/sim/esquina_4.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2026-12-31",
+      "h": 6.04,
+      "km2": 35.7,
+      "real": false,
+      "img": "/assets/sim/esquina_5.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-01",
+      "h": 6.05,
+      "km2": 35.9,
+      "real": false,
+      "img": "/assets/sim/esquina_6.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 6.05,
+      "km2": 35.9,
+      "real": false,
+      "img": "/assets/sim/esquina_7.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 6.06,
+      "km2": 36.0,
+      "real": false,
+      "img": "/assets/sim/esquina_8.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-04",
+      "h": 6.07,
+      "km2": 36.2,
+      "real": false,
+      "img": "/assets/sim/esquina_9.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-05",
+      "h": 6.07,
+      "km2": 36.2,
+      "real": false,
+      "img": "/assets/sim/esquina_10.jpg",
+      "escenario": "escenario base"
+     },
+     {
+      "fecha": "2027-01-06",
+      "h": 6.02,
+      "km2": 35.3,
+      "real": false,
+      "img": "/assets/sim/esquina_11.jpg",
+      "escenario": "escenario base"
+     }
+    ],
     "h_referencia": 4.0,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
