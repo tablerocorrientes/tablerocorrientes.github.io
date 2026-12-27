@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T18:42:37Z",
+ "actualizado": "2026-12-27T18:48:06Z",
  "datos_hasta": "2026-12-27",
  "dias_de_registro": 94,
  "yacyreta_parte_eby": null,
@@ -21,26 +21,26 @@
    },
    {
     "fecha": "2026-12-30",
-    "h": 8.37
+    "h": 8.35
    },
    {
     "fecha": "2026-12-31",
-    "h": 8.38
+    "h": 8.36
    },
    {
     "fecha": "2027-01-01",
-    "h": 8.38
+    "h": 8.37
    },
    {
     "fecha": "2027-01-02",
-    "h": 8.39
+    "h": 8.37
    }
   ],
   "pico": {
-   "h": 8.39,
+   "h": 8.37,
    "fecha": "2027-01-02",
-   "min": 8.13,
-   "max": 8.65
+   "min": 8.11,
+   "max": 8.63
   },
   "margen_m": 0.26,
   "error_validacion_m": 0.26,
@@ -68,6 +68,14 @@
    "cambio_3dias_pct": -8,
    "aviso_temprano": false,
    "regla": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días."
+  },
+  "control": {
+   "metodo": "tendencia real y modelo",
+   "tendencia_cm_dia": 4.5,
+   "ventana_dias": 2,
+   "apagado": 0.5,
+   "error_prueba_30d_m": 0.256,
+   "aciertos_registrados": {}
   }
  },
  "uruguay": {
@@ -81,7 +89,7 @@
    },
    {
     "fecha": "2026-12-29",
-    "h": 6.33
+    "h": 6.35
    }
   ],
   "pico": {
@@ -103,6 +111,14 @@
    "umbral_m3s": 6978,
    "aviso_temprano": false,
    "regla": "Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio."
+  },
+  "control": {
+   "metodo": "tendencia real y modelo",
+   "tendencia_cm_dia": -6.0,
+   "ventana_dias": 2,
+   "apagado": 0.5,
+   "error_prueba_30d_m": 1.153,
+   "aciertos_registrados": {}
   }
  },
  "puertos": {
@@ -119,28 +135,28 @@
     "pronostico": [
      {
       "fecha": "2026-12-28",
-      "h": 4.84
+      "h": 4.83
      },
      {
       "fecha": "2026-12-29",
-      "h": 4.85
+      "h": 4.83
      },
      {
       "fecha": "2026-12-30",
-      "h": 4.85
+      "h": 4.83
      },
      {
       "fecha": "2026-12-31",
-      "h": 4.85
+      "h": 4.83
      }
     ],
     "max": {
-     "fecha": "2026-12-29",
-     "h": 4.85
+     "fecha": "2026-12-28",
+     "h": 4.83
     },
     "ultimo": {
      "fecha": "2026-12-31",
-     "h": 4.85
+     "h": 4.83
     },
     "tendencia": "estable"
    },
@@ -156,28 +172,28 @@
     "pronostico": [
      {
       "fecha": "2026-12-28",
-      "h": 7.13
+      "h": 7.1
      },
      {
       "fecha": "2026-12-29",
-      "h": 7.16
+      "h": 7.1
      },
      {
       "fecha": "2026-12-30",
-      "h": 7.17
+      "h": 7.1
      },
      {
       "fecha": "2026-12-31",
-      "h": 7.17
+      "h": 7.1
      }
     ],
     "max": {
-     "fecha": "2026-12-30",
-     "h": 7.17
+     "fecha": "2026-12-28",
+     "h": 7.1
     },
     "ultimo": {
      "fecha": "2026-12-31",
-     "h": 7.17
+     "h": 7.1
     },
     "tendencia": "estable"
    },
@@ -193,28 +209,28 @@
     "pronostico": [
      {
       "fecha": "2026-12-28",
-      "h": 9.01
-     },
-     {
-      "fecha": "2026-12-29",
       "h": 9.03
      },
      {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-29",
       "h": 9.05
      },
      {
+      "fecha": "2026-12-30",
+      "h": 9.06
+     },
+     {
       "fecha": "2026-12-31",
-      "h": 9.05
+      "h": 9.06
      }
     ],
     "max": {
      "fecha": "2026-12-30",
-     "h": 9.05
+     "h": 9.06
     },
     "ultimo": {
      "fecha": "2026-12-31",
-     "h": 9.05
+     "h": 9.06
     },
     "tendencia": "estable"
    },
@@ -238,28 +254,28 @@
      },
      {
       "fecha": "2026-12-30",
-      "h": 8.92
+      "h": 8.9
      },
      {
       "fecha": "2026-12-31",
-      "h": 8.93
+      "h": 8.91
      },
      {
       "fecha": "2027-01-01",
-      "h": 8.93
+      "h": 8.92
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.94
+      "h": 8.92
      }
     ],
     "max": {
-     "fecha": "2027-01-02",
-     "h": 8.94
+     "fecha": "2027-01-01",
+     "h": 8.92
     },
     "ultimo": {
      "fecha": "2027-01-02",
-     "h": 8.94
+     "h": 8.92
     },
     "tendencia": "sube"
    },
@@ -283,28 +299,28 @@
      },
      {
       "fecha": "2026-12-30",
-      "h": 8.37
+      "h": 8.35
      },
      {
       "fecha": "2026-12-31",
-      "h": 8.38
+      "h": 8.36
      },
      {
       "fecha": "2027-01-01",
-      "h": 8.38
+      "h": 8.37
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.39
+      "h": 8.37
      }
     ],
     "max": {
-     "fecha": "2027-01-02",
-     "h": 8.39
+     "fecha": "2027-01-01",
+     "h": 8.37
     },
     "ultimo": {
      "fecha": "2027-01-02",
-     "h": 8.39
+     "h": 8.37
     },
     "tendencia": "estable"
    },

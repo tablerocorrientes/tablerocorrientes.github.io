@@ -263,41 +263,112 @@ def todos_los_puertos(F, B, hoy):
         out[k].sort(key=lambda x: orden[rio].index(x['puerto']) if x['puerto'] in orden[rio] else 99)
     return out
 
-def tendencia_obs(puerto, dias=3):
-    """Cambio diario promedio real del puerto en los últimos días (registro diario de la Prefectura)."""
+def serie_obs(puerto):
     import csv
+    v = {}
     try:
-        v = {}
         for x in csv.DictReader(open(os.path.join(RAIZ, 'data', 'registro', 'rios.csv'), encoding='utf-8')):
             if (x.get('puerto') or '').strip() == puerto and x.get('altura_m'):
                 v[x['fecha_hora'][:10]] = float(x['altura_m'])
-        f = sorted(v)
-        if len(f) < dias + 1: return 0.0
-        a, b = dt.date.fromisoformat(f[-dias - 1]), dt.date.fromisoformat(f[-1])
-        return (v[f[-1]] - v[f[-dias - 1]]) / max(1, (b - a).days)
     except Exception:
-        return 0.0
+        pass
+    return v
 
-def suav(fechas, pr, actual, vmax=0.06, puerto=None):
-    """Ancla la proyección a la altura real de hoy. Cada día suma un cambio que mezcla la tendencia real del río
-    (últimos 3 días, que se va apagando de a poco) con el cambio diario que indica el modelo: el primer día manda la
-    tendencia, desde el quinto manda el modelo. Se usa el cambio día a día del modelo, no su nivel, y se limita el
-    cambio diario a un valor realista. Solo fechas futuras."""
+def _tend(v, f, n):
+    """Cambio diario promedio de los n días anteriores a la fecha f (inclusive)."""
+    d = dt.date.fromisoformat(f); a = str(d - dt.timedelta(n))
+    return (v[f] - v[a]) / n if a in v else None
+
+def mejor_tendencia(puerto, dias=30):
+    """Prueba automática: con lo que el río hizo de verdad en los últimos 30 días, se ensaya cada forma de prolongar la
+    tendencia (ventana de 2, 3 o 5 días; que se apague rápido, despacio o nada; o directamente sin cambio) y se elige la
+    que menos se equivocó a 1 a 6 días. Así la proyección sube si el río sube y baja si baja, sin ajustes a mano."""
+    v = serie_obs(puerto); fs = sorted(v)
+    mejor = (None, 3, 0.88)
+    if len(fs) < 15: return mejor[1], mejor[2], None
+    for n in (2, 3, 5):
+        for dec in (0.0, 0.5, 0.75, 0.88, 1.0):
+            err = []
+            for f in fs[-dias:]:
+                t = _tend(v, f, n)
+                if t is None: continue
+                h = v[f]; d0 = dt.date.fromisoformat(f)
+                for k in range(1, 7):
+                    h += t * dec ** (k - 1) if dec > 0 else 0.0
+                    o = v.get(str(d0 + dt.timedelta(k)))
+                    if o is not None: err.append(abs(h - o))
+            if len(err) >= 20:
+                e = sum(err) / len(err)
+                if mejor[0] is None or e < mejor[0]: mejor = (e, n, dec)
+    return mejor[1], mejor[2], (round(mejor[0], 3) if mejor[0] is not None else None)
+
+ARCH = os.path.join(RAIZ, 'data', 'registro', 'proyecciones_tablero.csv')
+
+def archivar(puerto, variantes):
+    """Guarda las proyecciones del día (una fila por emisión, puerto, variante y fecha), para medir después cuál acertó."""
+    import csv
+    hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
+    filas = []
+    try:
+        filas = [r for r in csv.DictReader(open(ARCH, encoding='utf-8')) if not (r['emision'] == hoy and r['puerto'] == puerto)]
+    except Exception:
+        pass
+    for var, (F, H) in variantes.items():
+        for f, h in zip(F, H):
+            filas.append({'emision': hoy, 'puerto': puerto, 'variante': var, 'fecha': f, 'h': '%.2f' % h})
+    filas = [r for r in filas if r['emision'] >= str(dt.date.fromisoformat(hoy) - dt.timedelta(60))]
+    with open(ARCH, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['emision', 'puerto', 'variante', 'fecha', 'h']); w.writeheader(); w.writerows(filas)
+
+def aciertos(puerto):
+    """Error medio real de cada variante archivada (proyección contra la altura que después midió la Prefectura)."""
+    import csv
+    v = serie_obs(puerto); E = {}
+    try:
+        for r in csv.DictReader(open(ARCH, encoding='utf-8')):
+            if r['puerto'] == puerto and r['fecha'] in v and r['fecha'] > r['emision']:
+                E.setdefault(r['variante'], []).append(abs(float(r['h']) - v[r['fecha']]))
+    except Exception:
+        pass
+    return {k: (round(sum(x) / len(x), 3), len(x)) for k, x in E.items()}
+
+def suav(fechas, pr, actual, vmax=0.06, puerto=None, info=None):
+    """Ancla la proyección a la altura real de hoy y la arma automáticamente:
+    1) la tendencia real del río, con la forma de prolongarla que mejor acertó en los últimos 30 días (puede ser subir,
+       bajar o quedarse); 2) el cambio día a día del modelo (no su nivel); 3) la mezcla entre ambos: el primer día manda la
+       tendencia y desde el quinto el modelo, salvo que el registro de aciertos muestre que la tendencia sola erró menos,
+       y entonces manda la tendencia. Se limita el cambio diario a un valor realista. Solo fechas futuras."""
     if actual is None or not fechas: return fechas, pr
     hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
-    tend = tendencia_obs(puerto) if puerto else 0.0
+    n, dec, err = mejor_tendencia(puerto) if puerto else (3, 0.88, None)
+    v = serie_obs(puerto) if puerto else {}
+    tend = (_tend(v, max(v), n) if v else None) or 0.0
     tend = max(-vmax, min(vmax, tend))
-    F, H, hp, k, vp = [], [], float(actual), 0, None
-    for f, v in zip(fechas, pr):
-        if f <= hoy:
-            vp = v; continue
-        k += 1
-        dm = (v - vp) if vp is not None else 0.0
-        w = min(1.0, (k - 1) / 4.0)
-        paso = w * dm + (1 - w) * tend * 0.88 ** (k - 1)
-        h = max(hp - vmax, min(hp + vmax, hp + paso))
-        F.append(f); H.append(h); hp = h; vp = v
-    return F, H
+    ac = aciertos(puerto) if puerto else {}
+    solo_tend = bool(ac.get('tendencia') and ac.get('publicada') and ac['tendencia'][1] >= 10 and ac['tendencia'][0] < ac['publicada'][0])
+    def armar(usar_modelo):
+        F, H, hp, k, vp = [], [], float(actual), 0, None
+        for f, x in zip(fechas, pr):
+            if f <= hoy:
+                vp = x; continue
+            k += 1
+            dm = (x - vp) if vp is not None else 0.0
+            w = min(1.0, (k - 1) / 4.0) if usar_modelo else 0.0
+            t = tend * dec ** (k - 1) if dec > 0 else 0.0
+            h = max(hp - vmax, min(hp + vmax, hp + w * dm + (1 - w) * t))
+            F.append(f); H.append(h); hp = h; vp = x
+        return F, H
+    pub = armar(not solo_tend); tnd = armar(False)
+    if puerto:
+        try:
+            archivar(puerto, {'publicada': pub, 'tendencia': tnd})
+        except Exception as ex:
+            print('archivo de proyecciones:', ex, file=sys.stderr)
+    if info is not None:
+        info.update({'metodo': 'solo tendencia (acertó más que el modelo)' if solo_tend else 'tendencia real y modelo',
+                     'tendencia_cm_dia': round(tend * 100, 1), 'ventana_dias': n, 'apagado': dec, 'error_prueba_30d_m': err,
+                     'aciertos_registrados': {k: {'error_m': e, 'casos': c} for k, (e, c) in ac.items()}})
+    return pub
 
 def main():
     F = cargar(); hoy = dt.date.today()
@@ -355,7 +426,7 @@ def main():
         b, er, val, pr = modelo(y, [e, [v + 1 for v in p]], LAG_P, math.log)
         marg = round(max(0.2, val or er, er), 2)
         fechas = [str(d1 + dt.timedelta(k)) for k in range(1, LAG_P + 1)]
-        fechas, pr = suav(fechas, pr, act.get('Corrientes'), puerto='Corrientes')
+        INFO_C = {}; fechas, pr = suav(fechas, pr, act.get('Corrientes'), puerto='Corrientes', info=INFO_C)
         if not pr: fechas, pr = [str(d1)], [act.get('Corrientes') or y[-1]]
         ip = max(range(len(pr)), key=lambda i: pr[i])
         cam = e[-1] - e[-4]
@@ -372,7 +443,7 @@ def main():
         b, er, val, pr = modelo(y, [s], LAG_U, lambda v: v)
         marg = round(max(0.3, val or er, er), 2)
         fechas = [str(d1 + dt.timedelta(k)) for k in range(1, LAG_U + 1)]
-        fechas, pr = suav(fechas, pr, act.get('Paso de los Libres'), puerto='Paso de los Libres')
+        INFO_U = {}; fechas, pr = suav(fechas, pr, act.get('Paso de los Libres'), puerto='Paso de los Libres', info=INFO_U)
     if S['paso_libres'] and S['santo_tome'] and len(dias) > 40 and pr:
         ip = max(range(len(pr)), key=lambda i: pr[i])
         out['uruguay'] = {'puerto': 'Paso de los Libres', 'actual': act.get('Paso de los Libres') or round(y[-1], 2), 'anticipacion_dias': LAG_U,
@@ -427,6 +498,11 @@ def main():
             out['uruguay']['brasil'] = {'foz_chapeco_m3s': int(ult), 'max_3dias_m3s': int(mx3), 'datos_hasta': db[-1], 'umbral_m3s': int(p90),
                                         'aviso_temprano': bool(mx3 >= p90),
                                         'regla': 'Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio.'}
+    try:
+        if out.get('parana'): out['parana']['control'] = INFO_C
+        if out.get('uruguay'): out['uruguay']['control'] = INFO_U
+    except NameError:
+        pass
     try:
         out['puertos'] = todos_los_puertos(F, B, dt.date.today())
         # Corrientes está aguas abajo de la confluencia: si el modelo principal (Yacyretá más el río Paraguay) llega más lejos
