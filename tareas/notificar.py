@@ -152,7 +152,11 @@ def coe_en_vivo():
 
 def alertas_fuente():
     """Canal CAP del SMN más las alertas del COE que el canal CAP no trae (mismo nivel y fenómeno con horarios superpuestos)."""
-    cap = leer('data/fuentes/smn_alertas_local.json').get('alertas') or []
+    L0 = leer('data/fuentes/smn_alertas_local.json'); cap = L0.get('alertas') or []
+    try:
+        cap_fresco = (datetime.now(datetime.fromisoformat(L0['consultado_iso']).tzinfo) - datetime.fromisoformat(L0['consultado_iso'])).total_seconds() < 3 * 3600
+    except Exception:
+        cap_fresco = False
     todas = list(cap)
     for c in leer_coe():
         dc = {_ndep(x) for x in (c.get('departamentos') or [])}
@@ -176,6 +180,16 @@ def alertas_fuente():
                     dup = True
             except Exception:
                 continue
+        # el COE redondea los horarios y agrupa los avisos del SMN: si el canal del SMN está al día (consultado hace menos
+        # de 3 horas) y ya tiene un aviso del mismo nivel y fenómeno en un horario que se pisa, el del COE es el mismo aviso
+        if not dup and cap_fresco:
+            for a in cap:
+                try:
+                    if (a.get('nivel') or '')[:4] == c['nivel'][:4] and (a.get('fenomeno') or '').lower()[:6] == c['fenomeno'][:6] and \
+                            datetime.fromisoformat(a['desde_iso']) < datetime.fromisoformat(c['hasta_iso']) and datetime.fromisoformat(c['desde_iso']) < datetime.fromisoformat(a['hasta_iso']):
+                        dup = True; break
+                except Exception:
+                    continue
         if not dup:
             todas.append(c)
     return todas
