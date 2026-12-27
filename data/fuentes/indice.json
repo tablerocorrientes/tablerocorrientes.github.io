@@ -1,6 +1,6 @@
 {
- "consultado": "26/12/2026, 23:40 h",
- "consultado_iso": "2026-12-26T23:40-03:00",
+ "consultado": "27/12/2026, 00:10 h",
+ "consultado_iso": "2026-12-27T00:10-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -51,7 +51,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8327,
+   "caracteres": 8293,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -76,19 +76,19 @@
    "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_horarios_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261225.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261226.txt",
    "estado": 200,
-   "caracteres": 10199,
+   "caracteres": 58,
    "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
   },
   "smn_pronostico_5_dias": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261226.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261227.txt",
    "estado": 200,
-   "caracteres": 17711,
+   "caracteres": 44,
    "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261225.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261226.txt",
    "estado": 200,
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
@@ -128,6 +128,23 @@
    "estado": 200,
    "caracteres": 2906,
    "archivo": "data/fuentes/coe_a_2026_0246_CP.txt"
+  }
+ },
+ "pedidas": {
+  "https://coe.corrientes.gob.ar/a/2026-0252-AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0252-AT",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://coe.corrientes.gob.ar/a/2026-0252-CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0252-CP",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://coe.corrientes.gob.ar/a/2026-0252-NT": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0252-NT",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
   }
  },
  "portales": {
@@ -192,24 +209,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.montecaserosonline.com/vernota.asp?id_noticia=70996": {
-   "url": "https://www.montecaserosonline.com/vernota.asp?id_noticia=70996",
-   "estado": 200,
-   "caracteres": 7402,
-   "archivo": "data/fuentes/web/montecaserosonline_com_vernota_asp_id_noticia_70996.txt"
-  },
-  "https://www.cadenaderadios.com.ar/noticia/89033_ms-de-100-milmetros-cados-en-monte-caseros.htm": {
-   "url": "https://www.cadenaderadios.com.ar/noticia/89033_ms-de-100-milmetros-cados-en-monte-caseros.htm",
-   "estado": 200,
-   "caracteres": 3751,
-   "archivo": "data/fuentes/web/cadenaderadios_com_ar_noticia_89033_ms_de_100_milmetros_cados_en_monte_caseros_htm.txt"
-  },
-  "https://www.noticiero9.com.ar/37315-temporal-en-monte-caseros-hay-barrios-centricos-que-colapsaron": {
-   "url": "https://www.noticiero9.com.ar/37315-temporal-en-monte-caseros-hay-barrios-centricos-que-colapsaron",
-   "estado": "error",
-   "detalle": "HTTP Error 404: NOT FOUND"
-  }
- },
- "pedidas_consultado": "26/12/2026, 18:10 h"
+ "pedidas_consultado": "27/12/2026, 00:10 h"
 }
