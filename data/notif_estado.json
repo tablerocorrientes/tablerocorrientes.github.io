@@ -1437,7 +1437,8 @@
   "riesgo|San Cosme|2026122709": "2026-12-27T10:04-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": "2026-12-27T10:11-03:00",
   "riesgo|Ituzaingó|2026122715": "2026-12-27T10:11-03:00",
-  "rio-hito|Paraná|Corrientes|8,25": "2026-12-27T12:54-03:00"
+  "rio-hito|Paraná|Corrientes|8,25": "2026-12-27T12:54-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": "2026-12-27T14:01-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1458,7 +1459,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "27/12/2026, 13:53 h",
+ "actualizado": "27/12/2026, 14:01 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1589,6 +1590,7 @@
   "ac5e003814b895e9",
   "ace7db4861cf15ea",
   "ada4b6577105045d",
+  "b0e96f50db7c8260",
   "b3edca9ad10d6010",
   "b5a75610c5a2f4d2",
   "b5e0abca18085b19",
@@ -1810,10 +1812,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "27/12/2026, 12:54 h",
+  "fecha": "27/12/2026, 14:01 h",
   "detalle": [
-   "🚨 El Paraná en Corrientes Capital superó los 8,25 m: 81 dispositivos",
-   "suscripciones vencidas borradas: 1"
+   "bienvenida: 1 dispositivos"
   ]
  },
  "pron": {
@@ -1835,8 +1836,8 @@
  },
  "informe_usuarios": "2026-12-27",
  "diario": "2026-12-27",
- "subs_ok": "2026-12-27T13:53-03:00",
- "subs_n": 81,
+ "subs_ok": "2026-12-27T14:01-03:00",
+ "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -2232,7 +2233,26 @@
  "diario_noche": "2026-12-26",
  "peor_hechos": {},
  "peor_todos": "2026-12-26T12:29-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20",
+   "orden": "2026-12-27T15:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Ituzaingó",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-157cb076|00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-27T14:01-03:00"
+  }
+ ],
  "informe_intento": "2026-12-27 08",
  "lluvia_epis": {},
  "zona_dia": {
