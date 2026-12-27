@@ -50,7 +50,13 @@ def guion():
     S.append(('intro', 'Tablero Ciudadano de Corrientes. Novedades del %s %d de %s.' % (DIAS[ahora.weekday()], ahora.day, MESES[ahora.month - 1])))
     # alertas vigentes del SMN
     P = J('pron.json'); A = []
-    for a in P.get('smn') or []:
+    # el canal oficial CAP del SMN manda: si en las últimas 3 h dice que no hay alertas, no se lee ninguna
+    C = J('fuentes/smn_alertas_local.json'); cap_vacio = False
+    try:
+        cap_vacio = (not C.get('alertas')) and (ahora - datetime.datetime.fromisoformat(C.get('consultado_iso'))).total_seconds() < 3 * 3600
+    except Exception:
+        pass
+    for a in ([] if cap_vacio else (P.get('smn') or [])):
         try:
             if datetime.datetime.fromisoformat(a.get('hasta_iso')) < ahora: continue
         except Exception:
