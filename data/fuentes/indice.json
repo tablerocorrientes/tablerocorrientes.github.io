@@ -1,6 +1,6 @@
 {
- "consultado": "27/12/2026, 03:05 h",
- "consultado_iso": "2026-12-27T03:05-03:00",
+ "consultado": "27/12/2026, 03:40 h",
+ "consultado_iso": "2026-12-27T03:40-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -51,7 +51,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8202,
+   "caracteres": 8209,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -84,7 +84,7 @@
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261227.txt",
    "estado": 200,
-   "caracteres": 44,
+   "caracteres": 323,
    "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
@@ -136,32 +136,6 @@
    "archivo": "data/fuentes/coe_a_2026_0246_CP.txt"
   }
  },
- "pedidas": {
-  "https://www.swissinfo.ch/spa/m%c3%a1s-de-9%2e000-personas-evacuadas-por-inundaciones-en-argentina-en-v%c3%adsperas-de-la-navidad/92589659": {
-   "url": "https://www.swissinfo.ch/spa/m%c3%a1s-de-9%2e000-personas-evacuadas-por-inundaciones-en-argentina-en-v%c3%adsperas-de-la-navidad/92589659",
-   "estado": 200,
-   "caracteres": 9491,
-   "archivo": "data/fuentes/web/swissinfo_ch_spa_m_c3_a1s_de_9_2e000_personas_evacuadas_por_inundaciones_en_argentina_en_v.txt"
-  },
-  "https://www.elonce.com/uid-889762": {
-   "url": "https://www.elonce.com/uid-889762",
-   "estado": 200,
-   "caracteres": 7922,
-   "archivo": "data/fuentes/web/elonce_com_uid_889762.txt"
-  },
-  "https://www.conclusion.com.ar/info-general/inundaciones-en-corrientes-el-agua-cubrio-las-viviendas-y-el-intendente-de-paso-de-la-patria-califico-la-situacion-como-catastrofica/12/2026/": {
-   "url": "https://www.conclusion.com.ar/info-general/inundaciones-en-corrientes-el-agua-cubrio-las-viviendas-y-el-intendente-de-paso-de-la-patria-califico-la-situacion-como-catastrofica/12/2026/",
-   "estado": 200,
-   "caracteres": 6378,
-   "archivo": "data/fuentes/web/conclusion_com_ar_info_general_inundaciones_en_corrientes_el_agua_cubrio_las_viviendas_y_e.txt"
-  },
-  "https://www.perfil.com/sociedad/el-parana-no-da-tregua-en-corrientes-mas-de-800-familias-evacuadas-y-el-80-de-paso-de-la-patria-bajo-el-agua-alCEc6D9yeJA": {
-   "url": "https://www.perfil.com/sociedad/el-parana-no-da-tregua-en-corrientes-mas-de-800-familias-evacuadas-y-el-80-de-paso-de-la-patria-bajo-el-agua-alCEc6D9yeJA",
-   "estado": 200,
-   "caracteres": 6704,
-   "archivo": "data/fuentes/web/perfil_com_sociedad_el_parana_no_da_tregua_en_corrientes_mas_de_800_familias_evacuadas_y_e.txt"
-  }
- },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -184,7 +158,7 @@
   "epoca_claudio_polich": {
    "url": "https://www.diarioepoca.com/t41116-claudio-polich",
    "estado": 200,
-   "notas": 23,
+   "notas": 0,
    "archivo": "data/fuentes/portales/epoca_claudio_polich.txt"
   },
   "epoca_jp_valdes": {
@@ -222,6 +196,32 @@
    "estado": 200,
    "notas": 6,
    "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
+ "pedidas": {
+  "https://www.swissinfo.ch/spa/m%c3%a1s-de-9%2e000-personas-evacuadas-por-inundaciones-en-argentina-en-v%c3%adsperas-de-la-navidad/92589659": {
+   "url": "https://www.swissinfo.ch/spa/m%c3%a1s-de-9%2e000-personas-evacuadas-por-inundaciones-en-argentina-en-v%c3%adsperas-de-la-navidad/92589659",
+   "estado": 200,
+   "caracteres": 9491,
+   "archivo": "data/fuentes/web/swissinfo_ch_spa_m_c3_a1s_de_9_2e000_personas_evacuadas_por_inundaciones_en_argentina_en_v.txt"
+  },
+  "https://www.elonce.com/uid-889762": {
+   "url": "https://www.elonce.com/uid-889762",
+   "estado": 200,
+   "caracteres": 7922,
+   "archivo": "data/fuentes/web/elonce_com_uid_889762.txt"
+  },
+  "https://www.conclusion.com.ar/info-general/inundaciones-en-corrientes-el-agua-cubrio-las-viviendas-y-el-intendente-de-paso-de-la-patria-califico-la-situacion-como-catastrofica/12/2026/": {
+   "url": "https://www.conclusion.com.ar/info-general/inundaciones-en-corrientes-el-agua-cubrio-las-viviendas-y-el-intendente-de-paso-de-la-patria-califico-la-situacion-como-catastrofica/12/2026/",
+   "estado": 200,
+   "caracteres": 6378,
+   "archivo": "data/fuentes/web/conclusion_com_ar_info_general_inundaciones_en_corrientes_el_agua_cubrio_las_viviendas_y_e.txt"
+  },
+  "https://www.perfil.com/sociedad/el-parana-no-da-tregua-en-corrientes-mas-de-800-familias-evacuadas-y-el-80-de-paso-de-la-patria-bajo-el-agua-alCEc6D9yeJA": {
+   "url": "https://www.perfil.com/sociedad/el-parana-no-da-tregua-en-corrientes-mas-de-800-familias-evacuadas-y-el-80-de-paso-de-la-patria-bajo-el-agua-alCEc6D9yeJA",
+   "estado": 200,
+   "caracteres": 6704,
+   "archivo": "data/fuentes/web/perfil_com_sociedad_el_parana_no_da_tregua_en_corrientes_mas_de_800_familias_evacuadas_y_e.txt"
   }
  },
  "pedidas_consultado": "27/12/2026, 03:12 h"
