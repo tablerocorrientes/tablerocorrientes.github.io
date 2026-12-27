@@ -585,10 +585,22 @@ def nasa_factor(L):
     except Exception:
         return []
     k, n = factor_nasa()
+    # si el satélite NASA ya erra menos que la estación cercana (con 6 o más casos con lluvia), donde solo hay una
+    # referencia cercana se muestran las dos estimaciones; la cercana sigue primero, el satélite se suma como segunda
+    mejor = False
+    try:
+        VN = json.load(open(os.path.join(DATA, 'fuentes', 'imerg_validacion.json'), encoding='utf-8')).get('nasa') or {}
+        ep = (validacion().get('resumen') or {}).get('error_proximidad_mediana')
+        mejor = (VN.get('casos_con_lluvia') or 0) >= 6 and ep is not None and VN.get('error_mediano_pct') is not None and VN['error_mediano_pct'] <= ep * 100
+    except Exception:
+        pass
     usadas = []
     for e in L['estaciones']:
         e.pop('sat_nasa', None)
-        if e.get('total') is not None or any(v is not None for v in (e.get('valores') or [])[-8:]):
+        ref = e.get('aproximado') or str(e.get('ultimo', '')).startswith(('≈', 'Sin estación'))
+        if e.get('total') is not None and not (mejor and ref):
+            continue
+        if e.get('total') is None and any(v is not None for v in (e.get('valores') or [])[-8:]):
             continue
         c = I.get(e.get('localidad')) or {}
         if not c:
@@ -603,10 +615,15 @@ def nasa_factor(L):
         txt = '%s mm' % num(mm) if mm >= 0.5 else 'sin lluvia'
         e['sat_nasa'] = {'mm': mm, 'mm_sin_corregir': round(sum(v), 1), 'factor': k, 'casos_factor': n,
                          'desde': (fin - datetime.timedelta(hours=23)).strftime('%d/%m %H h'), 'hasta': fin.strftime('%d/%m %H h')}
-        e['ultimo'] = '≈ %s en 24 h hasta las %02d h del %s (satélite NASA corregido ×%s, estimación, no es medición)' % (
+        st = '≈ %s en 24 h hasta las %02d h del %s (satélite NASA corregido ×%s, estimación, no es medición)' % (
             txt, fin.hour, fin.strftime('%d/%m'), num(k))
+        if e.get('total') is not None:   # hay referencia cercana: se suman las dos estimaciones
+            e['sat_nasa']['segunda'] = True
+            e['ultimo'] = '%s. Segunda estimación, satélite NASA: %s' % (str(e.get('ultimo', '')).rstrip('. '), st)
+        else:
+            e['ultimo'] = st
         usadas.append(e.get('localidad'))
-    print('Lluvia, paso 8 (satélite NASA ×%s):' % k, ', '.join(usadas) or 'sin datos', file=sys.stderr)
+    print('Lluvia, paso 8 (satélite NASA ×%s%s):' % (k, ', también como segunda estimación' if mejor else ''), ', '.join(usadas) or 'sin datos', file=sys.stderr)
     return usadas
 
 def main():
