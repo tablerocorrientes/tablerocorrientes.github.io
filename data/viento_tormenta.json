@@ -1,5 +1,5 @@
 {
- "actualizado": "26/12/2026, 20:57 h",
+ "actualizado": "26/12/2026, 21:04 h",
  "umbral_kmh": 65,
  "ciudades": {
   "Corrientes Capital": {
@@ -17,7 +17,7 @@
   "Goya": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 30,
+   "mediana_kmh": 29,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -29,7 +29,7 @@
   "Esquina": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 30,
+   "mediana_kmh": 28,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -65,7 +65,7 @@
   "Mercedes": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 32,
+   "mediana_kmh": 33,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -101,7 +101,7 @@
   "Santo Tomé": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 32,
+   "mediana_kmh": 33,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -125,7 +125,7 @@
   "Ituzaingó": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 35,
+   "mediana_kmh": 34,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -137,7 +137,7 @@
   "Monte Caseros": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 30,
+   "mediana_kmh": 29,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -150,7 +150,13 @@
  "rayos_ok": true,
  "ensamble_ok": true,
  "verificacion": {
-  "n": 0
+  "n": 8,
+  "brier": 0.33,
+  "aciertos": 0,
+  "falsas_alarmas": 0,
+  "sorpresas": 4,
+  "sin_evento_bien": 4,
+  "nota": "Brier: 0 es perfecto; 0,25 equivale a decir siempre 50 %. Evento: ráfaga de 65 km/h o más medida por el SMN en el aeropuerto dentro de las 24 h."
  },
  "caso": {
   "fecha": "9/12/2026",
