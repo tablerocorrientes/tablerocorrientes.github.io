@@ -1412,7 +1412,7 @@
   "smn|alerta|amarilla|tormentas|2026-12-27T06|2026-12-27T22|31eb8160|00": "2026-12-26T18:14-03:00",
   "rio-ev|Paraná|Goya|20261226|t": "2026-12-26T18:14-03:00",
   "rio-ev|Paraná|Esquina|20261226|t": "2026-12-26T18:14-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-26T10|2026-12-26T22|4424dc8f|30": "2026-12-26T22:07-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2026-12-26T10|2026-12-26T22|4424dc8f|30": "2026-12-26T22:45-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1433,7 +1433,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "26/12/2026, 22:26 h",
+ "actualizado": "26/12/2026, 22:45 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1646,9 +1646,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "26/12/2026, 19:06 h",
+  "fecha": "26/12/2026, 22:45 h",
   "detalle": [
-   "Resumen diario del tiempo (noche): 79 dispositivos"
+   "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas: 11 dispositivos"
   ]
  },
  "pron": {
@@ -1670,7 +1670,7 @@
  },
  "informe_usuarios": "2026-12-26",
  "diario": "2026-12-26",
- "subs_ok": "2026-12-26T22:26-03:00",
+ "subs_ok": "2026-12-26T22:45-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1679,10 +1679,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612251808|a": {
-   "hora": "2026-12-25T18:08-03:00",
-   "dispositivos": 16
-  },
   "202612251905|d": {
    "hora": "2026-12-25T19:05-03:00",
    "dispositivos": 81
@@ -1918,6 +1914,10 @@
   "202612261906|d": {
    "hora": "2026-12-26T19:06-03:00",
    "dispositivos": 79
+  },
+  "202612262245|a": {
+   "hora": "2026-12-26T22:45-03:00",
+   "dispositivos": 11
   }
  },
  "pend": {},
@@ -2065,31 +2065,7 @@
  "diario_noche": "2026-12-26",
  "peor_hechos": {},
  "peor_todos": "2026-12-26T12:29-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2026-12-26T10|2026-12-26T22|4424dc8f|30",
-   "tipo": "alertas",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "San Roque",
-    "Sauce"
-   ],
-   "titulo": "✅ Tu zona ya no tiene alerta: terminó la alerta amarilla por tormentas",
-   "solo_deps": true,
-   "cuerpo": "Finalizó a las 22:00 h. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, Goya, Lavalle, Mercedes, San Roque, Sauce. Siguen vigentes o previstas: en Capital está prevista la alerta amarilla desde las 6 h del dom 27/12 hasta las 22 h del dom 27/12; alerta amarilla en Berón de Astrada, Empedrado, General Alvear, General Paz y 10 departamentos más.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2026-12-26T10",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2026-12-26T22:07-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-26 08",
  "lluvia_epis": {},
  "zona_dia": {
@@ -2185,19 +2161,19 @@
   },
   "2026-12-26": {
    "todos": 405,
-   "Goya": 155,
+   "Goya": 162,
    "Monte Caseros": 20,
-   "Curuzú Cuatiá": 19,
+   "Curuzú Cuatiá": 20,
    "Capital": 864,
    "San Luis del Palmar": 47,
    "San Cosme": 30,
    "General Paz": 10,
    "Santo Tomé": 46,
-   "San Roque": 19,
+   "San Roque": 20,
    "Mburucuyá": 26,
-   "Sauce": 17,
+   "Sauce": 18,
    "Itatí": 12,
-   "Bella Vista": 19,
+   "Bella Vista": 20,
    "Saladas": 14
   }
  },
