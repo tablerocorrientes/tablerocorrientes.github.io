@@ -209,6 +209,12 @@ def main():
     vs = []
     try: vs = list(csv.DictReader(open(sat_f, encoding='utf-8')))
     except Exception: pass
+    # en la página solo se muestran fechas futuras (lo pasado ya quedó registrado en el CSV de aciertos)
+    hoy_s = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
+    for o in S.values():
+        for e in o.get('escenarios', []):
+            fut = [x for x in e.get('pron', []) if x[0] > hoy_s]
+            if fut or e.get('pron'): e['pron'] = fut
     json.dump({'actualizado': dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).strftime('%d/%m/%Y, %H:%M h'), 'puertos': S,
                'verificacion_satelite': {'n': len(vs), 'error_medio_pct': round(sum(abs(float(x['error_pct'])) for x in vs) / len(vs)) if vs else None},
                'nota': 'Estimaciones propias del tablero, no oficiales. Acierto: la altura medida quedó dentro del margen del escenario.'},

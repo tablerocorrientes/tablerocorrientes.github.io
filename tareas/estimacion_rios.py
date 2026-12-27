@@ -225,8 +225,23 @@ def todos_los_puertos(F, B, hoy):
         sesgo = sum(res) / len(res) if res else 0.0
         pr = []
         d = ultobs + dt.timedelta(1)
+        # Se parte de la altura real de hoy y se suma solo el cambio que indica el modelo (no su nivel), y el cambio diario
+        # se limita a lo que el río hizo de verdad en las últimas dos semanas: el Paraná no baja ni sube 15 cm de un día para otro.
+        def crudo(x): return sum(a * v for a, v in zip(b, fila(x)))
+        okhoy = 0 <= (ultobs - d0).days - L < len(motores[nm][0])
+        hprev = obs[str(ultobs)]
+        ds = sorted(x for x in dd if str(x) in obs)[-15:]
+        cam = sorted(abs(obs[str(ds[i])] - obs[str(ds[i - 1])]) for i in range(1, len(ds)) if (ds[i] - ds[i - 1]).days == 1) or [0.03]
+        vmax = max(0.03, min(0.10, 2 * cam[len(cam) // 2] + 0.02))  # dos veces el cambio diario típico (mediana), más 2 cm
+        d3 = ultobs - dt.timedelta(3)
+        tend = (obs[str(ultobs)] - obs[str(d3)]) / 3.0 if str(d3) in obs else 0.0
         while d <= fin and (d - d0).days - L < len(motores[nm][0]):
-            pr.append((str(d), sum(a * x for a, x in zip(b, fila(d))) + sesgo * 0.75 ** (d - ultobs).days)); d += dt.timedelta(1)
+            h = (obs[str(ultobs)] + crudo(d) - crudo(ultobs)) if okhoy else crudo(d) + sesgo * 0.75 ** (d - ultobs).days
+            # los primeros días pesa más la tendencia real (el río tiene inercia); desde el tercero manda el modelo
+            k = (d - ultobs).days; w = min(1.0, k / 3.0)
+            h = w * h + (1 - w) * (obs[str(ultobs)] + tend * k)
+            h = max(hprev - vmax, min(hprev + vmax, h))
+            pr.append((str(d), h)); hprev = h; d += dt.timedelta(1)
         me = meta.get((rio, pto), {})
         act = me.get('altura', obs[max(obs)])
         marg = round(max(0.2, val, er), 2)
@@ -248,6 +263,23 @@ def todos_los_puertos(F, B, hoy):
         out[k].sort(key=lambda x: orden[rio].index(x['puerto']) if x['puerto'] in orden[rio] else 99)
     return out
 
+def suav(fechas, pr, actual, vmax=0.06):
+    """Ancla la proyección a la altura real de hoy: se suma el cambio que indica el modelo desde hoy, solo fechas futuras,
+    con inercia los primeros días y un cambio diario máximo realista."""
+    if actual is None or not fechas: return fechas, pr
+    hoy = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3))).date().isoformat()
+    m0 = None
+    for f, v in zip(fechas, pr):
+        if f <= hoy: m0 = v
+    F, H, hp, k = [], [], float(actual), 0
+    for f, v in zip(fechas, pr):
+        if f <= hoy: continue
+        k += 1; h = float(actual) + (v - m0) if m0 is not None else v
+        w = min(1.0, k / 3.0); h = w * h + (1 - w) * float(actual)
+        h = max(hp - vmax, min(hp + vmax, h)); F.append(f); H.append(h); hp = h
+    return F, H
+
+
 def main():
     F = cargar(); hoy = dt.date.today()
     for k in range(12, -1, -1):
@@ -268,7 +300,7 @@ def main():
            'fuente_datos': 'Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).'}
     try:
         P = json.load(open(os.path.join(RAIZ, 'data', 'puertos.json'), encoding='utf-8'))
-        act = {p.get('puerto'): p.get('altura') for p in P.get('puertos', [])}
+        act = {p.get('puerto'): p.get('altura') for p in P.get('puertos', []) + P.get('puertos_uruguay', [])}
     except Exception:
         act = {}
     if S['corrientes'] and S['yac_efl'] and S['pilcomayo'] and len(dias) > 40:
@@ -276,6 +308,8 @@ def main():
         b, er, val, pr = modelo(y, [e, [v + 1 for v in p]], LAG_P, math.log)
         marg = round(max(0.2, val or er, er), 2)
         fechas = [str(d1 + dt.timedelta(k)) for k in range(1, LAG_P + 1)]
+        fechas, pr = suav(fechas, pr, act.get('Corrientes'))
+        if not pr: fechas, pr = [str(d1)], [act.get('Corrientes') or y[-1]]
         ip = max(range(len(pr)), key=lambda i: pr[i])
         cam = e[-1] - e[-4]
         out['parana'] = {'puerto': 'Corrientes', 'actual': act.get('Corrientes') or round(y[-1], 2), 'anticipacion_dias': LAG_P,
@@ -291,6 +325,8 @@ def main():
         b, er, val, pr = modelo(y, [s], LAG_U, lambda v: v)
         marg = round(max(0.3, val or er, er), 2)
         fechas = [str(d1 + dt.timedelta(k)) for k in range(1, LAG_U + 1)]
+        fechas, pr = suav(fechas, pr, act.get('Paso de los Libres'))
+    if S['paso_libres'] and S['santo_tome'] and len(dias) > 40 and pr:
         ip = max(range(len(pr)), key=lambda i: pr[i])
         out['uruguay'] = {'puerto': 'Paso de los Libres', 'actual': act.get('Paso de los Libres') or round(y[-1], 2), 'anticipacion_dias': LAG_U,
                           'pronostico': [{'fecha': f, 'h': round(v, 2)} for f, v in zip(fechas, pr)],
