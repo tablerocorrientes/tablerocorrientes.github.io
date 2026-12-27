@@ -667,10 +667,9 @@ def main():
             for k in ('estimado_satelital', 'fuente_respaldo', 'sat_version'): e.pop(k, None)
     # Orden de fuentes por localidad: 1) SNIH propio, 2) INTA propio, 3) SMN propio,
     # 4) SNIH más cercano, 5) INTA más cercano, 6) SMN más cercano (los tres últimos como aproximado ≈, hasta 25 km;
-    # 40 km en Virasoro y San Roque), 7) sin datos.
+    # 40 km en Virasoro y San Roque), 7) satélite NASA corregido por el factor (última opción), 8) sin datos.
     smn_respaldo(L)
-    if (validacion().get('resumen') or {}).get('antes_que_proximidad'):
-        satelite_respaldo(L, horas)   # el satélite ya demostró errar menos que la proximidad: va antes que ella
+    # el satélite nunca va antes que una estación cercana: siempre es la última opción (decisión del 27/12/2026)
     cercana_respaldo(L, horas)
     siga_respaldo(L, horas, cercanas=True)
     smn_cercana(L)
