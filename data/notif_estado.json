@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "riesgo|Capital|2026121215|3110": "2026-12-12T10:08-03:00",
   "fin|smn|alerta|amarilla|tormentas|2026-12-12T09|2026-12-12T20": "2026-12-12T10:46-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-12T15|2026-12-12T20": "2026-12-12T14:18-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-12T16|2026-12-12T20": "2026-12-12T14:18-03:00",
@@ -1436,7 +1435,9 @@
   "riesgo|Ituzaingó|2026122709": "2026-12-27T09:39-03:00",
   "riesgo|Capital|2026122709|3120": "2026-12-27T09:39-03:00",
   "riesgo|Mburucuyá|2026122709": "2026-12-27T09:39-03:00",
-  "riesgo|San Cosme|2026122709": "2026-12-27T10:04-03:00"
+  "riesgo|San Cosme|2026122709": "2026-12-27T10:04-03:00",
+  "smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": "2026-12-27T10:11-03:00",
+  "riesgo|Ituzaingó|2026122715": "2026-12-27T10:11-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1457,7 +1458,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "27/12/2026, 10:04 h",
+ "actualizado": "27/12/2026, 10:11 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1642,36 +1643,15 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-27T09|2026-12-27T20|157cb076|23": {
+  "smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
    "corto": false,
-   "desde": "2026-12-27T09:23:00-03:00",
+   "desde": "2026-12-27T15:00:00-03:00",
    "hasta": "2026-12-27T20:59:59-03:00",
    "deps": [
     "Ituzaingó",
     "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-27T09|2026-12-27T14|60cf04cd|23": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-27T09:23:00-03:00",
-   "hasta": "2026-12-27T14:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -1693,6 +1673,22 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|amarilla|tormentas|2026-12-28T09|2026-12-28T14|b4911867|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-28T09:00:00-03:00",
+   "hasta": "2026-12-28T14:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-28T09|2026-12-28T20|3d831169|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1706,22 +1702,6 @@
     "Monte Caseros",
     "San Roque",
     "Sauce"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-28T09|2026-12-28T14|b4911867|00": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-28T09:00:00-03:00",
-   "hasta": "2026-12-28T14:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
    ],
    "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
@@ -1777,6 +1757,28 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|amarilla|tormentas|2026-12-27T06|2026-12-27T21|d5354e10|00": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-27T06:00:00-03:00",
+   "hasta": "2026-12-27T21:00:00-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "COE",
+   "faltas": 0
+  },
   "smn|alerta|amarilla|tormentas|2026-12-27T06|2026-12-27T22|31eb8160|00": {
    "nivel": "amarilla",
    "fen": "tormentas",
@@ -1806,10 +1808,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "27/12/2026, 10:04 h",
+  "fecha": "27/12/2026, 10:11 h",
   "detalle": [
-   "bienvenida: 1 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h: 6 dispositivos"
+   "🏘️ Zonas que podrían anegarse en Ituzaingó, de 15 a 21 h: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1831,7 +1832,7 @@
  },
  "informe_usuarios": "2026-12-27",
  "diario": "2026-12-26",
- "subs_ok": "2026-12-27T10:04-03:00",
+ "subs_ok": "2026-12-27T10:11-03:00",
  "subs_n": 80,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1840,10 +1841,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612260210|a": {
-   "hora": "2026-12-26T02:10-03:00",
-   "dispositivos": 5
-  },
   "202612260228|a": {
    "hora": "2026-12-26T02:28-03:00",
    "dispositivos": 4
@@ -2079,6 +2076,10 @@
   "202612271004|a": {
    "hora": "2026-12-27T10:04-03:00",
    "dispositivos": 6
+  },
+  "202612271011|a": {
+   "hora": "2026-12-27T10:11-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -2282,20 +2283,6 @@
      "n": 1,
      "ult": "2026-12-27T10:04-03:00"
     },
-    "08f238c0e333e014": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 09:23 h (ya comenzó) hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-60cf04cd|23-755967",
-      "grave": false,
-      "envio": "202612270939|a",
-      "dev": "08f238c0e333e014"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-27T10:04-03:00"
-    },
     "fe31d8da3d9c5c17": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2347,20 +2334,6 @@
       "grave": false,
       "envio": "202612270939|a",
       "dev": "88d7319b9a8199ba"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-27T10:04-03:00"
-    },
-    "051a9758e5ceb068": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 09:23 h (ya comenzó) hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-60cf04cd|23-755967",
-      "grave": false,
-      "envio": "202612270939|a",
-      "dev": "051a9758e5ceb068"
      },
      "max": 3,
      "n": 1,
@@ -2492,20 +2465,6 @@
      "n": 1,
      "ult": "2026-12-27T10:04-03:00"
     },
-    "ef59f882773f2f2c": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 09:23 h (ya comenzó) hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-60cf04cd|23-755967",
-      "grave": false,
-      "envio": "202612270939|a",
-      "dev": "ef59f882773f2f2c"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-27T10:04-03:00"
-    },
     "1a7a0d962b26c89d": {
      "d": {
       "titulo": "⚠️ Alertas para tu zona: varias",
@@ -2531,20 +2490,6 @@
       "dev": "f7e18858211a4b70"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-27T10:04-03:00"
-    },
-    "c03314222183525c": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 09:23 h (ya comenzó) hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Mburucuyá, Saladas, San Cosme, San Luis del Palmar. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-60cf04cd|23-755967",
-      "grave": false,
-      "envio": "202612270939|a",
-      "dev": "c03314222183525c"
-     },
-     "max": 1,
      "n": 1,
      "ult": "2026-12-27T10:04-03:00"
     },
@@ -2604,30 +2549,6 @@
      },
      "max": 3
     },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-San Cosme-ee1e95",
-      "grave": true,
-      "envio": "202612271004|a",
-      "dev": "ab38108d05f815b7"
-     },
-     "max": 3
-    },
-    "ef59f882773f2f2c": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-San Cosme-ee1e95",
-      "grave": true,
-      "envio": "202612271004|a",
-      "dev": "ef59f882773f2f2c"
-     },
-     "max": 3
-    },
     "1a7a0d962b26c89d": {
      "d": {
       "titulo": "🏘️ Zonas que podrían anegarse en San Cosme, de 09 a 15 h",
@@ -2636,6 +2557,60 @@
       "tag": "riesgo-San Cosme-ee1e95",
       "grave": true,
       "envio": "202612271004|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612271011|a": {
+   "hora": "2026-12-27T10:11-03:00",
+   "vence": "2026-12-27T18:11-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Ituzaingó, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Ituzaingó-f00257",
+      "grave": true,
+      "envio": "202612271011|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Ituzaingó, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Ituzaingó-f00257",
+      "grave": true,
+      "envio": "202612271011|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Ituzaingó, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Ituzaingó-f00257",
+      "grave": true,
+      "envio": "202612271011|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Ituzaingó, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Ituzaingó-f00257",
+      "grave": true,
+      "envio": "202612271011|a",
       "dev": "1a7a0d962b26c89d"
      },
      "max": 3
@@ -2899,7 +2874,7 @@
    "Saladas": 14
   },
   "2026-12-27": {
-   "todos": 108,
+   "todos": 112,
    "Goya": 28,
    "Monte Caseros": 3,
    "Curuzú Cuatiá": 3,
