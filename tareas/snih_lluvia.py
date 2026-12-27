@@ -181,7 +181,11 @@ PUNTOS = {'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53), 'Curuzú Cuati�
           'La Cruz': (-29.17, -56.64), 'La Palmira': (-27.33, -58.05), 'Herlitzka': (-27.57, -58.26), 'Estación Torrent': (-28.83, -56.47),
           'Pueblo Libertador': (-30.22, -59.39), 'Caá Catí': (-27.75, -57.62), 'San Isidro': (-29.50, -59.32), 'Portal Galarza': (-28.10, -56.70),
           'Corrientes Capital': (-27.47, -58.83), 'Saladas': (-28.25, -58.62), 'Santo Tomé ': (-28.55, -56.04),
-          'Mburucuyá': (-28.05, -58.23), 'Garruchos': (-28.17, -55.65), 'Gobernador Virasoro': (-28.05, -56.02)}
+          'Mburucuyá': (-28.05, -58.23), 'Garruchos': (-28.17, -55.65), 'Gobernador Virasoro': (-28.05, -56.02),
+          # estaciones hidrométricas del SNIH (coordenadas oficiales del SNIH), para cubrir con satélite cuando no transmiten
+          'Caá Caraí': (-27.82, -56.26), 'Los Laureles': (-29.76, -59.22), 'Paso Ledesma': (-29.85, -57.67),
+          'Paso Lucero': (-28.99, -58.56), 'Paso Mesa': (-28.92, -57.24), 'Paso Cerrito': (-29.03, -58.79),
+          'San Roquito': (-29.30, -57.57), 'Colonia Carlos Pellegrini': (-28.54, -57.17)}
 
 
 def satelite_respaldo(L, horas):
@@ -559,6 +563,52 @@ def satelite_rango(L, horas):
     print('Lluvia, paso 7 (satélite, en rangos):', ', '.join(usadas) or 'sin datos del satélite', file=sys.stderr)
     return usadas
 
+def factor_nasa():
+    """Factor de corrección del satélite NASA (IMERG): suma de lo medido sobre suma de lo estimado, en los casos en que
+    estación y satélite superan 10 mm. Con menos de 5 casos se usa 1,15 (lo observado el 25 y 26/12/2026). Acotado entre 0,7 y 1,6."""
+    try:
+        D = json.load(open(os.path.join(DATA, 'fuentes', 'imerg_validacion.json'), encoding='utf-8')).get('dias') or {}
+        P = [(v['medido'], v['nasa']) for d in D.values() for v in d.values()
+             if v.get('medido') is not None and v.get('nasa') is not None and v['medido'] >= 10 and v['nasa'] >= 10]
+        if len(P) >= 5:
+            return round(max(0.7, min(1.6, sum(m for m, n in P) / sum(n for m, n in P))), 2), len(P)
+    except Exception:
+        pass
+    return 1.15, 0
+
+def nasa_factor(L):
+    """Paso 8: localidades sin ninguna medición (ni propia, ni del SMN, ni cercana) reciben la lluvia de las últimas 24 horas
+    disponibles del satélite NASA IMERG (publicado con unas 14 horas de demora), multiplicada por el factor de corrección.
+    Se informa como estimación aproximada, con su período; no llena el dato hora por hora ni dispara avisos."""
+    try:
+        I = json.load(open(os.path.join(DATA, 'fuentes', 'imerg_lluvia.json'), encoding='utf-8'))
+    except Exception:
+        return []
+    k, n = factor_nasa()
+    usadas = []
+    for e in L['estaciones']:
+        e.pop('sat_nasa', None)
+        if e.get('total') is not None or any(v is not None for v in (e.get('valores') or [])[-8:]):
+            continue
+        c = I.get(e.get('localidad')) or {}
+        if not c:
+            continue
+        hs = sorted(c)
+        fin = datetime.datetime.strptime(hs[-1], '%Y-%m-%dT%H')
+        ini = (fin - datetime.timedelta(hours=23)).strftime('%Y-%m-%dT%H')
+        v = [c[h] for h in hs if h >= ini]
+        if len(v) < 20:
+            continue
+        mm = round(sum(v) * k, 1)
+        txt = '%s mm' % num(mm) if mm >= 0.5 else 'sin lluvia'
+        e['sat_nasa'] = {'mm': mm, 'mm_sin_corregir': round(sum(v), 1), 'factor': k, 'casos_factor': n,
+                         'desde': (fin - datetime.timedelta(hours=23)).strftime('%d/%m %H h'), 'hasta': fin.strftime('%d/%m %H h')}
+        e['ultimo'] = '≈ %s en 24 h hasta las %02d h del %s (satélite NASA corregido ×%s, estimación, no es medición)' % (
+            txt, fin.hour, fin.strftime('%d/%m'), num(k))
+        usadas.append(e.get('localidad'))
+    print('Lluvia, paso 8 (satélite NASA ×%s):' % k, ', '.join(usadas) or 'sin datos', file=sys.stderr)
+    return usadas
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -625,6 +675,7 @@ def main():
     siga_respaldo(L, horas, cercanas=True)
     smn_cercana(L)
     satelite_rango(L, horas)
+    nasa_factor(L)   # paso 8: donde no hay ninguna medición, satélite NASA con factor de corrección
     validar_satelite(L)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
     # en cada localidad: (1) la estación que mide de verdad va primero, y entre dos que miden, la que más registró;
     # (2) una estación que marca 0 en todas las horas mientras otra de la misma localidad midió 10 mm o más queda como posible falla;

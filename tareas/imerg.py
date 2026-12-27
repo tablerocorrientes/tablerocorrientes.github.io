@@ -60,14 +60,16 @@ def main():
     except Exception:
         C = {}
     leidos = set(C.get('_leidos', []))
+    nuevas = [l for l in PUNTOS if l.strip() not in C]   # localidades sumadas después: se rellenan con lo ya leído
     ahora = datetime.datetime.now(datetime.timezone.utc)
     t0 = ahora.replace(minute=0 if ahora.minute < 30 else 30, second=0, microsecond=0)
     nuevos, listados = 0, {}
     for k in range(26, 110):   # de 13 a 55 horas atrás, de a media hora (solo lo que falta)
         t = t0 - datetime.timedelta(minutes=30 * k)
         clave = t.strftime('%Y%m%d%H%M')
-        if clave in leidos:
+        if clave in leidos and not nuevas:
             continue
+        solo = nuevas if clave in leidos else None
         try:
             ruta = archivo(op, t, listados)
             if not ruta:
@@ -84,6 +86,8 @@ def main():
         hl = (t.astimezone(AR) + datetime.timedelta(minutes=30))
         hk = (hl.replace(minute=0) if hl.minute == 0 else hl.replace(minute=0) + datetime.timedelta(hours=1)).strftime('%Y-%m-%dT%H')
         for loc, (la, lo) in PUNTOS.items():
+            if solo is not None and loc not in solo:
+                continue
             i, j = int((lo + 180) / 0.1), int((la + 90) / 0.1)
             v = (g.get(i) or [None] * 99)[j - LAT0] if LAT0 <= j <= LAT1 else None
             if v is None or v < 0 or v > 150:
