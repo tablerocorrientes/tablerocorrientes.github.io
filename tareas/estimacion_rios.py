@@ -332,6 +332,42 @@ def aciertos(puerto):
         pass
     return {k: (round(sum(x) / len(x), 3), len(x)) for k, x in E.items()}
 
+CTRL = os.path.join(RAIZ, 'data', 'registro', 'control_proyecciones.csv')
+
+def verificar(puerto):
+    """Control automático: cruza cada proyección archivada con la altura que después midió la Prefectura.
+    Deja el registro completo en data/registro/control_proyecciones.csv (emisión, fecha, días de anticipación,
+    proyectado, real, error) y devuelve el sesgo medio por anticipación (proyectado menos real) de las últimas
+    10 emisiones de la proyección publicada, para corregirla."""
+    import csv
+    v = serie_obs(puerto); filas = []; S = {}; ult = None
+    try:
+        for r in csv.DictReader(open(ARCH, encoding='utf-8')):
+            if r['puerto'] != puerto or r['fecha'] not in v or r['fecha'] <= r['emision']: continue
+            k = (dt.date.fromisoformat(r['fecha']) - dt.date.fromisoformat(r['emision'])).days
+            e = float(r['h']) - v[r['fecha']]
+            filas.append({'emision': r['emision'], 'puerto': puerto, 'variante': r['variante'], 'fecha': r['fecha'], 'anticipacion_dias': k,
+                          'proyectado': r['h'], 'real': '%.2f' % v[r['fecha']], 'error_m': '%.2f' % e})
+            if r['variante'] == 'publicada':
+                S.setdefault(k, []).append((r['emision'], e))
+            if r['variante'] in ('publicada', 'anterior'):
+                if k == 1 and (ult is None or r['fecha'] > ult['fecha']): ult = {'fecha': r['fecha'], 'proyectado': float(r['h']), 'real': v[r['fecha']], 'error_cm': round(e * 100)}
+    except Exception:
+        pass
+    try:
+        otras = [r for r in csv.DictReader(open(CTRL, encoding='utf-8')) if r['puerto'] != puerto]
+    except Exception:
+        otras = []
+    with open(CTRL, 'w', encoding='utf-8', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=['emision', 'puerto', 'variante', 'fecha', 'anticipacion_dias', 'proyectado', 'real', 'error_m'])
+        w.writeheader(); w.writerows(otras + sorted(filas, key=lambda x: (x['emision'], x['variante'], x['fecha'])))
+    sesgo, resumen = {}, {}
+    for k, L in S.items():
+        L = sorted(L)[-10:]; es = [e for _, e in L]
+        resumen[k] = {'casos': len(es), 'error_medio_cm': round(100 * sum(abs(e) for e in es) / len(es)), 'sesgo_cm': round(100 * sum(es) / len(es))}
+        if len(es) >= 5: sesgo[k] = sum(es) / len(es)
+    return sesgo, resumen, ult
+
 def suav(fechas, pr, actual, vmax=0.06, puerto=None, info=None):
     """Ancla la proyección a la altura real de hoy y la arma automáticamente:
     1) la tendencia real del río, con la forma de prolongarla que mejor acertó en los últimos 30 días (puede ser subir,
@@ -359,6 +395,12 @@ def suav(fechas, pr, actual, vmax=0.06, puerto=None, info=None):
             F.append(f); H.append(h); hp = h; vp = x
         return F, H
     pub = armar(not solo_tend); tnd = armar(False)
+    sesgo, resumen, ult = verificar(puerto) if puerto else ({}, {}, None)
+    if sesgo:   # si viene errando siempre para el mismo lado, se corrige la mitad de ese desvío (con 5 o más casos)
+        cs, c = [], 0.0
+        for i in range(len(pub[1])):
+            c = sesgo.get(i + 1, c); cs.append(c)   # sin casos para ese día de anticipación: se usa el del día anterior
+        pub = (pub[0], [h - 0.5 * x for h, x in zip(pub[1], cs)])
     if puerto:
         try:
             archivar(puerto, {'publicada': pub, 'tendencia': tnd})
@@ -367,7 +409,9 @@ def suav(fechas, pr, actual, vmax=0.06, puerto=None, info=None):
     if info is not None:
         info.update({'metodo': 'solo tendencia (acertó más que el modelo)' if solo_tend else 'tendencia real y modelo',
                      'tendencia_cm_dia': round(tend * 100, 1), 'ventana_dias': n, 'apagado': dec, 'error_prueba_30d_m': err,
-                     'aciertos_registrados': {k: {'error_m': e, 'casos': c} for k, (e, c) in ac.items()}})
+                     'aciertos_registrados': {k: {'error_m': e, 'casos': c} for k, (e, c) in ac.items()},
+                     'por_anticipacion': {str(k): r for k, r in sorted(resumen.items())}, 'ultima_verificacion': ult,
+                     'correccion_sesgo_cm': {str(k): round(-50 * x) for k, x in sorted(sesgo.items())}})
     return pub
 
 def main():

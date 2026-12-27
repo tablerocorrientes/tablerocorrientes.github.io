@@ -1710,7 +1710,11 @@ window.tcEstadoAlerta=function(P,loc){
       h+='<details class="ep-d"><summary>Ver más: día por día y cómo se calcula ▾</summary>'+det+'</details>';}
     el.innerHTML=h+'</div>';}
   window.tcEstPintar=function(){fetch('/data/estimacion_rios.json?'+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){window.tcESTj=j;
-    var a=document.getElementById('estRios');if(a)pintar(a,j,'full');var b=document.getElementById('estRios2');if(b)pintar(b,j,'full');var c=document.getElementById('tc-est-home');if(c)pintar(c,j,'home');}).catch(function(){});};
+    var a=document.getElementById('estRios');if(a)pintar(a,j,'full');var b=document.getElementById('estRios2');if(b)pintar(b,j,'full');[a,b].forEach(function(el){if(!el)return;var c=(j.parana||{}).control,old=el.querySelector('.tc-ctrl');if(old)old.remove();if(!c)return;var u=c.ultima_verificacion,p=(c.por_anticipacion||{})['1'],f=function(x){return String(x.toFixed(2)).replace('.',',');},t='';
+      if(u)t+='Para el '+u.fecha.slice(8,10)+'/'+u.fecha.slice(5,7)+' se había proyectado '+f(u.proyectado)+' m y la Prefectura midió '+f(u.real)+' m ('+(u.error_cm===0?'acierto exacto':'diferencia de '+Math.abs(u.error_cm)+' cm')+'). ';
+      if(p)t+='Error medio a un día: '+p.error_medio_cm+' cm en '+p.casos+' casos. ';
+      t+='Cada proyección queda registrada, se compara con la medición real y el método se ajusta solo.';
+      var d=document.createElement('p');d.className='tc-ctrl';d.style.cssText='margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(0,137,123,.1);font-size:.86rem;line-height:1.35';d.innerHTML='<b>🔎 Control automático.</b> '+t;el.appendChild(d);});var c=document.getElementById('tc-est-home');if(c)pintar(c,j,'home');}).catch(function(){});};
   var n=0,iv=setInterval(function(){if(document.getElementById('estRios')||document.getElementById('tc-est-home')||++n>40){clearInterval(iv);window.tcEstPintar();}},500);})();
 (function(){function ir(force){if(!force&&location.hash!=='#estRios')return;var el=document.getElementById('estRios');if(!el)return;
   var e=el.parentElement;while(e&&e!==document.body){if(e.tagName==='DETAILS')e.open=true;if(e.hidden&&e.id){var bt=document.querySelector('#temabar [data-t="'+e.id+'"],.tema[data-t="'+e.id+'"]');if(bt)bt.click();else e.hidden=false;}e=e.parentElement;}
