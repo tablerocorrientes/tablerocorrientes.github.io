@@ -1,55 +1,6 @@
 {
- "actualizado": "27/12/2026, 02:35 h",
+ "actualizado": "27/12/2026, 03:10 h",
  "puertos": {
-  "Paso de la Patria": {
-   "actual": 8.76,
-   "alerta": 6.5,
-   "evacuacion": 7,
-   "escenarios": [
-    {
-     "id": "base",
-     "nombre": "Escenario base",
-     "motor": "Yacyretá",
-     "pron": [],
-     "margen": 0.21,
-     "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 1,
-      "aciertos_pct": 0,
-      "error_medio_cm": 28,
-      "sesgo_cm": -28
-     }
-    },
-    {
-     "id": "brasil",
-     "nombre": "Con el agua de Brasil",
-     "pron": [
-      [
-       "2027-01-02",
-       9.27
-      ]
-     ],
-     "margen": 0.39,
-     "datos_hasta": "2026-12-25",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 9,27 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (45 cm). Es una aproximación: este puerto responde parecido a la Capital."
-    }
-   ],
-   "peor": {
-    "id": "brasil",
-    "nombre": "Con el agua de Brasil",
-    "h": 9.27,
-    "fecha": "2027-01-02",
-    "h_con_margen": 9.66
-   },
-   "simulacion": {
-    "escenario": "Con el agua de Brasil",
-    "cuadros": [],
-    "h_referencia": 5.5,
-    "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
-   }
-  },
   "Corrientes": {
    "actual": 8.22,
    "alerta": 6.5,
