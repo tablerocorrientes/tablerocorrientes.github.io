@@ -1433,7 +1433,7 @@
   "smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": "2026-12-27T10:11-03:00",
   "riesgo|Ituzaingó|2026122715": "2026-12-27T10:11-03:00",
   "rio-hito|Paraná|Corrientes|8,25": "2026-12-27T12:54-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": "2026-12-27T14:01-03:00"
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00": "2026-12-27T14:38-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1454,7 +1454,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "27/12/2026, 14:27 h",
+ "actualizado": "27/12/2026, 14:38 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1476,6 +1476,7 @@
   "129a7b5b9fcd65a7",
   "1336561505af8083",
   "155a5d23b5baae42",
+  "156ca2e0c0bf840c",
   "1685ba43d960c022",
   "1778f7f1f8c4cee5",
   "181c169865a0ff0f",
@@ -1807,9 +1808,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "27/12/2026, 14:01 h",
+  "fecha": "27/12/2026, 14:38 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "⏰ Comienza la alerta amarilla por tormentas: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1831,8 +1832,8 @@
  },
  "informe_usuarios": "2026-12-27",
  "diario": "2026-12-27",
- "subs_ok": "2026-12-27T14:27-03:00",
- "subs_n": 82,
+ "subs_ok": "2026-12-27T14:38-03:00",
+ "subs_n": 83,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1840,10 +1841,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612260313|a": {
-   "hora": "2026-12-26T03:13-03:00",
-   "dispositivos": 26
-  },
   "202612260354|a": {
    "hora": "2026-12-26T03:54-03:00",
    "dispositivos": 5
@@ -2079,9 +2076,68 @@
   "202612271254|a": {
    "hora": "2026-12-27T12:54-03:00",
    "dispositivos": 81
+  },
+  "202612271438|a": {
+   "hora": "2026-12-27T14:38-03:00",
+   "dispositivos": 4
   }
  },
- "pend": {},
+ "pend": {
+  "202612271438|a": {
+   "hora": "2026-12-27T14:38-03:00",
+   "vence": "2026-12-27T16:38-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-157cb076|00-e177f3",
+      "grave": false,
+      "envio": "202612271438|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-157cb076|00-e177f3",
+      "grave": false,
+      "envio": "202612271438|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-157cb076|00-e177f3",
+      "grave": false,
+      "envio": "202612271438|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-ini-157cb076|00-e177f3",
+      "grave": false,
+      "envio": "202612271438|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    }
+   }
+  }
+ },
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -2228,26 +2284,7 @@
  "diario_noche": "2026-12-26",
  "peor_hechos": {},
  "peor_todos": "2026-12-26T12:29-03:00",
- "cola_menor": [
-  {
-   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20|157cb076|00",
-   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-27T15|2026-12-27T20",
-   "orden": "2026-12-27T15:00:00-03:00",
-   "tipo": "alertas",
-   "deps": [
-    "Ituzaingó",
-    "San Miguel"
-   ],
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Ituzaingó, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-157cb076|00",
-   "urgente": true,
-   "ttl": 7200,
-   "imagen": null,
-   "_t": "2026-12-27T14:01-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-27 08",
  "lluvia_epis": {},
  "zona_dia": {
@@ -2359,7 +2396,7 @@
    "Saladas": 14
   },
   "2026-12-27": {
-   "todos": 116,
+   "todos": 120,
    "Goya": 35,
    "Monte Caseros": 4,
    "Curuzú Cuatiá": 4,
