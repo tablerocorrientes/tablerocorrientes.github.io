@@ -10,7 +10,7 @@ Para no publicar un número equivocado exige una de estas dos condiciones:
      (con dos medios, el valor debe estar entre 50 % y 300 % del anterior; con tres o más, se acepta), o
   b) un medio da el número atribuyéndolo a Defensa Civil (o a su director) y el valor es razonable frente al
      anterior (entre 70 % y 300 %).
-Las cifras redondas dichas por el gobernador ("unas 2.000 personas") no son un parte de Defensa Civil: no reemplazan
+Las cifras redondas (por ejemplo, las "unas 2.000 personas" del gobernador) no son un parte de Defensa Civil: no reemplazan
 el total con detalle por localidad, se guardan aparte en total.declaracion, con fecha y fuente.
 Descarta las notas del Chaco y de otras provincias. No hace commit.
 """
@@ -50,7 +50,8 @@ def candidatos():
             if re.search(r'capital|itati|paso de la patria|ituzaingo|goya|san luis|chaco|resistencia|familias', ctx) and 'provincia' not in ctx:
                 continue   # número de una localidad, no del total provincial
             out.append({'v': v, 'medio': n['medio'] or n['fuente'], 'enlace': n['enlace'], 'fecha': n['fecha'],
-                        'gob': v % 500 == 0 and bool(re.search(r'gobernador|valdes', ctx + ' ' + tn)),
+                        'gob': v % 500 == 0,   # cifra redonda: nunca reemplaza un total con detalle
+                        'quien': 'el gobernador' if re.search(r'gobernador|valdes', ctx + ' ' + tn) else 'la prensa',
                         'dc': bool(re.search(r'defensa civil|lovinson|lovison|coe\b', ctx + ' ' + tn))})
     return out
 
@@ -58,11 +59,15 @@ def candidatos():
 def declaracion(D, tot, L):
     if not L:
         return
-    L = sorted(L, key=lambda x: x['fecha'], reverse=True)
+    v0 = tot.get('valor') or 0
+    L = [x for x in L if not v0 or 0.5 * v0 <= x['v'] <= 3 * v0]   # descarta cifras de otra zona o de otro tipo
+    if not L:
+        return
+    L = sorted(L, key=lambda x: (x['fecha'], x['quien'] == 'el gobernador'), reverse=True)
     x = L[0]; fs = x['fecha'].strftime('%d/%m/%Y'); ant = tot.get('declaracion') or {}
     if ant.get('fecha') == fs:
         return
-    tot['declaracion'] = {'fecha': fs, 'valor': x['v'], 'quien': 'el gobernador', 'medio': x['medio'], 'enlace': x['enlace']}
+    tot['declaracion'] = {'fecha': fs, 'valor': x['v'], 'quien': x['quien'], 'medio': x['medio'], 'enlace': x['enlace']}
     D['total'] = tot
     json.dump(D, open(P, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('evacuados: cifra redonda del gobernador guardada aparte (%d, %s)' % (x['v'], fs))
