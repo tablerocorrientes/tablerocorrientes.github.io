@@ -1,21 +1,22 @@
 {
- "actualizado": "2026-12-26 23:43",
+ "actualizado": "2026-12-27 00:30",
  "ventana_dias": 30,
  "minimo_pares": 15,
  "nota": "Factor = lluvia medida por estaciones / lluvia estimada por satélite. Solo se aplica en localidades sin estación.",
  "cmorph": {
-  "pares": 14,
-  "activo": false,
-  "factor_general": 0.811,
+  "pares": 29,
+  "activo": true,
+  "factor_general": 0.748,
   "factor_zona": {
-   "uruguay": 0.736
+   "uruguay": 0.85
   },
   "factor_intensidad": {
-   "fuerte": 0.63
+   "debil": 1.823,
+   "fuerte": 0.631
   },
-  "error_sin_corregir_pct": 91,
-  "error_corregido_pct": 93,
-  "mejora": false
+  "error_sin_corregir_pct": 88,
+  "error_corregido_pct": 88,
+  "mejora": true
  },
  "imerg": {
   "pares": 14,
@@ -32,71 +33,76 @@
   "mejora": false
  },
  "combinada": {
-  "pares": 15,
+  "pares": 33,
   "pares_con_ambas": 14,
-  "peso_cmorph": 0.91,
-  "peso_imerg": 0.09,
+  "peso_cmorph": 0.92,
+  "peso_imerg": 0.08,
   "error_pct": 87,
   "activo": false
  },
- "en_uso": null,
- "estado": "Juntando datos: hacen falta al menos 15 comparaciones por fuente (CMORPH 14, IMERG 14).",
- "ultimo_dia": "2026-12-25",
+ "en_uso": "cmorph",
+ "estado": "Corrección activa: cmorph, con un error típico del 88 %.",
+ "ultimo_dia": "2026-12-26",
  "sin_estacion": {
   "Esquina": {
-   "cmorph_mm": 0.1,
+   "cmorph_mm": 10.0,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 18.2
   },
   "Estación Torrent": {
-   "cmorph_mm": 1.0,
+   "cmorph_mm": 39.8,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 28.5
   },
   "Gobernador Virasoro": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 17.5,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 36.2
   },
   "Goya": {
-   "cmorph_mm": 0.1,
+   "cmorph_mm": 79.1,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 49.9
   },
   "Herlitzka": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 4.2,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 7.7
   },
   "Itatí": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 0.6,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 1.1
+  },
+  "Mburucuyá": {
+   "cmorph_mm": 41.8,
+   "imerg_mm": null,
+   "corregida_mm": 26.4
   },
   "Pueblo Libertador": {
-   "cmorph_mm": 0.5,
+   "cmorph_mm": 16.6,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 30.3
   },
   "Saladas": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 69.2,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 43.7
   },
   "San Isidro": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 49.0,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 30.9
   },
   "San Roque": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 56.2,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 35.4
   },
   "Santa Rosa": {
-   "cmorph_mm": 0.0,
+   "cmorph_mm": 51.2,
    "imerg_mm": null,
-   "corregida_mm": null
+   "corregida_mm": 32.3
   }
  }
 }
