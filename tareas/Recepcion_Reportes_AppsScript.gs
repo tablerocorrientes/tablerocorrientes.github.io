@@ -110,7 +110,7 @@ function doPost(e) {
         'Reclamo N° ' + id + '\nPrefiere que le respondan por: ' + (resp || 'no hace falta respuesta') + (wa ? '\nResponder por WhatsApp: ' + wa : '') + '\n\nLugar: ' + lugar + '\nQué está pasando: ' + tipo + '\nDescripción: ' + desc +
         '\nNombre o alias: ' + (txt_(d.nombre, 60) || 'Anónimo') + '\nContacto: ' + (txt_(d.contacto, 80) || 'no informado') +
         '\nFecha informada: ' + txt_(d.fecha, 40) + '\nFotos: ' + (enlaces.length - (video ? 1 : 0)) + (video ? '\nVideo: sí' : '') + '\nUbicación: ' + (ubic ? ubic + '\nMapa: https://maps.google.com/?q=' + ulat.toFixed(5) + ',' + ulon.toFixed(5) : 'no informada') + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
-        '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
+        '\n\nPara verlo y responder: https://tablerocorrientes.github.io/panel (entrar con la cuenta de Google del Tablero Ciudadano)' + '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
     }
     return json_({ok: true, id: id});
   } catch (err) {
@@ -223,7 +223,7 @@ function consulta_(d) {
         'Nueva consulta N° ' + id + ' sobre el caso N° ' + caso + '\nPrefiere que le respondan por: ' + (orig[14] || 'no hace falta respuesta') +
         '\n\nNueva consulta: ' + desc + '\nFotos nuevas: ' + enlaces.length + (enlaces.length ? '\n' + enlaces.join('\n') : '') +
         '\n\nCaso original: ' + orig[5] + ', ' + orig[4] + '\n' + orig[6] + '\nContacto: ' + (orig[7] || 'no informado') +
-        '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
+        '\n\nPara verlo y responder: https://tablerocorrientes.github.io/panel (entrar con la cuenta de Google del Tablero Ciudadano)' + '\n\nPlanilla de reportes: ' + SpreadsheetApp.openById(prop_('HOJA')).getUrl());
     }
     return json_({ok: true, id: id, consulta: n + 1, maximo: MAX_CONSULTAS});
   } catch (err) {
@@ -263,7 +263,7 @@ function opinion_(d) {
   if (AVISAR_POR_CORREO) {
     try {
       MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Vecino 24: opinión del vecino sobre el caso N° ' + id + ' (' + valor + ')',
-        'Caso N° ' + id + ': ' + h.getRange(fila, 6).getValue() + ', ' + h.getRange(fila, 5).getValue() + '\n¿Le sirvió el asesoramiento? ' + valor + (com ? '\nComentario: ' + com : ''));
+        'Caso N° ' + id + ': ' + h.getRange(fila, 6).getValue() + ', ' + h.getRange(fila, 5).getValue() + '\n¿Le sirvió el asesoramiento? ' + valor + (com ? '\nComentario: ' + com : '') + '\n\nPara verlo y responder: https://tablerocorrientes.github.io/panel (entrar con la cuenta de Google del Tablero Ciudadano)');
     } catch (e) {}
   }
   return json_({ok: true});
@@ -667,7 +667,7 @@ function sugerencia_(d) {
   try {
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Tablero Ciudadano: nueva sugerencia (' + tema + ')',
       'Tema: ' + tema + '\n\n' + texto + '\n\n' + (contacto ? 'Contacto que dejó: ' + contacto + '\n' : 'Sin contacto (anónima).\n') +
-      'Desde: ' + txt_(d.pagina, 80) + ', ' + txt_(d.plataforma, 80) + ', alertas: ' + (txt_(d.alertas, 40) || 'sin dato') + '\nRecibida: ' + Utilities.formatDate(ahora, 'GMT-3', 'dd/MM/yyyy HH:mm') + ' h',
+      'Desde: ' + txt_(d.pagina, 80) + ', ' + txt_(d.plataforma, 80) + ', alertas: ' + (txt_(d.alertas, 40) || 'sin dato') + '\nRecibida: ' + Utilities.formatDate(ahora, 'GMT-3', 'dd/MM/yyyy HH:mm') + ' h' + '\n\nTodas las sugerencias: pestaña Sugerencias de la planilla de reportes.',
       {name: 'Buzón de sugerencias, Tablero Ciudadano'});
   } catch (e) {}
   return json_({ok: true});
