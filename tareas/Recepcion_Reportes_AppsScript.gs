@@ -548,26 +548,84 @@ function informe_(d) {
     var altas = 0; for (var j2 = 1; j2 < sv.length; j2++) if (sv[j2][1] && sv[j2][0] instanceof Date && ahora - sv[j2][0].getTime() < dia) altas++;
     var av = acuses_().getDataRange().getValues(), conf = 0, devs = {}, porEnv = {};
     for (var k2 = 1; k2 < av.length; k2++) if (av[k2][0] instanceof Date && ahora - av[k2][0].getTime() < dia) { conf++; if (av[k2][3]) devs[av[k2][3]] = 1; porEnv[av[k2][1]] = (porEnv[av[k2][1]] || 0) + 1; }
-    var envios = 0, entregas = 0, detEnv = [];
+    var envios = 0, entregas = 0, detEnv = [], zonaDia = {};
     try {
       var ne = JSON.parse(UrlFetchApp.fetch('https://tablerocorrientes.github.io/data/notif_estado.json?t=' + ahora, {muteHttpExceptions: true}).getContentText());
+      var zd = ne.zona_dia || {}, fHoy = Utilities.formatDate(new Date(), 'GMT-3', 'yyyy-MM-dd'), fAyer = Utilities.formatDate(new Date(ahora - dia), 'GMT-3', 'yyyy-MM-dd');
+      [fAyer, fHoy].forEach(function (f) { Object.keys(zd[f] || {}).forEach(function (z) { var zn = z === 'todos' ? 'Toda la provincia' : z; zonaDia[zn] = zonaDia[zn] || [0, 0]; zonaDia[zn][f === fHoy ? 1 : 0] += zd[f][z]; }); });
       Object.keys(ne.envios || {}).forEach(function (k) { var e = ne.envios[k], t = Date.parse(e.hora); if (t && ahora - t < dia) { envios++; entregas += Number(e.dispositivos) || 0; detEnv.push([Utilities.formatDate(new Date(t), 'GMT-3', 'dd/MM HH:mm'), /\|d$/.test(k) ? 'Aviso diario' : 'Alerta', Number(e.dispositivos) || 0, porEnv[k] || 0]); } });
     } catch (eNe) {}
     var aportes = Math.max(0, hoja_().getLastRow() - 1);
-    var hoyV = {total: I.total, nuevos: nuevos, act24: act24, act7: I.activas_7_dias, inst: I.instalados, redes: I.dentro_de_redes, alertas: S.total, altas: altas, envios: envios, entregas: entregas, conf: conf, devs: Object.keys(devs).length, aportes: aportes, aperturas: I.aperturas_totales};
+    /* seguidores del canal de WhatsApp: la página pública del canal muestra la cifra ("139 followers") */
+    var canal = null;
+    try {
+      var wa = UrlFetchApp.fetch('https://www.whatsapp.com/channel/0029VbEak6FLikg6MmUR651l', {muteHttpExceptions: true, headers: {'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'en'}}).getContentText();
+      var mw = /([\d.,]+)\s*(K|mil)?\s*(followers|seguidores)/i.exec(wa);
+      if (mw) { canal = Number(mw[1].replace(/[.,]/g, '')); if (mw[2]) canal = Math.round(parseFloat(mw[1].replace(',', '.')) * 1000); }
+    } catch (eWa) {}
+    /* casos nuevos de Vecino 24 en las últimas 24 h (solo para el autor: este correo es privado) */
+    var hv = hoja_().getDataRange().getValues(), casos = [];
+    for (var c2 = 1; c2 < hv.length; c2++) {
+      var fv = hv[c2];
+      if (!fv[1] || !(fv[0] instanceof Date) || ahora - fv[0].getTime() >= dia) continue;
+      if (/PRUEBA/i.test(String(fv[4])) || /Prueba técnica/i.test(String(fv[5])) || String(fv[25] || '') === 'Administrador') continue;
+      casos.push([Utilities.formatDate(fv[0], 'GMT-3', 'dd/MM HH:mm'), String(fv[1]), String(fv[5] || ''), String(fv[4] || ''), String(fv[6] || '').slice(0, 220), String(fv[15] || 'Recibido')]);
+    }
+    var hoyV = {canal: canal, total: I.total, nuevos: nuevos, act24: act24, act7: I.activas_7_dias, inst: I.instalados, redes: I.dentro_de_redes, alertas: S.total, altas: altas, envios: envios, entregas: entregas, conf: conf, devs: Object.keys(devs).length, aportes: aportes, aperturas: I.aperturas_totales};
     var pp = PropertiesService.getScriptProperties(), prev = JSON.parse(pp.getProperty('INF_PREV') || 'null');
+    var hist = JSON.parse(pp.getProperty('INF_HIST') || '[]');   // últimos 7 informes, para comparar con el promedio semanal
     var bajas = prev ? Math.max(0, prev.alertas + altas - S.total) : 0;
-    var vr = function (k) { if (!prev || prev[k] == null) return '(primer informe)'; var d0 = hoyV[k] - prev[k]; return d0 > 0 ? '▲ +' + d0 : d0 < 0 ? '▼ ' + d0 : '= sin cambio'; };
+    /* Los indicadores que dependen del clima (avisos, entregas, confirmaciones, aperturas) se comparan con el promedio de
+       los últimos 7 días y sus bajas se muestran como normales, no como falla: un día sin alertas tiene menos avisos. */
+    var CLIMA = {envios: 1, entregas: 1, conf: 1, devs: 1, act24: 1, nuevos: 1};
+    var vr = function (k) {
+      if (hoyV[k] == null) return 'sin dato hoy';
+      var base = hist.filter(function (h) { return h && h[k] != null; });
+      if (!base.length) { if (!prev || prev[k] == null) return '(primer informe)'; base = [prev]; }
+      var prom = base.reduce(function (a, h) { return a + Number(h[k]); }, 0) / base.length, d0 = Math.round(hoyV[k] - prom);
+      var txt = (base.length > 1 ? ' vs. promedio de ' + base.length + ' días' : ' vs. informe anterior');
+      if (d0 === 0) return '= sin cambio' + txt;
+      if (CLIMA[k]) return (d0 > 0 ? '● +' : '● ') + d0 + txt + (d0 < 0 ? ' (normal en días con menos alertas)' : '');
+      return (d0 > 0 ? '▲ +' : '▼ ') + d0 + txt;
+    };
     pp.setProperty('INF_PREV', JSON.stringify(hoyV));
+    hist.push(hoyV); pp.setProperty('INF_HIST', JSON.stringify(hist.slice(-7)));
+    var pctConf = entregas ? Math.round(100 * conf / entregas) : null;
+    var promK = function (k) { var b = hist.slice(0, -1).filter(function (h) { return h && h[k] != null; }); return b.length ? b.reduce(function (x, h) { return x + Number(h[k]); }, 0) / b.length : null; };
+    var difK = function (k) { var p = promK(k); return p == null || hoyV[k] == null ? null : Math.round(hoyV[k] - p); };
+    var diagnostico_ = function () {
+      var L = [], dA = difK('alertas'), dT = difK('total'), dC = difK('canal'), d7 = difK('act7');
+      /* crecimiento */
+      var crece = (dA || 0) > 0 || (dT || 0) > 0;
+      L.push('<b>Crecimiento:</b> ' + (dA == null ? 'todavía no hay historial para comparar.' :
+        (crece ? 'el tablero está creciendo. ' : 'el tablero no creció en el último día. ') + 'Hay ' + S.total + ' dispositivos con alertas (' + (dA >= 0 ? '+' : '') + dA + ' respecto del promedio de la semana) y ' + I.total + ' dispositivos que lo abrieron alguna vez (' + (dT >= 0 ? '+' : '') + dT + ').' +
+        (d7 != null && d7 < 0 ? ' En los últimos 7 días lo abrieron ' + I.activas_7_dias + ' dispositivos, ' + (-d7) + ' menos que el promedio: es normal cuando no hay alertas, pero conviene publicar.' : '')));
+      L.push('<b>Canal de WhatsApp:</b> ' + (canal == null ? 'no se pudo leer la cifra de seguidores hoy.' : canal + ' seguidores' + (dC == null ? ' (desde mañana se compara).' : ' (' + (dC >= 0 ? '+' : '') + dC + ' respecto del promedio de la semana).')));
+      /* notificaciones */
+      var nt;
+      if (!envios) nt = 'en las últimas 24 h no salió ningún aviso. Si hubo alertas del SMN, es una falla: revisar el correo de errores o el panel de publicar.';
+      else if (pctConf >= 80) nt = 'funcionan bien: salieron ' + envios + ' avisos y ' + pctConf + ' % de las entregas fueron confirmadas por los celulares.';
+      else if (pctConf >= 60) nt = 'funcionan: salieron ' + envios + ' avisos y ' + pctConf + ' % de las entregas fueron confirmadas. El resto suele confirmar recién cuando el celular vuelve a conectarse o sale del ahorro de batería; no es una falla.';
+      else nt = 'hay que revisar: salieron ' + envios + ' avisos, pero solo ' + (pctConf || 0) + ' % de las entregas fueron confirmadas por los celulares.';
+      L.push('<b>Notificaciones:</b> ' + nt);
+      /* vecinos */
+      L.push('<b>Vecino 24:</b> ' + (casos.length ? casos.length + (casos.length === 1 ? ' caso nuevo' : ' casos nuevos') + ' en las últimas 24 h (detalle abajo).' : 'sin casos nuevos en las últimas 24 h.') +
+        ' Panel de los vecinos: <a href="https://tablerocorrientes.github.io/panel">tablerocorrientes.github.io/panel</a> (entrar con la cuenta de Google del Tablero Ciudadano).');
+      return '<div style="background:#eef7f9;border:1px solid #b9dbe3;border-radius:8px;padding:10px 12px;margin:6px 0 10px;font-size:14px;line-height:1.45"><div style="font-weight:bold;color:#0c3f52;margin-bottom:4px">Diagnóstico del día</div>' + L.map(function (x) { return '<div style="margin:3px 0">' + x + '</div>'; }).join('') + '</div>' +
+        (casos.length ? tabla('Casos nuevos de Vecino 24 (últimas 24 h)', ['Recibido', 'Caso', 'Qué pasa', 'Lugar', 'Descripción', 'Estado'], casos) : '');
+    };
     var html = '<div style="font-family:Arial,sans-serif;color:#13262d"><h2 style="color:#0c3f52;margin:0 0 4px">Tablero Ciudadano, informe diario de usuarios</h2><p style="margin:0 0 8px;color:#555">' + esc(res.generado) + (prev ? '' : ' (desde mañana se muestra la variación de cada indicador)') + '</p>' +
-      tabla('Lo más importante del día', ['Indicador', 'Hoy', 'Variación desde el informe anterior'], [
-        ['Dispositivos con ALERTAS ACTIVADAS', S.total, vr('alertas')], ['Altas de alertas en las últimas 24 h', altas, ''], ['Bajas de alertas en las últimas 24 h', prev ? bajas : '(primer informe)', ''],
+      diagnostico_() +
+      tabla('Lo más importante del día', ['Indicador', 'Hoy', 'Variación (▲▼ crecimiento real; ● depende del clima)'], [
+        ['Dispositivos con ALERTAS ACTIVADAS (salud principal)', S.total, vr('alertas')],
+        ['Entregas confirmadas por los celulares (salud del envío)', pctConf == null ? 'sin envíos' : pctConf + ' %', pctConf == null ? '' : pctConf >= 80 ? 'bien' : pctConf >= 60 ? 'aceptable (confirman al conectarse)' : 'revisar'], ['Altas de alertas en las últimas 24 h', altas, ''], ['Bajas de alertas en las últimas 24 h', prev ? bajas : '(primer informe)', ''],
         ['Avisos enviados en las últimas 24 h', envios, vr('envios')], ['Entregas a dispositivos (aviso × dispositivo)', entregas, vr('entregas')],
         ['Confirmaciones de recepción en 24 h', conf, vr('conf')], ['Dispositivos distintos que confirmaron', Object.keys(devs).length, vr('devs')],
         ['Dispositivos que abrieron el tablero (total)', I.total, vr('total')], ['Nuevos en las últimas 24 h', nuevos, vr('nuevos')],
         ['Abrieron el tablero en las últimas 24 h', act24, vr('act24')], ['Abrieron el tablero en los últimos 7 días', I.activas_7_dias, vr('act7')],
         ['Con el tablero instalado como aplicación', I.instalados, vr('inst')], ['Abrieron desde Facebook o Instagram (sin alertas posibles allí)', I.dentro_de_redes, vr('redes')],
-        ['Aportes y consultas de vecinos (total)', aportes, vr('aportes')]]) +
+        ['Aportes y consultas de vecinos (total)', aportes, vr('aportes')], ['Seguidores del canal de WhatsApp', canal == null ? 'sin dato' : canal, vr('canal')]]) +
+      tabla('Entregas por zona elegida (ayer y hoy)', ['Zona de los avisos', 'Ayer', 'Hoy'], Object.keys(zonaDia).sort(function (a, b) { return (zonaDia[b][0] + zonaDia[b][1]) - (zonaDia[a][0] + zonaDia[a][1]); }).map(function (z) { return [z, zonaDia[z][0], zonaDia[z][1]]; })) +
       tabla('Avisos de las últimas 24 h y confirmaciones', ['Hora', 'Tipo', 'Dispositivos', 'Confirmaron'], detEnv) +
       tabla('Detalle', ['Indicador', 'Cantidad'], [
         ['Dispositivos que usan el tablero', I.total], ['Con el tablero instalado', I.instalados], ['Solo desde el navegador', I.solo_navegador],
@@ -581,7 +639,7 @@ function informe_(d) {
       '<p style="margin-top:14px;font-size:12px;color:#555">Se adjunta el registro completo en una planilla (CSV) para abrir con Excel o Google Sheets. Detalle en las pestañas Instalaciones y Suscripciones de la <a href="' + SpreadsheetApp.openById(prop_('HOJA')).getUrl() + '">planilla de reportes</a>.</p></div>';
     var csv = '﻿' + [['Alta', 'Dispositivo', 'Ultima apertura', 'Alertas', 'Zona de los avisos', 'Localidad por ubicacion', 'Aperturas']].concat(DET)
       .map(function (f) { return f.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Tablero Ciudadano: informe diario de usuarios (' + res.generado + ')',
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Tablero Ciudadano: informe diario de usuarios (' + res.generado + ')' + (casos.length ? ', ' + casos.length + (casos.length === 1 ? ' caso nuevo' : ' casos nuevos') + ' de Vecino 24' : ''),
       'Informe diario de usuarios del Tablero Ciudadano. Dispositivos: ' + I.total + ', con alertas: ' + S.total + '. Abra este correo en formato HTML para ver las tablas.',
       {htmlBody: html, attachments: [Utilities.newBlob(csv, 'text/csv', 'usuarios_tablero_' + Utilities.formatDate(new Date(), 'GMT-3', 'yyyy-MM-dd') + '.csv')]});
   }
