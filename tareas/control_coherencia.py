@@ -41,11 +41,14 @@ def main():
     E = leer('evac.json'); T = E.get('total') or {}; ft = fecha(T.get('fecha'))
     if ft:
         dias = (HOY - ft).days
-        if dias >= 3:
-            av.append('Evacuados: el último parte con detalle por localidad es del %s (%d días). Buscar un parte más reciente de Defensa Civil.' % (ft.strftime('%d/%m'), dias))
+        PRI = ('Corrientes Capital', 'Paso de la Patria', 'Itatí', 'San Luis del Palmar')
+        fp = [fecha(x.get('f')) for x in (E.get('situacion') or []) if x.get('n') in PRI and fecha(x.get('f'))]
+        recientes = fp and (HOY - max(fp)).days < 3
+        if dias >= 3 and not recientes:
+            av.append('Evacuados: el último parte con detalle por localidad es del %s (%d días) y ninguna localidad prioritaria tiene datos de los últimos 3 días. Buscar un parte más reciente de Defensa Civil, del COE o de los municipios.' % (ft.strftime('%d/%m'), dias))
         S = [x for x in (E.get('situacion') or []) if x.get('estado') == 'con evacuados']
         del_parte = [x for x in S if fecha(x.get('f')) == ft]
-        viejas = [x for x in S if fecha(x.get('f')) and fecha(x.get('f')) != ft]
+        viejas = [x for x in S if fecha(x.get('f')) and fecha(x.get('f')) < ft]
         suma = sum((x.get('evac') or 0) + (x.get('auto') or 0) for x in del_parte)
         if T.get('valor') and suma > T['valor']:
             av.append('Evacuados: las localidades del parte del %s suman %d, más que el total del parte (%d).' % (ft.strftime('%d/%m'), suma, T['valor']))
