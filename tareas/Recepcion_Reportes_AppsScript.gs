@@ -563,6 +563,9 @@ function informe_(d) {
       var mw = /([\d.,]+)\s*(K|mil)?\s*(followers|seguidores)/i.exec(wa);
       if (mw) { canal = Number(mw[1].replace(/[.,]/g, '')); if (mw[2]) canal = Math.round(parseFloat(mw[1].replace(',', '.')) * 1000); }
     } catch (eWa) {}
+    if (canal == null) {   // respaldo: la cifra que GitHub lee cada hora de la página del canal
+      try { var cj = JSON.parse(UrlFetchApp.fetch('https://tablerocorrientes.github.io/data/canal.json?t=' + ahora, {muteHttpExceptions: true}).getContentText()); if (cj && cj.seguidores) canal = Number(cj.seguidores); } catch (eCj) {}
+    }
     /* casos nuevos de Vecino 24 en las últimas 24 h (solo para el autor: este correo es privado) */
     var hv = hoja_().getDataRange().getValues(), casos = [];
     for (var c2 = 1; c2 < hv.length; c2++) {
