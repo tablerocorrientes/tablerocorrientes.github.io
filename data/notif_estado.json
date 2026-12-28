@@ -1,9 +1,5 @@
 {
  "enviados": {
-  "peor|Bella Vista|2026121311": "2026-12-13T10:29-03:00",
-  "peor|Paso de los Libres|2026121311": "2026-12-13T10:29-03:00",
-  "peor|Monte Caseros|2026121311": "2026-12-13T10:29-03:00",
-  "peor|Saladas|2026121311": "2026-12-13T10:29-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-13T11|2026-12-13T14": "2026-12-13T11:14-03:00",
   "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-13T11|2026-12-14T20": "2026-12-13T11:14-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T12|2026-12-13T14": "2026-12-13T11:14-03:00",
@@ -1357,7 +1353,9 @@
   "riesgo|Monte Caseros|2026122815": "2026-12-28T09:10-03:00",
   "riesgo|San Cosme|2026122815": "2026-12-28T09:10-03:00",
   "riesgo|San Roque|2026122815": "2026-12-28T09:10-03:00",
-  "zr|Corrientes Capital|28/12/2026|La crecida del Paraná anegó la intersecc": "2026-12-28T09:10-03:00"
+  "zr|Corrientes Capital|28/12/2026|La crecida del Paraná anegó la intersecc": "2026-12-28T09:10-03:00",
+  "pron|Santo Tomé|20261228|1": "2026-12-28T10:39-03:00",
+  "pron|Gobernador Virasoro|20261228|1": "2026-12-28T10:39-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1378,7 +1376,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "28/12/2026, 10:20 h",
+ "actualizado": "28/12/2026, 10:39 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1702,14 +1700,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "28/12/2026, 09:10 h",
+  "fecha": "28/12/2026, 10:39 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Lavalle, de 15 a 21 h: 4 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Mburucuyá, de 15 a 21 h: 7 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h: 6 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Cosme, de 15 a 21 h: 6 dispositivos",
-   "🏘️ Zonas que podrían anegarse en San Roque, de 15 a 21 h: 5 dispositivos",
-   "🏘️ Zonas anegadas en Corrientes Capital: 4 dispositivos"
+   "📈 Subió el pronóstico de lluvia para Santo Tomé: 6 dispositivos",
+   "📈 Subió el pronóstico de lluvia para Gobernador Virasoro: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1720,8 +1714,8 @@
   "Mercedes|20261228": 1,
   "Curuzú Cuatiá|20261228": 0,
   "Paso de los Libres|20261228": 1,
-  "Santo Tomé|20261228": 0,
-  "Gobernador Virasoro|20261228": 0,
+  "Santo Tomé|20261228": 1,
+  "Gobernador Virasoro|20261228": 1,
   "Ituzaingó|20261228": 1,
   "Monte Caseros|20261228": 0,
   "Saladas|20261228": 1
@@ -1731,7 +1725,7 @@
  },
  "informe_usuarios": "2026-12-28",
  "diario": "2026-12-28",
- "subs_ok": "2026-12-28T10:20-03:00",
+ "subs_ok": "2026-12-28T10:39-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1740,10 +1734,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612260728|a": {
-   "hora": "2026-12-26T07:28-03:00",
-   "dispositivos": 55
-  },
   "202612260736|a": {
    "hora": "2026-12-26T07:36-03:00",
    "dispositivos": 10
@@ -1979,414 +1969,13 @@
   "202612280910|a": {
    "hora": "2026-12-28T09:10-03:00",
    "dispositivos": 32
-  }
- },
- "pend": {
-  "202612280909|a": {
-   "hora": "2026-12-28T09:09-03:00",
-   "vence": "2026-12-28T17:09-03:00",
-   "items": {
-    "bee6c500fb590a20": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "bee6c500fb590a20"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "503baf9c81fc0e3a": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "503baf9c81fc0e3a"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "4f8086a8180362a7": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "4f8086a8180362a7"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "fe3e16abd0c12495": {
-     "d": {
-      "titulo": "🏘️ Pirayui: atención a la tormenta, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona sur): sin anegamiento generalizado, aunque en una tormenta muy concentrada pueden anegarse las partes bajas. Nombrado como prioritario en la Ordenanza 7707 de Emergencia Hídrica y Climática. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-1ad800",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "fe3e16abd0c12495"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "d1e71c2db5bd16ac": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "d1e71c2db5bd16ac"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "ccf627fb134d9884": {
-     "d": {
-      "titulo": "🏘️ Sol de Mayo: Agua en la calle, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona norte): agua en la calle. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-27b8ab",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "ccf627fb134d9884"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "5cc76b79ee5247f8": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "5cc76b79ee5247f8"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "🏘️ Primera Junta: atención a la tormenta, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona sur): sin anegamiento generalizado, aunque en una tormenta muy concentrada pueden anegarse las partes bajas. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-0a8670",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "05feb3c02feddf34"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "4aac95389e15c63d": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "4aac95389e15c63d"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "051a9758e5ceb068": {
-     "d": {
-      "titulo": "🏘️ Belgrano: Agua en la calle, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona norte): agua en la calle. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-59e6f0",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "051a9758e5ceb068"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "10874cdd9bbe0833": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Santo Tomé, de 15 a 03 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Centenario, Chacras 44 y 45, Juan José Benetti, Estación, Barrio Vuelta del Ombú. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Santo Tomé-1ea054",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "10874cdd9bbe0833"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "d67c324ccdcb7f7f": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "d67c324ccdcb7f7f"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "573c27d495467b35": {
-     "d": {
-      "titulo": "🏘️ Belgrano: Agua en la calle, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona norte): agua en la calle. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-59e6f0",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "573c27d495467b35"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "abb17a3934c4d3b2": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "abb17a3934c4d3b2"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "a1130450701d860b": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "a1130450701d860b"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "0e5695e4ae0f5fef": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "0e5695e4ae0f5fef"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "f6f343e11e5e3681": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "f6f343e11e5e3681"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "9fb7ad3ac59d3d3a": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "9fb7ad3ac59d3d3a"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "66695f43ea971ee3": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "66695f43ea971ee3"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "49f22651f6a6d578": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "49f22651f6a6d578"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "b264c685903270b3": {
-     "d": {
-      "titulo": "🚨 Riesgo de anegamiento en Corrientes Capital, de 15 a 21 h",
-      "cuerpo": "Según el simulador del tablero, si caen los 70 mm de la alerta: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-9e358b",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "b264c685903270b3"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "f7e18858211a4b70": {
-     "d": {
-      "titulo": "🏘️ Popular: Agua en la calle, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona norte): agua en la calle. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-97ab90",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "f7e18858211a4b70"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "f872baf63fd24aec": {
-     "d": {
-      "titulo": "🚨 San Benito: Calle anegada, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona ribereña): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-6dc6da",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "f872baf63fd24aec"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "64b8758d53a53e69": {
-     "d": {
-      "titulo": "🚨 Ciudad de Arequipa: Calle anegada, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona ribereña): calle anegada. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-b8f388",
-      "grave": true,
-      "envio": "202612280909|a",
-      "dev": "64b8758d53a53e69"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "5fd1fc203d726267": {
-     "d": {
-      "titulo": "🏘️ Guemes Tradicional: Agua en la calle, de 15 a 21 h",
-      "cuerpo": "Según el simulador, si caen los 70 mm de la alerta, en tu barrio (zona norte): agua en la calle. En toda la Capital: Centro: el agua puede entrar a las casas bajas; zona ribereña: calle anegada; zona norte: agua en la calle. Defensa Civil 103 · Emergencias 911 · Municipalidad 147 · WhatsApp municipal 3794 341768.",
-      "url": "https://tablerocorrientes.github.io/barrio/",
-      "tag": "riesgo-cap-0550b2",
-      "grave": false,
-      "envio": "202612280909|a",
-      "dev": "5fd1fc203d726267"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    }
-   }
   },
-  "202612280910|a": {
-   "hora": "2026-12-28T09:10-03:00",
-   "vence": "2026-12-28T17:10-03:00",
-   "items": {
-    "51d8e10d4ee3cb93": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en San Cosme, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-San Cosme-961f5c",
-      "grave": true,
-      "envio": "202612280910|a",
-      "dev": "51d8e10d4ee3cb93"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Lavalle, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Lavalle-f5dec8",
-      "grave": true,
-      "envio": "202612280910|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    },
-    "6fac078758580441": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Monte Caseros-f06ded",
-      "grave": true,
-      "envio": "202612280910|a",
-      "dev": "6fac078758580441"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-28T10:20-03:00"
-    }
-   }
+  "202612281039|a": {
+   "hora": "2026-12-28T10:39-03:00",
+   "dispositivos": 12
   }
  },
+ "pend": {},
  "dev_ack": [
   "00dfc7434674c3f0",
   "0123456789abcdef",
@@ -2655,7 +2244,7 @@
    "Saladas": 9
   },
   "2026-12-28": {
-   "todos": 116,
+   "todos": 124,
    "Bella Vista": 3,
    "Saladas": 2,
    "Capital": 195,
@@ -2665,7 +2254,7 @@
    "San Luis del Palmar": 4,
    "General Paz": 1,
    "Itatí": 2,
-   "Santo Tomé": 2,
+   "Santo Tomé": 6,
    "San Roque": 1,
    "Monte Caseros": 2
   }
