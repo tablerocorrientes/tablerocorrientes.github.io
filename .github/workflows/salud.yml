@@ -1,0 +1,35 @@
+name: Salud del tablero (fallas silenciosas; alarma por correo)
+# Cada hora y con cada cambio de código. Busca errores de programa en las corridas recientes, comprueba que todo
+# compile y que los datos no estén detenidos. Si encuentra algo, termina con error: llega el correo de alarma
+# y la Guardia de avisos lo toma como falla y lo repara.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+  push:
+    paths:
+      - 'tareas/**'
+      - 'site.js'
+      - 'publicar/index.html'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  salud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Revisar la salud del tablero
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 tareas/control_coherencia.py >/dev/null 2>&1
+          python3 tareas/salud.py; R=$?
+          git config user.name "Tablero Ciudadano"; git config user.email "tablerocorrientes@gmail.com"
+          git add data/salud.json
+          if ! git diff --cached --quiet; then git commit -q -m "Salud del tablero: $(python3 -c "import json;print(json.load(open('data/salud.json'))['estado'])")"; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && break; sleep 10; done; fi
+          exit $R
