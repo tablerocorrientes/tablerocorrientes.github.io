@@ -325,10 +325,13 @@ def aciertos(puerto):
     """Error medio real de cada variante archivada (proyección contra la altura que después midió la Prefectura)."""
     import csv
     v = serie_obs(puerto); E = {}
+    lim = str(dt.date.today() - dt.timedelta(14))
     try:
         for r in csv.DictReader(open(ARCH, encoding='utf-8')):
-            if r['puerto'] == puerto and r['fecha'] in v and r['fecha'] > r['emision']:
-                E.setdefault(r['variante'], []).append(abs(float(r['h']) - v[r['fecha']]))
+            if r['puerto'] == puerto and r['fecha'] in v and r['fecha'] > r['emision'] and r['emision'] >= lim:
+                k_ = (dt.date.fromisoformat(r['fecha']) - dt.date.fromisoformat(r['emision'])).days
+                if k_ <= 3:   # se evalúa a 1, 2 y 3 días, en las emisiones de los últimos 14 días
+                    E.setdefault(r['variante'], []).append(abs(float(r['h']) - v[r['fecha']]))
     except Exception:
         pass
     return {k: (round(sum(x) / len(x), 3), len(x)) for k, x in E.items()}
@@ -410,33 +413,61 @@ def suav(fechas, pr, actual, vmax=0.06, puerto=None, info=None):
     tend = (_tend(v, max(v), n) if v else None) or 0.0
     tend = max(-vmax, min(vmax, tend))
     ac = aciertos(puerto) if puerto else {}
-    solo_tend = bool(ac.get('tendencia') and ac.get('publicada') and ac['tendencia'][1] >= 10 and ac['tendencia'][0] < ac['publicada'][0])
-    def armar(usar_modelo):
+    # MÉTODOS CANDIDATOS: todos se calculan y se archivan en cada vuelta; se publica el que menos se equivocó
+    # en lo ya comprobado (verificación dinámica). Si el vigente se desvía, el sistema cambia solo al mejor.
+    def armar(modo):
         F, H, hp, k, vp = [], [], float(actual), 0, None
         for f, x in zip(fechas, pr):
             if f <= hoy:
                 vp = x; continue
             k += 1
             dm = (x - vp) if vp is not None else 0.0
-            w = min(1.0, (k - 1) / 4.0) if usar_modelo else 0.0
-            t = tend * dec ** (k - 1) if dec > 0 else 0.0
+            w = {'mezcla': min(1.0, (k - 1) / 4.0), 'tendencia': 0.0, 'modelo': 1.0, 'persistencia': 0.0}[modo]
+            t = 0.0 if modo == 'persistencia' else (tend * dec ** (k - 1) if dec > 0 else 0.0)
             h = max(hp - vmax, min(hp + vmax, hp + w * dm + (1 - w) * t))
             F.append(f); H.append(h); hp = h; vp = x
         return F, H
-    pub = armar(not solo_tend); tnd = armar(False)
+    CAND = {m: armar(m) for m in ('mezcla', 'tendencia', 'modelo', 'persistencia')}
+    evalua = {m: ac[m] for m in CAND if ac.get(m) and ac[m][1] >= 8}   # (error medio, casos), últimas emisiones
+    vigente = 'mezcla'
+    try:
+        vigente = json.load(open(os.path.join(RAIZ, 'data', 'estimacion_rios.json'), encoding='utf-8')).get('metodos', {}).get(puerto or '', {}).get('vigente', 'mezcla')
+    except Exception:
+        pass
+    elegido = vigente if vigente in CAND else 'mezcla'
+    if evalua:
+        mejor = min(evalua, key=lambda m: evalua[m][0])
+        # se cambia solo si el otro método acertó claramente mejor (2 cm o más de diferencia), para no saltar de un lado a otro
+        if mejor != elegido and (elegido not in evalua or evalua[elegido][0] - evalua[mejor][0] >= 0.02):
+            try:
+                import csv as _csv
+                reg = os.path.join(RAIZ, 'data', 'registro', 'cambios_metodo.csv'); nueva = not os.path.exists(reg)
+                with open(reg, 'a', encoding='utf-8', newline='') as fh:
+                    w_ = _csv.writer(fh)
+                    if nueva: w_.writerow(['fecha', 'puerto', 'metodo_anterior', 'metodo_nuevo', 'error_anterior_cm', 'error_nuevo_cm', 'casos'])
+                    w_.writerow([hoy, puerto, elegido, mejor, round(100 * evalua.get(elegido, (0,))[0]) if elegido in evalua else '', round(100 * evalua[mejor][0]), evalua[mejor][1]])
+            except Exception:
+                pass
+            elegido = mejor
+    pub = CAND[elegido]
     sesgo, resumen, ult = verificar(puerto) if puerto else ({}, {}, None)
     if sesgo:   # si viene errando siempre para el mismo lado, se corrige la mitad de ese desvío (con 5 o más casos)
         cs, c = [], 0.0
         for i in range(len(pub[1])):
-            c = sesgo.get(i + 1, c); cs.append(c)   # sin casos para ese día de anticipación: se usa el del día anterior
+            c = sesgo.get(i + 1, c); cs.append(c)
         pub = (pub[0], [h - 0.5 * x for h, x in zip(pub[1], cs)])
     if puerto:
         try:
-            archivar(puerto, {'publicada': pub, 'tendencia': tnd})
+            var = dict(CAND); var['publicada'] = pub
+            archivar(puerto, var)
         except Exception as ex:
             print('archivo de proyecciones:', ex, file=sys.stderr)
+    suav.metodos = getattr(suav, 'metodos', {})
+    if puerto:
+        suav.metodos[puerto] = {'vigente': elegido, 'comparacion': {m: {'error_medio_cm': round(100 * e), 'casos': c} for m, (e, c) in ac.items() if m in CAND or m == 'publicada'}}
+    solo_tend = elegido == 'tendencia'
     if info is not None:
-        info.update({'metodo': 'solo tendencia (acertó más que el modelo)' if solo_tend else 'tendencia real y modelo',
+        info.update({'metodo': {'mezcla': 'tendencia real y modelo', 'tendencia': 'solo tendencia', 'modelo': 'solo modelo', 'persistencia': 'sin cambio (persistencia)'}[elegido], 'metodo_id': elegido,
                      'tendencia_cm_dia': round(tend * 100, 1), 'ventana_dias': n, 'apagado': dec, 'error_prueba_30d_m': err,
                      'aciertos_registrados': {k: {'error_m': e, 'casos': c} for k, (e, c) in ac.items()},
                      'por_anticipacion': {str(k): r for k, r in sorted(resumen.items())}, 'ultima_verificacion': ult,
@@ -573,6 +604,7 @@ def main():
                                         'aviso_temprano': bool(mx3 >= p90),
                                         'regla': 'Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio.'}
     try:
+        out['metodos'] = getattr(suav, 'metodos', {})
         if out.get('parana'): out['parana']['control'] = INFO_C
         if out.get('uruguay'): out['uruguay']['control'] = INFO_U
     except NameError:

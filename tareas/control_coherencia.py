@@ -132,6 +132,11 @@ def main():
         if not any(k.startswith('smn|') and a['desde_iso'][:13] in k and a['hasta_iso'][:13] in k for k in EN):
             av.append('Avisos: la alerta %s del %s (%s a %s h), que alcanza a %s, todavía no se envió a los celulares.' % (
                 a.get('nivel'), d0.strftime('%d/%m'), d0.strftime('%H'), d1.strftime('%H'), ', '.join(pri)))
+    # desvío de la proyección vigente: si las últimas 3 proyecciones a un día fallaron por más de 10 cm, se avisa
+    # (el sistema ya compara los métodos y cambia solo al que mejor acierta; esto deja constancia y alerta al autor)
+    B1 = (((R.get('control') or {}).get('bitacora') or {}).get('a_1_dia') or {}).get('filas') or []
+    if len(B1) >= 3 and not any(x.get('acierto') for x in B1[-3:]):
+        av.append('Río: las últimas 3 proyecciones a un día para Corrientes fallaron por más de 10 cm (%s). El sistema evalúa los otros métodos y cambia solo al que mejor acierte.' % ', '.join('%+d cm' % x['error_cm'] for x in B1[-3:]))
     out = {'consultado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'avisos': av}
     json.dump(out, open(os.path.join(RAIZ, 'data', 'control_coherencia.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if av:
