@@ -650,6 +650,8 @@ def main():
     d2 = (ahora + datetime.timedelta(days=1)).strftime('%Y-%m-%d')
     series, fallas = {}, []
     for e in L['estaciones']:
+        if e.get('codigo') is None:   # filas sin estación propia (localidades prioritarias): no se consultan
+            continue
         try:
             series[e['codigo']] = consulta(e['codigo'], d1, d2)
         except Exception as ex:
@@ -663,7 +665,7 @@ def main():
         sys.exit(2)
     lluvia3 = []
     for e in L['estaciones']:
-        m = series.get(e['codigo'])
+        m = series.get(e.get('codigo'))
         if m is None:
             continue
         s3 = sum(v for h, v in m.items() if ult - datetime.timedelta(hours=2) <= h <= ult + datetime.timedelta(hours=1))
@@ -679,7 +681,7 @@ def main():
     viejo = json.dumps(L['estaciones'], sort_keys=True)
     L['columnas'] = [lab(i, h) for i, h in enumerate(horas)]
     for e in L['estaciones']:
-        m = series.get(e['codigo'])
+        m = series.get(e.get('codigo'))
         if m is None:
             continue  # sin respuesta para esa estación: se conservan sus datos anteriores
         vals = [(round(m[h], 2) if h in m else None) for h in horas]
