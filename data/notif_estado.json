@@ -1,8 +1,5 @@
 {
  "enviados": {
-  "fin|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-13T14|2026-12-13T16": "2026-12-13T14:06-03:00",
-  "inicio|smn|alerta|amarilla|tormentas|2026-12-13T15|2026-12-14T20": "2026-12-13T14:06-03:00",
-  "inicio|smn|alerta|naranja|tormentas|2026-12-13T15|2026-12-13T20": "2026-12-13T14:06-03:00",
   "peor|Goya|2026121316": "2026-12-13T14:35-03:00",
   "peor-todos|2026121315": "2026-12-13T15:04-03:00",
   "ll|Pueblo Libertador|20261213|2": "2026-12-13T15:12-03:00",
@@ -1331,7 +1328,9 @@
   "riesgo|San Roque|2026122815": "2026-12-28T09:10-03:00",
   "zr|Corrientes Capital|28/12/2026|La crecida del Paraná anegó la intersecc": "2026-12-28T09:10-03:00",
   "pron|Santo Tomé|20261228|1": "2026-12-28T10:39-03:00",
-  "pron|Gobernador Virasoro|20261228|1": "2026-12-28T10:39-03:00"
+  "pron|Gobernador Virasoro|20261228|1": "2026-12-28T10:39-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-28T15|2026-12-29T02|d1c2bc57|00": "2026-12-28T14:11-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-28T15|2026-12-28T20|f98c5a88|00": "2026-12-28T14:11-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1352,7 +1351,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "28/12/2026, 13:52 h",
+ "actualizado": "28/12/2026, 14:11 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1701,7 +1700,7 @@
  },
  "informe_usuarios": "2026-12-28",
  "diario": "2026-12-28",
- "subs_ok": "2026-12-28T13:52-03:00",
+ "subs_ok": "2026-12-28T14:11-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -2102,7 +2101,65 @@
  "diario_noche": "2026-12-27",
  "peor_hechos": {},
  "peor_todos": "2026-12-26T12:29-03:00",
- "cola_menor": [],
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-28T15|2026-12-29T02|d1c2bc57|00",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-28T15|2026-12-29T02",
+   "orden": "2026-12-28T15:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "General Alvear",
+    "Ituzaingó",
+    "Paso de los Libres",
+    "San Martín",
+    "San Miguel",
+    "Santo Tomé"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 15:00 h hasta mañana 29/12, 02:59 h. General Alvear, Ituzaingó, Paso de los Libres, San Martín, San Miguel, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-d1c2bc57|00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-28T14:11-03:00"
+  },
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-28T15|2026-12-28T20|f98c5a88|00",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-28T15|2026-12-28T20",
+   "orden": "2026-12-28T15:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Concepción",
+    "Curuzú Cuatiá",
+    "Empedrado",
+    "Esquina",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Lavalle",
+    "Mburucuyá",
+    "Mercedes",
+    "Monte Caseros",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Roque",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Bella Vista, Berón de Astrada, Capital, Concepción, Curuzú Cuatiá, Empedrado, Esquina, General Paz, Goya, Itatí, Lavalle, Mburucuyá y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-f98c5a88|00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-28T14:11-03:00"
+  }
+ ],
  "informe_intento": "2026-12-28 08",
  "lluvia_epis": {},
  "zona_dia": {
