@@ -97,6 +97,13 @@ def main():
         dd = [d for d in ((EXT.get(loc) or {}).get('dias') or []) if d.get('fecha', '') >= HOY.isoformat()]
         if len(dd) < 3:
             av.append('Pronóstico: %s no tiene pronóstico de los próximos 3 días.' % loc)
+    # acuerdo entre modelos para las localidades prioritarias: si difieren mucho, hay que decirlo al informar
+    MP = leer('fuentes/modelos_prioritarias.json').get('localidades') or {}
+    for loc, dd in MP.items():
+        for d in dd[:3]:
+            if d.get('fecha', '') >= HOY.isoformat() and d.get('max', 0) >= 20 and d['max'] - d['min'] >= 40:
+                av.append('Pronóstico: para %s el %s los modelos difieren mucho (de %s a %s mm, mediana %s). Informar como rango.' % (
+                    loc, d['fecha'][8:] + '/' + d['fecha'][5:7], d['min'], d['max'], d['mediana']))
     try:
         EN = (json.load(open(os.path.join(RAIZ, 'data', 'notif_estado.json'), encoding='utf-8')).get('enviados') or {})
     except Exception:
