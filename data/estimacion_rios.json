@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T05:09:57Z",
+ "actualizado": "2026-12-28T05:42:23Z",
  "datos_hasta": "2026-12-27",
  "dias_de_registro": 94,
  "yacyreta_parte_eby": null,
@@ -13,30 +13,30 @@
   "pronostico": [
    {
     "fecha": "2026-12-29",
-    "h": 8.32
+    "h": 8.3
    },
    {
     "fecha": "2026-12-30",
-    "h": 8.35
+    "h": 8.32
    },
    {
     "fecha": "2026-12-31",
-    "h": 8.36
+    "h": 8.33
    },
    {
     "fecha": "2027-01-01",
-    "h": 8.37
+    "h": 8.34
    },
    {
     "fecha": "2027-01-02",
-    "h": 8.37
+    "h": 8.34
    }
   ],
   "pico": {
-   "h": 8.37,
+   "h": 8.34,
    "fecha": "2027-01-02",
-   "min": 8.11,
-   "max": 8.63
+   "min": 8.08,
+   "max": 8.6
   },
   "margen_m": 0.26,
   "error_validacion_m": 0.26,
@@ -67,41 +67,55 @@
   },
   "control": {
    "metodo": "tendencia real y modelo",
-   "tendencia_cm_dia": 5.5,
+   "tendencia_cm_dia": 3.5,
    "ventana_dias": 2,
    "apagado": 0.5,
-   "error_prueba_30d_m": 0.257,
+   "error_prueba_30d_m": 0.249,
    "aciertos_registrados": {
     "anterior": {
-     "error_m": 0.123,
-     "casos": 21
+     "error_m": 0.125,
+     "casos": 26
+    },
+    "publicada": {
+     "error_m": 0.05,
+     "casos": 1
+    },
+    "tendencia": {
+     "error_m": 0.05,
+     "casos": 1
     }
    },
-   "por_anticipacion": {},
+   "por_anticipacion": {
+    "1": {
+     "casos": 1,
+     "error_medio_cm": 5,
+     "sesgo_cm": 5
+    }
+   },
    "ultima_verificacion": {
-    "fecha": "2026-12-27",
-    "proyectado": 8.22,
+    "fecha": "2026-12-28",
+    "proyectado": 8.32,
     "real": 8.27,
-    "error_cm": -5
+    "error_cm": 5
    },
    "correccion_sesgo_cm": {}
   }
  },
  "uruguay": {
   "puerto": "Paso de los Libres",
-  "actual": 6.43,
+  "actual": 6.34,
   "anticipacion_dias": 2,
   "pronostico": [
    {
     "fecha": "2026-12-29",
-    "h": 6.37
+    "h": 6.28
    }
   ],
   "pico": {
-   "h": 6.37,
+   "h": 6.28,
    "fecha": "2026-12-29",
-   "min": 5.39,
-   "max": 7.35
+   "min": 5.3,
+   "max": 7.26
   },
   "margen_m": 0.98,
   "error_validacion_m": 0.98,
@@ -122,19 +136,33 @@
    "tendencia_cm_dia": -6.0,
    "ventana_dias": 2,
    "apagado": 0.5,
-   "error_prueba_30d_m": 1.153,
+   "error_prueba_30d_m": 1.16,
    "aciertos_registrados": {
     "anterior": {
-     "error_m": 0.599,
-     "casos": 8
+     "error_m": 0.54,
+     "casos": 9
+    },
+    "publicada": {
+     "error_m": 0.03,
+     "casos": 1
+    },
+    "tendencia": {
+     "error_m": 0.03,
+     "casos": 1
     }
    },
-   "por_anticipacion": {},
+   "por_anticipacion": {
+    "1": {
+     "casos": 1,
+     "error_medio_cm": 3,
+     "sesgo_cm": 3
+    }
+   },
    "ultima_verificacion": {
-    "fecha": "2026-12-27",
-    "proyectado": 6.45,
-    "real": 6.43,
-    "error_cm": 2
+    "fecha": "2026-12-28",
+    "proyectado": 6.37,
+    "real": 6.34,
+    "error_cm": 3
    },
    "correccion_sesgo_cm": {}
   }
@@ -190,28 +218,28 @@
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 7.1
+      "h": 7.15
      },
      {
       "fecha": "2026-12-30",
-      "h": 7.1
+      "h": 7.17
      },
      {
       "fecha": "2026-12-31",
-      "h": 7.1
+      "h": 7.17
      },
      {
       "fecha": "2027-01-01",
-      "h": 7.1
+      "h": 7.18
      }
     ],
     "max": {
-     "fecha": "2026-12-29",
-     "h": 7.1
+     "fecha": "2027-01-01",
+     "h": 7.18
     },
     "ultimo": {
      "fecha": "2027-01-01",
-     "h": 7.1
+     "h": 7.18
     },
     "tendencia": "estable"
    },
@@ -264,32 +292,32 @@
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 8.88
+      "h": 8.86
      },
      {
       "fecha": "2026-12-30",
-      "h": 8.91
+      "h": 8.88
      },
      {
       "fecha": "2026-12-31",
-      "h": 8.92
+      "h": 8.89
      },
      {
       "fecha": "2027-01-01",
-      "h": 8.93
+      "h": 8.9
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.93
+      "h": 8.9
      }
     ],
     "max": {
      "fecha": "2027-01-01",
-     "h": 8.93
+     "h": 8.9
     },
     "ultimo": {
      "fecha": "2027-01-02",
-     "h": 8.93
+     "h": 8.9
     },
     "tendencia": "estable"
    },
@@ -300,39 +328,38 @@
     "evacuacion": 7,
     "motor": "Yacyretá y río Paraguay",
     "demora_dias": 5,
-    "margen_m": 0.24,
+    "margen_m": 0.23,
     "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 8.32
+      "h": 8.3
      },
      {
       "fecha": "2026-12-30",
-      "h": 8.35
+      "h": 8.32
      },
      {
       "fecha": "2026-12-31",
-      "h": 8.36
+      "h": 8.33
      },
      {
       "fecha": "2027-01-01",
-      "h": 8.37
+      "h": 8.34
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.37
+      "h": 8.34
      }
     ],
     "max": {
      "fecha": "2027-01-01",
-     "h": 8.37
+     "h": 8.34
     },
     "ultimo": {
      "fecha": "2027-01-02",
-     "h": 8.37
-    },
-    "tendencia": "estable"
+     "h": 8.34
+    }
    },
    {
     "puerto": "Empedrado",
@@ -623,7 +650,7 @@
    },
    {
     "puerto": "Paso de los Libres",
-    "actual": 6.43,
+    "actual": 6.34,
     "alerta": 7.5,
     "evacuacion": 8.5,
     "motor": "Santo Tomé",
@@ -634,7 +661,7 @@
    },
    {
     "puerto": "Bonpland",
-    "actual": 6.15,
+    "actual": 6.05,
     "alerta": 7.9,
     "evacuacion": 10.8,
     "pronostico": [],
