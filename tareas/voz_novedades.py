@@ -113,6 +113,14 @@ def guion():
         elif (EB.get('dias_sin_parte') or 0) >= 2 and EB.get('ultimo_parte'):
             f0 = datetime.date.fromisoformat(EB['ultimo_parte'])
             t += ' La Entidad Binacional Yacyretá no publica su parte diario desde el %d de %s.' % (f0.day, MESES[f0.month - 1])
+        try:   # proyección propia del tablero a 5 días para Corrientes
+            PR = (J('estimacion_rios.json').get('parana') or {}).get('pronostico') or []
+            if len(PR) >= 2:
+                d5 = PR[min(4, len(PR) - 1)]; f5 = datetime.date.fromisoformat(d5['fecha'])
+                t += ' La proyección propia del tablero, que no es oficial, prevé para Corrientes %s mañana y %s el %d de %s.' % (
+                    metros(PR[0]['h']), metros(d5['h']), f5.day, MESES[f5.month - 1])
+        except Exception:
+            pass
         S.append(('rios', t))
     # evacuados: último parte oficial
     EV = J('evac.json'); tot = EV.get('total') or {}

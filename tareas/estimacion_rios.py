@@ -303,6 +303,7 @@ def mejor_tendencia(puerto, dias=30):
     return mejor[1], mejor[2], (round(mejor[0], 3) if mejor[0] is not None else None)
 
 ARCH = os.path.join(RAIZ, 'data', 'registro', 'proyecciones_tablero.csv')
+METODO_DESDE = '2026-12-27'   # fecha en que se ajustó el método de proyección; la bitácora pública muestra el método vigente
 
 def archivar(puerto, variantes):
     """Guarda las proyecciones del día (una fila por emisión, puerto, variante y fecha), para medir después cuál acertó."""
@@ -361,12 +362,12 @@ def verificar(puerto):
     with open(CTRL, 'w', encoding='utf-8', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=['emision', 'puerto', 'variante', 'fecha', 'anticipacion_dias', 'proyectado', 'real', 'error_m'])
         w.writeheader(); w.writerows(otras + sorted(filas, key=lambda x: (x['emision'], x['variante'], x['fecha'])))
-    # bitácora pública: para cada fecha, lo que el tablero había proyectado 1 y 3 días antes y lo que midió la Prefectura
+    # bitácora pública del método vigente (desde METODO_DESDE): para cada fecha, lo que el tablero había proyectado 1 y 3 días antes y lo que midió la Prefectura
     BIT = {}
     for k_ in (1, 3):
         por = {}
         for r in filas:
-            if r['anticipacion_dias'] != k_ or r['variante'] not in ('publicada', 'anterior'): continue
+            if r['anticipacion_dias'] != k_ or r['variante'] != 'publicada' or r['emision'] < METODO_DESDE: continue
             q = por.get(r['fecha'])
             if q is None or (r['variante'], r['emision']) > (q['variante'], q['emision']): por[r['fecha']] = r
         F = []
@@ -378,7 +379,7 @@ def verificar(puerto):
             n = len(F); ac = sum(1 for x in F if x['acierto'])
             BIT['a_%d_dia%s' % (k_, 's' if k_ > 1 else '')] = {'casos': n, 'aciertos': ac, 'pct_aciertos': round(100 * ac / n),
                 'error_medio_cm': round(sum(abs(x['error_cm']) for x in F) / n), 'error_medio_pct': round(sum(x['error_pct'] for x in F) / n, 1),
-                'criterio': 'acierto: diferencia de 10 cm o menos con la altura medida por la Prefectura', 'filas': F[-14:]}
+                'criterio': 'acierto: diferencia de 10 cm o menos con la altura medida por la Prefectura', 'metodo_desde': METODO_DESDE, 'filas': F[-14:]}
     if puerto == 'Corrientes':
         try:
             with open(os.path.join(RAIZ, 'data', 'registro', 'bitacora_proyecciones.csv'), 'w', encoding='utf-8', newline='') as fh:
