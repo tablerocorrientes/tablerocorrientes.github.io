@@ -1,9 +1,9 @@
 {
- "actualizado": "2026-12-28T11:59:45Z",
- "datos_hasta": "2026-12-27",
- "dias_de_registro": 94,
+ "actualizado": "2026-12-28T12:32:14Z",
+ "datos_hasta": "2026-12-28",
+ "dias_de_registro": 95,
  "yacyreta_parte_eby": null,
- "paraguay_dmh_hasta": "2026-12-27",
+ "paraguay_dmh_hasta": "2026-12-28",
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
@@ -30,38 +30,42 @@
    {
     "fecha": "2027-01-02",
     "h": 8.34
+   },
+   {
+    "fecha": "2027-01-03",
+    "h": 8.35
    }
   ],
   "pico": {
-   "h": 8.34,
-   "fecha": "2027-01-02",
-   "min": 8.08,
-   "max": 8.6
+   "h": 8.35,
+   "fecha": "2027-01-03",
+   "min": 8.12,
+   "max": 8.58
   },
-  "margen_m": 0.26,
-  "error_validacion_m": 0.26,
+  "margen_m": 0.23,
+  "error_validacion_m": 0.23,
   "error_ajuste_m": 0.2,
   "insumos": {
    "yacyreta_efluente_m3s": 36800,
    "itaipu_m3s": 31756,
-   "pilcomayo_m": 9.55,
+   "pilcomayo_m": 9.61,
    "cambio_yacyreta_3dias_m3s": 0
   },
   "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
   "brasil": {
    "pronostico": [
     {
-     "fecha": "2027-01-03",
-     "h": 8.52
+     "fecha": "2027-01-04",
+     "h": 8.39
     }
    ],
-   "margen_m": 0.42,
-   "error_validacion_m": 0.42,
+   "margen_m": 0.44,
+   "error_validacion_m": 0.44,
    "anticipacion_dias": 8,
-   "datos_hasta": "2026-12-26",
-   "itaipu_m3s": 29901,
-   "baixo_iguacu_m3s": 1452,
-   "cambio_3dias_pct": -8,
+   "datos_hasta": "2026-12-27",
+   "itaipu_m3s": 28639,
+   "baixo_iguacu_m3s": 1455,
+   "cambio_3dias_pct": -11,
    "aviso_temprano": false,
    "regla": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días."
   },
@@ -109,24 +113,28 @@
    {
     "fecha": "2026-12-29",
     "h": 6.28
+   },
+   {
+    "fecha": "2026-12-30",
+    "h": 6.26
    }
   ],
   "pico": {
    "h": 6.28,
    "fecha": "2026-12-29",
-   "min": 5.3,
-   "max": 7.26
+   "min": 5.29,
+   "max": 7.27
   },
-  "margen_m": 0.98,
-  "error_validacion_m": 0.98,
+  "margen_m": 0.99,
+  "error_validacion_m": 0.99,
   "insumos": {
    "santo_tome_m": 7.34
   },
   "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 63 cm en Paso de los Libres.",
   "brasil": {
-   "foz_chapeco_m3s": 1373,
-   "max_3dias_m3s": 1373,
-   "datos_hasta": "2026-12-26",
+   "foz_chapeco_m3s": 1410,
+   "max_3dias_m3s": 1410,
+   "datos_hasta": "2026-12-27",
    "umbral_m3s": 6978,
    "aviso_temprano": false,
    "regla": "Lo que sale de la represa Foz do Chapecó (Brasil) llega a Santo Tomé en unos 4 días y a Paso de los Libres en unos 6. La relación es más débil que en el Paraná porque en el Uruguay pesan mucho las lluvias del tramo medio."
@@ -309,15 +317,19 @@
      {
       "fecha": "2027-01-02",
       "h": 8.91
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 8.92
      }
     ],
     "max": {
-     "fecha": "2027-01-01",
-     "h": 8.91
+     "fecha": "2027-01-03",
+     "h": 8.92
     },
     "ultimo": {
-     "fecha": "2027-01-02",
-     "h": 8.91
+     "fecha": "2027-01-03",
+     "h": 8.92
     },
     "tendencia": "estable"
    },
@@ -350,15 +362,19 @@
      {
       "fecha": "2027-01-02",
       "h": 8.34
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 8.35
      }
     ],
     "max": {
-     "fecha": "2027-01-01",
-     "h": 8.34
+     "fecha": "2027-01-03",
+     "h": 8.35
     },
     "ultimo": {
-     "fecha": "2027-01-02",
-     "h": 8.34
+     "fecha": "2027-01-03",
+     "h": 8.35
     }
    },
    {
@@ -386,6 +402,10 @@
      {
       "fecha": "2027-01-01",
       "h": 6.69
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 6.62
      }
     ],
     "max": {
@@ -393,8 +413,8 @@
      "fecha": "2026-12-30"
     },
     "ultimo": {
-     "h": 6.69,
-     "fecha": "2027-01-01"
+     "h": 6.62,
+     "fecha": "2027-01-02"
     },
     "tendencia": "baja"
    },
@@ -443,6 +463,10 @@
      {
       "fecha": "2027-01-06",
       "h": 7.31
+     },
+     {
+      "fecha": "2027-01-07",
+      "h": 7.25
      }
     ],
     "max": {
@@ -450,8 +474,8 @@
      "fecha": "2027-01-04"
     },
     "ultimo": {
-     "h": 7.31,
-     "fecha": "2027-01-06"
+     "h": 7.25,
+     "fecha": "2027-01-07"
     },
     "tendencia": "sube"
    },
@@ -541,6 +565,10 @@
      {
       "fecha": "2027-01-04",
       "h": 5.82
+     },
+     {
+      "fecha": "2027-01-05",
+      "h": 5.78
      }
     ],
     "max": {
@@ -548,10 +576,10 @@
      "fecha": "2026-12-29"
     },
     "ultimo": {
-     "h": 5.82,
-     "fecha": "2027-01-04"
+     "h": 5.78,
+     "fecha": "2027-01-05"
     },
-    "tendencia": "estable"
+    "tendencia": "baja"
    }
   ],
   "uruguay": [
@@ -607,6 +635,10 @@
      {
       "fecha": "2027-01-05",
       "h": 4.98
+     },
+     {
+      "fecha": "2027-01-06",
+      "h": 4.97
      }
     ],
     "max": {
@@ -614,8 +646,8 @@
      "fecha": "2027-01-04"
     },
     "ultimo": {
-     "h": 4.98,
-     "fecha": "2027-01-05"
+     "h": 4.97,
+     "fecha": "2027-01-06"
     },
     "tendencia": "estable"
    },
