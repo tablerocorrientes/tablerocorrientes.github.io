@@ -2321,7 +2321,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   var nc=Math.max.apply(null,con.map(function(p){return p.ranking.length;}).concat([1])),TH='style="padding:5px 3px;text-align:center;background:#1f6f8b;color:#fff;font-size:.74rem;white-space:nowrap"',TD='style="padding:5px 3px;text-align:center;border-top:1px solid rgba(127,127,127,.25);font-size:.74rem;white-space:nowrap"';
   h+='<p style="margin:4px 0 6px;font-size:.86rem">Cada fila es un puerto; de izquierda a derecha, las crecidas de mayor a menor altura. <b style="color:#d84315">En naranja, esta crecida</b>: si supera el récord, pasa a la columna 1.</p><div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%"><tr><th '+TH+'>Puerto</th>';
   for(var c=1;c<=nc;c++)h+='<th '+TH+'>'+c+'º</th>';h+='<th '+TH+'>Al récord</th></tr>';
-  con.forEach(function(p){h+='<tr><td '+TD.replace('center','left')+'><b>'+esc(p.puerto)+'</b><br><small style="opacity:.7">'+esc(p.rio)+'</small></td>';
+  con.forEach(function(p){h+='<tr><td '+TD.replace('center','left')+'><b style="white-space:normal">'+esc(p.puerto)+'</b></td>';
    for(var c=0;c<nc;c++){var r=p.ranking[c];h+='<td '+(r&&r.actual?TD.replace('style="','style="background:#d84315;color:#fff;font-weight:800;'):TD)+'>'+(r?(r.actual?'Actual':esc(r.evento))+'<br><b>'+nf(r.h)+' m</b>'+(r.actual?'<br><small>'+fe(r.fecha)+'</small>':''):'')+'</td>';}
    h+='<td '+TD+'>'+(p.falta_record_m>0?'<b>'+nf(p.falta_record_m)+' m</b>':'<b>¡récord!</b>')+'</td></tr>';});
   h+='</table></div>';
