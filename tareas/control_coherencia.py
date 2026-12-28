@@ -76,6 +76,44 @@ def main():
         d1 = pr[0]['h'] - float(ac); tend = (ct.get('tendencia_cm_dia') or 0) / 100
         if abs(d1) > 0.15 and abs(d1 - tend) > 0.10:
             av.append('Río: la proyección de mañana (%.2f m) se aparta %d cm de hoy (%.2f m) sin una tendencia que lo explique.' % (pr[0]['h'], round(d1 * 100), float(ac)))
+    # localidades prioritarias (las más afectadas por la crecida): lluvia medida, pronóstico, alertas y avisos
+    PRIOR = {'Corrientes Capital': 'Capital', 'Paso de la Patria': 'San Cosme', 'Itatí': 'Itatí', 'San Luis del Palmar': 'San Luis del Palmar'}
+    LL = leer('lluvia.json'); fl = None
+    try:
+        fl = datetime.strptime(LL.get('actualizado', '')[:18], '%d/%m/%Y, %H:%M').replace(tzinfo=AR)
+    except Exception:
+        pass
+    if fl and AHORA - fl > timedelta(hours=1, minutes=30):
+        av.append('Lluvia medida: el último dato de las estaciones es de las %s; las localidades prioritarias pueden estar sin control.' % fl.strftime('%H:%M'))
+    cap = [e for e in (LL.get('estaciones') or []) if (e.get('localidad') or '').startswith('Corrientes Capital')]
+    if cap and not any(any(v is not None for v in (e.get('valores') or [])[-4:]) for e in cap):
+        av.append('Lluvia medida: ninguna estación de Corrientes Capital informó en las últimas 3 horas.')
+    for loc in PRIOR:
+        e = next((x for x in (LL.get('estaciones') or []) if (x.get('localidad') or '') == loc or (loc != 'Corrientes Capital' and (x.get('localidad') or '').startswith(loc))), None)
+        if loc != 'Corrientes Capital' and (not e or e.get('total') is None):
+            av.append('Lluvia medida: %s no tiene dato propio ni referencia cercana en este momento.' % loc)
+    EXT = (P.get('extendido') or {}).get('ciudades') or {}
+    for loc in PRIOR:
+        dd = [d for d in ((EXT.get(loc) or {}).get('dias') or []) if d.get('fecha', '') >= HOY.isoformat()]
+        if len(dd) < 3:
+            av.append('Pronóstico: %s no tiene pronóstico de los próximos 3 días.' % loc)
+    try:
+        EN = (json.load(open(os.path.join(RAIZ, 'data', 'notif_estado.json'), encoding='utf-8')).get('enviados') or {})
+    except Exception:
+        EN = {}
+    C = leer('fuentes/smn_alertas_local.json')
+    for a in C.get('alertas') or []:
+        dz = set(a.get('departamentos') or [z.strip() for z in str(a.get('zonas') or '').split(' - ')])
+        pri = [l for l, d in PRIOR.items() if d in dz]
+        try:
+            d0, d1 = datetime.fromisoformat(a['desde_iso']), datetime.fromisoformat(a['hasta_iso'])
+        except Exception:
+            continue
+        if not pri or d1 <= AHORA or d0 - AHORA > timedelta(hours=24) or 0 <= AHORA.hour < 7:
+            continue   # de noche los avisos no urgentes esperan a la mañana
+        if not any(k.startswith('smn|') and a['desde_iso'][:13] in k and a['hasta_iso'][:13] in k for k in EN):
+            av.append('Avisos: la alerta %s del %s (%s a %s h), que alcanza a %s, todavía no se envió a los celulares.' % (
+                a.get('nivel'), d0.strftime('%d/%m'), d0.strftime('%H'), d1.strftime('%H'), ', '.join(pri)))
     out = {'consultado': AHORA.strftime('%d/%m/%Y, %H:%M h'), 'avisos': av}
     json.dump(out, open(os.path.join(RAIZ, 'data', 'control_coherencia.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if av:

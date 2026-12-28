@@ -183,6 +183,7 @@ PUNTOS = {'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53), 'Curuzú Cuati�
           'Corrientes Capital': (-27.47, -58.83), 'Saladas': (-28.25, -58.62), 'Santo Tomé ': (-28.55, -56.04),
           'Mburucuyá': (-28.05, -58.23), 'Garruchos': (-28.17, -55.65), 'Gobernador Virasoro': (-28.05, -56.02),
           # estaciones hidrométricas del SNIH (coordenadas oficiales del SNIH), para cubrir con satélite cuando no transmiten
+          'Paso de la Patria': (-27.317, -58.567), 'San Luis del Palmar': (-27.508, -58.556),
           'Caá Caraí': (-27.82, -56.26), 'Los Laureles': (-29.76, -59.22), 'Paso Ledesma': (-29.85, -57.67),
           'Paso Lucero': (-28.99, -58.56), 'Paso Mesa': (-28.92, -57.24), 'Paso Cerrito': (-29.03, -58.79),
           'San Roquito': (-29.30, -57.57), 'Colonia Carlos Pellegrini': (-28.54, -57.17)}
@@ -277,7 +278,8 @@ def satelite_respaldo(L, horas):
 
 
 
-LIMITE_KM = {'Gobernador Virasoro': 40, 'San Roque': 40}   # ciudades importantes sin estación: radio ampliado, siempre marcado con ≈
+PRIORITARIAS_SIN_ESTACION = ['Paso de la Patria', 'San Luis del Palmar']   # las más afectadas por la crecida (28/12/2026)
+LIMITE_KM = {'Gobernador Virasoro': 40, 'San Roque': 40, 'Paso de la Patria': 35, 'San Luis del Palmar': 35}   # ciudades importantes sin estación: radio ampliado, siempre marcado con ≈
 
 
 def cercana_respaldo(L, horas):
@@ -685,6 +687,12 @@ def main():
     # Orden de fuentes por localidad: 1) SNIH propio, 2) INTA propio, 3) SMN propio,
     # 4) SNIH más cercano, 5) INTA más cercano, 6) SMN más cercano (los tres últimos como aproximado ≈, hasta 25 km;
     # 40 km en Virasoro y San Roque), 7) satélite NASA corregido por el factor (última opción), 8) sin datos.
+    # Localidades prioritarias de la crecida sin estación propia: se agregan como fila para que reciban, en orden,
+    # la estación cercana (marcada ≈ con su distancia) y, si no hay, el satélite NASA corregido.
+    for loc in PRIORITARIAS_SIN_ESTACION:
+        if not any((e.get('localidad') or '').startswith(loc) for e in L['estaciones']):
+            L['estaciones'].append({'localidad': loc, 'estacion': 'Sin estación propia', 'valores': [None] * len(horas),
+                                    'total': None, 'ultimo': 'sin datos', 'prioritaria': True})
     smn_respaldo(L)
     # el satélite nunca va antes que una estación cercana: siempre es la última opción (decisión del 27/12/2026)
     cercana_respaldo(L, horas)
