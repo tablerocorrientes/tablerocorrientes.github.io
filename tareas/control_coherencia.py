@@ -80,11 +80,22 @@ def main():
     PRIOR = {'Corrientes Capital': 'Capital', 'Paso de la Patria': 'San Cosme', 'Itatí': 'Itatí', 'San Luis del Palmar': 'San Luis del Palmar'}
     LL = leer('lluvia.json'); fl = None
     try:
-        fl = datetime.strptime(LL.get('actualizado', '')[:18], '%d/%m/%Y, %H:%M').replace(tzinfo=AR)
+        fl = datetime.strptime(LL.get('actualizado', '')[:17].strip(), '%d/%m/%Y, %H:%M').replace(tzinfo=AR)
     except Exception:
         pass
     if fl and AHORA - fl > timedelta(hours=1, minutes=30):
         av.append('Lluvia medida: el último dato de las estaciones es de las %s; las localidades prioritarias pueden estar sin control.' % fl.strftime('%H:%M'))
+    # frescura de los datos que se publican (si un proceso se cae sin error visible, esto lo detecta)
+    def edad(txt):
+        try:
+            return AHORA - datetime.strptime(str(txt or '')[:17].strip(), '%d/%m/%Y, %H:%M').replace(tzinfo=AR)
+        except Exception:
+            return None
+    for nom, txt, lim in (('Alturas de los ríos', leer('puertos.json').get('actualizado'), 10), ('Lluvia por hora (riesgo horario)', (P.get('riesgo_horario') or {}).get('actualizado'), 3),
+                          ('Viento y rayos', leer('viento_tormenta.json').get('actualizado'), 3)):
+        e0 = edad(txt)
+        if e0 is not None and e0 > timedelta(hours=lim):
+            av.append('%s: el último dato es de hace %d horas (%s); el proceso que lo actualiza puede estar fallando.' % (nom, e0.total_seconds() // 3600, txt))
     cap = [e for e in (LL.get('estaciones') or []) if (e.get('localidad') or '').startswith('Corrientes Capital')]
     if cap and not any(any(v is not None for v in (e.get('valores') or [])[-4:]) for e in cap):
         av.append('Lluvia medida: ninguna estación de Corrientes Capital informó en las últimas 3 horas.')
