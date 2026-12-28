@@ -587,6 +587,10 @@ def nasa_factor(L):
     except Exception:
         return []
     k, n = factor_nasa()
+    try:
+        IE = {x: y for x, y in json.load(open(os.path.join(DATA, 'fuentes', 'imerg_temprana.json'), encoding='utf-8')).items() if not x.startswith('_')}
+    except Exception:
+        IE = {}
     # si el satélite NASA ya erra menos que la estación cercana (con 6 o más casos con lluvia), donde solo hay una
     # referencia cercana se muestran las dos estimaciones; la cercana sigue primero, el satélite se suma como segunda
     mejor = False
@@ -604,7 +608,13 @@ def nasa_factor(L):
             continue
         if e.get('total') is None and any(v is not None for v in (e.get('valores') or [])[-8:]):
             continue
-        c = I.get(e.get('localidad')) or {}
+        c = dict(I.get(e.get('localidad')) or {})
+        rap = 0
+        if e.get('localidad') in IE:   # localidades prioritarias: se suman las horas de la corrida rápida (unas 4 h de demora)
+            ult = max(c) if c else ''
+            for h, x in IE[e['localidad']].items():
+                if h > ult:
+                    c[h] = x; rap += 1
         if not c:
             continue
         hs = sorted(c)
@@ -617,8 +627,8 @@ def nasa_factor(L):
         txt = '%s mm' % num(mm) if mm >= 0.5 else 'sin lluvia'
         e['sat_nasa'] = {'mm': mm, 'mm_sin_corregir': round(sum(v), 1), 'factor': k, 'casos_factor': n,
                          'desde': (fin - datetime.timedelta(hours=23)).strftime('%d/%m %H h'), 'hasta': fin.strftime('%d/%m %H h')}
-        st = '≈ %s en 24 h hasta las %02d h del %s (satélite NASA corregido ×%s, estimación, no es medición)' % (
-            txt, fin.hour, fin.strftime('%d/%m'), num(k))
+        st = '≈ %s en 24 h hasta las %02d h del %s (satélite NASA corregido ×%s%s, estimación, no es medición)' % (
+            txt, fin.hour, fin.strftime('%d/%m'), num(k), ', las últimas %d h con la corrida rápida' % rap if rap else '')
         if e.get('total') is not None:   # hay referencia cercana: se suman las dos estimaciones
             e['sat_nasa']['segunda'] = True
             e['ultimo'] = '%s. Segunda estimación, satélite NASA: %s' % (str(e.get('ultimo', '')).rstrip('. '), st)

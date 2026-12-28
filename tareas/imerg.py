@@ -105,7 +105,71 @@ def main():
     json.dump(C, open(SAL, 'w', encoding='utf-8'), ensure_ascii=False)
     validar(C)
     print('IMERG: %d medias horas nuevas' % nuevos)
+    try:
+        temprana(op)
+    except Exception as e:
+        print('IMERG temprana:', e, file=sys.stderr)
     return 0
+
+
+PRIORITARIAS = {'Corrientes Capital': (-27.47, -58.83), 'Paso de la Patria': (-27.317, -58.567),
+                'Itatí': (-27.27, -58.24), 'San Luis del Palmar': (-27.508, -58.556)}
+SAL_E = os.path.join(DATA, 'imerg_temprana.json')
+
+
+def temprana(op):
+    """Corrida RÁPIDA de IMERG (unas 4 horas de demora, menos precisa que la tardía), solo para las localidades
+    prioritarias de la crecida: cubre las horas que la corrida tardía todavía no publicó. Guarda imerg_temprana.json."""
+    global BASE
+    base0 = BASE
+    BASE = 'https://gpm1.gesdisc.eosdis.nasa.gov/opendap/GPM_L3/GPM_3IMERGHHE.07/'
+    try:
+        try:
+            C = json.load(open(SAL_E, encoding='utf-8'))
+        except Exception:
+            C = {}
+        leidos = set(C.get('_leidos', []))
+        ahora = datetime.datetime.now(datetime.timezone.utc)
+        t0 = ahora.replace(minute=0 if ahora.minute < 30 else 30, second=0, microsecond=0)
+        listados, n = {}, 0
+        for k in range(7, 34):   # de 3,5 a 17 horas atrás
+            t = t0 - datetime.timedelta(minutes=30 * k)
+            clave = t.strftime('%Y%m%d%H%M')
+            if clave in leidos:
+                continue
+            try:
+                d = BASE.replace('/opendap/', '/data/') + t.strftime('%Y/%j/')
+                if d not in listados:
+                    listados[d] = op.open(urllib.request.Request(d, headers={'User-Agent': 'TableroCiudadano/1.0'}), timeout=40).read().decode('utf-8', 'ignore')
+                m = re.search(r'(3B-HHR-E\.MS\.MRG\.3IMERG\.%s-S%s-E\d{6}\.\d{4}\.V\w+\.HDF5)' % (t.strftime('%Y%m%d'), t.strftime('%H%M%S')), listados[d])
+                if not m:
+                    continue
+                g = recorte(op, t.strftime('%Y/%j/') + m.group(1))
+            except Exception as e:
+                print('IMERG temprana %s: %s' % (clave, e), file=sys.stderr)
+                continue
+            if not g:
+                continue
+            hl = t.astimezone(AR) + datetime.timedelta(minutes=30)
+            hk = (hl.replace(minute=0) if hl.minute == 0 else hl.replace(minute=0) + datetime.timedelta(hours=1)).strftime('%Y-%m-%dT%H')
+            for loc, (la, lo) in PRIORITARIAS.items():
+                i, j = int((lo + 180) / 0.1), int((la + 90) / 0.1)
+                v = (g.get(i) or [None] * 99)[j - LAT0] if LAT0 <= j <= LAT1 else None
+                if v is None or v < 0 or v > 150:
+                    continue
+                C.setdefault(loc, {}).setdefault(hk, 0)
+                C[loc][hk] = round(C[loc][hk] + v * 0.5, 2)
+            leidos.add(clave); n += 1
+        limite = (datetime.datetime.now(AR) - datetime.timedelta(days=2)).strftime('%Y-%m-%dT%H')
+        for loc in [x for x in C if not x.startswith('_')]:
+            C[loc] = {h: v for h, v in C[loc].items() if h >= limite}
+        C['_leidos'] = sorted(leidos)[-120:]
+        C['_aviso'] = 'Estimación satelital NASA GPM IMERG, corrida rápida (unas 4 horas de demora), mm por hora local; no es una medición.'
+        C['_actualizado'] = datetime.datetime.now(AR).strftime('%d/%m/%Y, %H:%M h')
+        json.dump(C, open(SAL_E, 'w', encoding='utf-8'), ensure_ascii=False)
+        print('IMERG temprana: %d medias horas nuevas' % n)
+    finally:
+        BASE = base0
 
 
 def validar(C):
