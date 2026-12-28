@@ -120,6 +120,15 @@ def goya_oficial(ahora):
 
 def main():
     ahora = datetime.datetime.now(AR)
+    global ALT
+    ALT = {}
+    try:
+        _P = json.load(open(os.path.join(RAIZ, 'data', 'puertos.json'), encoding='utf-8'))
+        for _x in (_P.get('puertos') or []) + (_P.get('puertos_uruguay') or []):
+            if _x.get('altura') is not None:
+                ALT[_x['puerto']] = float(_x['altura'])
+    except Exception:
+        pass
     res = {}
     for loc, nombres in LOCALIDADES.items():
         hall = []
@@ -134,8 +143,17 @@ def main():
                     continue
                 titulo = re.sub(r'\s+-\s+[^-]+$', '', tit)   # sin el nombre del medio al final
                 medio_local = any(n.lower().replace('í', 'i') in (src + ' ' + lnk).lower() for n in nombres)   # p. ej. infogoya.com
-                if not medio_local and not any(re.search(r'\b' + re.escape(n) + r'\b', titulo, re.I) for n in nombres):
+                # el título debe nombrar la localidad (un medio local también publica lluvias de otros pueblos, p. ej. Mocoretá en infogoya)
+                if not any(re.search(r'\b' + re.escape(n) + r'\b', titulo, re.I) for n in nombres):
                     continue
+                # nota vieja recirculada: si cita la altura del río y no coincide (±30 cm) con la de hoy, se descarta
+                mr = re.search(r'(\d{1,2}[.,]\d{1,2})\s*m(?:etros)?\b', titulo)
+                if mr and loc in ALT:
+                    try:
+                        if abs(float(mr.group(1).replace(',', '.')) - ALT[loc]) > 0.3:
+                            continue
+                    except ValueError:
+                        pass
                 if FUTURO.search(titulo) or not PASADO.search(titulo):
                     continue
                 m = MM.search(titulo)
