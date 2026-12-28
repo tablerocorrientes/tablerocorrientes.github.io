@@ -361,6 +361,34 @@ def verificar(puerto):
     with open(CTRL, 'w', encoding='utf-8', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=['emision', 'puerto', 'variante', 'fecha', 'anticipacion_dias', 'proyectado', 'real', 'error_m'])
         w.writeheader(); w.writerows(otras + sorted(filas, key=lambda x: (x['emision'], x['variante'], x['fecha'])))
+    # bitácora pública: para cada fecha, lo que el tablero había proyectado 1 y 3 días antes y lo que midió la Prefectura
+    BIT = {}
+    for k_ in (1, 3):
+        por = {}
+        for r in filas:
+            if r['anticipacion_dias'] != k_ or r['variante'] not in ('publicada', 'anterior'): continue
+            q = por.get(r['fecha'])
+            if q is None or (r['variante'], r['emision']) > (q['variante'], q['emision']): por[r['fecha']] = r
+        F = []
+        for f in sorted(por):
+            r = por[f]; e = float(r['proyectado']) - float(r['real'])
+            F.append({'fecha': f, 'emitida': r['emision'], 'proyectado': float(r['proyectado']), 'real': float(r['real']),
+                      'error_cm': round(e * 100), 'error_pct': round(abs(e) / float(r['real']) * 100, 1), 'acierto': round(abs(e) * 100) <= 10})
+        if F:
+            n = len(F); ac = sum(1 for x in F if x['acierto'])
+            BIT['a_%d_dia%s' % (k_, 's' if k_ > 1 else '')] = {'casos': n, 'aciertos': ac, 'pct_aciertos': round(100 * ac / n),
+                'error_medio_cm': round(sum(abs(x['error_cm']) for x in F) / n), 'error_medio_pct': round(sum(x['error_pct'] for x in F) / n, 1),
+                'criterio': 'acierto: diferencia de 10 cm o menos con la altura medida por la Prefectura', 'filas': F[-14:]}
+    if puerto == 'Corrientes':
+        try:
+            with open(os.path.join(RAIZ, 'data', 'registro', 'bitacora_proyecciones.csv'), 'w', encoding='utf-8', newline='') as fh:
+                w = csv.writer(fh); w.writerow(['fecha', 'anticipacion_dias', 'proyectado_el', 'proyectado_m', 'medido_m', 'error_cm', 'error_pct', 'acierto_10cm'])
+                for kk, B in BIT.items():
+                    for x in B['filas']:
+                        w.writerow([x['fecha'], kk[2], x['emitida'], '%.2f' % x['proyectado'], '%.2f' % x['real'], x['error_cm'], x['error_pct'], 'sí' if x['acierto'] else 'no'])
+        except Exception as ex:
+            print('bitácora:', ex, file=sys.stderr)
+    verificar.bitacora = BIT
     sesgo, resumen = {}, {}
     for k, L in S.items():
         L = sorted(L)[-10:]; es = [e for _, e in L]
@@ -411,6 +439,7 @@ def suav(fechas, pr, actual, vmax=0.06, puerto=None, info=None):
                      'tendencia_cm_dia': round(tend * 100, 1), 'ventana_dias': n, 'apagado': dec, 'error_prueba_30d_m': err,
                      'aciertos_registrados': {k: {'error_m': e, 'casos': c} for k, (e, c) in ac.items()},
                      'por_anticipacion': {str(k): r for k, r in sorted(resumen.items())}, 'ultima_verificacion': ult,
+                     'bitacora': getattr(verificar, 'bitacora', {}),
                      'correccion_sesgo_cm': {str(k): round(-50 * x) for k, x in sorted(sesgo.items())}})
     return pub
 

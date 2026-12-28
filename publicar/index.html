@@ -173,7 +173,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     L.push('');L.push('RÍO PARANÁ');
     if(ct){var e=estado(ct),dA=Math.round((ct.altura-ct.alerta)*100),dE=Math.round((ct.evacuacion-ct.altura)*100);
       L.push('Corrientes Capital: '+m2(ct.altura)+', '+varTxt(ct.variacion)+'. '+(e===2?'Sobre la evacuación ('+m2(ct.evacuacion)+').':e===1?'Está '+dA+' cm sobre la alerta y '+dE+' cm bajo la evacuación.':'Está '+(-dA)+' cm bajo la alerta.'));
-      if(pi)L.push(ig?pi.breve+'.':pi.texto);}
+      if(pi)L.push(ig?pi.breve+'.':pi.texto);var b1=((((D.E||{}).parana||{}).control||{}).bitacora||{}).a_1_dia;if(b1&&!ig)L.push('Bitácora de la proyección propia: a un día acertó '+b1.aciertos+' de '+b1.casos+' veces dentro de 10 cm, con un error medio de '+b1.error_medio_cm+' cm.');}
     if(eb&&!ig)L.push(eb.txt+' (información del '+eb.f+').');
     var ev=PA.filter(function(x){return x.puerto!=='Corrientes'&&estado(x)===2;}),al=PA.filter(function(x){return x.puerto!=='Corrientes'&&estado(x)===1;});
     function nm(x){return ig?x.puerto:x.puerto+' '+m2(x.altura);}
@@ -932,6 +932,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
     var U=P.uruguay.filter(function(p){return p.pronostico&&p.pronostico.length&&p.margen_m<=1.0;});
     L.push('',e('🌊 ')+'RÍO URUGUAY');P.uruguay.forEach(function(p){L.push(lin(p));});
     if(window.INAtxt)L.push('',e('🏛️ ')+'Pronóstico oficial (INA) para Corrientes: '+window.INAtxt+(/^no hay/.test(window.INAtxt)?'.':'. Es un dato distinto de la estimación propia del tablero.'));
+    var BT=((((j.parana||{}).control||{}).bitacora)||{}),b1=BT.a_1_dia,b3=BT.a_3_dias;if(b1)L.push('',e('🎯 ')+'Bitácora de aciertos en Corrientes: a un día, '+b1.aciertos+' de '+b1.casos+' proyecciones acertaron dentro de 10 cm ('+b1.pct_aciertos+' %), con un error medio de '+b1.error_medio_cm+' cm ('+String(b1.error_medio_pct).replace('.',',')+' % de la altura)'+(b3?'; a tres días, '+b3.aciertos+' de '+b3.casos+' ('+b3.pct_aciertos+' %), error medio de '+b3.error_medio_cm+' cm':'')+'. Último control: para el '+(function(f){return f.slice(8,10)+'/'+f.slice(5,7);})(b1.filas[b1.filas.length-1].fecha)+' se proyectó '+String(b1.filas[b1.filas.length-1].proyectado.toFixed(2)).replace('.',',')+' m y se midió '+String(b1.filas[b1.filas.length-1].real.toFixed(2)).replace('.',',')+' m.');
     L.push('',e('🔎 ')+'Cómo se estima: con datos oficiales (Prefectura e INA) y las mediciones de las represas (Yacyretá, Itaipú y Brasil), el tablero usa el patrón de las crecidas de octubre y diciembre de 2026 para proyectar cada puerto. Cada valor lleva su margen de error comprobado.');
     L.push('',e('⚠️ ')+'Es una estimación del tablero, no un pronóstico oficial.','',e('👉 ')+'Consultala actualizada: https://tablerocorrientes.github.io/#estRios');
     return L.join('\n');}
@@ -947,7 +948,7 @@ ol.s{padding-left:18px;margin:6px 0 0}
       var f2=function(v){return (+v).toFixed(2).replace('.',',');},fd=function(x){var a=String(x).split('-');return (+a[2])+'/'+(+a[1]);},ok=function(p){return p.pronostico&&p.pronostico.length&&p.margen_m<=1.0;};
       var col=function(h,p){return p.evacuacion!=null&&h>=p.evacuacion?'#ff5252':p.alerta!=null&&h>=p.alerta?'#ffab40':'#69f0ae';};
       var cte=P.parana.filter(function(p){return p.puerto==='Corrientes';})[0],W=1080,H=1350,FPS=30,F='Archivo,Arial,sans-serif',AH=new Date(),COL='#00695c';
-      var ESC=[{t:'intro',s:5},{t:'tab',s:7.5,rio:'RÍO PARANÁ',L:P.parana},{t:'tab',s:6.5,rio:'RÍO URUGUAY',L:P.uruguay},{t:'met',s:5},{t:'fin',s:3.5}],tot=ESC.reduce(function(a,e){return a+e.s;},0),n=Math.round(tot*FPS);
+      var BIT=(((E.parana||{}).control||{}).bitacora||{}).a_1_dia;var ESC=[{t:'intro',s:5},{t:'tab',s:7.5,rio:'RÍO PARANÁ',L:P.parana},{t:'tab',s:6.5,rio:'RÍO URUGUAY',L:P.uruguay},{t:'met',s:5}].concat(BIT?[{t:'bit',s:6}]:[]).concat([{t:'fin',s:3.5}]),tot=ESC.reduce(function(a,e){return a+e.s;},0),n=Math.round(tot*FPS);
       function cab(g,t1,t2){g.fillStyle=COL;g.fillRect(0,0,W,200);g.fillStyle='#fff';g.textAlign='left';g.font='900 66px '+F;g.fillText(t1,50,100);g.font='700 32px '+F;g.fillText(t2,50,158);}
       function pie(g,fr){g.fillStyle='#1f6f8b';g.fillRect(0,H-150,W,150);g.fillStyle='#0b2530';g.fillRect(0,H-150,W,10);g.fillStyle='#ffd27a';g.fillRect(0,H-150,W*fr,10);g.textAlign='left';g.fillStyle='#fff';g.font='900 36px '+F;g.fillText('Estimación del tablero, no oficial',50,H-85);g.fillStyle='#ffd27a';g.font='900 46px '+F;g.fillText('tablerocorrientes.github.io',50,H-30);}
       function dibujar(g,fr){var tt=fr/FPS,acc=0,e,lt;for(var k=0;k<ESC.length;k++){if(tt<acc+ESC[k].s||k===ESC.length-1){e=ESC[k];lt=tt-acc;break;}acc+=ESC[k].s;}
@@ -970,6 +971,12 @@ ol.s{padding-left:18px;margin:6px 0 0}
         if(e.t==='met'){cab(g,'¿CÓMO SE ESTIMA?','Patrón de las crecidas de octubre y diciembre de 2026');var y=330;
           [['🏛️','Datos oficiales','Prefectura e INA, todos los días'],['🏗️','Mediciones de represas','Yacyretá, Itaipú y Brasil'],['📊','Patrón de 2026','lo que sale de las represas llega en 6 a 10 días'],['✅','Error comprobado','cada valor lleva su margen']].forEach(function(b,i){var ap=Math.max(0,Math.min(1,(lt-i*0.4)/0.4));g.globalAlpha=ap;g.textAlign='left';g.font='70px '+F;g.fillText(b[0],50,y+20);g.fillStyle='#ffd27a';g.font='900 50px '+F;g.fillText(b[1],150,y);g.fillStyle='#fff';g.font='700 36px '+F;g.fillText(b[2],150,y+52);g.globalAlpha=1;y+=170;});
           if(window.INAtxt){g.fillStyle='#cfd8dc';g.font='700 32px '+F;g.textAlign='center';g.fillText('Oficial para Corrientes: '+window.INAtxt,W/2,H-215);}pie(g,tt/tot);return;}
+        if(e.t==='bit'){cab(g,'¿CUÁNTO ACERTAMOS?','Corrientes: proyectado el día antes y medido');g.textAlign='center';
+          g.fillStyle='#ffd27a';g.font='900 120px '+F;g.fillText(BIT.aciertos+' de '+BIT.casos,W/2,360);g.fillStyle='#fff';g.font='800 38px '+F;g.fillText('aciertos dentro de 10 cm ('+BIT.pct_aciertos+' %)',W/2,420);g.fillText('error medio: '+BIT.error_medio_cm+' cm ('+String(BIT.error_medio_pct).replace('.',',')+' % de la altura)',W/2,472);
+          var FL=BIT.filas.slice(-6),rh=80;g.fillStyle='#90a4ae';g.font='800 28px '+F;g.textAlign='left';g.fillText('FECHA',70,560);g.textAlign='center';g.fillText('PROYECTADO',420,560);g.fillText('MEDIDO',680,560);g.fillText('DIFERENCIA',920,560);
+          FL.forEach(function(x,i){var y=580+i*rh,ap=Math.max(0,Math.min(1,(lt-0.3-i*0.15)/0.4));g.globalAlpha=ap;g.fillStyle=i%2?'#12313c':'#173a46';rrect(g,40,y,W-80,rh-8,14);g.fill();var cy=y+rh/2+10;
+            g.textAlign='left';g.fillStyle='#fff';g.font='800 36px '+F;g.fillText(fd(x.fecha),70,cy);g.textAlign='center';g.fillText(f2(x.proyectado),420,cy);g.fillText(f2(x.real),680,cy);g.fillStyle=x.acierto?'#69f0ae':'#ffab40';g.fillText((x.error_cm>0?'+':'')+x.error_cm+' cm '+(x.acierto?'✔':'✖'),920,cy);g.globalAlpha=1;});
+          g.fillStyle='#cfd8dc';g.font='700 28px '+F;g.textAlign='center';g.fillText('Desde el 27/12 la proyección sigue la tendencia real y se corrige sola',W/2,H-200);pie(g,tt/tot);return;}
         g.fillStyle=COL;g.fillRect(0,0,W,H);g.textAlign='center';g.fillStyle='#fff';g.font='900 64px '+F;g.fillText('Mirala actualizada',W/2,420);g.fillText('todos los días',W/2,500);g.font='700 38px '+F;g.fillText('Se recalcula sola con cada dato oficial',W/2,590);
         g.fillStyle=parp?'#ffd27a':'#f0b840';rrect(g,50,H-360,W-100,140,28);g.fill();g.fillStyle='#0b2530';g.font='900 54px '+F;g.fillText('tablerocorrientes.github.io',W/2,H-272);g.textAlign='left';pie(g,1);}
       window.tcEscenas=ESC;return grabarVideo(W,H,FPS,n,dibujar).then(function(o){listoDoble(btn,o.b,'proyeccion_rios_'+AH.getDate()+'-'+(AH.getMonth()+1)+'_'+AH.getHours()+'h.'+o.ext,t0,videoEst);});
