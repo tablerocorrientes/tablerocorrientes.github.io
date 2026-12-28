@@ -1,66 +1,66 @@
 {
- "actualizado": "2026-12-28T17:24:55Z",
+ "actualizado": "2026-12-28T17:59:00Z",
  "datos_hasta": "2026-12-28",
  "dias_de_registro": 95,
  "yacyreta_parte_eby": null,
- "paraguay_dmh_hasta": "2026-12-28",
+ "paraguay_dmh_hasta": null,
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
   "puerto": "Corrientes",
-  "actual": 8.27,
+  "actual": 8.28,
   "anticipacion_dias": 6,
   "pronostico": [
    {
     "fecha": "2026-12-29",
-    "h": 8.3
-   },
-   {
-    "fecha": "2026-12-30",
     "h": 8.32
    },
    {
-    "fecha": "2026-12-31",
+    "fecha": "2026-12-30",
     "h": 8.33
    },
    {
+    "fecha": "2026-12-31",
+    "h": 8.31
+   },
+   {
     "fecha": "2027-01-01",
-    "h": 8.34
+    "h": 8.28
    },
    {
     "fecha": "2027-01-02",
-    "h": 8.34
+    "h": 8.25
    },
    {
     "fecha": "2027-01-03",
-    "h": 8.35
+    "h": 8.21
    }
   ],
   "pico": {
-   "h": 8.35,
-   "fecha": "2027-01-03",
-   "min": 8.12,
-   "max": 8.58
+   "h": 8.33,
+   "fecha": "2026-12-30",
+   "min": 8.1,
+   "max": 8.56
   },
   "margen_m": 0.23,
   "error_validacion_m": 0.23,
   "error_ajuste_m": 0.2,
   "insumos": {
-   "yacyreta_efluente_m3s": 36800,
-   "itaipu_m3s": 31756,
-   "pilcomayo_m": 9.61,
-   "cambio_yacyreta_3dias_m3s": 0
+   "yacyreta_efluente_m3s": 34200,
+   "itaipu_m3s": 28700,
+   "pilcomayo_m": 9.57,
+   "cambio_yacyreta_3dias_m3s": -1559
   },
-  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
+  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 9 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
   "brasil": {
    "pronostico": [
     {
      "fecha": "2027-01-04",
-     "h": 8.39
+     "h": 8.4
     }
    ],
-   "margen_m": 0.44,
-   "error_validacion_m": 0.44,
+   "margen_m": 0.43,
+   "error_validacion_m": 0.43,
    "anticipacion_dias": 8,
    "datos_hasta": "2026-12-27",
    "itaipu_m3s": 28639,
@@ -72,44 +72,44 @@
   "control": {
    "metodo": "tendencia real y modelo",
    "metodo_id": "mezcla",
-   "tendencia_cm_dia": 3.5,
+   "tendencia_cm_dia": 4.0,
    "ventana_dias": 2,
    "apagado": 0.5,
    "error_prueba_30d_m": 0.249,
    "aciertos_registrados": {
     "anterior": {
-     "error_m": 0.134,
+     "error_m": 0.135,
      "casos": 17
     },
     "publicada": {
-     "error_m": 0.05,
+     "error_m": 0.04,
      "casos": 1
     },
     "tendencia": {
-     "error_m": 0.05,
+     "error_m": 0.04,
      "casos": 1
     }
    },
    "por_anticipacion": {
     "1": {
      "casos": 1,
-     "error_medio_cm": 5,
-     "sesgo_cm": 5
+     "error_medio_cm": 4,
+     "sesgo_cm": 4
     }
    },
    "ultima_verificacion": {
     "fecha": "2026-12-28",
     "proyectado": 8.32,
-    "real": 8.27,
-    "error_cm": 5
+    "real": 8.28,
+    "error_cm": 4
    },
    "bitacora": {
     "a_1_dia": {
      "casos": 1,
      "aciertos": 1,
      "pct_aciertos": 100,
-     "error_medio_cm": 5,
-     "error_medio_pct": 0.6,
+     "error_medio_cm": 4,
+     "error_medio_pct": 0.5,
      "criterio": "acierto: diferencia de 10 cm o menos con la altura medida por la Prefectura",
      "metodo_desde": "2026-12-27",
      "filas": [
@@ -117,9 +117,9 @@
        "fecha": "2026-12-28",
        "emitida": "2026-12-27",
        "proyectado": 8.32,
-       "real": 8.27,
-       "error_cm": 5,
-       "error_pct": 0.6,
+       "real": 8.28,
+       "error_cm": 4,
+       "error_pct": 0.5,
        "acierto": true
       }
      ]
@@ -139,19 +139,19 @@
    },
    {
     "fecha": "2026-12-30",
-    "h": 6.02
+    "h": 5.98
    }
   ],
   "pico": {
    "h": 6.04,
    "fecha": "2026-12-29",
-   "min": 5.05,
-   "max": 7.03
+   "min": 5.16,
+   "max": 6.92
   },
-  "margen_m": 0.99,
-  "error_validacion_m": 0.99,
+  "margen_m": 0.88,
+  "error_validacion_m": 0.88,
   "insumos": {
-   "santo_tome_m": 7.34
+   "santo_tome_m": 4.98
   },
   "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 63 cm en Paso de los Libres.",
   "brasil": {
@@ -226,11 +226,11 @@
    "vigente": "mezcla",
    "comparacion": {
     "publicada": {
-     "error_medio_cm": 5,
+     "error_medio_cm": 4,
      "casos": 1
     },
     "tendencia": {
-     "error_medio_cm": 5,
+     "error_medio_cm": 4,
      "casos": 1
     }
    }
@@ -260,32 +260,6 @@
      "casos": 1
     }
    }
-  },
-  "Itá Ibaté": {
-   "vigente": "mezcla",
-   "comparacion": {
-    "publicada": {
-     "error_medio_cm": 8,
-     "casos": 1
-    },
-    "tendencia": {
-     "error_medio_cm": 8,
-     "casos": 1
-    }
-   }
-  },
-  "Itatí": {
-   "vigente": "mezcla",
-   "comparacion": {
-    "publicada": {
-     "error_medio_cm": 6,
-     "casos": 1
-    },
-    "tendencia": {
-     "error_medio_cm": 6,
-     "casos": 1
-    }
-   }
   }
  },
  "puertos": {
@@ -296,7 +270,7 @@
     "alerta": 3.5,
     "evacuacion": 4,
     "motor": "tendencia de los últimos días",
-    "demora_dias": 1,
+    "demora_dias": 0,
     "margen_m": 0.3,
     "confiable": false,
     "pronostico": [
@@ -332,35 +306,27 @@
     "actual": 7.02,
     "alerta": 7,
     "evacuacion": 7.5,
-    "motor": "tendencia de los últimos días",
+    "motor": "Yacyretá",
     "demora_dias": 2,
-    "margen_m": 0.3,
-    "confiable": false,
+    "margen_m": 0.24,
+    "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 7.03
+      "h": 7.0
      },
      {
       "fecha": "2026-12-30",
-      "h": 7.03
-     },
-     {
-      "fecha": "2026-12-31",
-      "h": 7.03
-     },
-     {
-      "fecha": "2027-01-01",
-      "h": 7.04
+      "h": 6.93
      }
     ],
     "max": {
-     "fecha": "2027-01-01",
-     "h": 7.04
+     "h": 7.0,
+     "fecha": "2026-12-29"
     },
     "ultimo": {
-     "fecha": "2027-01-01",
-     "h": 7.04
+     "h": 6.93,
+     "fecha": "2026-12-30"
     },
     "tendencia": "estable"
    },
@@ -369,35 +335,23 @@
     "actual": 8.98,
     "alerta": 6.8,
     "evacuacion": 7.5,
-    "motor": "tendencia de los últimos días",
+    "motor": "Itaipú e Iguazú",
     "demora_dias": 2,
-    "margen_m": 0.41,
-    "confiable": false,
+    "margen_m": 0.56,
+    "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 9.03
-     },
-     {
-      "fecha": "2026-12-30",
-      "h": 9.04
-     },
-     {
-      "fecha": "2026-12-31",
-      "h": 9.05
-     },
-     {
-      "fecha": "2027-01-01",
-      "h": 9.05
+      "h": 8.95
      }
     ],
     "max": {
-     "fecha": "2026-12-31",
-     "h": 9.05
+     "h": 8.95,
+     "fecha": "2026-12-29"
     },
     "ultimo": {
-     "fecha": "2027-01-01",
-     "h": 9.05
+     "h": 8.95,
+     "fecha": "2026-12-29"
     },
     "tendencia": "estable"
    },
@@ -406,89 +360,78 @@
     "actual": 8.85,
     "alerta": 6.5,
     "evacuacion": 7,
-    "motor": "mismos cambios que Corrientes",
-    "demora_dias": 4,
-    "margen_m": 0.3,
-    "confiable": false,
+    "motor": "Yacyretá",
+    "demora_dias": 3,
+    "margen_m": 0.29,
+    "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 8.88
+      "h": 8.87
      },
      {
       "fecha": "2026-12-30",
-      "h": 8.9
+      "h": 8.82
      },
      {
       "fecha": "2026-12-31",
-      "h": 8.91
-     },
-     {
-      "fecha": "2027-01-01",
-      "h": 8.92
-     },
-     {
-      "fecha": "2027-01-02",
-      "h": 8.92
-     },
-     {
-      "fecha": "2027-01-03",
-      "h": 8.93
+      "h": 8.72
      }
     ],
     "max": {
-     "fecha": "2027-01-03",
-     "h": 8.93
+     "h": 8.87,
+     "fecha": "2026-12-29"
     },
     "ultimo": {
-     "fecha": "2027-01-03",
-     "h": 8.93
+     "h": 8.72,
+     "fecha": "2026-12-31"
     },
-    "tendencia": "estable"
+    "tendencia": "baja"
    },
    {
     "puerto": "Corrientes",
-    "actual": 8.27,
+    "actual": 8.28,
     "alerta": 6.5,
     "evacuacion": 7,
     "motor": "Yacyretá y río Paraguay",
-    "demora_dias": 5,
+    "demora_dias": 4,
     "margen_m": 0.23,
     "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-29",
-      "h": 8.3
-     },
-     {
-      "fecha": "2026-12-30",
       "h": 8.32
      },
      {
-      "fecha": "2026-12-31",
+      "fecha": "2026-12-30",
       "h": 8.33
      },
      {
+      "fecha": "2026-12-31",
+      "h": 8.31
+     },
+     {
       "fecha": "2027-01-01",
-      "h": 8.34
+      "h": 8.28
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.34
+      "h": 8.25
      },
      {
       "fecha": "2027-01-03",
-      "h": 8.35
+      "h": 8.21
      }
     ],
     "max": {
-     "fecha": "2027-01-03",
-     "h": 8.35
+     "fecha": "2026-12-30",
+     "h": 8.33
     },
     "ultimo": {
      "fecha": "2027-01-03",
-     "h": 8.35
-    }
+     "h": 8.21
+    },
+    "tendencia": "baja"
    },
    {
     "puerto": "Empedrado",
@@ -510,7 +453,7 @@
      },
      {
       "fecha": "2026-12-31",
-      "h": 6.77
+      "h": 6.76
      },
      {
       "fecha": "2027-01-01",
@@ -567,7 +510,7 @@
      },
      {
       "fecha": "2027-01-04",
-      "h": 7.43
+      "h": 7.42
      },
      {
       "fecha": "2027-01-05",
@@ -575,7 +518,7 @@
      },
      {
       "fecha": "2027-01-06",
-      "h": 7.32
+      "h": 7.31
      },
      {
       "fecha": "2027-01-07",
@@ -583,8 +526,8 @@
      }
     ],
     "max": {
-     "h": 7.43,
-     "fecha": "2027-01-04"
+     "h": 7.42,
+     "fecha": "2027-01-03"
     },
     "ultimo": {
      "h": 7.26,
@@ -629,6 +572,26 @@
      {
       "fecha": "2027-01-04",
       "h": 6.64
+     },
+     {
+      "fecha": "2027-01-05",
+      "h": 6.63
+     },
+     {
+      "fecha": "2027-01-06",
+      "h": 6.62
+     },
+     {
+      "fecha": "2027-01-07",
+      "h": 6.6
+     },
+     {
+      "fecha": "2027-01-08",
+      "h": 6.59
+     },
+     {
+      "fecha": "2027-01-09",
+      "h": 6.57
      }
     ],
     "max": {
@@ -636,8 +599,8 @@
      "fecha": "2026-12-29"
     },
     "ultimo": {
-     "h": 6.64,
-     "fecha": "2027-01-04"
+     "h": 6.57,
+     "fecha": "2027-01-09"
     },
     "tendencia": "estable"
    },
@@ -703,7 +666,7 @@
     "evacuacion": 14.0,
     "motor": "Santo Tomé",
     "demora_dias": 0,
-    "margen_m": 1.73,
+    "margen_m": 1.78,
     "confiable": false,
     "pronostico": []
    },
@@ -771,9 +734,23 @@
     "evacuacion": 11.0,
     "motor": "Santo Tomé",
     "demora_dias": 1,
-    "margen_m": 0.76,
+    "margen_m": 0.69,
     "confiable": false,
-    "pronostico": []
+    "pronostico": [
+     {
+      "fecha": "2026-12-29",
+      "h": 6.11
+     }
+    ],
+    "max": {
+     "h": 6.11,
+     "fecha": "2026-12-29"
+    },
+    "ultimo": {
+     "h": 6.11,
+     "fecha": "2026-12-29"
+    },
+    "tendencia": "estable"
    },
    {
     "puerto": "La Cruz",
@@ -800,9 +777,27 @@
     "evacuacion": 8.5,
     "motor": "Santo Tomé",
     "demora_dias": 2,
-    "margen_m": 0.82,
+    "margen_m": 0.86,
     "confiable": false,
-    "pronostico": []
+    "pronostico": [
+     {
+      "fecha": "2026-12-29",
+      "h": 6.0
+     },
+     {
+      "fecha": "2026-12-30",
+      "h": 5.9
+     }
+    ],
+    "max": {
+     "h": 6.0,
+     "fecha": "2026-12-29"
+    },
+    "ultimo": {
+     "h": 5.9,
+     "fecha": "2026-12-30"
+    },
+    "tendencia": "baja"
    },
    {
     "puerto": "Bonpland",

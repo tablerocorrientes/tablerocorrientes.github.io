@@ -1,5 +1,5 @@
 {
- "actualizado": "28/12/2026, 14:24 h",
+ "actualizado": "28/12/2026, 14:59 h",
  "puertos": {
   "Ituzaingó": {
    "actual": 4.65,
@@ -30,7 +30,7 @@
      ],
      "margen": 0.3,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de tendencia de los últimos días con 1 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
+     "detalle": "Usa la descarga de tendencia de los últimos días con 0 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     }
    ],
    "peor": {
@@ -55,36 +55,28 @@
     {
      "id": "base",
      "nombre": "Escenario base",
-     "motor": "tendencia de los últimos días",
+     "motor": "Yacyretá",
      "pron": [
       [
        "2026-12-29",
-       7.03
+       7.0
       ],
       [
        "2026-12-30",
-       7.03
-      ],
-      [
-       "2026-12-31",
-       7.03
-      ],
-      [
-       "2027-01-01",
-       7.04
+       6.93
       ]
      ],
-     "margen": 0.3,
-     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de tendencia de los últimos días con 2 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
+     "margen": 0.24,
+     "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
+     "detalle": "Usa la descarga de Yacyretá con 2 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 7.04,
-    "fecha": "2027-01-01",
-    "h_con_margen": 7.34
+    "h": 7.0,
+    "fecha": "2026-12-29",
+    "h_con_margen": 7.24
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -101,28 +93,16 @@
     {
      "id": "base",
      "nombre": "Escenario base",
-     "motor": "tendencia de los últimos días",
+     "motor": "Itaipú e Iguazú",
      "pron": [
       [
        "2026-12-29",
-       9.03
-      ],
-      [
-       "2026-12-30",
-       9.04
-      ],
-      [
-       "2026-12-31",
-       9.05
-      ],
-      [
-       "2027-01-01",
-       9.05
+       8.95
       ]
      ],
-     "margen": 0.41,
+     "margen": 0.56,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de tendencia de los últimos días con 2 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
+     "detalle": "Usa la descarga de Itaipú e Iguazú con 2 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó."
     },
     {
      "id": "brasil",
@@ -130,24 +110,24 @@
      "pron": [
       [
        "2027-01-04",
-       9.09
+       9.02
       ]
      ],
-     "margen": 0.44,
+     "margen": 0.43,
      "datos_hasta": "2026-12-27",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 9,09 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (4 cm). Es una aproximación: este puerto responde parecido a la Capital."
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 9,02 m (traslado de lo calculado para Corrientes).",
+     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (7 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
-    "id": "brasil",
-    "nombre": "Con el agua de Brasil",
-    "h": 9.09,
-    "fecha": "2027-01-04",
-    "h_con_margen": 9.53
+    "id": "base",
+    "nombre": "Escenario base",
+    "h": 8.95,
+    "fecha": "2026-12-29",
+    "h_con_margen": 9.51
    },
    "simulacion": {
-    "escenario": "Con el agua de Brasil",
+    "escenario": "Escenario base",
     "cuadros": [],
     "h_referencia": 5.8,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
@@ -161,36 +141,24 @@
     {
      "id": "base",
      "nombre": "Escenario base",
-     "motor": "mismos cambios que Corrientes",
+     "motor": "Yacyretá",
      "pron": [
       [
        "2026-12-29",
-       8.88
+       8.87
       ],
       [
        "2026-12-30",
-       8.9
+       8.82
       ],
       [
        "2026-12-31",
-       8.91
-      ],
-      [
-       "2027-01-01",
-       8.92
-      ],
-      [
-       "2027-01-02",
-       8.92
-      ],
-      [
-       "2027-01-03",
-       8.93
+       8.72
       ]
      ],
-     "margen": 0.3,
-     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de mismos cambios que Corrientes con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "margen": 0.29,
+     "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
+     "detalle": "Usa la descarga de Yacyretá con 3 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 3,
       "aciertos_pct": 0,
@@ -204,21 +172,21 @@
      "pron": [
       [
        "2027-01-04",
-       8.97
+       8.94
       ]
      ],
-     "margen": 0.44,
+     "margen": 0.43,
      "datos_hasta": "2026-12-27",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,97 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (4 cm). Es una aproximación: este puerto responde parecido a la Capital."
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,94 m (traslado de lo calculado para Corrientes).",
+     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (7 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
     "id": "brasil",
     "nombre": "Con el agua de Brasil",
-    "h": 8.97,
+    "h": 8.94,
     "fecha": "2027-01-04",
-    "h_con_margen": 9.41
+    "h_con_margen": 9.37
    },
    "simulacion": {
     "escenario": "Con el agua de Brasil",
@@ -228,7 +196,7 @@
    }
   },
   "Corrientes": {
-   "actual": 8.27,
+   "actual": 8.28,
    "alerta": 6.5,
    "evacuacion": 7,
    "escenarios": [
@@ -239,32 +207,32 @@
      "pron": [
       [
        "2026-12-29",
-       8.3
-      ],
-      [
-       "2026-12-30",
        8.32
       ],
       [
-       "2026-12-31",
+       "2026-12-30",
        8.33
       ],
       [
+       "2026-12-31",
+       8.31
+      ],
+      [
        "2027-01-01",
-       8.34
+       8.28
       ],
       [
        "2027-01-02",
-       8.34
+       8.25
       ],
       [
        "2027-01-03",
-       8.35
+       8.21
       ]
      ],
      "margen": 0.23,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá y río Paraguay con 5 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "detalle": "Usa la descarga de Yacyretá y río Paraguay con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 3,
       "aciertos_pct": 100,
@@ -278,32 +246,32 @@
      "pron": [
       [
        "2026-12-29",
-       8.3
-      ],
-      [
-       "2026-12-30",
        8.32
       ],
       [
-       "2026-12-31",
+       "2026-12-30",
        8.33
       ],
       [
+       "2026-12-31",
+       8.31
+      ],
+      [
        "2027-01-01",
-       8.34
+       8.28
       ],
       [
        "2027-01-02",
-       8.34
+       8.25
       ],
       [
        "2027-01-03",
-       8.35
+       8.21
       ]
      ],
      "margen": 0.23,
-     "resumen": "Yacyretá más el río Paraguay: pico de 8,35 m el 03/01.",
-     "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 8 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
+     "resumen": "Yacyretá más el río Paraguay: pico de 8,33 m el 30/12.",
+     "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 9 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
      "verificacion": {
       "n": 3,
       "aciertos_pct": 100,
@@ -317,19 +285,19 @@
      "pron": [
       [
        "2027-01-04",
-       8.39
+       8.4
       ]
      ],
-     "margen": 0.44,
+     "margen": 0.43,
      "datos_hasta": "2026-12-27",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,39 m.",
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,4 m.",
      "detalle": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días. Datos de las represas hasta el 27/12."
     }
    ],
    "peor": {
     "id": "brasil",
     "nombre": "Con el agua de Brasil",
-    "h": 8.39,
+    "h": 8.4,
     "fecha": "2027-01-04",
     "h_con_margen": 8.83
    },
@@ -360,7 +328,7 @@
       ],
       [
        "2026-12-31",
-       6.77
+       6.76
       ],
       [
        "2027-01-01",
@@ -387,21 +355,21 @@
      "pron": [
       [
        "2027-01-04",
-       6.9
+       6.93
       ]
      ],
-     "margen": 0.44,
+     "margen": 0.43,
      "datos_hasta": "2026-12-27",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 6,9 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (4 cm). Es una aproximación: este puerto responde parecido a la Capital."
+     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 6,93 m (traslado de lo calculado para Corrientes).",
+     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (7 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
     "id": "brasil",
     "nombre": "Con el agua de Brasil",
-    "h": 6.9,
+    "h": 6.93,
     "fecha": "2027-01-04",
-    "h_con_margen": 7.34
+    "h_con_margen": 7.36
    },
    "simulacion": {
     "escenario": "Con el agua de Brasil",
@@ -446,7 +414,7 @@
       ],
       [
        "2027-01-04",
-       7.43
+       7.42
       ],
       [
        "2027-01-05",
@@ -454,7 +422,7 @@
       ],
       [
        "2027-01-06",
-       7.32
+       7.31
       ],
       [
        "2027-01-07",
@@ -475,9 +443,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 7.43,
-    "fecha": "2027-01-04",
-    "h_con_margen": 7.71
+    "h": 7.42,
+    "fecha": "2027-01-03",
+    "h_con_margen": 7.7
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -523,6 +491,26 @@
       [
        "2027-01-04",
        6.64
+      ],
+      [
+       "2027-01-05",
+       6.63
+      ],
+      [
+       "2027-01-06",
+       6.62
+      ],
+      [
+       "2027-01-07",
+       6.6
+      ],
+      [
+       "2027-01-08",
+       6.59
+      ],
+      [
+       "2027-01-09",
+       6.57
       ]
      ],
      "margen": 0.24,
