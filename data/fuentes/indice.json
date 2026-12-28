@@ -1,6 +1,6 @@
 {
- "consultado": "28/12/2026, 11:38 h",
- "consultado_iso": "2026-12-28T11:38-03:00",
+ "consultado": "28/12/2026, 12:12 h",
+ "consultado_iso": "2026-12-28T12:12-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -53,7 +53,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8262,
+   "caracteres": 8191,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -132,6 +132,19 @@
    "archivo": "data/fuentes/coe_a_2026_0162_AT.txt"
   }
  },
+ "pedidas": {
+  "https://misionesonline.net/2026/12/26/corrientes-sigue-en-alerta-por-la-crecida-del-parana/": {
+   "url": "https://misionesonline.net/2026/12/26/corrientes-sigue-en-alerta-por-la-crecida-del-parana/",
+   "estado": "error",
+   "detalle": "HTTP Error 404: NOT FOUND"
+  },
+  "https://www.13maxnoticias.com/45080-crecida-del-parana-ya-son-2660-los-evacuados-y-autoevacuados-en-la-provincia": {
+   "url": "https://www.13maxnoticias.com/45080-crecida-del-parana-ya-son-2660-los-evacuados-y-autoevacuados-en-la-provincia",
+   "estado": 200,
+   "caracteres": 6429,
+   "archivo": "data/fuentes/web/13maxnoticias_com_45080_crecida_del_parana_ya_son_2660_los_evacuados_y_autoevacuados_en_la.txt"
+  }
+ },
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
@@ -154,7 +167,7 @@
   "epoca_claudio_polich": {
    "url": "https://www.diarioepoca.com/t41116-claudio-polich",
    "estado": 200,
-   "notas": 23,
+   "notas": 0,
    "archivo": "data/fuentes/portales/epoca_claudio_polich.txt"
   },
   "epoca_jp_valdes": {
@@ -194,31 +207,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.diarioellibertador.com.ar/corrientes-desarrollo-social-jose-miguel-irigoyen-emergencia-hidrica-paso-de-la-patria-san-isidro-vilma-ojeda/": {
-   "url": "https://www.diarioellibertador.com.ar/corrientes-desarrollo-social-jose-miguel-irigoyen-emergencia-hidrica-paso-de-la-patria-san-isidro-vilma-ojeda/",
-   "estado": 200,
-   "caracteres": 4484,
-   "archivo": "data/fuentes/web/diarioellibertador_com_ar_corrientes_desarrollo_social_jose_miguel_irigoyen_emergencia_hid.txt"
-  },
-  "https://www.diarioellibertador.com.ar/corrientes-emergencia-hidrica-bruno-lovinson-rio-paraguay-san-luis-del-palmar-goya-san-isidro-coe/": {
-   "url": "https://www.diarioellibertador.com.ar/corrientes-emergencia-hidrica-bruno-lovinson-rio-paraguay-san-luis-del-palmar-goya-san-isidro-coe/",
-   "estado": 200,
-   "caracteres": 4578,
-   "archivo": "data/fuentes/web/diarioellibertador_com_ar_corrientes_emergencia_hidrica_bruno_lovinson_rio_paraguay_san_lu.txt"
-  },
-  "https://www.corrienteshoy.com/info-general/el-rio-uruguay-crece-en-dos-localidades-de-corrientes.htm": {
-   "url": "https://www.corrienteshoy.com/info-general/el-rio-uruguay-crece-en-dos-localidades-de-corrientes.htm",
-   "estado": 200,
-   "caracteres": 16,
-   "archivo": "data/fuentes/web/corrienteshoy_com_info_general_el_rio_uruguay_crece_en_dos_localidades_de_corrientes_htm.txt"
-  },
-  "https://www.ellitoral.com.ar/ciudad/2026-12-28-8-3-0-crecida-del-parana-desvios-del-transito-por-anegamientos-en-el-centro-de-corrientes": {
-   "url": "https://www.ellitoral.com.ar/ciudad/2026-12-28-8-3-0-crecida-del-parana-desvios-del-transito-por-anegamientos-en-el-centro-de-corrientes",
-   "estado": 200,
-   "caracteres": 2029,
-   "archivo": "data/fuentes/web/ellitoral_com_ar_ciudad_2026_12_28_8_3_0_crecida_del_parana_desvios_del_transito_por_anega.txt"
-  }
- },
- "pedidas_consultado": "28/12/2026, 08:58 h"
+ "pedidas_consultado": "28/12/2026, 12:12 h"
 }
