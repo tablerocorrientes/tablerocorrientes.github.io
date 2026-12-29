@@ -1196,7 +1196,13 @@
   "riesgo|Lavalle|2026122909": "2026-12-29T06:10-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T20|b24422b7|00": "2026-12-29T08:37-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T14|388a1e2c|00": "2026-12-29T08:37-03:00",
-  "peor-todos|2026122908": "2026-12-29T08:37-03:00"
+  "peor-todos|2026122908": "2026-12-29T08:37-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261229|m": "2026-12-29T09:00-03:00",
+  "rio-ev|Paraná|Itatí|20261229|m": "2026-12-29T09:00-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261229|m": "2026-12-29T09:00-03:00",
+  "rio-ev|Paraná|Corrientes|20261229|m": "2026-12-29T09:00-03:00",
+  "rio-ev|Paraná|Empedrado|20261229|m": "2026-12-29T09:00-03:00",
+  "rio-ev|Paraná|Bella Vista|20261229|m": "2026-12-29T09:00-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1217,7 +1223,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "29/12/2026, 08:53 h",
+ "actualizado": "29/12/2026, 09:00 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1560,10 +1566,15 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "29/12/2026, 08:37 h",
+  "fecha": "29/12/2026, 09:00 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 85 dispositivos",
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en Bella Vista: 4 dispositivos"
+   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 8,31 m: 51 dispositivos",
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,50 m: 4 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,99 m: 5 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,87 m: 6 dispositivos",
+   "🌊 Paraná en Empedrado sigue sobre la evacuación: 6,85 m: 4 dispositivos",
+   "🌊 Paraná en Bella Vista sigue sobre la evacuación: 7,17 m: 5 dispositivos",
+   "Resumen diario del tiempo: 82 dispositivos"
   ]
  },
  "pron": {
@@ -1584,8 +1595,8 @@
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
  "informe_usuarios": "2026-12-29",
- "diario": "2026-12-28",
- "subs_ok": "2026-12-29T08:53-03:00",
+ "diario": "2026-12-29",
+ "subs_ok": "2026-12-29T09:00-03:00",
  "subs_n": 83,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1594,14 +1605,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612261100|d": {
-   "hora": "2026-12-26T11:00-03:00",
-   "dispositivos": 82
-  },
-  "202612261109|a": {
-   "hora": "2026-12-26T11:09-03:00",
-   "dispositivos": 81
-  },
   "202612261114|a": {
    "hora": "2026-12-26T11:14-03:00",
    "dispositivos": 99
@@ -1833,6 +1836,14 @@
   "202612290837|a": {
    "hora": "2026-12-29T08:37-03:00",
    "dispositivos": 81
+  },
+  "202612290900|a": {
+   "hora": "2026-12-29T09:00-03:00",
+   "dispositivos": 75
+  },
+  "202612290900|d": {
+   "hora": "2026-12-29T09:00-03:00",
+   "dispositivos": 82
   }
  },
  "pend": {
@@ -1934,20 +1945,6 @@
       "grave": false,
       "envio": "202612290837|a",
       "dev": "51d8e10d4ee3cb93"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-29T08:52-03:00"
-    },
-    "ccf627fb134d9884": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 09:00 h hasta las 14:59 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Ituzaingó, Lavalle, Mburucuyá, Saladas y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-388a1e2c|00-b6f62a",
-      "grave": false,
-      "envio": "202612290837|a",
-      "dev": "ccf627fb134d9884"
      },
      "max": 3,
      "n": 1,
@@ -2509,12 +2506,12 @@
    "Curuzú Cuatiá": 1
   },
   "2026-12-29": {
-   "todos": 72,
+   "todos": 96,
    "Santo Tomé": 10,
-   "Capital": 199,
+   "Capital": 246,
    "Curuzú Cuatiá": 3,
-   "Bella Vista": 3,
-   "San Cosme": 6,
+   "Bella Vista": 4,
+   "San Cosme": 8,
    "San Roque": 3,
    "Mburucuyá": 9,
    "San Luis del Palmar": 8,
@@ -2522,7 +2519,7 @@
    "Goya": 23,
    "Sauce": 2,
    "Monte Caseros": 2,
-   "Itatí": 2,
+   "Itatí": 3,
    "Saladas": 3
   }
  },
