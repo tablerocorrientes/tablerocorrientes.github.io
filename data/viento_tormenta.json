@@ -1,5 +1,5 @@
 {
- "actualizado": "29/12/2026, 14:58 h",
+ "actualizado": "29/12/2026, 15:18 h",
  "umbral_kmh": 65,
  "ciudades": {
   "Corrientes Capital": {
@@ -8,8 +8,8 @@
    "mediana_kmh": 50,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 11,
-    "tasa_min": 0.5,
+    "rayos_30min": 5,
+    "tasa_min": 0.0,
     "nivel": "cerca"
    },
    "prob_combinada": 20
@@ -17,7 +17,7 @@
   "Goya": {
    "p65_24h": 6,
    "p90_24h": 0,
-   "mediana_kmh": 43,
+   "mediana_kmh": 44,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -29,23 +29,23 @@
   "Esquina": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 41,
+   "mediana_kmh": 42,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 16,
+    "rayos_30min": 0,
     "tasa_min": 0.0,
-    "nivel": "cerca"
+    "nivel": "sin"
    },
-   "prob_combinada": 20
+   "prob_combinada": 0
   },
   "Bella Vista": {
    "p65_24h": 4,
    "p90_24h": 0,
-   "mediana_kmh": 50,
+   "mediana_kmh": 49,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 2,
-    "tasa_min": 0.0,
+    "rayos_30min": 9,
+    "tasa_min": 1.0,
     "nivel": "cerca"
    },
    "prob_combinada": 20
@@ -53,17 +53,17 @@
   "Saladas": {
    "p65_24h": 2,
    "p90_24h": 0,
-   "mediana_kmh": 52,
+   "mediana_kmh": 53,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 1,
-    "tasa_min": 0.0,
+    "rayos_30min": 5,
+    "tasa_min": 0.5,
     "nivel": "cerca"
    },
    "prob_combinada": 20
   },
   "Mercedes": {
-   "p65_24h": 18,
+   "p65_24h": 20,
    "p90_24h": 0,
    "mediana_kmh": 55,
    "escenarios": 82,
@@ -72,10 +72,10 @@
     "tasa_min": 0.0,
     "nivel": "sin"
    },
-   "prob_combinada": 18
+   "prob_combinada": 20
   },
   "Curuzú Cuatiá": {
-   "p65_24h": 12,
+   "p65_24h": 13,
    "p90_24h": 0,
    "mediana_kmh": 50,
    "escenarios": 82,
@@ -84,7 +84,7 @@
     "tasa_min": 0.0,
     "nivel": "sin"
    },
-   "prob_combinada": 12
+   "prob_combinada": 13
   },
   "Paso de los Libres": {
    "p65_24h": 52,
@@ -99,7 +99,7 @@
    "prob_combinada": 52
   },
   "Santo Tomé": {
-   "p65_24h": 5,
+   "p65_24h": 7,
    "p90_24h": 0,
    "mediana_kmh": 50,
    "escenarios": 82,
@@ -108,19 +108,19 @@
     "tasa_min": 0.0,
     "nivel": "sin"
    },
-   "prob_combinada": 5
+   "prob_combinada": 7
   },
   "Gobernador Virasoro": {
-   "p65_24h": 2,
+   "p65_24h": 4,
    "p90_24h": 0,
-   "mediana_kmh": 48,
+   "mediana_kmh": 49,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
     "tasa_min": 0.0,
     "nivel": "sin"
    },
-   "prob_combinada": 2
+   "prob_combinada": 4
   },
   "Ituzaingó": {
    "p65_24h": 1,
@@ -135,27 +135,27 @@
    "prob_combinada": 1
   },
   "Monte Caseros": {
-   "p65_24h": 6,
+   "p65_24h": 7,
    "p90_24h": 0,
-   "mediana_kmh": 47,
+   "mediana_kmh": 46,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 95,
-    "tasa_min": 1.5,
-    "nivel": "activa"
+    "rayos_30min": 58,
+    "tasa_min": 0.5,
+    "nivel": "cerca"
    },
-   "prob_combinada": 45
+   "prob_combinada": 20
   }
  },
  "rayos_ok": true,
  "ensamble_ok": true,
  "verificacion": {
-  "n": 138,
-  "brier": 0.057,
+  "n": 140,
+  "brier": 0.056,
   "aciertos": 2,
   "falsas_alarmas": 0,
   "sorpresas": 11,
-  "sin_evento_bien": 125,
+  "sin_evento_bien": 127,
   "nota": "Brier: 0 es perfecto; 0,25 equivale a decir siempre 50 %. Evento: ráfaga de 65 km/h o más medida por el SMN en el aeropuerto dentro de las 24 h."
  },
  "caso": {
