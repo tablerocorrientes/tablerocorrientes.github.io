@@ -1,9 +1,5 @@
 {
  "enviados": {
-  "inicio|smn|aviso a muy corto plazo|naranja|tormentas|2026-12-14T12|2026-12-14T14": "2026-12-14T12:03-03:00",
-  "inicio|smn|aviso a muy corto plazo|amarilla|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:03-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T12:03-03:00",
-  "fin|smn|alerta|naranja|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T12:03-03:00",
   "smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:57-03:00",
   "inicio|smn|alerta|roja|tormentas|2026-12-14T12|2026-12-14T20": "2026-12-14T12:57-03:00",
   "peor-todos|2026121412": "2026-12-14T12:57-03:00",
@@ -1190,7 +1186,8 @@
   "synop|87173|2026122909": "2026-12-29T09:25-03:00",
   "peor|Bella Vista|2026122911": "2026-12-29T09:35-03:00",
   "viento1|Paso de los Libres|20261229-1": "2026-12-29T10:54-03:00",
-  "viento2|Paso de los Libres|20261229-1": "2026-12-29T10:54-03:00"
+  "viento2|Paso de los Libres|20261229-1": "2026-12-29T10:54-03:00",
+  "peorpaso|Bella Vista|2026122911": "2026-12-29T12:04-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1211,7 +1208,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "29/12/2026, 11:56 h",
+ "actualizado": "29/12/2026, 12:04 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1556,9 +1553,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "29/12/2026, 11:43 h",
+  "fecha": "29/12/2026, 12:04 h",
   "detalle": [
-   "bienvenida: 1 dispositivos"
+   "🟠 Sigue la alerta en Bella Vista: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1580,7 +1577,7 @@
  },
  "informe_usuarios": "2026-12-29",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-29T11:56-03:00",
+ "subs_ok": "2026-12-29T12:04-03:00",
  "subs_n": 85,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1589,10 +1586,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612261206|a": {
-   "hora": "2026-12-26T12:06-03:00",
-   "dispositivos": 12
-  },
   "202612261215|a": {
    "hora": "2026-12-26T12:15-03:00",
    "dispositivos": 6
@@ -1828,6 +1821,10 @@
   "202612291054|a": {
    "hora": "2026-12-29T10:54-03:00",
    "dispositivos": 4
+  },
+  "202612291204|a": {
+   "hora": "2026-12-29T12:04-03:00",
+   "dispositivos": 2
   }
  },
  "pend": {},
@@ -1982,7 +1979,8 @@
  "peor_hechos": {
   "Bella Vista|naranja|2026-12-30T15|2026-12-30T20": {
    "mm": 11.7,
-   "t": "2026-12-29T11:00:00-03:00"
+   "t": "2026-12-29T11:00:00-03:00",
+   "paso": true
   }
  },
  "peor_todos": "2026-12-29T08:37-03:00",
@@ -2112,9 +2110,9 @@
    "Santo Tomé": 12,
    "Capital": 246,
    "Curuzú Cuatiá": 3,
-   "Bella Vista": 5,
+   "Bella Vista": 6,
    "San Cosme": 8,
-   "San Roque": 4,
+   "San Roque": 5,
    "Mburucuyá": 9,
    "San Luis del Palmar": 8,
    "General Paz": 3,
