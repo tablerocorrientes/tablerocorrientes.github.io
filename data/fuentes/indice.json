@@ -1,6 +1,6 @@
 {
- "consultado": "29/12/2026, 01:04 h",
- "consultado_iso": "2026-12-29T01:04-03:00",
+ "consultado": "29/12/2026, 01:34 h",
+ "consultado_iso": "2026-12-29T01:34-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -40,7 +40,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11443,
+   "caracteres": 11438,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -51,7 +51,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8336,
+   "caracteres": 8247,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -77,18 +77,21 @@
   },
   "smn_datos_horarios_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261228.txt",
-   "estado": "error",
-   "detalle": "The read operation timed out"
+   "estado": 200,
+   "caracteres": 58,
+   "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
   },
   "smn_pronostico_5_dias": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261229.txt",
-   "estado": "error",
-   "detalle": "HTTP Error 503: Service Unavailable"
+   "estado": 200,
+   "caracteres": 44,
+   "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
    "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261228.txt",
-   "estado": "error",
-   "detalle": "HTTP Error 503: Service Unavailable"
+   "estado": 200,
+   "caracteres": 17711,
+   "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
   "coe_a_2026_0251_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0251-CP",
@@ -143,13 +146,13 @@
   "epoca_municipio_capitalino": {
    "url": "https://www.diarioepoca.com/t2859-municipio-capitalino",
    "estado": 200,
-   "notas": 12,
+   "notas": 23,
    "archivo": "data/fuentes/portales/epoca_municipio_capitalino.txt"
   },
   "epoca_claudio_polich": {
    "url": "https://www.diarioepoca.com/t41116-claudio-polich",
    "estado": 200,
-   "notas": 23,
+   "notas": 0,
    "archivo": "data/fuentes/portales/epoca_claudio_polich.txt"
   },
   "epoca_jp_valdes": {
