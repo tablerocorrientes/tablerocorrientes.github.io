@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "peor-todos|2026121409": "2026-12-14T09:30-03:00",
   "smn|alerta|roja|tormentas|2026-12-14T08|2026-12-14T10": "2026-12-14T09:38-03:00",
   "inicio|smn|alerta|roja|tormentas|2026-12-14T08|2026-12-14T10": "2026-12-14T09:38-03:00",
   "smn|alerta|amarilla|tormentas|2026-12-14T06|2026-12-14T12": "2026-12-14T10:03-03:00",
@@ -1203,7 +1202,8 @@
   "riesgo|Monte Caseros|2026122915": "2026-12-29T09:08-03:00",
   "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-29T09|2026-12-29T10|04a451d9|14": "2026-12-29T09:25-03:00",
   "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-29T09|2026-12-29T10|04a451d9|14": "2026-12-29T09:25-03:00",
-  "synop|87173|2026122909": "2026-12-29T09:25-03:00"
+  "synop|87173|2026122909": "2026-12-29T09:25-03:00",
+  "peor|Bella Vista|2026122911": "2026-12-29T09:35-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1224,7 +1224,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "29/12/2026, 09:25 h",
+ "actualizado": "29/12/2026, 09:35 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1586,11 +1586,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "29/12/2026, 09:25 h",
+  "fecha": "29/12/2026, 09:35 h",
   "detalle": [
-   "⛈️ Aviso a muy corto plazo por tormentas fuertes: 7 dispositivos",
-   "⏰ Comienza el aviso por tormentas fuertes: 7 dispositivos",
-   "🌧️ Lluvia fuerte en Ituzaingó: 4 dispositivos"
+   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1612,7 +1610,7 @@
  },
  "informe_usuarios": "2026-12-29",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-29T09:25-03:00",
+ "subs_ok": "2026-12-29T09:35-03:00",
  "subs_n": 84,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1621,10 +1619,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612261124|a": {
-   "hora": "2026-12-26T11:24-03:00",
-   "dispositivos": 12
-  },
   "202612261133|a": {
    "hora": "2026-12-26T11:33-03:00",
    "dispositivos": 4
@@ -1860,6 +1854,10 @@
   "202612290925|a": {
    "hora": "2026-12-29T09:25-03:00",
    "dispositivos": 11
+  },
+  "202612290935|a": {
+   "hora": "2026-12-29T09:35-03:00",
+   "dispositivos": 2
   }
  },
  "pend": {
@@ -1938,6 +1936,38 @@
       "envio": "202612290925|a",
       "dev": "10874cdd9bbe0833",
       "alarma": "naranja"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612290935|a": {
+   "hora": "2026-12-29T09:35-03:00",
+   "vence": "2026-12-29T11:35-03:00",
+   "items": {
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "En 1 h y 20 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 11,7 mm en una hora). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-610716",
+      "grave": true,
+      "envio": "202612290935|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "En 1 h y 20 min, cerca de las 11 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 11,7 mm en una hora). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-610716",
+      "grave": true,
+      "envio": "202612290935|a",
+      "dev": "843eac8f788a98fc",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -2092,7 +2122,12 @@
   "fe3e16abd0c12495"
  ],
  "diario_noche": "2026-12-28",
- "peor_hechos": {},
+ "peor_hechos": {
+  "Bella Vista|naranja|2026-12-30T15|2026-12-30T20": {
+   "mm": 11.7,
+   "t": "2026-12-29T11:00:00-03:00"
+  }
+ },
  "peor_todos": "2026-12-29T08:37-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-29 08",
@@ -2220,9 +2255,9 @@
    "Santo Tomé": 12,
    "Capital": 246,
    "Curuzú Cuatiá": 3,
-   "Bella Vista": 4,
+   "Bella Vista": 5,
    "San Cosme": 8,
-   "San Roque": 3,
+   "San Roque": 4,
    "Mburucuyá": 9,
    "San Luis del Palmar": 8,
    "General Paz": 3,
