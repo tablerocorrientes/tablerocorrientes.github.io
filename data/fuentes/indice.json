@@ -1,6 +1,6 @@
 {
- "consultado": "29/12/2026, 09:10 h",
- "consultado_iso": "2026-12-29T09:10-03:00",
+ "consultado": "29/12/2026, 09:35 h",
+ "consultado_iso": "2026-12-29T09:35-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2026-0252-CP",
     "https://coe.corrientes.gob.ar/a/2026-0251-CP",
     "https://coe.corrientes.gob.ar/a/2026-0250-CP",
     "https://coe.corrientes.gob.ar/a/2026-0249-CP",
@@ -30,7 +31,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0005-A"
    ],
    "estado": 200,
-   "caracteres": 4152,
+   "caracteres": 4321,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -42,7 +43,7 @@
   "rioparana_alturas": {
    "url": "https://www.rioparana.com.ar",
    "estado": 200,
-   "caracteres": 11422,
+   "caracteres": 11437,
    "archivo": "data/fuentes/rioparana_alturas.txt"
   },
   "prefectura_alturas": {
@@ -53,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8292,
+   "caracteres": 8290,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -95,6 +96,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2026_0252_CP": {
+   "url": "https://coe.corrientes.gob.ar/a/2026-0252-CP",
+   "estado": 200,
+   "caracteres": 2781,
+   "archivo": "data/fuentes/coe_a_2026_0252_CP.txt"
+  },
   "coe_a_2026_0251_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0251-CP",
    "estado": 200,
@@ -124,37 +131,6 @@
    "estado": 200,
    "caracteres": 3067,
    "archivo": "data/fuentes/coe_a_2026_0167_AT.txt"
-  },
-  "coe_a_2026_0166_AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0166-AT",
-   "estado": 200,
-   "caracteres": 2806,
-   "archivo": "data/fuentes/coe_a_2026_0166_AT.txt"
-  }
- },
- "pedidas": {
-  "https://neahoy.com/2026/12/28/corrientes-enfrenta-una-creciente-historica-mas-de-3-400-afectados-localidades-inundadas-y-preocupacion-por-el-avance-del-parana/": {
-   "url": "https://neahoy.com/2026/12/28/corrientes-enfrenta-una-creciente-historica-mas-de-3-400-afectados-localidades-inundadas-y-preocupacion-por-el-avance-del-parana/",
-   "estado": 200,
-   "caracteres": 9702,
-   "archivo": "data/fuentes/web/neahoy_com_2026_12_28_corrientes_enfrenta_una_creciente_historica_mas_de_3_400_afectados_l.txt"
-  },
-  "https://www.perfil.com/nea/inundaciones-en-corrientes-situacion-critica-en-paso-de-la-patria-itati-y-avance-en-goya-aj7uM4y4JOOJ": {
-   "url": "https://www.perfil.com/nea/inundaciones-en-corrientes-situacion-critica-en-paso-de-la-patria-itati-y-avance-en-goya-aj7uM4y4JOOJ",
-   "estado": 200,
-   "caracteres": 6628,
-   "archivo": "data/fuentes/web/perfil_com_nea_inundaciones_en_corrientes_situacion_critica_en_paso_de_la_patria_itati_y_a.txt"
-  },
-  "https://www.diarioepoca.com/1398568-paso-de-la-patria-avanza-la-asistencia-y-preocupa-el-golpe-economico": {
-   "url": "https://www.diarioepoca.com/1398568-paso-de-la-patria-avanza-la-asistencia-y-preocupa-el-golpe-economico",
-   "estado": 200,
-   "caracteres": 4422,
-   "archivo": "data/fuentes/web/diarioepoca_com_1398568_paso_de_la_patria_avanza_la_asistencia_y_preocupa_el_golpe_economi.txt"
-  },
-  "https://misionesonline.net/2026/12/26/crecida-rio-parana-corrientes-evacuaciones-alerta/": {
-   "url": "https://misionesonline.net/2026/12/26/crecida-rio-parana-corrientes-evacuaciones-alerta/",
-   "estado": "error",
-   "detalle": "HTTP Error 429: Too Many Requests"
   }
  },
  "portales": {
@@ -197,7 +173,7 @@
   "radio_dos": {
    "url": "https://www.radiodos.com.ar",
    "estado": 200,
-   "notas": 63,
+   "notas": 62,
    "archivo": "data/fuentes/portales/radio_dos.txt"
   },
   "diputados_corrientes": {
@@ -217,6 +193,31 @@
    "estado": 200,
    "notas": 6,
    "archivo": "data/fuentes/portales/eby_noticias.txt"
+  }
+ },
+ "pedidas": {
+  "https://neahoy.com/2026/12/28/corrientes-enfrenta-una-creciente-historica-mas-de-3-400-afectados-localidades-inundadas-y-preocupacion-por-el-avance-del-parana/": {
+   "url": "https://neahoy.com/2026/12/28/corrientes-enfrenta-una-creciente-historica-mas-de-3-400-afectados-localidades-inundadas-y-preocupacion-por-el-avance-del-parana/",
+   "estado": 200,
+   "caracteres": 9702,
+   "archivo": "data/fuentes/web/neahoy_com_2026_12_28_corrientes_enfrenta_una_creciente_historica_mas_de_3_400_afectados_l.txt"
+  },
+  "https://www.perfil.com/nea/inundaciones-en-corrientes-situacion-critica-en-paso-de-la-patria-itati-y-avance-en-goya-aj7uM4y4JOOJ": {
+   "url": "https://www.perfil.com/nea/inundaciones-en-corrientes-situacion-critica-en-paso-de-la-patria-itati-y-avance-en-goya-aj7uM4y4JOOJ",
+   "estado": 200,
+   "caracteres": 6628,
+   "archivo": "data/fuentes/web/perfil_com_nea_inundaciones_en_corrientes_situacion_critica_en_paso_de_la_patria_itati_y_a.txt"
+  },
+  "https://www.diarioepoca.com/1398568-paso-de-la-patria-avanza-la-asistencia-y-preocupa-el-golpe-economico": {
+   "url": "https://www.diarioepoca.com/1398568-paso-de-la-patria-avanza-la-asistencia-y-preocupa-el-golpe-economico",
+   "estado": 200,
+   "caracteres": 4422,
+   "archivo": "data/fuentes/web/diarioepoca_com_1398568_paso_de_la_patria_avanza_la_asistencia_y_preocupa_el_golpe_economi.txt"
+  },
+  "https://misionesonline.net/2026/12/26/crecida-rio-parana-corrientes-evacuaciones-alerta/": {
+   "url": "https://misionesonline.net/2026/12/26/crecida-rio-parana-corrientes-evacuaciones-alerta/",
+   "estado": "error",
+   "detalle": "HTTP Error 429: Too Many Requests"
   }
  },
  "pedidas_consultado": "29/12/2026, 09:10 h"
