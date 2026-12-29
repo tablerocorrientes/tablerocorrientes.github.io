@@ -1,5 +1,5 @@
 {
- "actualizado": "29/12/2026, 10:00 h",
+ "actualizado": "29/12/2026, 10:09 h",
  "umbral_kmh": 65,
  "ciudades": {
   "Corrientes Capital": {
@@ -8,8 +8,8 @@
    "mediana_kmh": 46,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 28,
-    "tasa_min": 0.0,
+    "rayos_30min": 22,
+    "tasa_min": 0.5,
     "nivel": "cerca"
    },
    "prob_combinada": 20
@@ -17,7 +17,7 @@
   "Goya": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 44,
+   "mediana_kmh": 45,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -56,7 +56,7 @@
    "mediana_kmh": 50,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 1,
+    "rayos_30min": 3,
     "tasa_min": 0.0,
     "nivel": "cerca"
    },
@@ -68,7 +68,7 @@
    "mediana_kmh": 56,
    "escenarios": 31,
    "rayos": {
-    "rayos_30min": 8,
+    "rayos_30min": 2,
     "tasa_min": 0.0,
     "nivel": "cerca"
    },
@@ -77,11 +77,11 @@
   "Curuzú Cuatiá": {
    "p65_24h": 5,
    "p90_24h": 0,
-   "mediana_kmh": 45,
+   "mediana_kmh": 46,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 39,
-    "tasa_min": 1.0,
+    "rayos_30min": 46,
+    "tasa_min": 2.0,
     "nivel": "cerca"
    },
    "prob_combinada": 20
@@ -89,11 +89,11 @@
   "Paso de los Libres": {
    "p65_24h": 10,
    "p90_24h": 0,
-   "mediana_kmh": 46,
+   "mediana_kmh": 47,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 99,
-    "tasa_min": 1.0,
+    "rayos_30min": 89,
+    "tasa_min": 0.0,
     "nivel": "cerca"
    },
    "prob_combinada": 20
@@ -101,7 +101,7 @@
   "Santo Tomé": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 41,
+   "mediana_kmh": 42,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 1,
@@ -113,7 +113,7 @@
   "Gobernador Virasoro": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 41,
+   "mediana_kmh": 43,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -128,19 +128,19 @@
    "mediana_kmh": 42,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 12,
-    "tasa_min": 1.0,
+    "rayos_30min": 24,
+    "tasa_min": 0.0,
     "nivel": "cerca"
    },
    "prob_combinada": 20
   },
   "Monte Caseros": {
-   "p65_24h": 3,
+   "p65_24h": 1,
    "p90_24h": 0,
-   "mediana_kmh": 50,
-   "escenarios": 31,
+   "mediana_kmh": 46,
+   "escenarios": 82,
    "rayos": {
-    "rayos_30min": 44,
+    "rayos_30min": 26,
     "tasa_min": 2.0,
     "nivel": "cerca"
    },
@@ -150,12 +150,12 @@
  "rayos_ok": true,
  "ensamble_ok": true,
  "verificacion": {
-  "n": 128,
-  "brier": 0.062,
+  "n": 130,
+  "brier": 0.061,
   "aciertos": 2,
   "falsas_alarmas": 0,
   "sorpresas": 11,
-  "sin_evento_bien": 115,
+  "sin_evento_bien": 117,
   "nota": "Brier: 0 es perfecto; 0,25 equivale a decir siempre 50 %. Evento: ráfaga de 65 km/h o más medida por el SMN en el aeropuerto dentro de las 24 h."
  },
  "caso": {
