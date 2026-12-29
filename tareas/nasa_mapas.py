@@ -200,8 +200,14 @@ def evacuados():
 
 
 def agua():
-    f, fl = ultima('VIIRS_Combined_Flood_3-Day', 0, 5,
-                   lambda i: sum(1 for p in i.get_flattened_data() if p[:3] in ((250, 30, 36), (50, 210, 245))) > 50)
+    hay = lambda i: sum(1 for p in i.get_flattened_data() if p[:3] in ((250, 30, 36), (50, 210, 245))) > 50
+    def despejada(i):   # 28/12/2026: con más de 40 % de nubes la imagen no sirve (marca 0 km2 donde hay agua); se busca la última despejada
+        d = list(i.get_flattened_data())
+        return hay(i) and sum(1 for p in d if p[:3] == (175, 175, 175)) <= 0.4 * len(d)
+    f0, _ = ultima('VIIRS_Combined_Flood_3-Day', 0, 5, hay)
+    f, fl = ultima('VIIRS_Combined_Flood_3-Day', 0, 15, despejada)
+    if not f:
+        f, fl = ultima('VIIRS_Combined_Flood_3-Day', 0, 5, hay)
     if not f:
         return None
     img = fondo()
@@ -231,7 +237,8 @@ def agua():
         vig[nloc] = {'motivos': motivos, 'evacuados': evacuados().get(nloc, 0), 'km2_agua_fuera_de_lo_normal': round(rojo * 0.76), 'nubes_pct': round(100 * gr / max(1, len(cel))),
                      'lectura': ('se ve agua fuera de lo normal' if rojo >= 5 else 'las nubes no dejan ver el suelo' if gr > len(cel) * 0.5 else 'no se ve agua fuera de lo normal')}
     return {'fecha': f, 'vigilar': dict(sorted(vig.items(), key=lambda x: (-x[1]['evacuados'], -x[1]['km2_agua_fuera_de_lo_normal']))), 'km2_inundados': km2, 'sin_datos_pct': round(100 * gris / len(datos)),
-            'localidades_km2': dict(sorted(locs.items(), key=lambda x: -x[1])), 'imagen': '/assets/nasa_agua.jpg'}
+            'localidades_km2': dict(sorted(locs.items(), key=lambda x: -x[1])), 'imagen': '/assets/nasa_agua.jpg',
+            'nublado_desde': f0 if f0 and f0 != f else None}
 
 
 def escala():
