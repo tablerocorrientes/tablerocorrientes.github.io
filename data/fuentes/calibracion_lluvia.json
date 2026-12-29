@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28 21:05",
+ "actualizado": "2026-12-28 21:38",
  "ventana_dias": 30,
  "minimo_pares": 15,
  "nota": "Factor = lluvia medida por estaciones / lluvia estimada por satélite. Solo se aplica en localidades sin estación.",
@@ -19,25 +19,15 @@
   "mejora": true
  },
  "imerg": {
-  "pares": 14,
-  "activo": false,
-  "factor_general": 0.329,
-  "factor_zona": {
-   "uruguay": 0.359
-  },
-  "factor_intensidad": {
-   "fuerte": 0.334
-  },
-  "error_sin_corregir_pct": 297,
-  "error_corregido_pct": null,
-  "mejora": false
+  "pares": 0,
+  "activo": false
  },
  "combinada": {
   "pares": 33,
-  "pares_con_ambas": 14,
-  "peso_cmorph": 0.92,
-  "peso_imerg": 0.08,
-  "error_pct": 87,
+  "pares_con_ambas": 0,
+  "peso_cmorph": 0.56,
+  "peso_imerg": 0.44,
+  "error_pct": 99,
   "activo": false
  },
  "en_uso": "cmorph",
