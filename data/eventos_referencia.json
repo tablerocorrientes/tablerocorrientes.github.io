@@ -1,0 +1,146 @@
+{
+ "actualizado": "29/12/2026",
+ "explicacion": "Tormentas que ya ocurrieron y sirven de patrón: qué lluvia cayó, con qué altura del río y qué barrios se anegaron. Se usan en el simulador por barrio y, cuando hay una alerta de tormenta para la Capital, para avisar qué puede pasar.",
+ "eventos": [
+  {
+   "id": "diciembre-2025",
+   "titulo": "Tormentas de diciembre de 2025 en Corrientes Capital",
+   "fechas": "21-22, 25 y 27-28/12/2025",
+   "nino_activo": false,
+   "rio_corrientes_m": 3.89,
+   "rio_nota": "El Paraná estaba bajo: 3,89 m el 26/12/2025, con las bocas de desagüe libres.",
+   "lluvia": [
+    {
+     "fecha": "21-22/12/2025",
+     "dato": "Cerca de 340 mm en 35 horas; el pico fue entre las 2 y las 3 de la madrugada del 21/12."
+    },
+    {
+     "fecha": "25/12/2025",
+     "dato": "142 mm en el día según el SMN (158 mm según la estación del ICAA), récord diario; el municipio habló de unos 200 mm en dos horas en algunas zonas."
+    },
+    {
+     "fecha": "27-28/12/2025",
+     "dato": "Cerca de 300 mm en poco más de 30 horas; el municipio informó 55 mm en media hora. San Luis del Palmar: casi 400 mm en 48 horas y desborde del Riachuelo."
+    },
+    {
+     "fecha": "diciembre de 2025",
+     "dato": "528 mm en el mes según el SMN (501,4 mm según el ICAA), el triple del promedio de diciembre (unos 173 mm)."
+    }
+   ],
+   "capacidad_desagues": "La red de la Capital está preparada para unos 40 mm por hora, según el municipio.",
+   "barrios": [
+    "La Olla",
+    "Laguna Seca",
+    "17 de Agosto",
+    "Piragine Niveyro",
+    "San Gerónimo",
+    "San Ignacio",
+    "Punta Taitalo",
+    "Santa Teresita",
+    "Santa Rosa",
+    "Costa Esperanza",
+    "Pirayuí",
+    "Ponce",
+    "Santa Rita",
+    "Ciudades Correntinas",
+    "Centro"
+   ],
+   "calles": [
+    "Av. Chacabuco, de Av. Ferré a Cazadores Correntinos, y en Las Heras",
+    "Av. Ferré y Brasil, Av. Ferré y España",
+    "Av. 3 de Abril y España",
+    "Av. Laprida, Ayacucho y Armenia, cerca de la fábrica Tipoití",
+    "Tacuarí y Cazadores Correntinos",
+    "El Líbano y Sarmiento"
+   ],
+   "evacuados": "Más de 150 en la Capital el 22/12; más de 400 en la provincia el 29/12; en San Luis del Palmar, más de 300 personas en 12 centros (28/12) y 425 fuera de sus casas días después.",
+   "consecuencias": "Colapso del sistema pluvial, cortes de energía, colectivos interrumpidos y barrios enteros bajo agua. Con el río bajo, el agua escurrió en horas después de cada tormenta.",
+   "patron_simulador": {
+    "descripcion": "Hietograma de 48 horas usado para repetir el evento del 27-28/12/2025 (unos 300 mm)",
+    "dia1": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "dia2": [
+     10,
+     10,
+     10,
+     103,
+     7,
+     7,
+     7,
+     7,
+     7,
+     55,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.2,
+     1.4
+    ]
+   },
+   "simulacion_hoy": "Con el Paraná sobre los 7 m las bocas de descarga quedan sumergidas y la red evacúa cerca del 5 % de lo normal; con el Riachuelo crecido, el sur tampoco tiene salida. La misma tormenta dejaría más de 1 m de agua en los puntos bajos durante días o semanas (unos 20 días sin bombeo y entre 6 y 10 con bombeo continuo) y unos 20 cm en el resto de la ciudad durante un día y medio. Simulación del Tablero Ciudadano, no oficial.",
+   "fuentes": [
+    {
+     "t": "SMN, vía Perfil: 528 mm en diciembre de 2025 y récord diario el 25/12",
+     "u": "https://www.perfil.com/noticias/nea/record-historico-corrientes-triplico-el-promedio-de-lluvias-en-diciembre-y-se-mantiene-el-alerta.phtml"
+    },
+    {
+     "t": "ICAA, informe meteorológico de diciembre de 2025",
+     "u": "https://icaa.gov.ar/wp-content/uploads/2026/01/INFORME-METEOROLOGICO-DEL-MES-DE-DICIEMBRE-2025.pdf"
+    },
+    {
+     "t": "MDZ: 300 mm en 30 horas y capacidad de 40 mm por hora",
+     "u": "https://www.mdzol.com/sociedad/emergencia-climatica-corrientes-inundaciones-evacuados-y-alerta-nuevas-lluvias-n1414228"
+    },
+    {
+     "t": "Elonce: 340 mm en 35 horas y barrios afectados (22/12/2025)",
+     "u": "https://www.elonce.com/uid-860978"
+    },
+    {
+     "t": "Minuto Uno: barrios anegados y centros de evacuados (25/12/2025)",
+     "u": "https://www.minutouno.com/sociedad/se-agrava-la-situacion-corrientes-las-fuertes-lluvias-ya-hay-mas-200-evacuados-n6228227"
+    },
+    {
+     "t": "Diario de Cuyo: San Luis del Palmar, 400 mm en 48 horas (28/12/2025)",
+     "u": "https://www.diariodecuyo.com.ar/argentina/corrientes-mas-de-300-personas-tuvieron-que-ser-evacuadas-por-el-temporal-1814960.html"
+    },
+    {
+     "t": "Conclusión: el río en Corrientes, 3,89 m el 26/12/2025",
+     "u": "https://www.conclusion.com.ar/la-region/en-corrientes-el-parana-registra-la-crecida-mas-alta-en-un-ano-y-en-rosario-advierten-por-la-navegacion-y-los-arroyos/09/2026/"
+    }
+   ]
+  }
+ ]
+}

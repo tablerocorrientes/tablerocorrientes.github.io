@@ -2334,3 +2334,30 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var n=0,iv=setInterval(function(){var dn=document.getElementById('ninoDet');if(!dn&&++n<60)return;clearInterval(iv);if(!dn||document.getElementById('tcCotas'))return;
   fetch('/data/cotas_ranking.json?v='+Math.floor(Date.now()/6e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(D){var s=dn.querySelector('summary');(s||dn).insertAdjacentHTML(s?'afterend':'afterbegin',armar(D));}).catch(function(){});},500);
 })();
+
+/* Aviso por tormenta fuerte en la Capital: recuerda diciembre de 2025 y suma las zonas anegadas hoy por el río */
+(function(){try{
+  if(!/^\/(index\.html)?$/.test(location.pathname))return;
+  var v='?v='+Math.floor(Date.now()/600000);
+  function j(u){return fetch(u+v,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  Promise.all([j('/data/fuentes/smn_alertas_local.json'),j('/data/eventos_referencia.json'),j('/data/puertos.json'),j('/data/pron.json')]).then(function(R){
+    var A=R[0],E=R[1]&&R[1].eventos&&R[1].eventos[0],P=R[2]||{},now=Date.now();if(!E)return;
+    var al=((A&&A.alertas)||[]).filter(function(a){var h=Date.parse(a.hasta_iso||'');return a.incluye_capital&&(!h||h>now)&&/torment|lluvi/i.test(a.fenomeno||'')&&(/naranja|rojo/i.test(a.nivel||'')||(a.rango_mm&&+a.rango_mm[1]>=60));});
+    var esc0=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    (function reg(n){var nd=document.getElementById('ninoDet');if(!nd){if(n<20)setTimeout(function(){reg(n+1);},1000);return;}if(document.getElementById('tcRefReg'))return;
+      var r=document.createElement('details');r.id='tcRefReg';r.style.cssText='margin:10px 0;padding:8px 10px;border:1px solid #c9b8b4;border-radius:8px';
+      r.innerHTML='<summary><b>📚 Tormenta de referencia: diciembre de 2025</b></summary>'+E.lluvia.map(function(x){return '<p style="margin:6px 0"><b>'+esc0(x.fecha)+':</b> '+esc0(x.dato)+'</p>';}).join('')+
+        '<p style="margin:6px 0"><b>Río:</b> '+esc0(E.rio_nota)+' '+esc0(E.capacidad_desagues)+'</p><p style="margin:6px 0"><b>Barrios anegados:</b> '+E.barrios.map(esc0).join(', ')+'.</p><p style="margin:6px 0"><b>Calles:</b> '+E.calles.map(esc0).join('; ')+'.</p><p style="margin:6px 0"><b>Evacuados:</b> '+esc0(E.evacuados)+'</p><p style="margin:6px 0"><b>Si ocurriera hoy:</b> '+esc0(E.simulacion_hoy)+' <a href="/barrio/">Probalo en el simulador por barrio</a>.</p><p style="margin:6px 0;font-size:13px">Fuentes: '+E.fuentes.map(function(f){return '<a href="'+esc0(f.u)+'" target="_blank" rel="noopener">'+esc0(f.t)+'</a>';}).join(' · ')+'</p>';
+      nd.appendChild(r);})(0);
+    if(!al.length)return;
+    var a=al[0],esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+    var zr=(P.zonas_actuales||[]).filter(function(z){return /Corrientes Capital/i.test(z.puerto||'');}).map(function(z){return esc(z.breve||z.texto)+' ('+esc(z.fecha)+')';});
+    var d=document.createElement('section');d.id='tcRef2025';
+    d.style.cssText='margin:12px 0;padding:12px 14px;border:2px solid #b3261e;border-radius:10px;background:#fff4f2;color:#3b0d0a;font-size:15px;line-height:1.45';
+    d.innerHTML='<b>⚠️ Alerta '+esc(a.nivel)+' por '+esc(a.fenomeno)+' en la Capital'+(a.rango_mm?' ('+a.rango_mm[0]+' a '+a.rango_mm[1]+' mm)':'')+', '+esc(a.desde)+' a '+esc(a.hasta)+'.</b> Fuente: SMN.'+
+      '<p style="margin:8px 0 4px">En diciembre de 2025 cayeron unos 300 mm en 30 horas, con el río en 3,89 m, y se anegaron: '+E.barrios.map(esc).join(', ')+'. Calles críticas: '+E.calles.map(esc).join('; ')+'.</p>'+
+      '<p style="margin:4px 0">Hoy el Paraná está muy alto y los desagües casi no descargan: una lluvia mucho menor puede producir anegamientos parecidos o más largos.'+(zr.length?' Zonas ya anegadas por el río: '+zr.join('; ')+'.':'')+'</p>'+
+      '<p style="margin:4px 0 0"><a href="/barrio/">Simulá tu barrio con la tormenta de 2025</a>. Estimación del Tablero Ciudadano, no oficial.</p>';
+    (function put(n){var t=document.getElementById('tcDest');if(t&&t.parentNode){t.parentNode.insertBefore(d,t);return;}if(n<20)setTimeout(function(){put(n+1);},1000);else document.body.insertBefore(d,document.body.firstChild);})(0);
+  });
+}catch(e){}})();

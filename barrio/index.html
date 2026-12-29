@@ -265,6 +265,8 @@ footer b{display:block;color:var(--ink)}
     <div class="row"><div class="top"><span>Altura del río Paraná</span><span id="rvV"></span></div>
       <input type="range" id="rv" min="3" max="9" step="0.05"></div>
     <button class="reset" id="reset">Volver a los datos precargados</button>
+    <button class="reset" id="ev2025" style="margin-top:8px;background:#7a1010;color:#fff;border-color:#7a1010">🌧️ Repetir la tormenta de diciembre de 2025 (300 mm en 30 horas)</button>
+    <p id="ev2025N" class="note" hidden></p>
   </div>
 </details>
 
@@ -420,6 +422,7 @@ function lluviaDia(k){
     else{for(var j=al.desde;j<hasta;j++)r[j]=r[j]*target/s;}
   }
   var o=state.ov[k];
+  if(o&&o.arr)return o.arr.slice();
   if(o){
     if(o.hs){var first=r.findIndex(function(x){return x>=0.3;});if(first<0)first=al?al.desde:12;first=Math.min(first,24-o.hs);
       r=new Array(24).fill(0);for(var q=first;q<first+o.hs;q++)r[q]=o.mm/o.hs;}
@@ -672,6 +675,10 @@ function render(){
   $('rv').value=H; $('rvV').textContent=nf(H,2)+' m';
 }
 
+$('ev2025').addEventListener('click',function(){fetch('/data/eventos_referencia.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(J){var E=J.eventos[0],P=E.patron_simulador;
+  state.ov={};state.ov[K0]={arr:P.dia1};state.ov[K1]={arr:P.dia2};state.day=1;render();
+  var n=$('ev2025N');n.hidden=false;n.innerHTML='<b>Simulación de la tormenta del 27 y 28/12/2025</b> (unos 300 mm, con 103 mm en una hora de madrugada y 55 mm en media hora), con la altura del río elegida arriba. Aquel día el Paraná estaba en '+String(E.rio_corrientes_m).replace('.',',')+' m. Barrios que se anegaron entonces: '+E.barrios.join(', ')+'. '+E.simulacion_hoy;
+}).catch(function(){});});
 $('barrio').addEventListener('change',function(){try{localStorage.setItem('barrio-sim',this.value);}catch(e){}render();});
 [0,1].forEach(function(j){$('tab'+j).addEventListener('click',function(){state.day=j;render();});});
 Array.prototype.forEach.call(document.querySelectorAll('#scen button'),function(b){b.addEventListener('click',function(){state.scen=b.dataset.v;state.ov={};
