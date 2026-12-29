@@ -1,5 +1,5 @@
 {
- "actualizado": "29/12/2026, 10:05 h",
+ "actualizado": "29/12/2026, 10:23 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -101,11 +101,11 @@
     0,
     0.25,
     0,
-    null,
+    0.5,
     null
    ],
-   "total": 1.5,
-   "ultimo": "0 mm a las 09 h"
+   "total": 2.0,
+   "ultimo": "0,5 mm a las 10 h"
   },
   {
    "localidad": "Garruchos",
@@ -203,11 +203,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 09 h"
+   "ultimo": "0 mm a las 10 h"
   },
   {
    "localidad": "Santa Lucía",
@@ -237,11 +237,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 09 h"
+   "ultimo": "0 mm a las 10 h"
   },
   {
    "localidad": "La Palmira",
@@ -446,11 +446,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Santa Lucía, a 23 km: 0 mm en 24 h; 0 mm a las 09 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En Santa Lucía, a 23 km: 0 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Santa Lucía",
     "km": 23
@@ -619,11 +619,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 1.6,
-   "ultimo": "0 mm a las 09 h"
+   "ultimo": "0 mm a las 10 h"
   },
   {
    "localidad": "Gobernador Virasoro",
@@ -653,11 +653,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 09 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En San Carlos, a 36 km: 0 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "San Carlos",
     "km": 36
@@ -871,11 +871,11 @@
     0.2,
     0.2,
     0,
-    0,
+    1,
     null
    ],
-   "total": 1.2,
-   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 1,2 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 2.2,
+   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 2,2 mm en 24 h; 1 mm a las 10 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Bonpland",
     "km": 24
@@ -894,6 +894,18 @@
     "desde": "27/12 20 h",
     "hasta": "28/12 19 h",
     "segunda": true
+   },
+   "sat_ajustado": {
+    "mm": 7.4,
+    "rango": [
+     3.1,
+     7.4
+    ],
+    "noaa_mm": 5.4,
+    "factor_dia": 1.38,
+    "estacion": "Bonpland",
+    "estacion_medido": 2.2,
+    "estacion_satelite": 1.6
    }
   },
   {
@@ -1105,11 +1117,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 09 h"
+   "ultimo": "0 mm a las 10 h"
   },
   {
    "localidad": "Mburucuyá",
@@ -1173,11 +1185,11 @@
     0.2,
     0.2,
     0,
-    0,
+    1,
     null
    ],
-   "total": 1.2,
-   "ultimo": "0 mm a las 10 h"
+   "total": 2.2,
+   "ultimo": "1 mm a las 10 h"
   },
   {
    "localidad": "Curuzú Cuatiá",
@@ -1207,11 +1219,11 @@
     0,
     0.2,
     0,
-    null,
+    0.2,
     null
    ],
-   "total": 0.2,
-   "ultimo": "0 mm a las 09 h"
+   "total": 0.4,
+   "ultimo": "0,2 mm a las 10 h"
   },
   {
    "localidad": "Parque Nacional Iberá",
@@ -1464,11 +1476,11 @@
     0.2,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 18.8,
-   "ultimo": "0 mm a las 09 h"
+   "ultimo": "0 mm a las 10 h"
   },
   {
    "localidad": "El Sombrerito",
@@ -1600,15 +1612,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 2.8,
+    "mm": 3.1,
     "rango": [
      0.7,
-     2.8
+     3.1
     ],
     "noaa_mm": 8.4,
-    "factor_dia": 0.33,
+    "factor_dia": 0.37,
     "estacion": "Corrientes Capital",
-    "estacion_medido": 1.9,
+    "estacion_medido": 2.2,
     "estacion_satelite": 5.9
    }
   },
@@ -1665,15 +1677,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 4.3,
+    "mm": 4.8,
     "rango": [
      1.2,
-     4.3
+     4.8
     ],
     "noaa_mm": 12.9,
-    "factor_dia": 0.33,
+    "factor_dia": 0.37,
     "estacion": "Corrientes Capital",
-    "estacion_medido": 1.9,
+    "estacion_medido": 2.2,
     "estacion_satelite": 5.9
    }
   },
@@ -1705,11 +1717,11 @@
     0,
     0,
     0,
-    null,
+    0.2,
     null
    ],
-   "total": 14.6,
-   "ultimo": "0 mm a las 09 h"
+   "total": 14.8,
+   "ultimo": "0,2 mm a las 10 h"
   },
   {
    "localidad": "Mercedes",
@@ -1845,11 +1857,11 @@
     0,
     0,
     0,
-    null,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 09 h",
+   "ultimo": "0 mm a las 10 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -2125,6 +2137,6 @@
    "secundaria": true
   }
  ],
- "consultado": "29/12/2026, 10:05 h",
+ "consultado": "29/12/2026, 10:23 h",
  "consulta_resultado": "datos nuevos"
 }
