@@ -1,10 +1,9 @@
 {
- "actualizado": "29/12/2026, 12:59 h",
+ "actualizado": "29/12/2026, 13:08 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "28/12 13 h",
-  "14 h",
+  "28/12 14 h",
   "15 h",
   "16 h",
   "17 h",
@@ -27,18 +26,18 @@
   "10 h",
   "11 h",
   "12 h",
-  "13 h (en curso)"
+  "13 h",
+  "14 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 13 h del 28/12 a 12 h del 29/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 14 h del 28/12 a 13 h del 29/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
    "estacion": "ICAA",
    "codigo": 283906,
    "valores": [
-    0,
     0.2,
     0,
     0,
@@ -62,10 +61,11 @@
     1.2,
     0.4,
     0.2,
+    2.8,
     null
    ],
-   "total": 2.4,
-   "ultimo": "0,2 mm a las 12 h",
+   "total": 5.2,
+   "ultimo": "2,8 mm a las 13 h",
    "smn": {
     "mm": 2.3,
     "horas": 24,
@@ -78,7 +78,6 @@
    "estacion": "Corrientes",
    "codigo": 13805,
    "valores": [
-    0.25,
     0,
     0,
     0,
@@ -102,17 +101,17 @@
     0.5,
     0.25,
     0.25,
+    2.25,
     null
    ],
-   "total": 1.75,
-   "ultimo": "0,25 mm a las 12 h"
+   "total": 3.75,
+   "ultimo": "2,25 mm a las 13 h"
   },
   {
    "localidad": "Garruchos",
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     null,
     null,
     1.5,
@@ -136,6 +135,7 @@
     null,
     null,
     0.5,
+    null,
     null
    ],
    "total": 5.0,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     null,
     null,
     12.75,
@@ -166,6 +165,7 @@
     null,
     null,
     0.25,
+    null,
     null,
     null,
     null,
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -236,8 +236,8 @@
     0,
     0,
     0,
-    0,
     0.5,
+    null,
     null
    ],
    "total": 0.5,
@@ -248,7 +248,6 @@
    "estacion": "Estación La Palmira - Escuela N° 70",
    "codigo": 283902,
    "valores": [
-    9.8,
     5.8,
     0.6,
     0.6,
@@ -272,10 +271,11 @@
     0,
     1.4,
     1.2,
+    3.0,
     null
    ],
-   "total": 26.0,
-   "ultimo": "1,2 mm a las 12 h"
+   "total": 19.2,
+   "ultimo": "3 mm a las 13 h"
   },
   {
    "localidad": "Caá Caraí",
@@ -445,8 +445,8 @@
     0,
     0,
     0,
-    0,
     0.5,
+    null,
     null
    ],
    "total": 0.5,
@@ -531,7 +531,6 @@
    "estacion": "Itati",
    "codigo": 13862,
    "valores": [
-    9.8,
     5.8,
     0.6,
     0.6,
@@ -555,10 +554,11 @@
     0,
     1.4,
     1.2,
+    3.0,
     null
    ],
-   "total": 26.0,
-   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 26 mm en 24 h; 1,2 mm a las 12 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 19.2,
+   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 19,2 mm en 24 h; 3 mm a las 13 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "La Palmira",
     "km": 20
@@ -579,15 +579,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 26.0,
+    "mm": 19.2,
     "rango": [
      7.9,
-     26.0
+     19.2
     ],
     "noaa_mm": 20.6,
-    "factor_dia": 1.26,
+    "factor_dia": 0.93,
     "estacion": "La Palmira",
-    "estacion_medido": 26.0,
+    "estacion_medido": 19.2,
     "estacion_satelite": 20.6
    }
   },
@@ -596,7 +596,6 @@
    "estacion": "La Cruz - Corrientes",
    "codigo": 283909,
    "valores": [
-    0,
     0,
     0.2,
     0.4,
@@ -620,6 +619,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.6,
@@ -653,7 +653,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -774,7 +774,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -792,6 +791,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -849,7 +849,6 @@
    "codigo": 13804,
    "valores": [
     0,
-    0,
     0.2,
     0.4,
     0.2,
@@ -872,10 +871,11 @@
     4,
     0,
     0.2,
+    0,
     null
    ],
    "total": 5.4,
-   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 5,4 mm en 24 h; 0,2 mm a las 12 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 5,4 mm en 24 h; 0 mm a las 13 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Bonpland",
     "km": 24
@@ -915,7 +915,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -933,6 +932,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -1015,7 +1015,6 @@
    "valores": [
     null,
     null,
-    null,
     14.6,
     null,
     null,
@@ -1037,6 +1036,7 @@
     null,
     null,
     5.4,
+    null,
     null
    ],
    "total": 22.4,
@@ -1121,7 +1121,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 12 h"
+   "ultimo": "0 mm a las 13 h"
   },
   {
    "localidad": "Mburucuyá",
@@ -1138,7 +1138,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null,
     null,
     null,
@@ -1163,7 +1163,6 @@
    "codigo": 220261,
    "valores": [
     0,
-    0,
     0.2,
     0.4,
     0.2,
@@ -1186,10 +1185,11 @@
     4,
     0,
     0.2,
+    0,
     null
    ],
    "total": 5.4,
-   "ultimo": "0,2 mm a las 12 h"
+   "ultimo": "0 mm a las 13 h"
   },
   {
    "localidad": "Curuzú Cuatiá",
@@ -1214,23 +1214,22 @@
     0,
     0,
     0,
-    0,
     0.2,
     0,
     0.2,
+    0,
     0,
     0,
     null
    ],
    "total": 0.4,
-   "ultimo": "0 mm a las 12 h"
+   "ultimo": "0 mm a las 13 h"
   },
   {
    "localidad": "Parque Nacional Iberá",
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0.2,
     6.4,
     0,
     1.4,
@@ -1254,9 +1253,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 11.6,
+   "total": 11.4,
    "ultimo": "0 mm a las 12 h"
   },
   {
@@ -1311,7 +1311,6 @@
    "estacion": "San Roque",
    "codigo": 13835,
    "valores": [
-    0.6,
     0.8,
     0.2,
     0,
@@ -1335,10 +1334,11 @@
     0,
     0.4,
     0.4,
+    0,
     null
    ],
-   "total": 2.4,
-   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 2,4 mm en 24 h; 0,4 mm a las 12 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 1.8,
+   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 1,8 mm en 24 h; 0 mm a las 13 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Bella Vista",
     "km": 33
@@ -1359,15 +1359,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 2.5,
+    "mm": 2.4,
     "rango": [
-     2.5,
+     2.4,
      4.0
     ],
     "noaa_mm": 0.9,
-    "factor_dia": 2.72,
+    "factor_dia": 2.67,
     "estacion": "Bella Vista",
-    "estacion_medido": 4.9,
+    "estacion_medido": 4.8,
     "estacion_satelite": 1.8
    }
   },
@@ -1376,7 +1376,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -1396,6 +1395,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -1466,7 +1466,6 @@
    "codigo": 283907,
    "valores": [
     0,
-    0,
     2.4,
     7.6,
     4.8,
@@ -1489,17 +1488,17 @@
     0,
     0,
     2.0,
+    2,
     null
    ],
-   "total": 20.8,
-   "ultimo": "2 mm a las 12 h"
+   "total": 22.8,
+   "ultimo": "2 mm a las 13 h"
   },
   {
    "localidad": "El Sombrerito",
    "estacion": "Sombrerito - EEA Corrientes",
    "codigo": 111916,
    "valores": [
-    0.6,
     0.0,
     0.2,
     0.2,
@@ -1523,9 +1522,10 @@
     0.2,
     2.0,
     0.2,
-    3.4
+    3.4,
+    null
    ],
-   "total": 3.6,
+   "total": 6.4,
    "ultimo": "3,4 mm a las 13 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
@@ -1575,7 +1575,6 @@
    "localidad": "Paso de la Patria",
    "estacion": "Sin estación propia",
    "valores": [
-    0,
     0.2,
     0,
     0,
@@ -1599,10 +1598,11 @@
     1.2,
     0.4,
     0.2,
+    2.8,
     null
    ],
-   "total": 2.4,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 2,4 mm en 24 h; 0,2 mm a las 12 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 5.2,
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 5,2 mm en 24 h; 2,8 mm a las 13 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1624,15 +1624,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 3.5,
+    "mm": 7.5,
     "rango": [
      0.8,
-     3.5
+     7.5
     ],
     "noaa_mm": 11.6,
-    "factor_dia": 0.3,
+    "factor_dia": 0.65,
     "estacion": "Corrientes Capital",
-    "estacion_medido": 2.1,
+    "estacion_medido": 4.5,
     "estacion_satelite": 6.9
    }
   },
@@ -1640,7 +1640,6 @@
    "localidad": "San Luis del Palmar",
    "estacion": "Sin estación propia",
    "valores": [
-    0,
     0.2,
     0,
     0,
@@ -1664,10 +1663,11 @@
     1.2,
     0.4,
     0.2,
+    2.8,
     null
    ],
-   "total": 2.4,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 2,4 mm en 24 h; 0,2 mm a las 12 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 5.2,
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 5,2 mm en 24 h; 2,8 mm a las 13 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1689,15 +1689,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 5.0,
+    "mm": 10.8,
     "rango": [
      1.4,
-     5.0
+     10.8
     ],
     "noaa_mm": 16.6,
-    "factor_dia": 0.3,
+    "factor_dia": 0.65,
     "estacion": "Corrientes Capital",
-    "estacion_medido": 2.1,
+    "estacion_medido": 4.5,
     "estacion_satelite": 6.9
    }
   },
@@ -1706,7 +1706,6 @@
    "estacion": "Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï",
    "codigo": 283903,
    "valores": [
-    1.6,
     2.2,
     6,
     0.2,
@@ -1730,17 +1729,17 @@
     0.2,
     0,
     0.2,
+    0.4,
     null
    ],
-   "total": 10.6,
-   "ultimo": "0,2 mm a las 12 h"
+   "total": 9.4,
+   "ultimo": "0,4 mm a las 13 h"
   },
   {
    "localidad": "Mercedes",
    "estacion": "Mercedes - EEA Mercedes",
    "codigo": 111915,
    "valores": [
-    0.0,
     0.0,
     0.8,
     1.2,
@@ -1764,7 +1763,8 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    0.0,
+    null
    ],
    "total": 3.0,
    "ultimo": "0 mm a las 13 h",
@@ -1775,7 +1775,6 @@
    "estacion": "Bella Vista - EEA Bella Vista",
    "codigo": 111951,
    "valores": [
-    0.0,
     2.6,
     1.2,
     0.6,
@@ -1799,9 +1798,10 @@
     0.0,
     0.0,
     0.6,
-    0.4
+    0.4,
+    null
    ],
-   "total": 7.4,
+   "total": 7.8,
    "ultimo": "0,4 mm a las 13 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
@@ -1810,7 +1810,6 @@
    "estacion": "RMA08_BVI - Bella Vista",
    "codigo": 220262,
    "valores": [
-    0.6,
     0.8,
     0.2,
     0,
@@ -1834,10 +1833,11 @@
     0,
     0.4,
     0.4,
+    0,
     null
    ],
-   "total": 2.4,
-   "ultimo": "0,4 mm a las 12 h",
+   "total": 1.8,
+   "ultimo": "0 mm a las 13 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1873,7 +1873,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 12 h",
+   "ultimo": "0 mm a las 13 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1882,7 +1882,6 @@
    "estacion": "Caa Cati - EEA Corrientes",
    "codigo": 111921,
    "valores": [
-    1.2,
     1.8,
     4.6,
     0.4,
@@ -1906,10 +1905,11 @@
     0.2,
     0.0,
     0.4,
+    0.4,
     null
    ],
-   "total": 8.8,
-   "ultimo": "0,4 mm a las 12 h",
+   "total": 8.0,
+   "ultimo": "0,4 mm a las 13 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
    "secundaria": true
   },
@@ -2149,6 +2149,6 @@
    "secundaria": true
   }
  ],
- "consultado": "29/12/2026, 12:59 h",
+ "consultado": "29/12/2026, 13:08 h",
  "consulta_resultado": "datos nuevos"
 }
