@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T05:18:36Z",
+ "actualizado": "2026-12-29T05:47:58Z",
  "datos_hasta": "2026-12-29",
  "dias_de_registro": 96,
  "yacyreta_parte_eby": "2026-12-28",
@@ -13,34 +13,34 @@
   "pronostico": [
    {
     "fecha": "2026-12-30",
-    "h": 8.35
-   },
-   {
-    "fecha": "2026-12-31",
-    "h": 8.36
-   },
-   {
-    "fecha": "2027-01-01",
-    "h": 8.35
-   },
-   {
-    "fecha": "2027-01-02",
     "h": 8.32
    },
    {
+    "fecha": "2026-12-31",
+    "h": 8.31
+   },
+   {
+    "fecha": "2027-01-01",
+    "h": 8.29
+   },
+   {
+    "fecha": "2027-01-02",
+    "h": 8.27
+   },
+   {
     "fecha": "2027-01-03",
-    "h": 8.28
+    "h": 8.23
    },
    {
     "fecha": "2027-01-04",
-    "h": 8.22
+    "h": 8.17
    }
   ],
   "pico": {
-   "h": 8.36,
-   "fecha": "2026-12-31",
-   "min": 8.12,
-   "max": 8.6
+   "h": 8.32,
+   "fecha": "2026-12-30",
+   "min": 8.08,
+   "max": 8.56
   },
   "margen_m": 0.24,
   "error_validacion_m": 0.24,
@@ -76,22 +76,22 @@
   "control": {
    "metodo": "tendencia real y modelo",
    "metodo_id": "mezcla",
-   "tendencia_cm_dia": 5.0,
+   "tendencia_cm_dia": 1.5,
    "ventana_dias": 2,
    "apagado": 0.5,
-   "error_prueba_30d_m": 0.25,
+   "error_prueba_30d_m": 0.252,
    "aciertos_registrados": {
     "anterior": {
-     "error_m": 0.138,
-     "casos": 17
+     "error_m": 0.135,
+     "casos": 18
     },
     "publicada": {
-     "error_m": 0.02,
-     "casos": 1
+     "error_m": 0.045,
+     "casos": 2
     },
     "tendencia": {
-     "error_m": 0.02,
-     "casos": 1
+     "error_m": 0.035,
+     "casos": 2
     }
    },
    "por_anticipacion": {
@@ -99,6 +99,11 @@
      "casos": 1,
      "error_medio_cm": 2,
      "sesgo_cm": 2
+    },
+    "2": {
+     "casos": 1,
+     "error_medio_cm": 7,
+     "sesgo_cm": 7
     }
    },
    "ultima_verificacion": {
@@ -235,12 +240,12 @@
    "vigente": "mezcla",
    "comparacion": {
     "publicada": {
-     "error_medio_cm": 2,
-     "casos": 1
+     "error_medio_cm": 4,
+     "casos": 2
     },
     "tendencia": {
-     "error_medio_cm": 2,
-     "casos": 1
+     "error_medio_cm": 4,
+     "casos": 2
     }
    }
   },
@@ -421,36 +426,36 @@
     "pronostico": [
      {
       "fecha": "2026-12-30",
-      "h": 8.35
-     },
-     {
-      "fecha": "2026-12-31",
-      "h": 8.36
-     },
-     {
-      "fecha": "2027-01-01",
-      "h": 8.35
-     },
-     {
-      "fecha": "2027-01-02",
       "h": 8.32
      },
      {
+      "fecha": "2026-12-31",
+      "h": 8.31
+     },
+     {
+      "fecha": "2027-01-01",
+      "h": 8.29
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 8.27
+     },
+     {
       "fecha": "2027-01-03",
-      "h": 8.28
+      "h": 8.23
      },
      {
       "fecha": "2027-01-04",
-      "h": 8.22
+      "h": 8.17
      }
     ],
     "max": {
-     "fecha": "2026-12-31",
-     "h": 8.36
+     "fecha": "2026-12-30",
+     "h": 8.32
     },
     "ultimo": {
      "fecha": "2027-01-04",
-     "h": 8.22
+     "h": 8.17
     },
     "tendencia": "baja"
    },
@@ -465,32 +470,28 @@
     "confiable": true,
     "pronostico": [
      {
-      "fecha": "2026-12-29",
-      "h": 6.87
-     },
-     {
       "fecha": "2026-12-30",
-      "h": 6.87
+      "h": 6.85
      },
      {
       "fecha": "2026-12-31",
-      "h": 6.77
+      "h": 6.8
      },
      {
       "fecha": "2027-01-01",
-      "h": 6.72
+      "h": 6.7
      },
      {
       "fecha": "2027-01-02",
-      "h": 6.65
+      "h": 6.63
      }
     ],
     "max": {
-     "h": 6.87,
+     "h": 6.85,
      "fecha": "2026-12-30"
     },
     "ultimo": {
-     "h": 6.65,
+     "h": 6.63,
      "fecha": "2027-01-02"
     },
     "tendencia": "baja"
@@ -678,7 +679,7 @@
   "uruguay": [
    {
     "puerto": "Garruchos",
-    "actual": 3.12,
+    "actual": 2.96,
     "alerta": 12.0,
     "evacuacion": 14.0,
     "motor": "Santo Tomé",
