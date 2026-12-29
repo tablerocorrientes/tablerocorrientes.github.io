@@ -1,6 +1,5 @@
 {
  "enviados": {
-  "smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-14T10|2026-12-14T11": "2026-12-14T08:00-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T14": "2026-12-14T08:25-03:00",
   "inicio|smn|alerta|amarilla|tormentas|2026-12-14T09|2026-12-14T20": "2026-12-14T08:25-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-14T09|2026-12-14T14": "2026-12-14T08:25-03:00",
@@ -1203,7 +1202,9 @@
   "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T08|556b0218|00": "2026-12-29T06:10-03:00",
   "smn|alerta|naranja|tormentas|2026-12-30T15|2026-12-30T20|2b37229a|00": "2026-12-29T06:10-03:00",
   "riesgo|Goya|2026122909": "2026-12-29T06:10-03:00",
-  "riesgo|Lavalle|2026122909": "2026-12-29T06:10-03:00"
+  "riesgo|Lavalle|2026122909": "2026-12-29T06:10-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T20|b24422b7|00": "2026-12-29T08:05-03:00",
+  "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T14|388a1e2c|00": "2026-12-29T08:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1224,7 +1225,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "29/12/2026, 07:54 h",
+ "actualizado": "29/12/2026, 08:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1589,9 +1590,9 @@
  "planilla": {
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
- "informe_usuarios": "2026-12-28",
+ "informe_usuarios": "2026-12-29",
  "diario": "2026-12-28",
- "subs_ok": "2026-12-29T07:54-03:00",
+ "subs_ok": "2026-12-29T08:05-03:00",
  "subs_n": 83,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1992,8 +1993,65 @@
  "diario_noche": "2026-12-28",
  "peor_hechos": {},
  "peor_todos": "2026-12-26T12:29-03:00",
- "cola_menor": [],
- "informe_intento": "2026-12-28 08",
+ "cola_menor": [
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T20|b24422b7|00",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T20",
+   "orden": "2026-12-29T09:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Concepción",
+    "Curuzú Cuatiá",
+    "General Alvear",
+    "Mercedes",
+    "Paso de los Libres",
+    "San Martín",
+    "San Roque",
+    "Santo Tomé",
+    "Sauce"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 09:00 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-b24422b7|00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-29T08:05-03:00"
+  },
+  {
+   "clave": "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T14|388a1e2c|00",
+   "clave_vieja": "inicio|smn|alerta|amarilla|tormentas|2026-12-29T09|2026-12-29T14",
+   "orden": "2026-12-29T09:00:00-03:00",
+   "tipo": "alertas",
+   "deps": [
+    "Bella Vista",
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "Esquina",
+    "General Paz",
+    "Goya",
+    "Itatí",
+    "Ituzaingó",
+    "Lavalle",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 09:00 h hasta las 14:59 h. Bella Vista, Berón de Astrada, Capital, Empedrado, Esquina, General Paz, Goya, Itatí, Ituzaingó, Lavalle, Mburucuyá, Saladas y otros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-388a1e2c|00",
+   "urgente": true,
+   "ttl": 7200,
+   "imagen": null,
+   "_t": "2026-12-29T08:05-03:00"
+  }
+ ],
+ "informe_intento": "2026-12-29 08",
  "lluvia_epis": {},
  "zona_dia": {
   "2026-12-22": {
