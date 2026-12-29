@@ -60,7 +60,8 @@ def leer():
         h = num(r.get('cmorph_horas'))
         filas.append({'fecha': r['fecha'], 'loc': r['localidad'], 'zona': zona(r['localidad']),
                       'cmorph': num(r.get('cmorph_mm')) if (h is None or h >= 12) else None,
-                      'imerg': num(r.get('imerg_mm')), 'medido': num(r.get('medido_mm'))})
+                      'imerg': None,   # 28/12/2026: el IMERG del mapa diario sobreestima (factor 0,55 frente a 1,17 punto por punto); se calibra con imerg_validacion.json
+                      'medido': num(r.get('medido_mm'))})
     return filas
 
 
