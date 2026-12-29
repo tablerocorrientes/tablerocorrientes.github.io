@@ -638,6 +638,66 @@ def nasa_factor(L):
     print('Lluvia, paso 8 (satélite NASA ×%s%s):' % (k, ', también como segunda estimación' if mejor else ''), ', '.join(usadas) or 'sin datos', file=sys.stderr)
     return usadas
 
+def ajuste_local(L):
+    """Paso 9 (28/12/2026): en las localidades sin estación propia, el satélite NOAA (CMORPH, unas 2 h de demora) se corrige
+    con la estación vecina del mismo día: factor = lo medido en la estación / lo que el satélite estimó sobre esa estación
+    (si la estación o el satélite sobre ella marcan 2 mm o más y está a 35 km o menos; acotado entre 0,2 y 6). Es el método de los productos que
+    combinan satélite y estaciones (CHIRPS, MSWEP). Se informa como estimación con rango (NOAA ajustado y NASA corregido),
+    nunca reemplaza la medición, y se guarda en data/registro/lluvia_ajustada.csv para verificarlo."""
+    try:
+        C = json.load(open(os.path.join(DATA, 'fuentes', 'satelite_lluvia.json'), encoding='utf-8'))
+    except Exception:
+        return []
+    def sat24(loc):
+        hs = sorted(h for h in (C.get(loc) or {}) if not h.startswith('_'))
+        if len(hs) < 12:   # localidades recién sumadas: alcanza con 12 horas
+            return None, None
+        return round(sum(sum(x or 0 for x in C[loc][h].values()) for h in hs[-24:]), 1), hs[-1]
+    med = {}
+    for e in L['estaciones']:
+        if e.get('codigo') is not None and e.get('total') is not None and not e.get('aproximado'):
+            n = re.sub(r'\s*\(.*$', '', str(e['localidad']))
+            med.setdefault(n, []).append(e['total'])
+    hechos, filas = [], []
+    hoy = datetime.datetime.now(AR)
+    for e in L['estaciones']:
+        e.pop('sat_ajustado', None)
+        r = e.get('referencia') or {}
+        loc = re.sub(r'\s*\(.*$', '', str(e.get('localidad')))
+        if not r or loc in med:
+            continue
+        ref = re.sub(r'\s*\(.*$', '', str(r.get('estacion') or ''))
+        refloc = next((k for k in med if k == ref or k.startswith(ref) or ref.startswith(k)), None)
+        if not refloc or (r.get('km') or 99) > 35:
+            continue
+        mr = sum(med[refloc]) / len(med[refloc])
+        sl, hl = sat24(loc)
+        sr, _ = sat24(refloc)
+        if sl is None or sr is None or sr < 0.5 or (mr < 2 and sr < 2):   # sin lluvia relevante ni medida ni vista: no hay nada que corregir
+            continue
+        f = max(0.2, min(6.0, mr / sr))
+        mm = round(sl * f, 1)
+        vals = [mm] + ([e['sat_nasa']['mm']] if e.get('sat_nasa') else [])
+        e['sat_ajustado'] = {'mm': mm, 'rango': [min(vals), max(vals)], 'noaa_mm': sl, 'factor_dia': round(f, 2), 'estacion': refloc,
+                             'estacion_medido': round(mr, 1), 'estacion_satelite': sr}
+        e['ultimo'] = '%s. Estimación ajustada: ≈ %s mm (satélite NOAA %s mm, corregido ×%s con lo que midió hoy %s: %s mm donde el satélite vio %s; %s), no es medición' % (
+            str(e.get('ultimo', '')).rstrip('. '), num(mm), num(sl), num(round(f, 2)), refloc, num(round(mr, 1)), num(sr),
+            'rango %s a %s mm con el satélite NASA' % (num(min(vals)), num(max(vals))) if len(vals) > 1 else 'sin dato NASA para el mismo período')
+        hechos.append(loc)
+        filas.append([hoy.strftime('%Y-%m-%d'), hoy.strftime('%H:%M'), loc, sl, refloc, r.get('km'), round(mr, 1), sr, round(f, 2), mm,
+                      e['sat_nasa']['mm'] if e.get('sat_nasa') else ''])
+    if filas:   # una fila por localidad y día (la última corrida del día reemplaza a las anteriores del mismo día)
+        import csv
+        reg = os.path.join(DATA, 'registro', 'lluvia_ajustada.csv')
+        cab = ['fecha', 'hora', 'localidad', 'noaa_mm', 'estacion_vecina', 'km', 'estacion_medido_mm', 'estacion_satelite_mm', 'factor_dia', 'mm_ajustado', 'nasa_corregido_mm']
+        prev = list(csv.reader(open(reg, encoding='utf-8')))[1:] if os.path.exists(reg) else []
+        claves = {(f[0], f[2]) for f in filas}
+        prev = [x for x in prev if (x[0], x[2]) not in claves]
+        with open(reg, 'w', newline='', encoding='utf-8') as fh:
+            w = csv.writer(fh); w.writerow(cab); w.writerows(prev + filas)
+    print('Lluvia, paso 9 (satélite ajustado con la estación vecina):', ', '.join(hechos) or 'sin casos', file=sys.stderr)
+    return hechos
+
 def main():
     solo = '--solo-condicion' in sys.argv
     ahora = datetime.datetime.now(AR)
@@ -712,6 +772,10 @@ def main():
     smn_cercana(L)
     satelite_rango(L, horas)
     nasa_factor(L)   # paso 8: donde no hay ninguna medición, satélite NASA con factor de corrección
+    try:
+        ajuste_local(L)   # paso 9: satélite NOAA corregido con la estación vecina del mismo día
+    except Exception as ex:
+        print('Lluvia, paso 9: error', ex, file=sys.stderr)
     validar_satelite(L)   # paso 7 provisorio; cuando se sume el satélite de la NASA, este pasa a ser el paso 8
     # en cada localidad: (1) la estación que mide de verdad va primero, y entre dos que miden, la que más registró;
     # (2) una estación que marca 0 en todas las horas mientras otra de la misma localidad midió 10 mm o más queda como posible falla;
