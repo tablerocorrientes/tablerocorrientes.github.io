@@ -1,5 +1,5 @@
 {
- "actualizado": "30/12/2026, 07:27 h",
+ "actualizado": "30/12/2026, 07:35 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -311,9 +311,9 @@
    "total": null,
    "ultimo": "≈ 5,8 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 17.6,
+    "mm": 17.9,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 5.8,
@@ -358,9 +358,9 @@
    "total": null,
    "ultimo": "≈ 1,1 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 0.6,
+    "mm": 2.1,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 1.1,
@@ -405,9 +405,9 @@
    "total": null,
    "ultimo": "≈ 8,4 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 11.8,
+    "mm": 11.9,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 8.4,
@@ -527,7 +527,7 @@
    "sat_rango": {
     "mm": 24.6,
     "rango": "entre 20 y 50",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 14.4,
@@ -596,11 +596,11 @@
      27.8,
      81.0
     ],
-    "noaa_mm": 37.2,
-    "factor_dia": 2.18,
+    "noaa_mm": 37.3,
+    "factor_dia": 2.17,
     "estacion": "La Palmira",
     "estacion_medido": 81.0,
-    "estacion_satelite": 37.2
+    "estacion_satelite": 37.3
    }
   },
   {
@@ -724,9 +724,9 @@
    "total": null,
    "ultimo": "≈ 1,5 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 4.1,
+    "mm": 4.4,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 1.5,
@@ -804,14 +804,14 @@
     null,
     null,
     null,
-    null,
+    0,
     null,
     null,
     null,
     null
    ],
    "total": 10.25,
-   "ultimo": "0 mm a las 00 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Paso de los Libres",
@@ -883,11 +883,11 @@
     0.6,
     0.2,
     1.2,
-    2.0,
+    3.0,
     null
    ],
-   "total": 8.6,
-   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 8,6 mm en 24 h; 2 mm a las 07 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
+   "total": 9.6,
+   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 9,6 mm en 24 h; 3 mm a las 07 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Bonpland",
     "km": 24
@@ -908,15 +908,15 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 7.3,
+    "mm": 8.2,
     "rango": [
      6.4,
-     7.3
+     8.2
     ],
     "noaa_mm": 16.7,
-    "factor_dia": 0.44,
+    "factor_dia": 0.49,
     "estacion": "Bonpland",
-    "estacion_medido": 8.6,
+    "estacion_medido": 9.6,
     "estacion_satelite": 19.6
    }
   },
@@ -925,50 +925,52 @@
    "estacion": "Paso Lucero",
    "codigo": 13803,
    "valores": [
+    0,
     null,
     null,
     null,
+    6,
     null,
     null,
     null,
+    4.25,
     null,
     null,
     null,
+    0,
     null,
     null,
     null,
+    0,
     null,
     null,
     null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
+    0,
     null,
     null,
     null,
     null
    ],
-   "total": null,
-   "ultimo": "≈ 7,6 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición). Estimación ajustada: ≈ 15,8 mm (satélite NOAA 24,6 mm, corregido ×0,64 con lo que midió hoy Paso Cerrito: 10,2 mm donde el satélite vio 16; rango 7,6 a 15,8 mm con el satélite NASA), no es medición",
+   "total": 10.2,
+   "ultimo": "Sin estación propia. En Paso Cerrito, a 23 km: 10,2 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Paso Cerrito",
     "km": 23
    },
-   "sat_rango": {
-    "mm": 24.6,
-    "rango": "entre 20 y 50",
-    "horas": 23
+   "aproximado": {
+    "de": "Paso Cerrito",
+    "km": 23
    },
+   "sat_version": 2,
+   "fuente_respaldo": "Dato aproximado: lluvia de Paso Cerrito, la localidad con dato más cercana (23 km)",
    "sat_nasa": {
     "mm": 7.6,
     "mm_sin_corregir": 6.6,
     "factor": 1.15,
     "casos_factor": 0,
     "desde": "28/12 17 h",
-    "hasta": "29/12 16 h"
+    "hasta": "29/12 16 h",
+    "segunda": true
    },
    "sat_ajustado": {
     "mm": 15.8,
@@ -1019,7 +1021,7 @@
    "sat_rango": {
     "mm": 21.3,
     "rango": "entre 20 y 50",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 6.8,
@@ -1098,9 +1100,9 @@
    "total": null,
    "ultimo": "≈ 3,2 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 0.5,
+    "mm": 1.1,
     "rango": "entre 0 y 5",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 3.2,
@@ -1207,11 +1209,11 @@
     0.6,
     0.2,
     1.2,
-    2.0,
+    3.0,
     null
    ],
-   "total": 8.6,
-   "ultimo": "2 mm a las 07 h"
+   "total": 9.6,
+   "ultimo": "3 mm a las 07 h"
   },
   {
    "localidad": "Curuzú Cuatiá",
@@ -1317,7 +1319,7 @@
    "sat_rango": {
     "mm": 12.6,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 2.4,
@@ -1471,7 +1473,7 @@
    "sat_rango": {
     "mm": 31.0,
     "rango": "entre 20 y 50",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 18.6,
@@ -2014,7 +2016,7 @@
    "sat_rango": {
     "mm": 15.5,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 2.8,
@@ -2060,9 +2062,9 @@
    "total": null,
    "ultimo": "≈ 23,9 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 15.6,
+    "mm": 16.0,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 23.9,
@@ -2108,9 +2110,9 @@
    "total": null,
    "ultimo": "≈ 23,9 mm en 24 h hasta las 16 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
    "sat_rango": {
-    "mm": 15.6,
+    "mm": 16.0,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 23.9,
@@ -2158,7 +2160,7 @@
    "sat_rango": {
     "mm": 14.4,
     "rango": "entre 5 y 20",
-    "horas": 23
+    "horas": 24
    },
    "sat_nasa": {
     "mm": 10.0,
@@ -2171,6 +2173,6 @@
    "secundaria": true
   }
  ],
- "consultado": "30/12/2026, 07:27 h",
+ "consultado": "30/12/2026, 07:35 h",
  "consulta_resultado": "datos nuevos"
 }
