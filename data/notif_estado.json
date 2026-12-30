@@ -1198,7 +1198,9 @@
   "pron|Mercedes|20261230|2": "2026-12-30T00:15-03:00",
   "pron|Curuzú Cuatiá|20261230|2": "2026-12-30T00:15-03:00",
   "pron|Paso de los Libres|20261230|2": "2026-12-30T00:15-03:00",
-  "peor|Saladas|2026123002": "2026-12-30T00:32-03:00"
+  "peor|Saladas|2026123002": "2026-12-30T00:32-03:00",
+  "viento1|Mercedes|20261230-0": "2026-12-30T00:40-03:00",
+  "viento2|Mercedes|20261230-0": "2026-12-30T00:40-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1219,7 +1221,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 00:32 h",
+ "actualizado": "30/12/2026, 00:40 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1453,6 +1455,22 @@
    "origen": "SMN",
    "faltas": 0
   },
+  "smn|alerta|naranja|tormentas|2026-12-30T03|2026-12-30T14|b4911867|00": {
+   "nivel": "naranja",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-30T03:00:00-03:00",
+   "hasta": "2026-12-30T14:59:59-03:00",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle"
+   ],
+   "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-30T03|2026-12-30T20|3d831169|00": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1466,22 +1484,6 @@
     "Monte Caseros",
     "San Roque",
     "Sauce"
-   ],
-   "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|naranja|tormentas|2026-12-30T03|2026-12-30T14|b4911867|00": {
-   "nivel": "naranja",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-30T03:00:00-03:00",
-   "hasta": "2026-12-30T14:59:59-03:00",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle"
    ],
    "titulo": "⚠️ Alerta naranja por tormentas",
    "origen": "SMN",
@@ -1544,9 +1546,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 00:32 h",
+  "fecha": "30/12/2026, 00:40 h",
   "detalle": [
-   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas: 4 dispositivos"
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: 4 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Mercedes: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1568,7 +1571,7 @@
  },
  "informe_usuarios": "2026-12-29",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-30T00:32-03:00",
+ "subs_ok": "2026-12-30T00:40-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1577,10 +1580,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612270710|a": {
-   "hora": "2026-12-27T07:10-03:00",
-   "dispositivos": 79
-  },
   "202612270719|a": {
    "hora": "2026-12-27T07:19-03:00",
    "dispositivos": 136
@@ -1816,6 +1815,10 @@
   "202612300032|a": {
    "hora": "2026-12-30T00:32-03:00",
    "dispositivos": 4
+  },
+  "202612300040|a": {
+   "hora": "2026-12-30T00:40-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1834,8 +1837,8 @@
       "dev": "bee6c500fb590a20"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -1848,8 +1851,8 @@
       "dev": "4f8086a8180362a7"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -1862,8 +1865,8 @@
       "dev": "f566ba44fca9e563"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -1876,8 +1879,8 @@
       "dev": "b11183d09b222852"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -1890,8 +1893,8 @@
       "dev": "fe3e16abd0c12495"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -1904,8 +1907,8 @@
       "dev": "d1e71c2db5bd16ac"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "5cc76b79ee5247f8": {
      "d": {
@@ -1918,8 +1921,8 @@
       "dev": "5cc76b79ee5247f8"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -1932,8 +1935,8 @@
       "dev": "fe31d8da3d9c5c17"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "051a9758e5ceb068": {
      "d": {
@@ -1946,8 +1949,8 @@
       "dev": "051a9758e5ceb068"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -1960,22 +1963,8 @@
       "dev": "a2b57d8df1d4e8ae"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
-    },
-    "8d50ac829c2e1bbc": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta amarilla por tormentas: Rige desde las 23:56 h (ya comenzó) hasta hoy 30/12, 14:59 h. Fuente oficial: SMN.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612300002-fd64d4",
-      "grave": false,
-      "envio": "202612300002|a",
-      "dev": "8d50ac829c2e1bbc"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -1988,8 +1977,8 @@
       "dev": "573c27d495467b35"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "d358359b22066a5b": {
      "d": {
@@ -2002,8 +1991,8 @@
       "dev": "d358359b22066a5b"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -2016,8 +2005,8 @@
       "dev": "abb17a3934c4d3b2"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2030,8 +2019,8 @@
       "dev": "a1130450701d860b"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "f6f343e11e5e3681": {
      "d": {
@@ -2044,8 +2033,8 @@
       "dev": "f6f343e11e5e3681"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "9fb7ad3ac59d3d3a": {
      "d": {
@@ -2058,8 +2047,8 @@
       "dev": "9fb7ad3ac59d3d3a"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2072,8 +2061,8 @@
       "dev": "49f22651f6a6d578"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "b264c685903270b3": {
      "d": {
@@ -2086,8 +2075,8 @@
       "dev": "b264c685903270b3"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "3bffb943da2196bc": {
      "d": {
@@ -2100,8 +2089,8 @@
       "dev": "3bffb943da2196bc"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "38c3280cd1c1a1a9": {
      "d": {
@@ -2114,8 +2103,8 @@
       "dev": "38c3280cd1c1a1a9"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "12db695a90b8785c": {
      "d": {
@@ -2128,8 +2117,8 @@
       "dev": "12db695a90b8785c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "1e07a35bdb556a04": {
      "d": {
@@ -2142,8 +2131,8 @@
       "dev": "1e07a35bdb556a04"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     }
    }
   },
@@ -2162,8 +2151,8 @@
       "dev": "77a425e2f2c44bc3"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -2176,8 +2165,8 @@
       "dev": "bee6c500fb590a20"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -2190,8 +2179,8 @@
       "dev": "4f8086a8180362a7"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "fe3e16abd0c12495": {
      "d": {
@@ -2204,8 +2193,8 @@
       "dev": "fe3e16abd0c12495"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -2218,8 +2207,8 @@
       "dev": "d1e71c2db5bd16ac"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "fe31d8da3d9c5c17": {
      "d": {
@@ -2232,8 +2221,8 @@
       "dev": "fe31d8da3d9c5c17"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "051a9758e5ceb068": {
      "d": {
@@ -2246,8 +2235,8 @@
       "dev": "051a9758e5ceb068"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "af6dfde40be905b0": {
      "d": {
@@ -2260,8 +2249,8 @@
       "dev": "af6dfde40be905b0"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "7aa46790206b6c47": {
      "d": {
@@ -2274,8 +2263,8 @@
       "dev": "7aa46790206b6c47"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -2288,8 +2277,8 @@
       "dev": "a2b57d8df1d4e8ae"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "2437d1f9a15af4df": {
      "d": {
@@ -2302,8 +2291,8 @@
       "dev": "2437d1f9a15af4df"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -2316,8 +2305,8 @@
       "dev": "573c27d495467b35"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "abb17a3934c4d3b2": {
      "d": {
@@ -2330,8 +2319,8 @@
       "dev": "abb17a3934c4d3b2"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2344,8 +2333,8 @@
       "dev": "a1130450701d860b"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "f6f343e11e5e3681": {
      "d": {
@@ -2358,8 +2347,8 @@
       "dev": "f6f343e11e5e3681"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "9fb7ad3ac59d3d3a": {
      "d": {
@@ -2372,8 +2361,8 @@
       "dev": "9fb7ad3ac59d3d3a"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "66695f43ea971ee3": {
      "d": {
@@ -2386,8 +2375,8 @@
       "dev": "66695f43ea971ee3"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2400,8 +2389,8 @@
       "dev": "49f22651f6a6d578"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "b264c685903270b3": {
      "d": {
@@ -2414,8 +2403,8 @@
       "dev": "b264c685903270b3"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "dd52664cee3b9c7b": {
      "d": {
@@ -2428,8 +2417,8 @@
       "dev": "dd52664cee3b9c7b"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "12db695a90b8785c": {
      "d": {
@@ -2442,8 +2431,8 @@
       "dev": "12db695a90b8785c"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     },
     "1e07a35bdb556a04": {
      "d": {
@@ -2456,8 +2445,8 @@
       "dev": "1e07a35bdb556a04"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:23-03:00"
+     "n": 2,
+     "ult": "2026-12-30T00:40-03:00"
     }
    }
   },
@@ -2474,20 +2463,6 @@
       "grave": true,
       "envio": "202612300015|a",
       "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T00:32-03:00"
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "🚨 Subió el pronóstico de lluvia para Goya",
-      "cuerpo": "Ahora se esperan 54,40 mm para hoy. Seguí la lluvia hora por hora en el tablero.",
-      "url": "https://tablerocorrientes.github.io/#blkPrn",
-      "tag": "pron-Goya-68f5e8",
-      "grave": true,
-      "envio": "202612300015|a",
-      "dev": "88d7319b9a8199ba"
      },
      "max": 3,
      "n": 1,
@@ -2555,32 +2530,6 @@
    "hora": "2026-12-30T00:32-03:00",
    "vence": "2026-12-30T02:32-03:00",
    "items": {
-    "8d50ac829c2e1bbc": {
-     "d": {
-      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
-      "cuerpo": "En 1 h y 30 min, cerca de las 2 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 8,6 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Saladas-4cf997",
-      "grave": true,
-      "envio": "202612300032|a",
-      "dev": "8d50ac829c2e1bbc",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
-    "7aab327e637a361e": {
-     "d": {
-      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
-      "cuerpo": "En 1 h y 30 min, cerca de las 2 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 8,6 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Saladas-4cf997",
-      "grave": true,
-      "envio": "202612300032|a",
-      "dev": "7aab327e637a361e",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3
-    },
     "38c3280cd1c1a1a9": {
      "d": {
       "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
@@ -2604,6 +2553,60 @@
       "envio": "202612300032|a",
       "dev": "12db695a90b8785c",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612300040|a": {
+   "hora": "2026-12-30T00:40-03:00",
+   "vence": "2026-12-30T06:40-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Mercedes: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300040-b7f962",
+      "grave": true,
+      "envio": "202612300040|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Mercedes: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300040-b7f962",
+      "grave": true,
+      "envio": "202612300040|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Mercedes: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300040-b7f962",
+      "grave": true,
+      "envio": "202612300040|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Mercedes: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Mercedes: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300040-b7f962",
+      "grave": true,
+      "envio": "202612300040|a",
+      "dev": "1a7a0d962b26c89d"
      },
      "max": 3
     }
@@ -2897,7 +2900,7 @@
   "2026-12-30": {
    "Capital": 152,
    "San Luis del Palmar": 4,
-   "todos": 64,
+   "todos": 68,
    "San Cosme": 4,
    "General Paz": 1,
    "Santo Tomé": 1,
