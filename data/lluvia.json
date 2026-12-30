@@ -1,5 +1,5 @@
 {
- "actualizado": "30/12/2026, 00:45 h",
+ "actualizado": "30/12/2026, 00:57 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -169,11 +169,11 @@
     null,
     null,
     null,
-    null,
+    0.75,
     null
    ],
-   "total": 1.25,
-   "ultimo": "0,25 mm a las 20 h"
+   "total": 2.0,
+   "ultimo": "0,75 mm a las 00 h"
   },
   {
    "localidad": "San Carlos",
@@ -803,7 +803,7 @@
     null,
     null,
     null,
-    null,
+    0,
     null,
     null,
     null,
@@ -811,7 +811,7 @@
     null
    ],
    "total": 10.25,
-   "ultimo": "4,25 mm a las 16 h"
+   "ultimo": "0 mm a las 20 h"
   },
   {
    "localidad": "Paso de los Libres",
@@ -928,47 +928,49 @@
     null,
     null,
     null,
+    0,
     null,
     null,
     null,
+    0,
     null,
     null,
     null,
+    6,
     null,
     null,
     null,
+    4.25,
     null,
     null,
     null,
-    null,
-    null,
-    null,
-    null,
-    null,
+    0,
     null,
     null,
     null,
     null,
     null
    ],
-   "total": null,
-   "ultimo": "≈ 5,7 mm en 24 h hasta las 10 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición). Estimación ajustada: ≈ 15,5 mm (satélite NOAA 24,2 mm, corregido ×0,64 con lo que midió hoy Paso Cerrito: 10,2 mm donde el satélite vio 16; rango 5,7 a 15,5 mm con el satélite NASA), no es medición",
+   "total": 10.2,
+   "ultimo": "Sin estación propia. En Paso Cerrito, a 23 km: 10,2 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad); con tormentas, la lluvia puede ser muy distinta a pocos kilómetros",
    "referencia": {
     "estacion": "Paso Cerrito",
     "km": 23
    },
-   "sat_rango": {
-    "mm": 24.2,
-    "rango": "entre 20 y 50",
-    "horas": 24
+   "aproximado": {
+    "de": "Paso Cerrito",
+    "km": 23
    },
+   "sat_version": 2,
+   "fuente_respaldo": "Dato aproximado: lluvia de Paso Cerrito, la localidad con dato más cercana (23 km)",
    "sat_nasa": {
     "mm": 5.7,
     "mm_sin_corregir": 5.0,
     "factor": 1.15,
     "casos_factor": 0,
     "desde": "28/12 11 h",
-    "hasta": "29/12 10 h"
+    "hasta": "29/12 10 h",
+    "segunda": true
    },
    "sat_ajustado": {
     "mm": 15.5,
@@ -2184,6 +2186,6 @@
    "secundaria": true
   }
  ],
- "consultado": "30/12/2026, 00:45 h",
+ "consultado": "30/12/2026, 00:57 h",
  "consulta_resultado": "datos nuevos"
 }
