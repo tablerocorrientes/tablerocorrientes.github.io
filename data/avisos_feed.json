@@ -1,6 +1,63 @@
 {
- "actualizado": "2026-12-30T13:55-03:00",
+ "actualizado": "2026-12-30T14:04-03:00",
  "avisos": [
+  {
+   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-30T15|2026-12-30T20|75f7ce2b|00",
+   "t": "2026-12-30T14:04-03:00",
+   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
+   "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Bella Vista, Esquina, Goya, Lavalle, Monte Caseros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-75f7ce2b|00",
+   "deps": [
+    "Bella Vista",
+    "Esquina",
+    "Goya",
+    "Lavalle",
+    "Monte Caseros"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-30T16:04-03:00"
+  },
+  {
+   "id": "peorpaso|Goya|2026123013",
+   "t": "2026-12-30T14:04-03:00",
+   "titulo": "🟠 Sigue la alerta en Goya",
+   "cuerpo": "Pasó el horario de lluvia más intensa previsto para Goya (cerca de las 13 h). La alerta naranja sigue vigente hasta las 20 h: puede volver a llover fuerte, seguí atento. Fuente oficial: SMN.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "peorpaso-Goya",
+   "deps": [
+    "Goya",
+    "Lavalle"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-30T17:04-03:00"
+  },
+  {
+   "id": "inicio|smn|alerta|naranja|tormentas|2026-12-30T15|2026-12-30T20|f072d99f|00",
+   "t": "2026-12-30T14:04-03:00",
+   "titulo": "⏰ Comienza la alerta naranja por tormentas",
+   "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "smn-ini-f072d99f|00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "grave": false,
+   "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
+   "vence": "2026-12-30T16:04-03:00"
+  },
   {
    "id": "peor|Santo Tomé|2026123015",
    "t": "2026-12-30T13:31-03:00",
@@ -616,60 +673,6 @@
    "grave": false,
    "imagen": null,
    "vence": "2026-12-30T11:09-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|naranja|tormentas|2026-12-30T09|2026-12-30T20|b24422b7|15",
-   "t": "2026-12-30T09:09-03:00",
-   "titulo": "⏰ Comienza la alerta naranja por tormentas",
-   "cuerpo": "Rige desde las 09:15 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-b24422b7|15",
-   "deps": [
-    "Concepción",
-    "Curuzú Cuatiá",
-    "General Alvear",
-    "Mercedes",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "grave": false,
-   "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
-   "vence": "2026-12-30T11:09-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|naranja|tormentas|2026-12-30T09|2026-12-30T14|75f7ce2b|15",
-   "t": "2026-12-30T09:09-03:00",
-   "titulo": "⏰ Comienza la alerta naranja por tormentas",
-   "cuerpo": "Rige desde las 09:15 h hasta las 14:59 h. Bella Vista, Esquina, Goya, Lavalle, Monte Caseros. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-75f7ce2b|15",
-   "deps": [
-    "Bella Vista",
-    "Esquina",
-    "Goya",
-    "Lavalle",
-    "Monte Caseros"
-   ],
-   "grave": false,
-   "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png",
-   "vence": "2026-12-30T11:09-03:00"
-  },
-  {
-   "id": "viento1|Paso de los Libres|20261230-1",
-   "t": "2026-12-30T09:01-03:00",
-   "titulo": "🌪️ Posible tormenta con viento fuerte en Paso de los Libres",
-   "cuerpo": "Hay 52 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.",
-   "url": "https://tablerocorrientes.github.io/#blkPrn",
-   "tag": "viento1-Paso de los Libres",
-   "deps": [
-    "Paso de los Libres"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-30T15:01-03:00"
   }
  ]
 }
