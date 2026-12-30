@@ -1332,7 +1332,12 @@
   "ll-sigue|Mercedes|20261230-12": "2026-12-30T12:08-03:00",
   "viento1|Santo Tomé|20261230-2": "2026-12-30T12:14-03:00",
   "viento2|Santo Tomé|20261230-2": "2026-12-30T12:14-03:00",
-  "peor|Paso de los Libres|2026123014": "2026-12-30T12:31-03:00"
+  "peor|Paso de los Libres|2026123014": "2026-12-30T12:31-03:00",
+  "peor|Curuzú Cuatiá|2026123014": "2026-12-30T13:05-03:00",
+  "peor|Monte Caseros|2026123014": "2026-12-30T13:05-03:00",
+  "peorpaso|Mercedes|2026123012": "2026-12-30T13:05-03:00",
+  "peorpaso|Curuzú Cuatiá|2026123012": "2026-12-30T13:05-03:00",
+  "peorpaso|Monte Caseros|2026123012": "2026-12-30T13:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1353,7 +1358,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 12:55 h",
+ "actualizado": "30/12/2026, 13:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1668,9 +1673,12 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 12:31 h",
+  "fecha": "30/12/2026, 13:05 h",
   "detalle": [
-   "1 hechos nuevos, ningún dispositivo suscripto para esas zonas"
+   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Curuzú Cuatiá: 2 dispositivos",
+   "🟠 Sigue la alerta en Curuzú Cuatiá: 2 dispositivos",
+   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Monte Caseros: 2 dispositivos",
+   "🟠 Sigue la alerta en Monte Caseros: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1692,7 +1700,7 @@
  },
  "informe_usuarios": "2026-12-30",
  "diario": "2026-12-30",
- "subs_ok": "2026-12-30T12:55-03:00",
+ "subs_ok": "2026-12-30T13:05-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1701,10 +1709,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612291204|a": {
-   "hora": "2026-12-29T12:04-03:00",
-   "dispositivos": 2
-  },
   "202612291246|a": {
    "hora": "2026-12-29T12:46-03:00",
    "dispositivos": 5
@@ -1940,6 +1944,10 @@
   "202612301214|a": {
    "hora": "2026-12-30T12:14-03:00",
    "dispositivos": 5
+  },
+  "202612301305|a": {
+   "hora": "2026-12-30T13:05-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1958,8 +1966,66 @@
       "dev": "10874cdd9bbe0833"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T12:48-03:00"
+     "n": 3,
+     "ult": "2026-12-30T13:05-03:00"
+    }
+   }
+  },
+  "202612301305|a": {
+   "hora": "2026-12-30T13:05-03:00",
+   "vence": "2026-12-30T19:05-03:00",
+   "items": {
+    "e809f4392b6d6e54": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Curuzú Cuatiá: Actualización: los modelos corrieron el horario. 🟠 Sigue la alerta en Curuzú Cuatiá: Pasó el horario de lluvia más intensa previsto para Curuzú Cuatiá (cerca de las 12 h). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612301305-48f705",
+      "grave": true,
+      "envio": "202612301305|a",
+      "dev": "e809f4392b6d6e54",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Monte Caseros: Actualización: los modelos corrieron el horario. 🟠 Sigue la alerta en Monte Caseros: Pasó el horario de lluvia más intensa previsto para Monte Caseros (cerca de las 12 h). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612301305-4af358",
+      "grave": true,
+      "envio": "202612301305|a",
+      "dev": "6fac078758580441",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "083c2060b6e85f80": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Curuzú Cuatiá: Actualización: los modelos corrieron el horario. 🟠 Sigue la alerta en Curuzú Cuatiá: Pasó el horario de lluvia más intensa previsto para Curuzú Cuatiá (cerca de las 12 h). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612301305-48f705",
+      "grave": true,
+      "envio": "202612301305|a",
+      "dev": "083c2060b6e85f80",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ea574783ed1ae3f7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Monte Caseros: Actualización: los modelos corrieron el horario. 🟠 Sigue la alerta en Monte Caseros: Pasó el horario de lluvia más intensa previsto para Monte Caseros (cerca de las 12 h). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612301305-4af358",
+      "grave": true,
+      "envio": "202612301305|a",
+      "dev": "ea574783ed1ae3f7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     }
    }
   }
@@ -2159,27 +2225,31 @@
   },
   "Mercedes|naranja|2026-12-30T09|2026-12-30T20": {
    "mm": 7.5,
-   "t": "2026-12-30T12:00:00-03:00"
+   "t": "2026-12-30T12:00:00-03:00",
+   "paso": true
   },
   "Curuzú Cuatiá|naranja|2026-12-30T09|2026-12-30T20": {
    "mm": 31.6,
-   "t": "2026-12-30T12:00:00-03:00"
+   "t": "2026-12-30T12:00:00-03:00",
+   "paso": true
   },
   "Monte Caseros|naranja|2026-12-30T09|2026-12-30T14": {
    "mm": 34.5,
-   "t": "2026-12-30T12:00:00-03:00"
+   "t": "2026-12-30T12:00:00-03:00",
+   "paso": true
   },
   "Mercedes|naranja|2026-12-30T10|2026-12-30T20": {
    "mm": 10.5,
-   "t": "2026-12-30T12:00:00-03:00"
+   "t": "2026-12-30T12:00:00-03:00",
+   "paso": true
   },
   "Curuzú Cuatiá|naranja|2026-12-30T10|2026-12-30T20": {
-   "mm": 31.6,
-   "t": "2026-12-30T12:00:00-03:00"
+   "mm": 4.7,
+   "t": "2026-12-30T14:00:00-03:00"
   },
   "Monte Caseros|naranja|2026-12-30T10|2026-12-30T14": {
-   "mm": 34.5,
-   "t": "2026-12-30T12:00:00-03:00"
+   "mm": 2.2,
+   "t": "2026-12-30T14:00:00-03:00"
   },
   "Goya|naranja|2026-12-30T10|2026-12-30T14": {
    "mm": 15.9,
@@ -2200,13 +2270,6 @@
    "n": 1,
    "marca": "20261230-08",
    "t": "2026-12-30T08:35-03:00"
-  },
-  "Mercedes": {
-   "inicio": "2026-12-30T11:43-03:00",
-   "acum": 10.4,
-   "n": 2,
-   "marca": "20261230-12",
-   "t": "2026-12-30T12:08-03:00"
   }
  },
  "zona_dia": {
@@ -2340,10 +2403,10 @@
    "Bella Vista": 13,
    "Saladas": 11,
    "Goya": 157,
-   "Curuzú Cuatiá": 8,
+   "Curuzú Cuatiá": 9,
    "San Roque": 12,
-   "Sauce": 6,
-   "Monte Caseros": 22
+   "Sauce": 7,
+   "Monte Caseros": 24
   }
  },
  "rio_hito": {
