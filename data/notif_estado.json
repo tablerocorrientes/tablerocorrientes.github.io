@@ -1369,7 +1369,12 @@
   "peorpaso|Goya|2026123014": "2026-12-30T15:09-03:00",
   "riesgo|Goya|2026123015": "2026-12-30T15:19-03:00",
   "riesgo|Lavalle|2026123015": "2026-12-30T15:19-03:00",
-  "riesgo|Monte Caseros|2026123015": "2026-12-30T15:19-03:00"
+  "riesgo|Monte Caseros|2026123015": "2026-12-30T15:19-03:00",
+  "ll-cede|Corrientes Capital|20261230-15": "2026-12-30T15:27-03:00",
+  "ll-sigue|Santo Tomé|20261230-15": "2026-12-30T15:27-03:00",
+  "synop|87173|2026123015": "2026-12-30T15:27-03:00",
+  "synop|87289|2026123015": "2026-12-30T15:27-03:00",
+  "synop|87393|2026123015": "2026-12-30T15:27-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1390,7 +1395,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 15:19 h",
+ "actualizado": "30/12/2026, 15:27 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1665,11 +1670,13 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 15:19 h",
+  "fecha": "30/12/2026, 15:27 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h: 12 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Lavalle, de 15 a 21 h: 4 dispositivos",
-   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h: 6 dispositivos"
+   "✅ Cede la lluvia en Corrientes Capital: 54 dispositivos",
+   "🌧️ Sigue lloviendo fuerte en Santo Tomé: 5 dispositivos",
+   "🌧️ Lluvia fuerte en Ituzaingó: 4 dispositivos",
+   "🌧️ Lluvia fuerte en Paso de los Libres: 4 dispositivos",
+   "🌧️ Lluvia fuerte en Monte Caseros: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1691,7 +1698,7 @@
  },
  "informe_usuarios": "2026-12-30",
  "diario": "2026-12-30",
- "subs_ok": "2026-12-30T15:19-03:00",
+ "subs_ok": "2026-12-30T15:27-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1700,10 +1707,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612291927|a": {
-   "hora": "2026-12-29T19:27-03:00",
-   "dispositivos": 82
-  },
   "202612291943|a": {
    "hora": "2026-12-29T19:43-03:00",
    "dispositivos": 62
@@ -1939,30 +1942,13 @@
   "202612301519|a": {
    "hora": "2026-12-30T15:19-03:00",
    "dispositivos": 22
+  },
+  "202612301527|a": {
+   "hora": "2026-12-30T15:27-03:00",
+   "dispositivos": 73
   }
  },
  "pend": {
-  "202612301424|a": {
-   "hora": "2026-12-30T14:24-03:00",
-   "vence": "2026-12-30T17:24-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 7 ciudades",
-      "cuerpo": "Lo más intenso se espera entre las 15 y las 17 h en Bella Vista, Mercedes, Paso de los Libres, Santo Tomé, Monte Caseros, Saladas y Corrientes Capital. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-todos-b59c08",
-      "grave": true,
-      "envio": "202612301424|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-30T15:19-03:00"
-    }
-   }
-  },
   "202612301432|a": {
    "hora": "2026-12-30T14:32-03:00",
    "vence": "2026-12-30T16:32-03:00",
@@ -1979,8 +1965,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T15:09-03:00"
+     "n": 3,
+     "ult": "2026-12-30T15:27-03:00"
     }
    }
   },
@@ -1999,7 +1985,9 @@
       "dev": "f7eb62838885f084",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T15:27-03:00"
     },
     "843eac8f788a98fc": {
      "d": {
@@ -2012,7 +2000,9 @@
       "dev": "843eac8f788a98fc",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T15:27-03:00"
     }
    }
   },
@@ -2044,18 +2034,6 @@
      },
      "max": 3
     },
-    "4aac95389e15c63d": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "4aac95389e15c63d"
-     },
-     "max": 3
-    },
     "ab38108d05f815b7": {
      "d": {
       "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
@@ -2077,18 +2055,6 @@
       "grave": true,
       "envio": "202612301519|a",
       "dev": "d67c324ccdcb7f7f"
-     },
-     "max": 3
-    },
-    "0e5695e4ae0f5fef": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "0e5695e4ae0f5fef"
      },
      "max": 3
     },
@@ -2116,42 +2082,6 @@
      },
      "max": 3
     },
-    "391407a5cb2d023f": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "391407a5cb2d023f"
-     },
-     "max": 3
-    },
-    "ec95fbf75764154e": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "ec95fbf75764154e"
-     },
-     "max": 3
-    },
-    "94b4ac338b908ddf": {
-     "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "94b4ac338b908ddf"
-     },
-     "max": 3
-    },
     "06d23453548ea1aa": {
      "d": {
       "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
@@ -2163,28 +2093,94 @@
       "dev": "06d23453548ea1aa"
      },
      "max": 3
-    },
-    "ea574783ed1ae3f7": {
+    }
+   }
+  },
+  "202612301527|a": {
+   "hora": "2026-12-30T15:27-03:00",
+   "vence": "2026-12-30T17:27-03:00",
+   "items": {
+    "11dddce8f477af37": {
      "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Monte Caseros-f06ded",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "ea574783ed1ae3f7"
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3,2 mm en la hora de las 15 h. Acumulado desde que empezó la lluvia intensa: 37,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-9464c8",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "11dddce8f477af37"
      },
      "max": 3
     },
-    "866722f0e48ec7e0": {
+    "88d7319b9a8199ba": {
      "d": {
-      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
-      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
-      "url": "https://tablerocorrientes.github.io/provincia/",
-      "tag": "riesgo-Goya-480c3b",
-      "grave": true,
-      "envio": "202612301519|a",
-      "dev": "866722f0e48ec7e0"
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3,2 mm en la hora de las 15 h. Acumulado desde que empezó la lluvia intensa: 37,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-9464c8",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "10874cdd9bbe0833": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3,2 mm en la hora de las 15 h. Acumulado desde que empezó la lluvia intensa: 37,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-9464c8",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "10874cdd9bbe0833"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3,2 mm en la hora de las 15 h. Acumulado desde que empezó la lluvia intensa: 37,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-9464c8",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
+      "cuerpo": "+3,2 mm en la hora de las 15 h. Acumulado desde que empezó la lluvia intensa: 37,2 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Santo Tomé-9464c8",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "20 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-a13c28",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "ea574783ed1ae3f7": {
+     "d": {
+      "titulo": "🌧️ Lluvia fuerte en Monte Caseros",
+      "cuerpo": "20 mm en las 6 horas previas a las 15 h, según la estación del SMN Monte Caseros Aero (SMN). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Monte Caseros-a13c28",
+      "grave": false,
+      "envio": "202612301527|a",
+      "dev": "ea574783ed1ae3f7"
      },
      "max": 3
     }
@@ -2475,19 +2471,12 @@
    "marca": "20261230-08",
    "t": "2026-12-30T08:35-03:00"
   },
-  "Corrientes Capital": {
-   "inicio": "2026-12-30T13:14-03:00",
-   "acum": 12.6,
-   "n": 1,
-   "marca": "20261230-13",
-   "t": "2026-12-30T13:14-03:00"
-  },
   "Santo Tomé": {
    "inicio": "2026-12-30T13:14-03:00",
-   "acum": 34.0,
-   "n": 2,
-   "marca": "20261230-14",
-   "t": "2026-12-30T14:15-03:00"
+   "acum": 37.2,
+   "n": 3,
+   "marca": "20261230-15",
+   "t": "2026-12-30T15:27-03:00"
   },
   "Caá Catí": {
    "inicio": "2026-12-30T13:14-03:00",
@@ -2617,12 +2606,12 @@
    "Saladas": 7
   },
   "2026-12-30": {
-   "Capital": 894,
+   "Capital": 944,
    "San Luis del Palmar": 36,
-   "todos": 432,
+   "todos": 452,
    "San Cosme": 30,
    "General Paz": 9,
-   "Santo Tomé": 18,
+   "Santo Tomé": 19,
    "Mburucuyá": 51,
    "Itatí": 10,
    "Bella Vista": 17,
@@ -2631,7 +2620,7 @@
    "Curuzú Cuatiá": 11,
    "San Roque": 16,
    "Sauce": 9,
-   "Monte Caseros": 34
+   "Monte Caseros": 36
   }
  },
  "rio_hito": {
