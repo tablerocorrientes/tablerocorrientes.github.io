@@ -1,5 +1,5 @@
 {
- "actualizado": "30/12/2026, 00:37 h",
+ "actualizado": "30/12/2026, 00:45 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -1275,11 +1275,11 @@
     0,
     null,
     0.2,
-    null,
+    0,
     null
    ],
    "total": 4.4,
-   "ultimo": "0,2 mm a las 23 h"
+   "ultimo": "0 mm a las 00 h"
   },
   {
    "localidad": "San Isidro",
@@ -1389,7 +1389,7 @@
     "noaa_mm": 23.6,
     "factor_dia": 0.2,
     "estacion": "Bella Vista",
-    "estacion_medido": 3.4,
+    "estacion_medido": 2.0,
     "estacion_satelite": 23.9
    }
   },
@@ -1794,41 +1794,6 @@
   },
   {
    "localidad": "Bella Vista",
-   "estacion": "Bella Vista - EEA Bella Vista",
-   "codigo": 111951,
-   "valores": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    2.4,
-    0.0,
-    0.0,
-    0.6,
-    0.6,
-    0.2,
-    0.4,
-    0.0,
-    0.2,
-    0.4,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    null
-   ],
-   "total": 4.8,
-   "ultimo": "0 mm a las 00 h",
-   "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
-  },
-  {
-   "localidad": "Bella Vista",
    "estacion": "RMA08_BVI - Bella Vista",
    "codigo": 220262,
    "valores": [
@@ -1860,7 +1825,55 @@
    ],
    "total": 2.0,
    "ultimo": "0 mm a las 00 h",
-   "sospechosa": true,
+   "sospechosa": true
+  },
+  {
+   "localidad": "Bella Vista",
+   "estacion": "Bella Vista - EEA Bella Vista",
+   "codigo": 111951,
+   "valores": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "total": null,
+   "ultimo": "≈ 2,3 mm en 24 h hasta las 10 h del 29/12 (satélite NASA corregido ×1,15, estimación, no es medición)",
+   "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
+   "sat_rango": {
+    "mm": 23.9,
+    "rango": "entre 20 y 50",
+    "horas": 24
+   },
+   "sat_nasa": {
+    "mm": 2.3,
+    "mm_sin_corregir": 2.0,
+    "factor": 1.15,
+    "casos_factor": 0,
+    "desde": "28/12 11 h",
+    "hasta": "29/12 10 h"
+   },
    "secundaria": true
   },
   {
@@ -2171,6 +2184,6 @@
    "secundaria": true
   }
  ],
- "consultado": "30/12/2026, 00:37 h",
+ "consultado": "30/12/2026, 00:45 h",
  "consulta_resultado": "datos nuevos"
 }
