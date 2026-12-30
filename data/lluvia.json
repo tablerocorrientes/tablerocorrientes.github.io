@@ -1,5 +1,5 @@
 {
- "actualizado": "30/12/2026, 12:37 h",
+ "actualizado": "30/12/2026, 12:45 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
@@ -149,31 +149,44 @@
     null,
     null,
     null,
-    0,
     null,
     null,
     null,
-    0.25,
     null,
     null,
     null,
-    0.75,
     null,
     null,
     null,
-    0.25,
     null,
     null,
     null,
-    1,
+    null,
+    null,
+    null,
+    null,
+    null,
     null,
     null,
     null,
     null,
     null
    ],
-   "total": 2.25,
-   "ultimo": "1 mm a las 08 h"
+   "total": null,
+   "ultimo": "≈ 3,2 mm en 24 h hasta las 21 h del 29/12 (satélite NASA corregido ×0,89, estimación, no es medición)",
+   "sat_rango": {
+    "mm": 21.1,
+    "rango": "entre 20 y 50",
+    "horas": 24
+   },
+   "sat_nasa": {
+    "mm": 3.2,
+    "mm_sin_corregir": 3.6,
+    "factor": 0.89,
+    "casos_factor": 7,
+    "desde": "28/12 22 h",
+    "hasta": "29/12 21 h"
+   }
   },
   {
    "localidad": "San Carlos",
@@ -1719,11 +1732,11 @@
     4.4,
     30.8,
     10.2,
-    0.2,
-    null
+    1.0,
+    1.8
    ],
-   "total": 54.0,
-   "ultimo": "0,2 mm a las 12 h",
+   "total": 54.8,
+   "ultimo": "1,8 mm a las 13 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1981,7 +1994,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 12 h (marca 0 mientras otra estación de la localidad midió 54 mm: posible falla)",
+   "ultimo": "0 mm a las 12 h (marca 0 mientras otra estación de la localidad midió 54,8 mm: posible falla)",
    "sospechosa": true,
    "secundaria": true
   },
@@ -2173,6 +2186,6 @@
    "secundaria": true
   }
  ],
- "consultado": "30/12/2026, 12:37 h",
+ "consultado": "30/12/2026, 12:45 h",
  "consulta_resultado": "datos nuevos"
 }
