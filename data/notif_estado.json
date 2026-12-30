@@ -1277,7 +1277,13 @@
   "peor|Esquina|2026123010": "2026-12-30T08:35-03:00",
   "peor|Bella Vista|2026123010": "2026-12-30T08:35-03:00",
   "ll|Portal Galarza|20261230-08": "2026-12-30T08:35-03:00",
-  "viento1|Paso de los Libres|20261230-1": "2026-12-30T08:51-03:00"
+  "viento1|Paso de los Libres|20261230-1": "2026-12-30T09:01-03:00",
+  "rio-ev|Paraná|Ituzaingó|20261230|m": "2026-12-30T09:01-03:00",
+  "rio-ev|Paraná|Itatí|20261230|m": "2026-12-30T09:01-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20261230|m": "2026-12-30T09:01-03:00",
+  "rio-ev|Paraná|Corrientes|20261230|m": "2026-12-30T09:01-03:00",
+  "rio-ev|Paraná|Empedrado|20261230|m": "2026-12-30T09:01-03:00",
+  "rio-ev|Paraná|Bella Vista|20261230|m": "2026-12-30T09:01-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1298,7 +1304,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 08:51 h",
+ "actualizado": "30/12/2026, 09:01 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1613,11 +1619,16 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 08:35 h",
+  "fecha": "30/12/2026, 09:01 h",
   "detalle": [
-   "🌧️ Lluvia intensa en Portal Galarza ahora: 4 dispositivos",
-   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya: 9 dispositivos",
-   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista: 2 dispositivos"
+   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 8,36 m: 51 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Paso de los Libres: 4 dispositivos",
+   "🌊 Paraná en Ituzaingó sigue sobre la evacuación: 4,34 m: 4 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,96 m: 5 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,86 m: 6 dispositivos",
+   "🌊 Paraná en Empedrado sigue sobre la evacuación: 6,88 m: 4 dispositivos",
+   "🌊 Paraná en Bella Vista sigue sobre la evacuación: 7,20 m: 5 dispositivos",
+   "Resumen diario del tiempo: 82 dispositivos"
   ]
  },
  "pron": {
@@ -1632,14 +1643,14 @@
   "Gobernador Virasoro|20261230": 1,
   "Ituzaingó|20261230": 1,
   "Monte Caseros|20261230": 2,
-  "Saladas|20261230": 1
+  "Saladas|20261230": 2
  },
  "planilla": {
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
  "informe_usuarios": "2026-12-30",
- "diario": "2026-12-29",
- "subs_ok": "2026-12-30T08:51-03:00",
+ "diario": "2026-12-30",
+ "subs_ok": "2026-12-30T09:01-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1648,14 +1659,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612281617|a": {
-   "hora": "2026-12-28T16:17-03:00",
-   "dispositivos": 12
-  },
-  "202612281704|a": {
-   "hora": "2026-12-28T17:04-03:00",
-   "dispositivos": 6
-  },
   "202612281806|a": {
    "hora": "2026-12-28T18:06-03:00",
    "dispositivos": 16
@@ -1887,6 +1890,14 @@
   "202612300835|a": {
    "hora": "2026-12-30T08:35-03:00",
    "dispositivos": 15
+  },
+  "202612300901|a": {
+   "hora": "2026-12-30T09:01-03:00",
+   "dispositivos": 79
+  },
+  "202612300901|d": {
+   "hora": "2026-12-30T09:01-03:00",
+   "dispositivos": 82
   }
  },
  "pend": {
@@ -1954,20 +1965,6 @@
       "envio": "202612300835|a",
       "dev": "4aac95389e15c63d",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T08:51-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🌧️ Lluvia intensa en Portal Galarza ahora",
-      "cuerpo": "26,6 mm en la hora de las 08 h y 26,6 mm en las últimas tres horas, según la estación Portal Galarza (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Portal Galarza-514682",
-      "grave": true,
-      "envio": "202612300835|a",
-      "dev": "ab38108d05f815b7"
      },
      "max": 3,
      "n": 1,
@@ -2247,22 +2244,7 @@
   }
  },
  "peor_todos": "2026-12-30T08:18-03:00",
- "cola_menor": [
-  {
-   "clave": "viento1|Paso de los Libres|20261230-1",
-   "tipo": "alertas",
-   "deps": [
-    "Paso de los Libres"
-   ],
-   "grave": false,
-   "titulo": "🌪️ Posible tormenta con viento fuerte en Paso de los Libres",
-   "cuerpo": "Hay 52 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.",
-   "url": "https://tablerocorrientes.github.io/#blkPrn",
-   "tag": "viento1-Paso de los Libres",
-   "ttl": 21600,
-   "_t": "2026-12-30T08:51-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-30 08",
  "lluvia_epis": {
   "Portal Galarza": {
@@ -2393,15 +2375,15 @@
    "Saladas": 7
   },
   "2026-12-30": {
-   "Capital": 498,
+   "Capital": 545,
    "San Luis del Palmar": 16,
-   "todos": 248,
-   "San Cosme": 16,
+   "todos": 276,
+   "San Cosme": 18,
    "General Paz": 4,
    "Santo Tomé": 9,
    "Mburucuyá": 30,
-   "Itatí": 4,
-   "Bella Vista": 8,
+   "Itatí": 5,
+   "Bella Vista": 9,
    "Saladas": 6,
    "Goya": 69,
    "Curuzú Cuatiá": 5,
