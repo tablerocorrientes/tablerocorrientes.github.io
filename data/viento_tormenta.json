@@ -1,14 +1,14 @@
 {
- "actualizado": "29/12/2026, 21:56 h",
+ "actualizado": "29/12/2026, 22:14 h",
  "umbral_kmh": 65,
  "ciudades": {
   "Corrientes Capital": {
-   "p65_24h": 0,
-   "p90_24h": 0,
-   "mediana_kmh": 49,
-   "escenarios": 82,
+   "p65_24h": null,
+   "p90_24h": null,
+   "mediana_kmh": null,
+   "escenarios": null,
    "rayos": {
-    "rayos_30min": 12,
+    "rayos_30min": 7,
     "tasa_min": 0.0,
     "nivel": "cerca"
    },
@@ -29,7 +29,7 @@
   "Esquina": {
    "p65_24h": 0,
    "p90_24h": 0,
-   "mediana_kmh": 43,
+   "mediana_kmh": 44,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
@@ -56,35 +56,35 @@
    "mediana_kmh": 50,
    "escenarios": 82,
    "rayos": {
-    "rayos_30min": 1,
+    "rayos_30min": 7,
     "tasa_min": 0.0,
     "nivel": "cerca"
    },
    "prob_combinada": 20
   },
   "Mercedes": {
-   "p65_24h": 6,
+   "p65_24h": 13,
    "p90_24h": 0,
-   "mediana_kmh": 53,
+   "mediana_kmh": 55,
+   "escenarios": 31,
+   "rayos": {
+    "rayos_30min": 0,
+    "tasa_min": 0.0,
+    "nivel": "sin"
+   },
+   "prob_combinada": 13
+  },
+  "Curuzú Cuatiá": {
+   "p65_24h": 5,
+   "p90_24h": 0,
+   "mediana_kmh": 49,
    "escenarios": 82,
    "rayos": {
     "rayos_30min": 0,
     "tasa_min": 0.0,
     "nivel": "sin"
    },
-   "prob_combinada": 6
-  },
-  "Curuzú Cuatiá": {
-   "p65_24h": 4,
-   "p90_24h": 0,
-   "mediana_kmh": 44,
-   "escenarios": 51,
-   "rayos": {
-    "rayos_30min": 1,
-    "tasa_min": 0.0,
-    "nivel": "cerca"
-   },
-   "prob_combinada": 20
+   "prob_combinada": 5
   },
   "Paso de los Libres": {
    "p65_24h": 5,
@@ -137,8 +137,8 @@
   "Monte Caseros": {
    "p65_24h": 2,
    "p90_24h": 0,
-   "mediana_kmh": 47,
-   "escenarios": 82,
+   "mediana_kmh": 44,
+   "escenarios": 51,
    "rayos": {
     "rayos_30min": 0,
     "tasa_min": 0.0,
@@ -150,12 +150,12 @@
  "rayos_ok": true,
  "ensamble_ok": true,
  "verificacion": {
-  "n": 152,
-  "brier": 0.052,
+  "n": 154,
+  "brier": 0.051,
   "aciertos": 2,
   "falsas_alarmas": 0,
   "sorpresas": 11,
-  "sin_evento_bien": 139,
+  "sin_evento_bien": 141,
   "nota": "Brier: 0 es perfecto; 0,25 equivale a decir siempre 50 %. Evento: ráfaga de 65 km/h o más medida por el SMN en el aeropuerto dentro de las 24 h."
  },
  "caso": {
