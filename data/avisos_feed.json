@@ -1,6 +1,77 @@
 {
- "actualizado": "2026-12-30T10:24-03:00",
+ "actualizado": "2026-12-30T10:32-03:00",
  "avisos": [
+  {
+   "id": "viento1|Saladas|20261230-1",
+   "t": "2026-12-30T10:32-03:00",
+   "titulo": "🌪️ Posible tormenta con viento fuerte en Saladas",
+   "cuerpo": "Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Asegurá objetos sueltos y seguí las alertas del SMN.",
+   "url": "https://tablerocorrientes.github.io/#blkPrn",
+   "tag": "viento1-Saladas",
+   "deps": [
+    "Saladas"
+   ],
+   "grave": false,
+   "imagen": null,
+   "vence": "2026-12-30T16:32-03:00"
+  },
+  {
+   "id": "viento2|Saladas|20261230-1",
+   "t": "2026-12-30T10:32-03:00",
+   "titulo": "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas",
+   "cuerpo": "El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. Puede haber viento fuerte o granizo en los próximos 10 a 40 minutos (entre las 10:42 y las 11:12 h). Buscá refugio bajo techo y alejate de árboles y cables. Estimación del tablero, no oficial.",
+   "url": "https://tablerocorrientes.github.io/#blkPrn",
+   "tag": "viento2-Saladas",
+   "deps": [
+    "Saladas"
+   ],
+   "grave": true,
+   "imagen": null,
+   "vence": "2026-12-30T11:32-03:00"
+  },
+  {
+   "id": "peor|Monte Caseros|2026123012",
+   "t": "2026-12-30T10:32-03:00",
+   "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Monte Caseros",
+   "cuerpo": "En 1 h y 30 min, cerca de las 12 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 34,5 mm en una hora, ráfagas de 45 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "peor-Monte Caseros",
+   "deps": [
+    "Monte Caseros"
+   ],
+   "grave": true,
+   "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+   "vence": "2026-12-30T12:32-03:00"
+  },
+  {
+   "id": "peor|Curuzú Cuatiá|2026123012",
+   "t": "2026-12-30T10:32-03:00",
+   "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Curuzú Cuatiá",
+   "cuerpo": "En 1 h y 30 min, cerca de las 12 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 31,6 mm en una hora, ráfagas de 55 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "peor-Curuzú Cuatiá",
+   "deps": [
+    "Curuzú Cuatiá",
+    "Sauce"
+   ],
+   "grave": true,
+   "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+   "vence": "2026-12-30T12:32-03:00"
+  },
+  {
+   "id": "peor|Mercedes|2026123012",
+   "t": "2026-12-30T10:32-03:00",
+   "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Mercedes",
+   "cuerpo": "En 1 h y 30 min, cerca de las 12 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 7,5 mm en una hora, ráfagas de 79 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+   "url": "https://tablerocorrientes.github.io/#capAle",
+   "tag": "peor-Mercedes",
+   "deps": [
+    "Mercedes"
+   ],
+   "grave": true,
+   "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
+   "vence": "2026-12-30T12:32-03:00"
+  },
   {
    "id": "inicio|smn|aviso a muy corto plazo|naranja|tormentas fuertes|2026-12-30T09|2026-12-30T11|627a8b34|53",
    "t": "2026-12-30T10:15-03:00",
@@ -594,100 +665,6 @@
    "grave": false,
    "imagen": null,
    "vence": "2026-12-30T06:03-03:00"
-  },
-  {
-   "id": "peor-todos|2026123002",
-   "t": "2026-12-30T02:12-03:00",
-   "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en Saladas",
-   "cuerpo": "Lo más intenso se espera cerca de las 3 h en Saladas. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "peor-todos",
-   "deps": [],
-   "grave": true,
-   "imagen": "https://tablerocorrientes.github.io/icons/urgente.png",
-   "vence": "2026-12-30T05:12-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-30T00|2026-12-30T08|556b0218|32",
-   "t": "2026-12-30T01:16-03:00",
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 00:32 h (ya comenzó) hasta las 08:59 h. General Alvear, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-556b0218|32",
-   "deps": [
-    "General Alvear",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-30T03:16-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-30T00|2026-12-30T14|f072d99f|32",
-   "t": "2026-12-30T01:16-03:00",
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 00:32 h (ya comenzó) hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-f072d99f|32",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-30T03:16-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-30T00|2026-12-30T08|556b0218|32",
-   "t": "2026-12-30T01:16-03:00",
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 00:32 h (ya comenzó) hasta las 08:59 h. General Alvear, Paso de los Libres, San Martín, Santo Tomé. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-556b0218|32",
-   "deps": [
-    "General Alvear",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-30T03:16-03:00"
-  },
-  {
-   "id": "inicio|smn|alerta|amarilla|tormentas|2026-12-30T00|2026-12-30T14|f072d99f|32",
-   "t": "2026-12-30T01:16-03:00",
-   "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-   "cuerpo": "Rige desde las 00:32 h (ya comenzó) hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-ini-f072d99f|32",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "grave": false,
-   "imagen": null,
-   "vence": "2026-12-30T03:16-03:00"
   }
  ]
 }
