@@ -1,10 +1,10 @@
 {
- "actualizado": "29/12/2026, 20:59 h",
+ "actualizado": "29/12/2026, 21:15 h",
  "metodo": "estimación derivada: promedio de modelos (Open-Meteo), calculado automáticamente; las tareas agregan el parte del SMN cuando corren",
  "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
-  "fecha": "29/12/2026, 18:15 h",
-  "fuente": "SMN, canal oficial de alertas (CAP), y COE de Corrientes"
+  "fecha": "29/12/2026, 21:15 h",
+  "fuente": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h"
  },
  "met_archivo": {
   "nombre": "vigilancia_meteorologica_20261113_183508.json",
@@ -16,6 +16,25 @@
  "smn": [
   {
    "id_oficial": null,
+   "tipo": "aviso",
+   "aviso": "aviso",
+   "nivel": "naranja",
+   "fenomeno": "tormentas fuertes",
+   "rango_mm": null,
+   "zonas": "Capital - Empedrado - San Cosme - San Luis del Palmar",
+   "desde": "29/12/2026, 19:33 h",
+   "hasta": "29/12/2026, 21:33 h",
+   "desde_iso": "2026-12-29T19:33:00-03:00",
+   "hasta_iso": "2026-12-29T21:33:00-03:00",
+   "emision": "29/12/2026, 19:33 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://www.smn.gob.ar/avisos_a_muy_corto_plazo",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "AVISO NARANJA POR TORMENTAS FUERTES CON RAFAGAS Y OCASIONAL CAIDA DE GRANIZO. TORMENTAS FUERTES CON RAFAGAS Y OCASIONAL CAIDA DE GRANIZO"
+  },
+  {
+   "id_oficial": null,
    "tipo": "alerta",
    "aviso": "alerta",
    "nivel": "amarillo",
@@ -24,17 +43,61 @@
     30,
     70
    ],
-   "zonas": "Bella Vista - Concepción - Curuzú Cuatiá - Esquina - Goya - Lavalle - Mercedes - Monte Caseros - San Roque - Sauce",
+   "zonas": "Berón de Astrada - Capital - Empedrado - General Paz - Itatí - Ituzaingó - Mburucuyá - Saladas - San Cosme - San Luis del Palmar - San Miguel",
+   "desde": "29/12/2026, 19:56 h",
+   "hasta": "30/12/2026, 14:59 h",
+   "desde_iso": "2026-12-29T19:56:29-03:00",
+   "hasta_iso": "2026-12-30T14:59:59-03:00",
+   "emision": "29/12/2026, 19:56 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "alerta",
+   "nivel": "naranja",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    50,
+    120
+   ],
+   "zonas": "Concepción - Curuzú Cuatiá - Mercedes - Monte Caseros - San Roque - Sauce",
+   "desde": "30/12/2026, 03:00 h",
+   "hasta": "30/12/2026, 20:59 h",
+   "desde_iso": "2026-12-30T03:00:00-03:00",
+   "hasta_iso": "2026-12-30T20:59:59-03:00",
+   "emision": "29/12/2026, 19:56 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "Tormentas. El área será afectada por tormentas fuertes a localmente severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 50 y 120 mm, que pueden ser superados en forma puntual. Los mayores acumulados se esper"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "alerta",
+   "nivel": "naranja",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    50,
+    120
+   ],
+   "zonas": "Bella Vista - Esquina - Goya - Lavalle",
    "desde": "30/12/2026, 03:00 h",
    "hasta": "30/12/2026, 14:59 h",
    "desde_iso": "2026-12-30T03:00:00-03:00",
    "hasta_iso": "2026-12-30T14:59:59-03:00",
-   "emision": "29/12/2026, 08:44 h",
+   "emision": "29/12/2026, 19:56 h",
    "incluye_corrientes": true,
    "incluye_capital": false,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 08:57 h",
-   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "Tormentas. El área será afectada por tormentas fuertes a localmente severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 50 y 120 mm, que pueden ser superados en forma puntual. Los mayores acumulados se esper"
   },
   {
    "id_oficial": null,
@@ -51,33 +114,11 @@
    "hasta": "30/12/2026, 08:59 h",
    "desde_iso": "2026-12-30T03:00:00-03:00",
    "hasta_iso": "2026-12-30T08:59:59-03:00",
-   "emision": "29/12/2026, 08:44 h",
+   "emision": "29/12/2026, 19:56 h",
    "incluye_corrientes": true,
    "incluye_capital": false,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 08:57 h",
-   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
-  },
-  {
-   "id_oficial": null,
-   "tipo": "alerta",
-   "aviso": "alerta",
-   "nivel": "amarillo",
-   "fenomeno": "tormentas",
-   "rango_mm": [
-    30,
-    70
-   ],
-   "zonas": "Berón de Astrada - Capital - Empedrado - General Paz - Itatí - Ituzaingó - Mburucuyá - Saladas - San Cosme - San Luis del Palmar - San Miguel",
-   "desde": "30/12/2026, 15:00 h",
-   "hasta": "30/12/2026, 20:59 h",
-   "desde_iso": "2026-12-30T15:00:00-03:00",
-   "hasta_iso": "2026-12-30T20:59:59-03:00",
-   "emision": "29/12/2026, 08:44 h",
-   "incluye_corrientes": true,
-   "incluye_capital": true,
-   "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 08:57 h",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
    "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
   },
   {
@@ -90,17 +131,61 @@
     50,
     120
    ],
-   "zonas": "Bella Vista - Concepción - Curuzú Cuatiá - Esquina - General Alvear - Goya - Lavalle - Mercedes - Monte Caseros - Paso de los Libres - San Martín - San Roque - Santo Tomé - Sauce",
+   "zonas": "General Alvear - Paso de los Libres - San Martín - Santo Tomé",
+   "desde": "30/12/2026, 09:00 h",
+   "hasta": "30/12/2026, 20:59 h",
+   "desde_iso": "2026-12-30T09:00:00-03:00",
+   "hasta_iso": "2026-12-30T20:59:59-03:00",
+   "emision": "29/12/2026, 19:56 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "Tormentas. El área será afectada por tormentas fuertes a localmente severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 50 y 120 mm, que pueden ser superados en forma puntual. Los mayores acumulados se esper"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "alerta",
+   "nivel": "naranja",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    50,
+    120
+   ],
+   "zonas": "Berón de Astrada - Capital - Empedrado - General Paz - Itatí - Ituzaingó - Mburucuyá - Saladas - San Cosme - San Luis del Palmar - San Miguel",
    "desde": "30/12/2026, 15:00 h",
    "hasta": "30/12/2026, 20:59 h",
    "desde_iso": "2026-12-30T15:00:00-03:00",
    "hasta_iso": "2026-12-30T20:59:59-03:00",
-   "emision": "29/12/2026, 08:44 h",
+   "emision": "29/12/2026, 19:56 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "Tormentas. El área será afectada por tormentas fuertes a localmente severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 50 y 120 mm, que pueden ser superados en forma puntual. Los mayores acumulados se esper"
+  },
+  {
+   "id_oficial": null,
+   "tipo": "alerta",
+   "aviso": "alerta",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    30,
+    70
+   ],
+   "zonas": "Bella Vista - Esquina - Goya - Lavalle",
+   "desde": "30/12/2026, 15:00 h",
+   "hasta": "30/12/2026, 20:59 h",
+   "desde_iso": "2026-12-30T15:00:00-03:00",
+   "hasta_iso": "2026-12-30T20:59:59-03:00",
+   "emision": "29/12/2026, 19:56 h",
    "incluye_corrientes": true,
    "incluye_capital": false,
    "url": "https://www.smn.gob.ar/alertas",
-   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 08:57 h",
-   "texto": "Tormentas. El área será afectada por tormentas fuertes a localmente severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 50 y 120 mm, que pueden ser superados en forma puntual."
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 29/12/2026, 20:49 h",
+   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
   }
  ],
  "ciudades": {
@@ -714,8 +799,8 @@
   ]
  },
  "horario_act": "29/12/2026, 20:59 h",
- "consultado": "29/12/2026, 18:15 h",
- "consulta_resultado": "sin cambios",
+ "consultado": "29/12/2026, 21:15 h",
+ "consulta_resultado": "datos nuevos",
  "extendido": {
   "actualizado": "29/12/2026, 20:58 h",
   "aviso": "Pronóstico extendido informativo. No se usa en los cálculos del simulador.",
@@ -3553,7 +3638,7 @@
    }
   }
  },
- "nota_alertas": "Rige un AVISO NARANJA a muy corto plazo del SMN por tormentas fuertes con lluvias intensas para la Capital, San Luis del Palmar, Bella Vista, Empedrado, Mburucuyá y Saladas, hoy martes 29/12 de 14:08 a 16:08 h. Sigue vigente la alerta amarilla por tormentas (30 a 70 mm posibles, ráfagas de hasta 90 km/h y granizo ocasional) para la Capital hasta las 14:59 h y, para otros departamentos, hasta las 20:59 h. El miércoles 30/12 hay una alerta amarilla de 15:00 a 20:59 h para la Capital y otros departamentos, y una alerta NARANJA de 15:00 a 20:59 h (50 a 120 mm) para Goya, Esquina, Bella Vista, Monte Caseros, Paso de los Libres y otros departamentos del sur y el este, sin incluir la Capital. Fuente: SMN, canal oficial de alertas, consultado el 29/12/2026, 14:57 h.",
+ "nota_alertas": "Rige un AVISO NARANJA a muy corto plazo del SMN por tormentas fuertes con ráfagas y ocasional caída de granizo para la Capital, Empedrado, San Cosme y San Luis del Palmar, hoy martes 29/12 de 19:33 a 21:33 h. Sigue vigente la alerta amarilla por tormentas (30 a 70 mm posibles) para la Capital y otros departamentos hasta las 14:59 h del miércoles 30/12. El miércoles 30/12 rige una alerta NARANJA (50 a 120 mm) de 15:00 a 20:59 h que incluye a la Capital, Itatí, Berón de Astrada, General Paz, Empedrado, San Cosme y San Luis del Palmar, y alertas naranjas desde las 03:00 h y las 09:00 h para Goya, Esquina, Bella Vista, Monte Caseros, Paso de los Libres y otros departamentos del sur y el este. Fuente: SMN, canal oficial de alertas, consultado el 29/12/2026, 20:49 h.",
  "riesgo_horario": {
   "actualizado": "29/12/2026, 20:59 h",
   "modelos": [
