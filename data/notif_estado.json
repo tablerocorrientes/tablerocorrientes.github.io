@@ -1239,7 +1239,8 @@
   "ll-sost|La Palmira|20261230-04": "2026-12-30T04:13-03:00",
   "viento1|Ituzaingó|20261230-0": "2026-12-30T04:37-03:00",
   "viento2|Ituzaingó|20261230-0": "2026-12-30T04:37-03:00",
-  "rio-baja|Paraná|Bella Vista|0|2026123005": "2026-12-30T05:01-03:00"
+  "rio-baja|Paraná|Bella Vista|0|2026123005": "2026-12-30T05:01-03:00",
+  "ll-sigue|La Palmira|20261230-05": "2026-12-30T05:09-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1260,7 +1261,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 05:01 h",
+ "actualizado": "30/12/2026, 05:09 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1456,6 +1457,45 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
+  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T08|556b0218|32": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-30T03:32:40-03:00",
+   "hasta": "2026-12-30T08:59:59-03:00",
+   "deps": [
+    "General Alvear",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T14|f072d99f|32": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-30T03:32:40-03:00",
+   "hasta": "2026-12-30T14:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
   "smn|alerta|naranja|tormentas|2026-12-30T03|2026-12-30T20|3d831169|32": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1487,45 +1527,6 @@
     "Lavalle"
    ],
    "titulo": "⚠️ Alerta naranja por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T14|f072d99f|32": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-30T03:32:40-03:00",
-   "hasta": "2026-12-30T14:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T08|556b0218|32": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-30T03:32:40-03:00",
-   "hasta": "2026-12-30T08:59:59-03:00",
-   "deps": [
-    "General Alvear",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1586,9 +1587,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 05:01 h",
+  "fecha": "30/12/2026, 05:09 h",
   "detalle": [
-   "✅ Paraná en Bella Vista volvió a la normalidad: 5 dispositivos"
+   "🌧️ Sigue lloviendo fuerte en La Palmira: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1610,7 +1611,7 @@
  },
  "informe_usuarios": "2026-12-29",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-30T05:01-03:00",
+ "subs_ok": "2026-12-30T05:09-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1619,10 +1620,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612271945|a": {
-   "hora": "2026-12-27T19:45-03:00",
-   "dispositivos": 84
-  },
   "202612280010|a": {
    "hora": "2026-12-28T00:10-03:00",
    "dispositivos": 22
@@ -1858,6 +1855,10 @@
   "202612300501|a": {
    "hora": "2026-12-30T05:01-03:00",
    "dispositivos": 5
+  },
+  "202612300509|a": {
+   "hora": "2026-12-30T05:09-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1876,8 +1877,8 @@
       "dev": "11dddce8f477af37"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T04:52-03:00"
+     "n": 2,
+     "ult": "2026-12-30T05:09-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1890,8 +1891,62 @@
       "dev": "ab38108d05f815b7"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T04:52-03:00"
+     "n": 2,
+     "ult": "2026-12-30T05:09-03:00"
+    }
+   }
+  },
+  "202612300509|a": {
+   "hora": "2026-12-30T05:09-03:00",
+   "vence": "2026-12-30T07:09-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
+      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-29c5ab",
+      "grave": false,
+      "envio": "202612300509|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
+      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-29c5ab",
+      "grave": false,
+      "envio": "202612300509|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
+      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-29c5ab",
+      "grave": false,
+      "envio": "202612300509|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
+      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-29c5ab",
+      "grave": false,
+      "envio": "202612300509|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
     }
    }
   }
@@ -2070,10 +2125,10 @@
  "lluvia_epis": {
   "La Palmira": {
    "inicio": "2026-12-30T03:21-03:00",
-   "acum": 59.6,
-   "n": 2,
-   "marca": "20261230-04",
-   "t": "2026-12-30T04:13-03:00"
+   "acum": 66.6,
+   "n": 3,
+   "marca": "20261230-05",
+   "t": "2026-12-30T05:09-03:00"
   }
  },
  "zona_dia": {
@@ -2198,7 +2253,7 @@
   "2026-12-30": {
    "Capital": 350,
    "San Luis del Palmar": 12,
-   "todos": 160,
+   "todos": 164,
    "San Cosme": 12,
    "General Paz": 3,
    "Santo Tomé": 5,
