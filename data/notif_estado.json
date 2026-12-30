@@ -1358,7 +1358,8 @@
   "inicio|smn|alerta|amarilla|tormentas|2026-12-30T15|2026-12-30T20|75f7ce2b|00": "2026-12-30T14:04-03:00",
   "inicio|smn|alerta|naranja|tormentas|2026-12-30T15|2026-12-30T20|f072d99f|00": "2026-12-30T14:04-03:00",
   "peorpaso|Goya|2026123013": "2026-12-30T14:04-03:00",
-  "ll-sigue|Santo Tomé|20261230-14": "2026-12-30T14:15-03:00"
+  "ll-sigue|Santo Tomé|20261230-14": "2026-12-30T14:15-03:00",
+  "peor-todos|2026123014": "2026-12-30T14:24-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1379,7 +1380,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 14:15 h",
+ "actualizado": "30/12/2026, 14:24 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1694,9 +1695,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 14:15 h",
+  "fecha": "30/12/2026, 14:24 h",
   "detalle": [
-   "🌧️ Sigue lloviendo fuerte en Santo Tomé: 5 dispositivos"
+   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 7 ciudades: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1718,7 +1719,7 @@
  },
  "informe_usuarios": "2026-12-30",
  "diario": "2026-12-30",
- "subs_ok": "2026-12-30T14:15-03:00",
+ "subs_ok": "2026-12-30T14:24-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1727,10 +1728,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612291518|a": {
-   "hora": "2026-12-29T15:18-03:00",
-   "dispositivos": 4
-  },
   "202612291808|a": {
    "hora": "2026-12-29T18:08-03:00",
    "dispositivos": 77
@@ -1966,6 +1963,10 @@
   "202612301415|a": {
    "hora": "2026-12-30T14:15-03:00",
    "dispositivos": 5
+  },
+  "202612301424|a": {
+   "hora": "2026-12-30T14:24-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1985,8 +1986,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T14:04-03:00"
+     "n": 3,
+     "ult": "2026-12-30T14:24-03:00"
     }
    }
   },
@@ -2005,7 +2006,9 @@
       "dev": "77a425e2f2c44bc3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "bee6c500fb590a20": {
      "d": {
@@ -2018,7 +2021,9 @@
       "dev": "bee6c500fb590a20",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "f71956aadaa5f73b": {
      "d": {
@@ -2031,20 +2036,9 @@
       "dev": "f71956aadaa5f73b",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "503baf9c81fc0e3a": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|00-fe8620",
-      "grave": false,
-      "envio": "202612301404|a",
-      "dev": "503baf9c81fc0e3a",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "4f8086a8180362a7": {
      "d": {
@@ -2057,7 +2051,9 @@
       "dev": "4f8086a8180362a7",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "f566ba44fca9e563": {
      "d": {
@@ -2070,7 +2066,9 @@
       "dev": "f566ba44fca9e563",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "b11183d09b222852": {
      "d": {
@@ -2083,7 +2081,9 @@
       "dev": "b11183d09b222852",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "4fed04d8501ad783": {
      "d": {
@@ -2096,7 +2096,9 @@
       "dev": "4fed04d8501ad783",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "11dddce8f477af37": {
      "d": {
@@ -2109,7 +2111,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "d1e71c2db5bd16ac": {
      "d": {
@@ -2122,7 +2126,9 @@
       "dev": "d1e71c2db5bd16ac",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "ccf627fb134d9884": {
      "d": {
@@ -2135,7 +2141,9 @@
       "dev": "ccf627fb134d9884",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "b52dc9103157fcb3": {
      "d": {
@@ -2148,7 +2156,9 @@
       "dev": "b52dc9103157fcb3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "4aac95389e15c63d": {
      "d": {
@@ -2160,7 +2170,9 @@
       "envio": "202612301404|a",
       "dev": "4aac95389e15c63d"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "051a9758e5ceb068": {
      "d": {
@@ -2173,20 +2185,9 @@
       "dev": "051a9758e5ceb068",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
-    },
-    "af6dfde40be905b0": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|00-fe8620",
-      "grave": false,
-      "envio": "202612301404|a",
-      "dev": "af6dfde40be905b0",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "f470bbbe511838d4": {
      "d": {
@@ -2199,7 +2200,9 @@
       "dev": "f470bbbe511838d4",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "a2b57d8df1d4e8ae": {
      "d": {
@@ -2212,7 +2215,9 @@
       "dev": "a2b57d8df1d4e8ae",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -2225,7 +2230,9 @@
       "dev": "ab38108d05f815b7",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "573c27d495467b35": {
      "d": {
@@ -2238,7 +2245,9 @@
       "dev": "573c27d495467b35",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "d358359b22066a5b": {
      "d": {
@@ -2251,7 +2260,9 @@
       "dev": "d358359b22066a5b",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "a1130450701d860b": {
      "d": {
@@ -2264,7 +2275,9 @@
       "dev": "a1130450701d860b",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "0e5695e4ae0f5fef": {
      "d": {
@@ -2276,7 +2289,9 @@
       "envio": "202612301404|a",
       "dev": "0e5695e4ae0f5fef"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "f6f343e11e5e3681": {
      "d": {
@@ -2289,7 +2304,9 @@
       "dev": "f6f343e11e5e3681",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "66695f43ea971ee3": {
      "d": {
@@ -2302,7 +2319,9 @@
       "dev": "66695f43ea971ee3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "49f22651f6a6d578": {
      "d": {
@@ -2315,7 +2334,9 @@
       "dev": "49f22651f6a6d578",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "ef59f882773f2f2c": {
      "d": {
@@ -2328,7 +2349,9 @@
       "dev": "ef59f882773f2f2c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "7aab327e637a361e": {
      "d": {
@@ -2341,7 +2364,9 @@
       "dev": "7aab327e637a361e",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "b264c685903270b3": {
      "d": {
@@ -2354,7 +2379,9 @@
       "dev": "b264c685903270b3",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -2366,20 +2393,9 @@
       "envio": "202612301404|a",
       "dev": "6fac078758580441"
      },
-     "max": 3
-    },
-    "90b6aae18309b6d2": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 15:00 h hasta las 20:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|00-fe8620",
-      "grave": false,
-      "envio": "202612301404|a",
-      "dev": "90b6aae18309b6d2",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "391407a5cb2d023f": {
      "d": {
@@ -2391,7 +2407,9 @@
       "envio": "202612301404|a",
       "dev": "391407a5cb2d023f"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "c03314222183525c": {
      "d": {
@@ -2404,7 +2422,9 @@
       "dev": "c03314222183525c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 1
+     "max": 1,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "ec95fbf75764154e": {
      "d": {
@@ -2416,7 +2436,9 @@
       "envio": "202612301404|a",
       "dev": "ec95fbf75764154e"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "38c3280cd1c1a1a9": {
      "d": {
@@ -2429,7 +2451,9 @@
       "dev": "38c3280cd1c1a1a9",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "64b8758d53a53e69": {
      "d": {
@@ -2442,7 +2466,9 @@
       "dev": "64b8758d53a53e69",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "12db695a90b8785c": {
      "d": {
@@ -2455,7 +2481,9 @@
       "dev": "12db695a90b8785c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "06d23453548ea1aa": {
      "d": {
@@ -2467,7 +2495,9 @@
       "envio": "202612301404|a",
       "dev": "06d23453548ea1aa"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "ea574783ed1ae3f7": {
      "d": {
@@ -2479,7 +2509,9 @@
       "envio": "202612301404|a",
       "dev": "ea574783ed1ae3f7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     },
     "00d85773125011a0": {
      "d": {
@@ -2492,7 +2524,9 @@
       "dev": "00d85773125011a0",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T14:24-03:00"
     }
    }
   },
@@ -2523,28 +2557,62 @@
       "dev": "10874cdd9bbe0833"
      },
      "max": 3
+    }
+   }
+  },
+  "202612301424|a": {
+   "hora": "2026-12-30T14:24-03:00",
+   "vence": "2026-12-30T17:24-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 7 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 15 y las 17 h en Bella Vista, Mercedes, Paso de los Libres, Santo Tomé, Monte Caseros, Saladas y Corrientes Capital. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b59c08",
+      "grave": true,
+      "envio": "202612301424|a",
+      "dev": "11dddce8f477af37",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 7 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 15 y las 17 h en Bella Vista, Mercedes, Paso de los Libres, Santo Tomé, Monte Caseros, Saladas y Corrientes Capital. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b59c08",
+      "grave": true,
+      "envio": "202612301424|a",
+      "dev": "88d7319b9a8199ba",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
     },
     "ab38108d05f815b7": {
      "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
-      "cuerpo": "+13,6 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 34 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Santo Tomé-f8ea65",
-      "grave": false,
-      "envio": "202612301415|a",
-      "dev": "ab38108d05f815b7"
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 7 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 15 y las 17 h en Bella Vista, Mercedes, Paso de los Libres, Santo Tomé, Monte Caseros, Saladas y Corrientes Capital. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b59c08",
+      "grave": true,
+      "envio": "202612301424|a",
+      "dev": "ab38108d05f815b7",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     },
     "1a7a0d962b26c89d": {
      "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
-      "cuerpo": "+13,6 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 34 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Santo Tomé-f8ea65",
-      "grave": false,
-      "envio": "202612301415|a",
-      "dev": "1a7a0d962b26c89d"
+      "titulo": "🔴 URGENTE: se acerca lo más intenso de la lluvia en 7 ciudades",
+      "cuerpo": "Lo más intenso se espera entre las 15 y las 17 h en Bella Vista, Mercedes, Paso de los Libres, Santo Tomé, Monte Caseros, Saladas y Corrientes Capital. Rige alerta naranja, fuente oficial: SMN y COE de Corrientes. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-todos-b59c08",
+      "grave": true,
+      "envio": "202612301424|a",
+      "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
     }
@@ -2810,7 +2878,7 @@
    "t": "2026-12-30T15:00:00-03:00"
   }
  },
- "peor_todos": "2026-12-30T11:24-03:00",
+ "peor_todos": "2026-12-30T14:24-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-30 08",
  "lluvia_epis": {
@@ -2965,7 +3033,7 @@
   "2026-12-30": {
    "Capital": 894,
    "San Luis del Palmar": 36,
-   "todos": 416,
+   "todos": 420,
    "San Cosme": 30,
    "General Paz": 9,
    "Santo Tomé": 18,
