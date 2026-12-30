@@ -1272,7 +1272,11 @@
   "riesgo|Mburucuyá|2026123006": "2026-12-30T07:29-03:00",
   "riesgo|San Cosme|2026123006": "2026-12-30T07:29-03:00",
   "viento2|Goya|20261230-1": "2026-12-30T07:29-03:00",
-  "peor-todos|2026123008": "2026-12-30T08:18-03:00"
+  "peor-todos|2026123008": "2026-12-30T08:18-03:00",
+  "peor|Goya|2026123010": "2026-12-30T08:35-03:00",
+  "peor|Esquina|2026123010": "2026-12-30T08:35-03:00",
+  "peor|Bella Vista|2026123010": "2026-12-30T08:35-03:00",
+  "ll|Portal Galarza|20261230-08": "2026-12-30T08:35-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1293,7 +1297,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 08:27 h",
+ "actualizado": "30/12/2026, 08:35 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1608,9 +1612,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 08:18 h",
+  "fecha": "30/12/2026, 08:35 h",
   "detalle": [
-   "🔴 URGENTE: se acerca lo más intenso de la lluvia en 4 ciudades: 4 dispositivos"
+   "🌧️ Lluvia intensa en Portal Galarza ahora: 4 dispositivos",
+   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya: 9 dispositivos",
+   "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1632,7 +1638,7 @@
  },
  "informe_usuarios": "2026-12-30",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-30T08:27-03:00",
+ "subs_ok": "2026-12-30T08:35-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1641,10 +1647,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612281544|a": {
-   "hora": "2026-12-28T15:44-03:00",
-   "dispositivos": 22
-  },
   "202612281617|a": {
    "hora": "2026-12-28T16:17-03:00",
    "dispositivos": 12
@@ -1880,6 +1882,10 @@
   "202612300818|a": {
    "hora": "2026-12-30T08:18-03:00",
    "dispositivos": 4
+  },
+  "202612300835|a": {
+   "hora": "2026-12-30T08:35-03:00",
+   "dispositivos": 15
   }
  },
  "pend": {
@@ -1898,7 +1904,9 @@
       "dev": "11dddce8f477af37",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T08:35-03:00"
     },
     "1a7a0d962b26c89d": {
      "d": {
@@ -1909,6 +1917,205 @@
       "grave": true,
       "envio": "202612300818|a",
       "dev": "1a7a0d962b26c89d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T08:35-03:00"
+    }
+   }
+  },
+  "202612300835|a": {
+   "hora": "2026-12-30T08:35-03:00",
+   "vence": "2026-12-30T10:35-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Portal Galarza ahora",
+      "cuerpo": "26,6 mm en la hora de las 08 h y 26,6 mm en las últimas tres horas, según la estación Portal Galarza (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Portal Galarza-514682",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Portal Galarza ahora",
+      "cuerpo": "26,6 mm en la hora de las 08 h y 26,6 mm en las últimas tres horas, según la estación Portal Galarza (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Portal Galarza-514682",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "4aac95389e15c63d",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 10 mm en una hora, ráfagas de 51 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-12be38",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "f7eb62838885f084",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Portal Galarza ahora",
+      "cuerpo": "26,6 mm en la hora de las 08 h y 26,6 mm en las últimas tres horas, según la estación Portal Galarza (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Portal Galarza-514682",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "d67c324ccdcb7f7f",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "0e5695e4ae0f5fef",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en Portal Galarza ahora",
+      "cuerpo": "26,6 mm en la hora de las 08 h y 26,6 mm en las últimas tres horas, según la estación Portal Galarza (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-Portal Galarza-514682",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "028cb6836b25e92c": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "028cb6836b25e92c",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "391407a5cb2d023f",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "843eac8f788a98fc": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Bella Vista",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 10 mm en una hora, ráfagas de 51 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Bella Vista-12be38",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "843eac8f788a98fc",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "ec95fbf75764154e",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "94b4ac338b908ddf": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "94b4ac338b908ddf",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "06d23453548ea1aa": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "06d23453548ea1aa",
+      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    },
+    "866722f0e48ec7e0": {
+     "d": {
+      "titulo": "🔴 URGENTE: en 1 h y 20 min, lo más intenso de la lluvia en Goya",
+      "cuerpo": "En 1 h y 20 min, cerca de las 10 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 16 mm en una hora, ráfagas de 53 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "peor-Goya-1c3d92",
+      "grave": true,
+      "envio": "202612300835|a",
+      "dev": "866722f0e48ec7e0",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3
@@ -2012,6 +2219,7 @@
   "913121e2c3f59b50",
   "94ab95ea6a031e40",
   "94b4ac338b908ddf",
+  "96e5811992de82a4",
   "9fb7ad3ac59d3d3a",
   "a1130450701d860b",
   "a2ab1228bf7caaea",
@@ -2082,12 +2290,32 @@
    "mm": 8.6,
    "t": "2026-12-30T02:00:00-03:00",
    "paso": true
+  },
+  "Goya|naranja|2026-12-30T06|2026-12-30T14": {
+   "mm": 16.0,
+   "t": "2026-12-30T10:00:00-03:00"
+  },
+  "Esquina|naranja|2026-12-30T06|2026-12-30T14": {
+   "mm": 10.8,
+   "t": "2026-12-30T10:00:00-03:00"
+  },
+  "Bella Vista|naranja|2026-12-30T06|2026-12-30T14": {
+   "mm": 10.0,
+   "t": "2026-12-30T10:00:00-03:00"
   }
  },
  "peor_todos": "2026-12-30T08:18-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-30 08",
- "lluvia_epis": {},
+ "lluvia_epis": {
+  "Portal Galarza": {
+   "inicio": "2026-12-30T08:35-03:00",
+   "acum": 26.6,
+   "n": 1,
+   "marca": "20261230-08",
+   "t": "2026-12-30T08:35-03:00"
+  }
+ },
  "zona_dia": {
   "2026-12-23": {
    "todos": 275,
@@ -2210,17 +2438,17 @@
   "2026-12-30": {
    "Capital": 498,
    "San Luis del Palmar": 16,
-   "todos": 244,
+   "todos": 248,
    "San Cosme": 16,
    "General Paz": 4,
    "Santo Tomé": 9,
    "Mburucuyá": 30,
    "Itatí": 4,
-   "Bella Vista": 7,
+   "Bella Vista": 8,
    "Saladas": 6,
-   "Goya": 60,
+   "Goya": 69,
    "Curuzú Cuatiá": 5,
-   "San Roque": 5,
+   "San Roque": 6,
    "Sauce": 3,
    "Monte Caseros": 10
   }
