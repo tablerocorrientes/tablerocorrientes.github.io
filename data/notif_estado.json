@@ -1243,7 +1243,10 @@
   "ll-sigue|La Palmira|20261230-05": "2026-12-30T05:09-03:00",
   "peor-todos|2026123005": "2026-12-30T05:18-03:00",
   "viento1|Santo Tomé|20261230-0": "2026-12-30T05:49-03:00",
-  "viento2|Santo Tomé|20261230-0": "2026-12-30T05:49-03:00"
+  "viento2|Santo Tomé|20261230-0": "2026-12-30T05:49-03:00",
+  "viento1|Esquina|20261230-1": "2026-12-30T06:06-03:00",
+  "ll-sigue|La Palmira|20261230-06": "2026-12-30T06:06-03:00",
+  "viento2|Esquina|20261230-1": "2026-12-30T06:06-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1264,11 +1267,12 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 05:58 h",
+ "actualizado": "30/12/2026, 06:06 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
   "02fd20c42dd57f95",
+  "03a04a891892a7dc",
   "0486801281f39350",
   "04ceef57d719e1b4",
   "051468c3a9f2ad4c",
@@ -1408,6 +1412,7 @@
   "b5e0abca18085b19",
   "b5f9888b679a531a",
   "b71edd1456e13f47",
+  "b828660558cf7c37",
   "b8458c71aa12fad7",
   "b86e805fde023bb0",
   "ba85a68964e1d5b2",
@@ -1460,45 +1465,6 @@
   "ffe70c5da7ecca28"
  ],
  "vig": {
-  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T08|556b0218|32": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-30T03:32:40-03:00",
-   "hasta": "2026-12-30T08:59:59-03:00",
-   "deps": [
-    "General Alvear",
-    "Paso de los Libres",
-    "San Martín",
-    "Santo Tomé"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
-  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T14|f072d99f|32": {
-   "nivel": "amarilla",
-   "fen": "tormentas",
-   "corto": false,
-   "desde": "2026-12-30T03:32:40-03:00",
-   "hasta": "2026-12-30T14:59:59-03:00",
-   "deps": [
-    "Berón de Astrada",
-    "Capital",
-    "Empedrado",
-    "General Paz",
-    "Itatí",
-    "Ituzaingó",
-    "Mburucuyá",
-    "Saladas",
-    "San Cosme",
-    "San Luis del Palmar",
-    "San Miguel"
-   ],
-   "titulo": "⚠️ Alerta amarilla por tormentas",
-   "origen": "SMN",
-   "faltas": 0
-  },
   "smn|alerta|naranja|tormentas|2026-12-30T03|2026-12-30T20|3d831169|32": {
    "nivel": "naranja",
    "fen": "tormentas",
@@ -1530,6 +1496,45 @@
     "Lavalle"
    ],
    "titulo": "⚠️ Alerta naranja por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T14|f072d99f|32": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-30T03:32:40-03:00",
+   "hasta": "2026-12-30T14:59:59-03:00",
+   "deps": [
+    "Berón de Astrada",
+    "Capital",
+    "Empedrado",
+    "General Paz",
+    "Itatí",
+    "Ituzaingó",
+    "Mburucuyá",
+    "Saladas",
+    "San Cosme",
+    "San Luis del Palmar",
+    "San Miguel"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
+   "origen": "SMN",
+   "faltas": 0
+  },
+  "smn|alerta|amarilla|tormentas|2026-12-30T03|2026-12-30T08|556b0218|32": {
+   "nivel": "amarilla",
+   "fen": "tormentas",
+   "corto": false,
+   "desde": "2026-12-30T03:32:40-03:00",
+   "hasta": "2026-12-30T08:59:59-03:00",
+   "deps": [
+    "General Alvear",
+    "Paso de los Libres",
+    "San Martín",
+    "Santo Tomé"
+   ],
+   "titulo": "⚠️ Alerta amarilla por tormentas",
    "origen": "SMN",
    "faltas": 0
   },
@@ -1590,10 +1595,12 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 05:49 h",
+  "fecha": "30/12/2026, 06:06 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Santo Tomé: 5 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Santo Tomé: 5 dispositivos"
+   "bienvenida: 1 dispositivos",
+   "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: 4 dispositivos",
+   "🌪️ Posible tormenta con viento fuerte en Esquina: 4 dispositivos",
+   "🌧️ Sigue lloviendo fuerte en La Palmira: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1615,8 +1622,8 @@
  },
  "informe_usuarios": "2026-12-29",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-30T05:58-03:00",
- "subs_n": 82,
+ "subs_ok": "2026-12-30T06:06-03:00",
+ "subs_n": 84,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
   "4f8086a8180362a7": 1796654645106,
@@ -1624,10 +1631,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612280838|a": {
-   "hora": "2026-12-28T08:38-03:00",
-   "dispositivos": 75
-  },
   "202612280901|a": {
    "hora": "2026-12-28T09:01-03:00",
    "dispositivos": 75
@@ -1863,57 +1866,13 @@
   "202612300549|a": {
    "hora": "2026-12-30T05:49-03:00",
    "dispositivos": 5
+  },
+  "202612300606|a": {
+   "hora": "2026-12-30T06:06-03:00",
+   "dispositivos": 8
   }
  },
  "pend": {
-  "202612300509|a": {
-   "hora": "2026-12-30T05:09-03:00",
-   "vence": "2026-12-30T07:09-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
-      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-La Palmira-29c5ab",
-      "grave": false,
-      "envio": "202612300509|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-30T05:58-03:00"
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
-      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-La Palmira-29c5ab",
-      "grave": false,
-      "envio": "202612300509|a",
-      "dev": "ab38108d05f815b7"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-30T05:58-03:00"
-    },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en La Palmira",
-      "cuerpo": "+7 mm en la hora de las 05 h. Acumulado desde que empezó la lluvia intensa: 66,6 mm (estación Estación La Palmira - Escuela N° 70, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-La Palmira-29c5ab",
-      "grave": false,
-      "envio": "202612300509|a",
-      "dev": "1a7a0d962b26c89d"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-30T05:58-03:00"
-    }
-   }
-  },
   "202612300518|a": {
    "hora": "2026-12-30T05:18-03:00",
    "vence": "2026-12-30T08:18-03:00",
@@ -1930,8 +1889,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T05:49-03:00"
+     "n": 3,
+     "ult": "2026-12-30T06:06-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1945,8 +1904,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T05:49-03:00"
+     "n": 3,
+     "ult": "2026-12-30T06:06-03:00"
     },
     "1a7a0d962b26c89d": {
      "d": {
@@ -1960,8 +1919,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T05:49-03:00"
+     "n": 3,
+     "ult": "2026-12-30T06:06-03:00"
     }
    }
   },
@@ -1979,7 +1938,9 @@
       "envio": "202612300549|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T06:06-03:00"
     },
     "10874cdd9bbe0833": {
      "d": {
@@ -1991,7 +1952,9 @@
       "envio": "202612300549|a",
       "dev": "10874cdd9bbe0833"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T06:06-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -2003,7 +1966,9 @@
       "envio": "202612300549|a",
       "dev": "ab38108d05f815b7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T06:06-03:00"
     },
     "1a7a0d962b26c89d": {
      "d": {
@@ -2013,6 +1978,62 @@
       "tag": "smn-grupo-202612300549-eb3ffa",
       "grave": true,
       "envio": "202612300549|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T06:06-03:00"
+    }
+   }
+  },
+  "202612300606|a": {
+   "hora": "2026-12-30T06:06-03:00",
+   "vence": "2026-12-30T08:06-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Esquina: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300606-a911a4",
+      "grave": true,
+      "envio": "202612300606|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Esquina: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300606-a911a4",
+      "grave": true,
+      "envio": "202612300606|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Esquina: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300606-a911a4",
+      "grave": true,
+      "envio": "202612300606|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🚨 Alertas para tu zona: varias",
+      "cuerpo": "⚡ Alerta temprana: tormenta intensificándose cerca de Esquina: El satélite GOES-19 detectó un aumento brusco de rayos a menos de 50 km. 🌪️ Posible tormenta con viento fuerte en Esquina: Hay 70 % de chance de ráfagas de 65 km/h o más en las próximas 24 horas (estimación del Tablero Ciudadano, no oficial). Fuente oficial: SMN.",
+      "url": "https://tablerocorrientes.github.io/#capAle",
+      "tag": "smn-grupo-202612300606-a911a4",
+      "grave": true,
+      "envio": "202612300606|a",
       "dev": "1a7a0d962b26c89d"
      },
      "max": 3
@@ -2194,10 +2215,10 @@
  "lluvia_epis": {
   "La Palmira": {
    "inicio": "2026-12-30T03:21-03:00",
-   "acum": 66.6,
-   "n": 3,
-   "marca": "20261230-05",
-   "t": "2026-12-30T05:09-03:00"
+   "acum": 67.2,
+   "n": 4,
+   "marca": "20261230-06",
+   "t": "2026-12-30T06:06-03:00"
   }
  },
  "zona_dia": {
@@ -2322,7 +2343,7 @@
   "2026-12-30": {
    "Capital": 350,
    "San Luis del Palmar": 12,
-   "todos": 172,
+   "todos": 180,
    "San Cosme": 12,
    "General Paz": 3,
    "Santo Tomé": 6,
