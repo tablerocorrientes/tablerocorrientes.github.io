@@ -1,6 +1,6 @@
 {
- "consultado": "30/12/2026, 01:00 h",
- "consultado_iso": "2026-12-30T01:00-03:00",
+ "consultado": "30/12/2026, 01:37 h",
+ "consultado_iso": "2026-12-30T01:37-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -54,7 +54,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8354,
+   "caracteres": 8211,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -136,15 +136,13 @@
  "portales": {
   "munired_municipio_corrientes": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 500: Internal Server Error"
   },
   "munired_municipio_corrientes_p2": {
    "url": "https://munired.mcypcorrientes.gob.ar/noticias/corrientes?page=2",
-   "estado": 200,
-   "notas": 8,
-   "archivo": "data/fuentes/portales/munired_municipio_corrientes_p2.txt"
+   "estado": "error",
+   "detalle": "HTTP Error 500: Internal Server Error"
   },
   "epoca_municipio_capitalino": {
    "url": "https://www.diarioepoca.com/t2859-municipio-capitalino",
