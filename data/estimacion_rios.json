@@ -1,9 +1,9 @@
 {
- "actualizado": "2026-12-30T18:41:38Z",
- "datos_hasta": "2026-12-30",
- "dias_de_registro": 97,
- "yacyreta_parte_eby": "2026-12-29",
- "paraguay_dmh_hasta": "2026-12-30",
+ "actualizado": "2026-12-30T19:14:40Z",
+ "datos_hasta": "2026-12-31",
+ "dias_de_registro": 98,
+ "yacyreta_parte_eby": "2026-12-30",
+ "paraguay_dmh_hasta": null,
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
@@ -12,55 +12,59 @@
   "anticipacion_dias": 6,
   "pronostico": [
    {
-    "fecha": "2026-12-31",
+    "fecha": "2027-01-01",
     "h": 8.4
    },
    {
-    "fecha": "2027-01-01",
+    "fecha": "2027-01-02",
     "h": 8.41
    },
    {
-    "fecha": "2027-01-02",
+    "fecha": "2027-01-03",
     "h": 8.39
    },
    {
-    "fecha": "2027-01-03",
-    "h": 8.37
-   },
-   {
     "fecha": "2027-01-04",
-    "h": 8.31
+    "h": 8.34
    },
    {
     "fecha": "2027-01-05",
-    "h": 8.25
+    "h": 8.29
+   },
+   {
+    "fecha": "2027-01-06",
+    "h": 8.23
    }
   ],
   "pico": {
    "h": 8.41,
-   "fecha": "2027-01-01",
-   "min": 8.16,
-   "max": 8.66
+   "fecha": "2027-01-02",
+   "min": 8.14,
+   "max": 8.68
   },
-  "margen_m": 0.25,
-  "error_validacion_m": 0.25,
+  "margen_m": 0.27,
+  "error_validacion_m": 0.27,
   "error_ajuste_m": 0.2,
   "insumos": {
-   "yacyreta_efluente_m3s": 32600,
-   "itaipu_m3s": 24500,
+   "yacyreta_efluente_m3s": 29500,
+   "itaipu_m3s": 22600,
    "pilcomayo_m": 9.68,
-   "cambio_yacyreta_3dias_m3s": -2119
+   "cambio_yacyreta_3dias_m3s": -4700
   },
-  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 9 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
+  "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 10 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
   "brasil": {
    "pronostico": [
     {
+     "fecha": "2027-01-05",
+     "h": 8.26
+    },
+    {
      "fecha": "2027-01-06",
-     "h": 8.03
+     "h": 8.02
     }
    ],
-   "margen_m": 0.46,
-   "error_validacion_m": 0.46,
+   "margen_m": 0.47,
+   "error_validacion_m": 0.47,
    "anticipacion_dias": 8,
    "datos_hasta": "2026-12-29",
    "itaipu_m3s": 24901,
@@ -176,24 +180,24 @@
   "anticipacion_dias": 2,
   "pronostico": [
    {
-    "fecha": "2026-12-31",
+    "fecha": "2027-01-01",
     "h": 5.57
    },
    {
-    "fecha": "2027-01-01",
+    "fecha": "2027-01-02",
     "h": 5.55
    }
   ],
   "pico": {
    "h": 5.57,
-   "fecha": "2026-12-31",
-   "min": 4.74,
-   "max": 6.4
+   "fecha": "2027-01-01",
+   "min": 4.73,
+   "max": 6.41
   },
-  "margen_m": 0.83,
-  "error_validacion_m": 0.83,
+  "margen_m": 0.84,
+  "error_validacion_m": 0.84,
   "insumos": {
-   "santo_tome_m": 4.62
+   "santo_tome_m": 4.64
   },
   "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 61 cm en Paso de los Libres.",
   "brasil": {
@@ -330,31 +334,6 @@
      "casos": 1
     }
    }
-  },
-  "Ituzaingó": {
-   "vigente": "mezcla",
-   "comparacion": {
-    "publicada": {
-     "error_medio_cm": 27,
-     "casos": 6
-    },
-    "tendencia": {
-     "error_medio_cm": 27,
-     "casos": 6
-    },
-    "mezcla": {
-     "error_medio_cm": 21,
-     "casos": 3
-    },
-    "modelo": {
-     "error_medio_cm": 21,
-     "casos": 3
-    },
-    "persistencia": {
-     "error_medio_cm": 21,
-     "casos": 3
-    }
-   }
   }
  },
  "puertos": {
@@ -364,35 +343,23 @@
     "actual": 4.33,
     "alerta": 3.5,
     "evacuacion": 4,
-    "motor": "tendencia de los últimos días",
+    "motor": "Yacyretá",
     "demora_dias": 0,
-    "margen_m": 0.3,
-    "confiable": false,
+    "margen_m": 0.2,
+    "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-31",
-      "h": 4.33
-     },
-     {
-      "fecha": "2027-01-01",
-      "h": 4.33
-     },
-     {
-      "fecha": "2027-01-02",
-      "h": 4.33
-     },
-     {
-      "fecha": "2027-01-03",
-      "h": 4.33
+      "h": 4.23
      }
     ],
     "max": {
-     "fecha": "2026-12-31",
-     "h": 4.33
+     "h": 4.23,
+     "fecha": "2026-12-31"
     },
     "ultimo": {
-     "fecha": "2027-01-03",
-     "h": 4.33
+     "h": 4.23,
+     "fecha": "2026-12-31"
     },
     "tendencia": "estable"
    },
@@ -412,7 +379,11 @@
      },
      {
       "fecha": "2027-01-01",
-      "h": 6.6
+      "h": 6.61
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 6.51
      }
     ],
     "max": {
@@ -420,8 +391,8 @@
      "fecha": "2026-12-31"
     },
     "ultimo": {
-     "h": 6.6,
-     "fecha": "2027-01-01"
+     "h": 6.51,
+     "fecha": "2027-01-02"
     },
     "tendencia": "baja"
    },
@@ -478,7 +449,11 @@
      },
      {
       "fecha": "2027-01-03",
-      "h": 8.6
+      "h": 8.62
+     },
+     {
+      "fecha": "2027-01-04",
+      "h": 8.52
      }
     ],
     "max": {
@@ -486,8 +461,8 @@
      "fecha": "2026-12-31"
     },
     "ultimo": {
-     "h": 8.6,
-     "fecha": "2027-01-03"
+     "h": 8.52,
+     "fecha": "2027-01-04"
     },
     "tendencia": "baja"
    },
@@ -502,37 +477,37 @@
     "confiable": true,
     "pronostico": [
      {
-      "fecha": "2026-12-31",
+      "fecha": "2027-01-01",
       "h": 8.4
      },
      {
-      "fecha": "2027-01-01",
+      "fecha": "2027-01-02",
       "h": 8.41
      },
      {
-      "fecha": "2027-01-02",
+      "fecha": "2027-01-03",
       "h": 8.39
      },
      {
-      "fecha": "2027-01-03",
-      "h": 8.37
-     },
-     {
       "fecha": "2027-01-04",
-      "h": 8.31
+      "h": 8.34
      },
      {
       "fecha": "2027-01-05",
-      "h": 8.25
+      "h": 8.29
+     },
+     {
+      "fecha": "2027-01-06",
+      "h": 8.23
      }
     ],
     "max": {
-     "fecha": "2027-01-01",
+     "fecha": "2027-01-02",
      "h": 8.41
     },
     "ultimo": {
-     "fecha": "2027-01-05",
-     "h": 8.25
+     "fecha": "2027-01-06",
+     "h": 8.23
     },
     "tendencia": "baja"
    },
@@ -698,7 +673,11 @@
      },
      {
       "fecha": "2027-01-11",
-      "h": 6.7
+      "h": 6.71
+     },
+     {
+      "fecha": "2027-01-12",
+      "h": 6.61
      }
     ],
     "max": {
@@ -706,8 +685,8 @@
      "fecha": "2027-01-01"
     },
     "ultimo": {
-     "h": 6.7,
-     "fecha": "2027-01-11"
+     "h": 6.61,
+     "fecha": "2027-01-12"
     },
     "tendencia": "baja"
    },
@@ -777,7 +756,7 @@
     "evacuacion": 14.0,
     "motor": "Santo Tomé",
     "demora_dias": 0,
-    "margen_m": 1.78,
+    "margen_m": 1.47,
     "confiable": false,
     "pronostico": []
    },
@@ -887,15 +866,19 @@
      {
       "fecha": "2027-01-09",
       "h": 6.81
+     },
+     {
+      "fecha": "2027-01-10",
+      "h": 6.91
      }
     ],
     "max": {
-     "h": 6.81,
-     "fecha": "2027-01-09"
+     "h": 6.91,
+     "fecha": "2027-01-10"
     },
     "ultimo": {
-     "h": 6.81,
-     "fecha": "2027-01-09"
+     "h": 6.91,
+     "fecha": "2027-01-10"
     },
     "tendencia": "sube"
    },
@@ -970,15 +953,19 @@
      {
       "fecha": "2027-01-10",
       "h": 6.58
+     },
+     {
+      "fecha": "2027-01-11",
+      "h": 6.68
      }
     ],
     "max": {
-     "h": 6.58,
-     "fecha": "2027-01-10"
+     "h": 6.68,
+     "fecha": "2027-01-11"
     },
     "ultimo": {
-     "h": 6.58,
-     "fecha": "2027-01-10"
+     "h": 6.68,
+     "fecha": "2027-01-11"
     },
     "tendencia": "sube"
    },
