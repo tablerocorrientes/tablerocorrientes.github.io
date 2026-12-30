@@ -1366,7 +1366,10 @@
   "peorpaso|Curuzú Cuatiá|2026123014": "2026-12-30T15:09-03:00",
   "peorpaso|Monte Caseros|2026123014": "2026-12-30T15:09-03:00",
   "peorpaso|Paso de los Libres|2026123014": "2026-12-30T15:09-03:00",
-  "peorpaso|Goya|2026123014": "2026-12-30T15:09-03:00"
+  "peorpaso|Goya|2026123014": "2026-12-30T15:09-03:00",
+  "riesgo|Goya|2026123015": "2026-12-30T15:19-03:00",
+  "riesgo|Lavalle|2026123015": "2026-12-30T15:19-03:00",
+  "riesgo|Monte Caseros|2026123015": "2026-12-30T15:19-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1387,7 +1390,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 15:09 h",
+ "actualizado": "30/12/2026, 15:19 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1662,12 +1665,11 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 15:09 h",
+  "fecha": "30/12/2026, 15:19 h",
   "detalle": [
-   "🟠 Sigue la alerta en Goya: 9 dispositivos",
-   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Bella Vista: 2 dispositivos",
-   "🟠 Sigue la alerta en Curuzú Cuatiá: 2 dispositivos",
-   "🟠 Sigue la alerta en Monte Caseros: 2 dispositivos"
+   "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h: 12 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 15 a 21 h: 4 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h: 6 dispositivos"
   ]
  },
  "pron": {
@@ -1689,7 +1691,7 @@
  },
  "informe_usuarios": "2026-12-30",
  "diario": "2026-12-30",
- "subs_ok": "2026-12-30T15:09-03:00",
+ "subs_ok": "2026-12-30T15:19-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1698,10 +1700,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612291901|d": {
-   "hora": "2026-12-29T19:01-03:00",
-   "dispositivos": 83
-  },
   "202612291927|a": {
    "hora": "2026-12-29T19:27-03:00",
    "dispositivos": 82
@@ -1937,43 +1935,13 @@
   "202612301509|a": {
    "hora": "2026-12-30T15:09-03:00",
    "dispositivos": 15
+  },
+  "202612301519|a": {
+   "hora": "2026-12-30T15:19-03:00",
+   "dispositivos": 22
   }
  },
  "pend": {
-  "202612301415|a": {
-   "hora": "2026-12-30T14:15-03:00",
-   "vence": "2026-12-30T16:15-03:00",
-   "items": {
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
-      "cuerpo": "+13,6 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 34 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Santo Tomé-f8ea65",
-      "grave": false,
-      "envio": "202612301415|a",
-      "dev": "11dddce8f477af37"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-30T15:09-03:00"
-    },
-    "10874cdd9bbe0833": {
-     "d": {
-      "titulo": "🌧️ Sigue lloviendo fuerte en Santo Tomé",
-      "cuerpo": "+13,6 mm en la hora de las 14 h. Acumulado desde que empezó la lluvia intensa: 34 mm (estación Santo Tomé –Corrientes, SNIH). La lluvia sigue en aumento: evitá circular y revisá los desagües de tu casa.",
-      "url": "https://tablerocorrientes.github.io/#blkMed",
-      "tag": "ll-Santo Tomé-f8ea65",
-      "grave": false,
-      "envio": "202612301415|a",
-      "dev": "10874cdd9bbe0833"
-     },
-     "max": 3,
-     "n": 3,
-     "ult": "2026-12-30T15:09-03:00"
-    }
-   }
-  },
   "202612301424|a": {
    "hora": "2026-12-30T14:24-03:00",
    "vence": "2026-12-30T17:24-03:00",
@@ -1990,8 +1958,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T14:56-03:00"
+     "n": 3,
+     "ult": "2026-12-30T15:19-03:00"
     }
    }
   },
@@ -1999,36 +1967,6 @@
    "hora": "2026-12-30T14:32-03:00",
    "vence": "2026-12-30T16:32-03:00",
    "items": {
-    "8d50ac829c2e1bbc": {
-     "d": {
-      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
-      "cuerpo": "En 1 h y 30 min, cerca de las 16 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 20,8 mm en una hora, ráfagas de 44 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Saladas-b000a0",
-      "grave": true,
-      "envio": "202612301432|a",
-      "dev": "8d50ac829c2e1bbc",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T15:09-03:00"
-    },
-    "38c3280cd1c1a1a9": {
-     "d": {
-      "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
-      "cuerpo": "En 1 h y 30 min, cerca de las 16 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 20,8 mm en una hora, ráfagas de 44 km/h). Si podés, quedate en tu casa o resguardate antes de esa hora; no circules por calles anegadas. Emergencias: 103. Rige alerta naranja, fuente oficial: SMN. Horario estimado con los modelos GFS, ICON y ECMWF. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "peor-Saladas-b000a0",
-      "grave": true,
-      "envio": "202612301432|a",
-      "dev": "38c3280cd1c1a1a9",
-      "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
-     },
-     "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T15:09-03:00"
-    },
     "12db695a90b8785c": {
      "d": {
       "titulo": "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Saladas",
@@ -2073,6 +2011,180 @@
       "envio": "202612301509|a",
       "dev": "843eac8f788a98fc",
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
+     },
+     "max": 3
+    }
+   }
+  },
+  "202612301519|a": {
+   "hora": "2026-12-30T15:19-03:00",
+   "vence": "2026-12-30T23:19-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "4aac95389e15c63d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "4aac95389e15c63d"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "d67c324ccdcb7f7f": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "d67c324ccdcb7f7f"
+     },
+     "max": 3
+    },
+    "0e5695e4ae0f5fef": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "0e5695e4ae0f5fef"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "6fac078758580441": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-f06ded",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "6fac078758580441"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "ec95fbf75764154e"
+     },
+     "max": 3
+    },
+    "94b4ac338b908ddf": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "94b4ac338b908ddf"
+     },
+     "max": 3
+    },
+    "06d23453548ea1aa": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "06d23453548ea1aa"
+     },
+     "max": 3
+    },
+    "ea574783ed1ae3f7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Monte Caseros, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: San Ramón Sur, Sin precisar (según el título de la nota). Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Monte Caseros-f06ded",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "ea574783ed1ae3f7"
+     },
+     "max": 3
+    },
+    "866722f0e48ec7e0": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 15 a 21 h",
+      "cuerpo": "Con hasta 70 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-480c3b",
+      "grave": true,
+      "envio": "202612301519|a",
+      "dev": "866722f0e48ec7e0"
      },
      "max": 3
     }
@@ -2507,7 +2619,7 @@
   "2026-12-30": {
    "Capital": 894,
    "San Luis del Palmar": 36,
-   "todos": 420,
+   "todos": 432,
    "San Cosme": 30,
    "General Paz": 9,
    "Santo Tomé": 18,
@@ -2515,11 +2627,11 @@
    "Itatí": 10,
    "Bella Vista": 17,
    "Saladas": 14,
-   "Goya": 192,
+   "Goya": 200,
    "Curuzú Cuatiá": 11,
    "San Roque": 16,
    "Sauce": 9,
-   "Monte Caseros": 32
+   "Monte Caseros": 34
   }
  },
  "rio_hito": {
