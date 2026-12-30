@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T05:01:30Z",
+ "actualizado": "2026-12-30T05:35:52Z",
  "datos_hasta": "2026-12-30",
  "dias_de_registro": 97,
  "yacyreta_parte_eby": "2026-12-29",
@@ -310,6 +310,31 @@
      "casos": 2
     }
    }
+  },
+  "Ituzaingó": {
+   "vigente": "mezcla",
+   "comparacion": {
+    "publicada": {
+     "error_medio_cm": 24,
+     "casos": 6
+    },
+    "tendencia": {
+     "error_medio_cm": 24,
+     "casos": 6
+    },
+    "mezcla": {
+     "error_medio_cm": 18,
+     "casos": 3
+    },
+    "modelo": {
+     "error_medio_cm": 18,
+     "casos": 3
+    },
+    "persistencia": {
+     "error_medio_cm": 18,
+     "casos": 3
+    }
+   }
   }
  },
  "puertos": {
@@ -319,23 +344,35 @@
     "actual": 4.38,
     "alerta": 3.5,
     "evacuacion": 4,
-    "motor": "Yacyretá",
+    "motor": "tendencia de los últimos días",
     "demora_dias": 0,
-    "margen_m": 0.2,
-    "confiable": true,
+    "margen_m": 0.3,
+    "confiable": false,
     "pronostico": [
      {
-      "fecha": "2026-12-30",
-      "h": 4.28
+      "fecha": "2026-12-31",
+      "h": 4.38
+     },
+     {
+      "fecha": "2027-01-01",
+      "h": 4.38
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 4.38
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 4.38
      }
     ],
     "max": {
-     "h": 4.28,
-     "fecha": "2026-12-30"
+     "fecha": "2026-12-31",
+     "h": 4.38
     },
     "ultimo": {
-     "h": 4.28,
-     "fecha": "2026-12-30"
+     "fecha": "2027-01-03",
+     "h": 4.38
     },
     "tendencia": "estable"
    },

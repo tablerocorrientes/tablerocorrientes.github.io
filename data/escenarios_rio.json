@@ -1,5 +1,5 @@
 {
- "actualizado": "30/12/2026, 02:01 h",
+ "actualizado": "30/12/2026, 02:35 h",
  "puertos": {
   "Ituzaingó": {
    "actual": 4.38,
@@ -9,11 +9,28 @@
     {
      "id": "base",
      "nombre": "Escenario base",
-     "motor": "Yacyretá",
-     "pron": [],
-     "margen": 0.2,
-     "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 0 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "motor": "tendencia de los últimos días",
+     "pron": [
+      [
+       "2026-12-31",
+       4.38
+      ],
+      [
+       "2027-01-01",
+       4.38
+      ],
+      [
+       "2027-01-02",
+       4.38
+      ],
+      [
+       "2027-01-03",
+       4.38
+      ]
+     ],
+     "margen": 0.3,
+     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
+     "detalle": "Usa la descarga de tendencia de los últimos días con 0 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 3,
       "aciertos_pct": 67,
@@ -25,9 +42,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 4.28,
-    "fecha": "2026-12-30",
-    "h_con_margen": 4.48
+    "h": 4.38,
+    "fecha": "2026-12-31",
+    "h_con_margen": 4.68
    },
    "simulacion": {
     "escenario": "Escenario base",
