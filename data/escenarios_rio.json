@@ -1,5 +1,5 @@
 {
- "actualizado": "30/12/2026, 04:50 h",
+ "actualizado": "30/12/2026, 05:24 h",
  "puertos": {
   "Ituzaingó": {
    "actual": 4.38,
@@ -92,7 +92,7 @@
    }
   },
   "Itatí": {
-   "actual": 8.98,
+   "actual": 8.96,
    "alerta": 6.8,
    "evacuacion": 7.5,
    "escenarios": [
@@ -103,7 +103,7 @@
      "pron": [
       [
        "2026-12-31",
-       8.92
+       8.9
       ]
      ],
      "margen": 0.59,
@@ -115,32 +115,14 @@
       "error_medio_cm": 4,
       "sesgo_cm": 4
      }
-    },
-    {
-     "id": "brasil",
-     "nombre": "Con el agua de Brasil",
-     "pron": [
-      [
-       "2027-01-04",
-       8.94
-      ],
-      [
-       "2027-01-05",
-       8.94
-      ]
-     ],
-     "margen": 0.46,
-     "datos_hasta": "2026-12-28",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,94 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (2 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 8.92,
+    "h": 8.9,
     "fecha": "2026-12-31",
-    "h_con_margen": 9.51
+    "h_con_margen": 9.49
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -185,42 +167,24 @@
       "error_medio_cm": 14,
       "sesgo_cm": -11
      }
-    },
-    {
-     "id": "brasil",
-     "nombre": "Con el agua de Brasil",
-     "pron": [
-      [
-       "2027-01-04",
-       8.87
-      ],
-      [
-       "2027-01-05",
-       8.87
-      ]
-     ],
-     "margen": 0.46,
-     "datos_hasta": "2026-12-28",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,87 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (2 cm). Es una aproximación: este puerto responde parecido a la Capital."
     }
    ],
    "peor": {
-    "id": "brasil",
-    "nombre": "Con el agua de Brasil",
-    "h": 8.87,
-    "fecha": "2027-01-04",
-    "h_con_margen": 9.33
+    "id": "base",
+    "nombre": "Escenario base",
+    "h": 8.85,
+    "fecha": "2026-12-31",
+    "h_con_margen": 9.12
    },
    "simulacion": {
-    "escenario": "Con el agua de Brasil",
+    "escenario": "Escenario base",
     "cuadros": [],
     "h_referencia": 5.5,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
   },
   "Corrientes": {
-   "actual": 8.33,
+   "actual": 8.35,
    "alerta": 6.5,
    "evacuacion": 7,
    "escenarios": [
@@ -231,27 +195,27 @@
      "pron": [
       [
        "2026-12-31",
-       8.34
+       8.38
       ],
       [
        "2027-01-01",
-       8.34
+       8.37
       ],
       [
        "2027-01-02",
-       8.32
+       8.36
       ],
       [
        "2027-01-03",
-       8.29
+       8.33
       ],
       [
        "2027-01-04",
-       8.23
+       8.27
       ],
       [
        "2027-01-05",
-       8.17
+       8.21
       ]
      ],
      "margen": 0.23,
@@ -270,31 +234,31 @@
      "pron": [
       [
        "2026-12-31",
-       8.34
+       8.38
       ],
       [
        "2027-01-01",
-       8.34
+       8.37
       ],
       [
        "2027-01-02",
-       8.32
+       8.36
       ],
       [
        "2027-01-03",
-       8.29
+       8.33
       ],
       [
        "2027-01-04",
-       8.23
+       8.27
       ],
       [
        "2027-01-05",
-       8.17
+       8.21
       ]
      ],
      "margen": 0.25,
-     "resumen": "Yacyretá más el río Paraguay: pico de 8,34 m el 31/12.",
+     "resumen": "Yacyretá más el río Paraguay: pico de 8,38 m el 31/12.",
      "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 9 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
      "verificacion": {
       "n": 10,
@@ -376,109 +340,19 @@
       "error_medio_cm": 5,
       "sesgo_cm": 2
      }
-    },
-    {
-     "id": "brasil",
-     "nombre": "Con el agua de Brasil",
-     "pron": [
-      [
-       "2027-01-04",
-       6.91
-      ],
-      [
-       "2027-01-05",
-       6.91
-      ]
-     ],
-     "margen": 0.46,
-     "datos_hasta": "2026-12-28",
-     "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 6,91 m (traslado de lo calculado para Corrientes).",
-     "detalle": "Se suma a este puerto la diferencia que el agua de Brasil agrega en Corrientes (2 cm). Es una aproximación: este puerto responde parecido a la Capital."
-    }
-   ],
-   "peor": {
-    "id": "brasil",
-    "nombre": "Con el agua de Brasil",
-    "h": 6.91,
-    "fecha": "2027-01-04",
-    "h_con_margen": 7.37
-   },
-   "simulacion": {
-    "escenario": "Con el agua de Brasil",
-    "cuadros": [],
-    "h_referencia": 5.5,
-    "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
-   }
-  },
-  "Bella Vista": {
-   "actual": 7.2,
-   "alerta": 6,
-   "evacuacion": 6.4,
-   "escenarios": [
-    {
-     "id": "base",
-     "nombre": "Escenario base",
-     "motor": "Itaipú e Iguazú",
-     "pron": [
-      [
-       "2026-12-31",
-       7.23
-      ],
-      [
-       "2027-01-01",
-       7.25
-      ],
-      [
-       "2027-01-02",
-       7.27
-      ],
-      [
-       "2027-01-03",
-       7.29
-      ],
-      [
-       "2027-01-04",
-       7.29
-      ],
-      [
-       "2027-01-05",
-       7.23
-      ],
-      [
-       "2027-01-06",
-       7.19
-      ],
-      [
-       "2027-01-07",
-       7.13
-      ],
-      [
-       "2027-01-08",
-       7.08
-      ]
-     ],
-     "margen": 0.27,
-     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Itaipú e Iguazú con 11 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
-     "verificacion": {
-      "n": 10,
-      "aciertos_pct": 100,
-      "error_medio_cm": 7,
-      "sesgo_cm": 7
-     }
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 7.29,
-    "fecha": "2027-01-03",
-    "h_con_margen": 7.56
+    "h": 6.89,
+    "fecha": "2026-12-31",
+    "h_con_margen": 7.09
    },
    "simulacion": {
     "escenario": "Escenario base",
     "cuadros": [],
-    "h_referencia": 5.0,
+    "h_referencia": 5.5,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
   },
