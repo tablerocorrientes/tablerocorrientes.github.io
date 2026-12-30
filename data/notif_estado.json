@@ -1222,7 +1222,8 @@
   "peor-todos|2026123002": "2026-12-30T02:12-03:00",
   "pron|Bella Vista|20261230|2": "2026-12-30T02:38-03:00",
   "peorpaso|Saladas|2026123002": "2026-12-30T03:03-03:00",
-  "riesgo|Santo Tomé|2026123009": "2026-12-30T03:03-03:00"
+  "riesgo|Santo Tomé|2026123009": "2026-12-30T03:03-03:00",
+  "ll|La Palmira|20261230-03": "2026-12-30T03:21-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1243,7 +1244,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 03:12 h",
+ "actualizado": "30/12/2026, 03:21 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1569,10 +1570,9 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 03:03 h",
+  "fecha": "30/12/2026, 03:21 h",
   "detalle": [
-   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 09 a 21 h: 5 dispositivos",
-   "🟠 Sigue la alerta en Saladas: 8 dispositivos"
+   "🌧️ Lluvia intensa en La Palmira ahora: 4 dispositivos"
   ]
  },
  "pron": {
@@ -1594,7 +1594,7 @@
  },
  "informe_usuarios": "2026-12-29",
  "diario": "2026-12-29",
- "subs_ok": "2026-12-30T03:12-03:00",
+ "subs_ok": "2026-12-30T03:21-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1603,10 +1603,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612271254|a": {
-   "hora": "2026-12-27T12:54-03:00",
-   "dispositivos": 81
-  },
   "202612271438|a": {
    "hora": "2026-12-27T14:38-03:00",
    "dispositivos": 4
@@ -1842,6 +1838,10 @@
   "202612300303|a": {
    "hora": "2026-12-30T03:03-03:00",
    "dispositivos": 9
+  },
+  "202612300321|a": {
+   "hora": "2026-12-30T03:21-03:00",
+   "dispositivos": 4
   }
  },
  "pend": {
@@ -1893,7 +1893,9 @@
       "envio": "202612300303|a",
       "dev": "11dddce8f477af37"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
     },
     "10874cdd9bbe0833": {
      "d": {
@@ -1905,7 +1907,9 @@
       "envio": "202612300303|a",
       "dev": "10874cdd9bbe0833"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
     },
     "8d50ac829c2e1bbc": {
      "d": {
@@ -1917,7 +1921,9 @@
       "envio": "202612300303|a",
       "dev": "8d50ac829c2e1bbc"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
     },
     "ab38108d05f815b7": {
      "d": {
@@ -1929,7 +1935,9 @@
       "envio": "202612300303|a",
       "dev": "ab38108d05f815b7"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
     },
     "1a7a0d962b26c89d": {
      "d": {
@@ -1941,7 +1949,9 @@
       "envio": "202612300303|a",
       "dev": "1a7a0d962b26c89d"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
     },
     "38c3280cd1c1a1a9": {
      "d": {
@@ -1953,7 +1963,9 @@
       "envio": "202612300303|a",
       "dev": "38c3280cd1c1a1a9"
      },
-     "max": 3
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
     },
     "12db695a90b8785c": {
      "d": {
@@ -1964,6 +1976,62 @@
       "grave": false,
       "envio": "202612300303|a",
       "dev": "12db695a90b8785c"
+     },
+     "max": 3,
+     "n": 1,
+     "ult": "2026-12-30T03:21-03:00"
+    }
+   }
+  },
+  "202612300321|a": {
+   "hora": "2026-12-30T03:21-03:00",
+   "vence": "2026-12-30T06:21-03:00",
+   "items": {
+    "11dddce8f477af37": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en La Palmira ahora",
+      "cuerpo": "38,8 mm en la hora de las 03 h y 42,2 mm en las últimas tres horas, según la estación Estación La Palmira - Escuela N° 70 (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-0c75de",
+      "grave": true,
+      "envio": "202612300321|a",
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en La Palmira ahora",
+      "cuerpo": "38,8 mm en la hora de las 03 h y 42,2 mm en las últimas tres horas, según la estación Estación La Palmira - Escuela N° 70 (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-0c75de",
+      "grave": true,
+      "envio": "202612300321|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en La Palmira ahora",
+      "cuerpo": "38,8 mm en la hora de las 03 h y 42,2 mm en las últimas tres horas, según la estación Estación La Palmira - Escuela N° 70 (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-0c75de",
+      "grave": true,
+      "envio": "202612300321|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🌧️ Lluvia intensa en La Palmira ahora",
+      "cuerpo": "38,8 mm en la hora de las 03 h y 42,2 mm en las últimas tres horas, según la estación Estación La Palmira - Escuela N° 70 (SNIH). Evitá circular por calles anegadas. Emergencias: 103.",
+      "url": "https://tablerocorrientes.github.io/#blkMed",
+      "tag": "ll-La Palmira-0c75de",
+      "grave": true,
+      "envio": "202612300321|a",
+      "dev": "1a7a0d962b26c89d"
      },
      "max": 3
     }
@@ -2141,7 +2209,15 @@
  "peor_todos": "2026-12-30T02:12-03:00",
  "cola_menor": [],
  "informe_intento": "2026-12-29 08",
- "lluvia_epis": {},
+ "lluvia_epis": {
+  "La Palmira": {
+   "inicio": "2026-12-30T03:21-03:00",
+   "acum": 38.8,
+   "n": 1,
+   "marca": "20261230-03",
+   "t": "2026-12-30T03:21-03:00"
+  }
+ },
  "zona_dia": {
   "2026-12-23": {
    "todos": 275,
@@ -2264,7 +2340,7 @@
   "2026-12-30": {
    "Capital": 251,
    "San Luis del Palmar": 8,
-   "todos": 124,
+   "todos": 128,
    "San Cosme": 8,
    "General Paz": 2,
    "Santo Tomé": 4,
