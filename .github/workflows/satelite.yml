@@ -1,0 +1,36 @@
+name: Satélite GOES-19 cada 10 minutos
+# Baja solo las imágenes del satélite (assets/sat.jpg, assets/sat/ y data/sat.json),
+# para que la imagen más nueva llegue al tablero con la menor demora posible.
+# El ciclo continuo (vigilancia.yml) sigue bajándolas también, como respaldo.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: satelite
+  cancel-in-progress: false
+jobs:
+  satelite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Bajar y publicar las imágenes
+        run: |
+          pip install -q pillow || true
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@gmail.com"
+          timeout 300 python3 tareas/satelite.py || true
+          git add assets/sat.jpg assets/sat data/sat.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Sin imágenes nuevas"; exit 0; fi
+          git commit -qm "Satélite, $(TZ=America/Argentina/Buenos_Aires date '+%d/%m/%Y %H:%M') h"
+          for i in 1 2 3 4; do
+            git push -q origin HEAD:main && exit 0
+            git pull -q --rebase -X theirs origin main || git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "No se pudo publicar esta vez; la próxima corrida lo reintenta"
