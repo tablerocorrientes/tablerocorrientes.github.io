@@ -2361,3 +2361,53 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     (function put(n){var t=document.getElementById('tcDest');if(t&&t.parentNode){t.parentNode.insertBefore(d,t);return;}if(n<20)setTimeout(function(){put(n+1);},1000);else document.body.insertBefore(d,document.body.firstChild);})(0);
   });
 }catch(e){}})();
+
+/* Lluvia caída y esperada, hora por hora, para la localidad que elija el vecino: barras medidas (últimas 24 h),
+   barras esperadas (próximas 24 h, promedio de los modelos) y el "techito" con la duración de la alerta del SMN */
+(function(){try{
+  if(!/^\/(index\.html)?$/.test(location.pathname))return;
+  var DEP={'Corrientes Capital':'Capital','Paso de la Patria':'San Cosme','Itatí':'Itatí','San Luis del Palmar':'San Luis del Palmar','Empedrado':'Empedrado','Goya':'Goya','Esquina':'Esquina','Bella Vista':'Bella Vista','Saladas':'Saladas','Mercedes':'Mercedes','Curuzú Cuatiá':'Curuzú Cuatiá','Paso de los Libres':'Paso de los Libres','Santo Tomé':'Santo Tomé','Gobernador Virasoro':'Santo Tomé','Ituzaingó':'Ituzaingó','Monte Caseros':'Monte Caseros','Isla Apipé':'Ituzaingó'};
+  var COL={rojo:'#c62828',naranja:'#ef7d12',amarillo:'#e8c100'},ORD={amarillo:1,naranja:2,rojo:3};
+  var P=null,L=null,A=null,loc=null;
+  function j(u){return fetch(u+'?v='+Math.floor(Date.now()/600000),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function nf(v){return String(Math.round(v*10)/10).replace('.',',');}
+  function hk(t){return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')+'T'+String(t.getHours()).padStart(2,'0');}
+  function medidas(){var out={},e=null;(L&&L.estaciones||[]).forEach(function(x){if(x.localidad===loc&&(!e||(e.total==null&&x.total!=null)))e=x;});
+    var C=(L&&L.columnas)||[],m=String(C[0]||'').match(/(\d+)\/(\d+) (\d+)/);if(!e||!m)return {e:e,v:out};
+    var n=new Date(),t=new Date(n.getFullYear(),+m[2]-1,+m[1],+m[3]);if(t-n>40*864e5)t.setFullYear(t.getFullYear()-1);
+    (e.valores||[]).forEach(function(v,i){if(v!=null)out[hk(new Date(t.getTime()+i*36e5))]=+v||0;});return {e:e,v:out};}
+  function pintar(){var box=document.getElementById('tcLlH');if(!box||!P)return;var R=((P.riesgo_horario||{}).ciudades||{}),C=R[loc];if(!C){loc='Corrientes Capital';C=R[loc];}if(!C)return;
+    var now=new Date(),h0=new Date(now.getFullYear(),now.getMonth(),now.getDate(),now.getHours()),T=[];for(var i=-23;i<=24;i++)T.push(new Date(h0.getTime()+i*36e5));
+    var M=medidas(),E={},X={};C.horas.forEach(function(h,i){E[h]=C.lluvia_prom[i]||0;X[h]=C.lluvia_max[i]||0;});
+    var dep=DEP[loc]||loc,al=((A&&A.alertas)||[]).filter(function(a){return (a.departamentos||[]).indexOf(dep)>=0&&Date.parse(a.hasta_iso)>now-0;});
+    var seen={};al=al.filter(function(a){var k=a.nivel+String(a.desde_iso).slice(0,13)+String(a.hasta_iso).slice(0,13);if(seen[k])return false;seen[k]=1;return true;});
+    var vals=T.map(function(t,i){var k=hk(t);return i<23?(M.v[k]!=null?M.v[k]:null):(E[k]!=null?E[k]:null);}),mx=Math.max(4,Math.max.apply(null,vals.map(function(v){return v||0;}))*1.15);
+    var W=640,H=270,x0=40,x1=W-8,y0=46,y1=200,bw=(x1-x0)/48,fut=vals.slice(23),pk=Math.max.apply(null,fut.map(function(v){return v||0;})),svg='';
+    for(var g=0;g<=mx;g+=Math.max(1,Math.round(mx/4))){var yy=y1-(y1-y0)*g/mx;svg+='<line x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'" stroke="#2b4a56" stroke-width="1"/><text x="'+(x0-4)+'" y="'+(yy+4)+'" font-size="16" fill="#9fb3bd" text-anchor="end">'+g+'</text>';}
+    al.forEach(function(a){var d=new Date(a.desde_iso),f=new Date(a.hasta_iso),ia=(d-T[0])/36e5,ib=(f-T[0])/36e5+1/60;ia=Math.max(0,ia);ib=Math.min(48,ib);if(ib<=ia)return;var c=COL[a.nivel]||COL.amarillo;
+      svg+='<rect x="'+(x0+ia*bw)+'" y="'+(y0-30-(a.nivel==='naranja'||a.nivel==='rojo'?0:0))+'" width="'+((ib-ia)*bw)+'" height="14" rx="3" fill="'+c+'"><title>Alerta '+esc(a.nivel)+' '+esc(a.desde)+' a '+esc(a.hasta)+'</title></rect><rect x="'+(x0+ia*bw)+'" y="'+(y0-16)+'" width="'+((ib-ia)*bw)+'" height="'+(y1-y0+16)+'" fill="'+c+'" opacity=".10"/>';});
+    vals.forEach(function(v,i){var t=T[i],k=hk(t),x=x0+i*bw;if(v==null){if(i<23)svg+='<rect x="'+(x+1)+'" y="'+(y1-2)+'" width="'+(bw-2)+'" height="2" fill="#2b4a56"/>';return;}
+      var h=(y1-y0)*Math.min(v,mx)/mx,fu=i>=23,c=fu?(pk>=1&&v>=pk*0.6?'#e53935':'#ff9800'):'#4fc3f7';
+      svg+='<rect class="'+(fu&&pk>=1&&v>=pk*0.6?'tcLlPk':'')+'" x="'+(x+1)+'" y="'+(y1-h)+'" width="'+(bw-2)+'" height="'+Math.max(h,v>0?1:0)+'" fill="'+c+'"><title>'+t.getDate()+'/'+(t.getMonth()+1)+' '+t.getHours()+' h: '+nf(v)+' mm'+(fu?' esperados (máximo de los modelos: '+nf(X[k]||0)+' mm)':' medidos')+'</title></rect>';});
+    var xa=x0+23*bw;svg+='<line x1="'+xa+'" x2="'+xa+'" y1="'+(y0-34)+'" y2="'+y1+'" stroke="#fff" stroke-width="2"/><text x="'+(xa+3)+'" y="'+(y1+40)+'" font-size="17" fill="#fff" font-weight="700">ahora</text>';
+    for(var q=5;q<48;q+=12){svg+='<text x="'+(x0+q*bw)+'" y="'+(y1+20)+'" font-size="16" fill="#9fb3bd">'+T[q].getHours()+' h</text>';}
+    var cai=0,nc=0;vals.slice(0,23).forEach(function(v){if(v!=null){cai+=v;nc++;}});var esp=fut.reduce(function(s,v){return s+(v||0);},0);
+    var hs=[];fut.forEach(function(v,i){if(pk>=1&&v>=pk*0.5)hs.push(i);});var fr=hs.length?(T[23+hs[0]].getHours()+' a '+((T[23+hs[hs.length-1]].getHours()+1)%24||24)+' h'):'';
+    var e=M.e,ct=e&&e.total!=null&&nc===0?nf(e.total)+' mm (parte del SMN)':nc?nf(cai)+' mm':(e&&e.ultimo?esc(String(e.ultimo).split(';')[0]):'sin dato');
+    var alt=al.length?al.map(function(a){var d=new Date(a.desde_iso),f=new Date(a.hasta_iso);return '<b style="color:'+(COL[a.nivel]||'#e8c100')+'">Alerta '+esc(a.nivel==='amarillo'?'amarilla':a.nivel)+'</b> de '+d.getHours()+' a '+(f.getMinutes()>=59?f.getHours()+1:f.getHours())+' h'+(a.rango_mm?' ('+a.rango_mm[0]+' a '+a.rango_mm[1]+' mm)':'');}).join(' · '):'Sin alerta del SMN para esta zona';
+    var opts=Object.keys(R).sort(function(a,b){return a==='Corrientes Capital'?-1:b==='Corrientes Capital'?1:a.localeCompare(b,'es');}).map(function(n){return '<option'+(n===loc?' selected':'')+'>'+esc(n)+'</option>';}).join('');
+    box.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><b style="flex:1;min-width:200px">🌧️ Lluvia caída y esperada, hora por hora</b><select id="tcLlHs" style="font-size:1rem;padding:6px;border-radius:8px">'+opts+'</select></div>'
+      +'<div style="font-size:.9rem;margin-bottom:4px">'+alt+'</div>'
+      +'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Lluvia hora por hora en '+esc(loc)+'">'+svg+'</svg>'
+      +'<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin:2px 0 6px"><span><i style="display:inline-block;width:12px;height:12px;background:#4fc3f7;vertical-align:middle"></i> Medida</span><span><i style="display:inline-block;width:12px;height:12px;background:#ff9800;vertical-align:middle"></i> Esperada</span><span><i style="display:inline-block;width:12px;height:12px;background:#e53935;vertical-align:middle"></i> Lo más fuerte</span><span><i style="display:inline-block;width:18px;height:8px;background:#ef7d12;vertical-align:middle"></i> Duración de la alerta</span></div>'
+      +'<div style="font-size:.95rem">Cayeron <b>'+ct+'</b> en las últimas 24 h'+(e&&e.estacion&&!/Sin estación/.test(e.estacion)?' (estación '+esc(e.estacion)+')':'')+'. Se esperan unos <b>'+nf(esp)+' mm</b> en las próximas 24 h'+(fr?', lo más fuerte de <b>'+fr+'</b>':'')+'.</div>'
+      +'<div style="font-size:.8rem;opacity:.85;margin-top:4px">Esperada: promedio de los modelos GFS, ICON y ECMWF, estimación no oficial. Tocá cada barra para ver el dato. La alerta del SMN indica lo que puede caer donde golpee una tormenta fuerte, y suele superar lo que marcan los modelos.</div>';
+    var s=document.getElementById('tcLlHs');if(s)s.onchange=function(){loc=s.value;try{localStorage.setItem('tc_llhloc',loc);}catch(e){}pintar();};}
+  function asegurar(){var ancla=document.getElementById('satTop');if(!ancla||document.getElementById('tcLlH'))return;
+    var d=document.createElement('section');d.id='tcLlH';d.style.cssText='margin:12px 0;padding:12px;border-radius:12px;background:#0f2f3c;color:#fff';ancla.parentNode.insertBefore(d,ancla);pintar();}
+  try{loc=localStorage.getItem('tc_llhloc');}catch(e){}
+  if(!loc){try{var z=window.tcZonaElegida?tcZonaElegida():null;loc=z&&z.loc;}catch(e){}}loc=loc||'Corrientes Capital';
+  var st=document.createElement('style');st.textContent='@keyframes tcLlB{50%{opacity:.35}}.tcLlPk{animation:tcLlB 1s infinite}';document.head.appendChild(st);
+  Promise.all([j('/data/pron.json'),j('/data/lluvia.json'),j('/data/fuentes/smn_alertas_local.json')]).then(function(r){P=r[0];L=r[1];A=r[2];asegurar();setInterval(asegurar,3000);});
+}catch(e){}})();

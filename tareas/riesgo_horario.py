@@ -17,7 +17,9 @@ CIUDADES = {
     'Corrientes Capital': (-27.47, -58.83), 'Goya': (-29.14, -59.26), 'Esquina': (-30.01, -59.53),
     'Bella Vista': (-28.51, -59.04), 'Mercedes': (-29.18, -58.08), 'Curuzú Cuatiá': (-29.79, -58.05),
     'Paso de los Libres': (-29.71, -57.09), 'Santo Tomé': (-28.55, -56.04), 'Gobernador Virasoro': (-28.05, -56.03),
-    'Ituzaingó': (-27.59, -56.69), 'Monte Caseros': (-30.25, -57.64), 'Saladas': (-28.25, -58.62)}
+    'Ituzaingó': (-27.59, -56.69), 'Monte Caseros': (-30.25, -57.64), 'Saladas': (-28.25, -58.62),
+    'Paso de la Patria': (-27.32, -58.57), 'Itatí': (-27.27, -58.24), 'San Luis del Palmar': (-27.51, -58.55),
+    'Empedrado': (-27.95, -58.81), 'Isla Apipé': (-27.50, -56.90)}
 MODELOS = {'gfs_seamless': 'GFS', 'icon_seamless': 'ICON', 'ecmwf_ifs025': 'ECMWF'}
 
 
