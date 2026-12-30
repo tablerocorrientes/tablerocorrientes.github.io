@@ -1308,7 +1308,10 @@
   "peor|Mercedes|2026123012": "2026-12-30T10:32-03:00",
   "peor|Curuzú Cuatiá|2026123012": "2026-12-30T10:32-03:00",
   "peor|Monte Caseros|2026123012": "2026-12-30T10:32-03:00",
-  "viento2|Saladas|20261230-1": "2026-12-30T10:32-03:00"
+  "viento2|Saladas|20261230-1": "2026-12-30T10:32-03:00",
+  "peorpaso|Goya|2026123010": "2026-12-30T11:05-03:00",
+  "peorpaso|Esquina|2026123010": "2026-12-30T11:05-03:00",
+  "peorpaso|Bella Vista|2026123010": "2026-12-30T11:05-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1329,7 +1332,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "30/12/2026, 10:57 h",
+ "actualizado": "30/12/2026, 11:05 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1664,12 +1667,10 @@
   }
  },
  "ultimo_envio": {
-  "fecha": "30/12/2026, 10:32 h",
+  "fecha": "30/12/2026, 11:05 h",
   "detalle": [
-   "⚡ Alerta temprana: tormenta intensificándose cerca de Saladas: 5 dispositivos",
-   "🌪️ Posible tormenta con viento fuerte en Saladas: 5 dispositivos",
-   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Curuzú Cuatiá: 2 dispositivos",
-   "🔴 URGENTE: en 1 h y 30 min, lo más intenso de la lluvia en Monte Caseros: 2 dispositivos"
+   "🟠 Sigue la alerta en Goya: 9 dispositivos",
+   "🟠 Sigue la alerta en Bella Vista: 2 dispositivos"
   ]
  },
  "pron": {
@@ -1691,7 +1692,7 @@
  },
  "informe_usuarios": "2026-12-30",
  "diario": "2026-12-30",
- "subs_ok": "2026-12-30T10:57-03:00",
+ "subs_ok": "2026-12-30T11:05-03:00",
  "subs_n": 82,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1700,10 +1701,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612290837|a": {
-   "hora": "2026-12-29T08:37-03:00",
-   "dispositivos": 81
-  },
   "202612290900|a": {
    "hora": "2026-12-29T09:00-03:00",
    "dispositivos": 75
@@ -1939,6 +1936,10 @@
   "202612301032|a": {
    "hora": "2026-12-30T10:32-03:00",
    "dispositivos": 9
+  },
+  "202612301105|a": {
+   "hora": "2026-12-30T11:05-03:00",
+   "dispositivos": 11
   }
  },
  "pend": {
@@ -1958,8 +1959,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T10:49-03:00"
+     "n": 3,
+     "ult": "2026-12-30T11:05-03:00"
     },
     "843eac8f788a98fc": {
      "d": {
@@ -1973,8 +1974,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T10:49-03:00"
+     "n": 3,
+     "ult": "2026-12-30T11:05-03:00"
     },
     "38c3280cd1c1a1a9": {
      "d": {
@@ -1988,8 +1989,8 @@
       "alarma": "naranja"
      },
      "max": 3,
-     "n": 2,
-     "ult": "2026-12-30T10:49-03:00"
+     "n": 3,
+     "ult": "2026-12-30T11:05-03:00"
     }
    }
   },
@@ -2008,8 +2009,8 @@
       "dev": "1a7a0d962b26c89d"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T10:49-03:00"
+     "n": 2,
+     "ult": "2026-12-30T11:05-03:00"
     },
     "6fac078758580441": {
      "d": {
@@ -2023,8 +2024,8 @@
       "imagen": "https://tablerocorrientes.github.io/icons/urgente.png"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T10:49-03:00"
+     "n": 2,
+     "ult": "2026-12-30T11:05-03:00"
     },
     "38c3280cd1c1a1a9": {
      "d": {
@@ -2037,8 +2038,8 @@
       "dev": "38c3280cd1c1a1a9"
      },
      "max": 3,
-     "n": 1,
-     "ult": "2026-12-30T10:49-03:00"
+     "n": 2,
+     "ult": "2026-12-30T11:05-03:00"
     }
    }
   }
@@ -2213,19 +2214,23 @@
   },
   "Goya|naranja|2026-12-30T06|2026-12-30T14": {
    "mm": 16.0,
-   "t": "2026-12-30T10:00:00-03:00"
+   "t": "2026-12-30T10:00:00-03:00",
+   "paso": true
   },
   "Esquina|naranja|2026-12-30T06|2026-12-30T14": {
    "mm": 10.8,
-   "t": "2026-12-30T10:00:00-03:00"
+   "t": "2026-12-30T10:00:00-03:00",
+   "paso": true
   },
   "Bella Vista|naranja|2026-12-30T06|2026-12-30T14": {
    "mm": 10.0,
-   "t": "2026-12-30T10:00:00-03:00"
+   "t": "2026-12-30T10:00:00-03:00",
+   "paso": true
   },
   "Esquina|naranja|2026-12-30T09|2026-12-30T14": {
    "mm": 6.6,
-   "t": "2026-12-30T10:00:00-03:00"
+   "t": "2026-12-30T10:00:00-03:00",
+   "paso": true
   },
   "Goya|naranja|2026-12-30T09|2026-12-30T14": {
    "mm": 19.1,
@@ -2384,11 +2389,11 @@
    "Santo Tomé": 10,
    "Mburucuyá": 36,
    "Itatí": 6,
-   "Bella Vista": 11,
+   "Bella Vista": 12,
    "Saladas": 9,
-   "Goya": 113,
+   "Goya": 122,
    "Curuzú Cuatiá": 7,
-   "San Roque": 9,
+   "San Roque": 10,
    "Sauce": 5,
    "Monte Caseros": 18
   }
