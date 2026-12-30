@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro ciudadano de anegamientos · Tablero Ciudadano de Corrientes</title>
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<style>body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b2530;color:#eef4f6;line-height:1.45}main{max-width:760px;margin:0 auto;padding:14px}a{color:#ffd27a}h1{font-size:1.5rem;margin:.3em 0}.c{background:#0f2f3c;border-radius:12px;padding:14px;margin:14px 0}.n{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;color:#0b2530}.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}.f img{width:100%;border-radius:8px;display:block}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border-bottom:1px solid #24475c;padding:6px;text-align:left;vertical-align:top}.m{opacity:.8;font-size:.9rem}</style></head>
+<body><main><p><a href="/">← Volver al Tablero Ciudadano</a></p>
+<h1>📸 Registro ciudadano de anegamientos</h1>
+<p class="m" id="ex"></p><div id="ent"></div>
+<div class="c"><h2 style="font-size:1.15rem;margin-top:0">Historial para análisis</h2><p class="m">Cada observación se compara con la lluvia por hora de las estaciones oficiales y con la altura del Paraná, para saber cuánto soportan realmente los desagües.</p><div style="overflow-x:auto"><table id="tb"><tr><th>Fecha y hora</th><th>Lugar</th><th>Qué se vio</th><th>Lluvia y río</th></tr></table></div></div>
+<p class="m">Si ve agua en su calle, puede enviar su reporte, aunque sea anónimo y sin fotos, desde el <a href="/">Tablero Ciudadano</a>.</p></main>
+<script>
+var C={1:'#b0bec5',2:'#ffd54f',3:'#ff9800',4:'#ef5350',5:'#c62828'};
+function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function f(d){var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+fetch('/data/registro_ciudadano.json?v='+Date.now()).then(function(r){return r.json();}).then(function(J){document.getElementById('ex').textContent=J.explicacion;
+ document.getElementById('ent').innerHTML=J.entradas.slice().reverse().map(function(x){return '<div class="c" id="'+e(x.id)+'"><div><span class="n" style="background:'+(C[x.nivel]||'#ffd54f')+'">'+e(x.nivel_texto)+'</span> <b>'+f(x.fecha)+', '+e(x.hora)+' h</b></div><h2 style="font-size:1.15rem;margin:.4em 0">'+e(x.localidad)+': '+e(x.lugar)+'</h2><p>'+e(x.descripcion)+'</p><p><b>Lluvia:</b> '+e(x.lluvia_hora_texto)+'; '+String(x.lluvia_24h_mm).replace('.',',')+' mm en 24 h. <b>Paraná:</b> '+String(x.rio_m).replace('.',',')+' m. <b>Alerta:</b> '+e(x.alerta)+'.</p>'+(x.comparacion?'<p><b>Para comparar:</b> '+e(x.comparacion)+'</p>':'')+'<p class="m">'+e(x.fuente)+'.</p><div class="f">'+(x.fotos||[]).map(function(u){return '<a href="'+e(u)+'" target="_blank"><img loading="lazy" src="'+e(u)+'" alt="Foto del registro"></a>';}).join('')+'</div></div>';}).join('');
+ setTimeout(function(){if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}},300);});
+fetch('/data/registro/anegamientos.csv?v='+Date.now()).then(function(r){return r.text();}).then(function(t){var R=[],row=[],c='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++;}else if(ch=='"')q=false;else c+=ch;}else if(ch=='"')q=true;else if(ch==','){row.push(c);c='';}else if(ch=='\n'){row.push(c);R.push(row);row=[];c='';}else if(ch!='\r')c+=ch;}if(c||row.length){row.push(c);R.push(row);}
+ var tb=document.getElementById('tb');R.slice(1).filter(function(r){return r.length>5;}).reverse().forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td>'+e(f(r[0]))+' '+e(r[1])+' h</td><td>'+e(r[2])+', '+e(r[3])+'</td><td>'+e(r[5])+'</td><td>'+e(r[6])+'</td>';tb.appendChild(tr);});});
+</script></body></html>

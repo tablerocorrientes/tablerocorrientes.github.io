@@ -2411,3 +2411,15 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   var st=document.createElement('style');st.textContent='@keyframes tcLlB{50%{opacity:.35}}.tcLlPk{animation:tcLlB 1s infinite}';document.head.appendChild(st);
   Promise.all([j('/data/pron.json'),j('/data/lluvia.json'),j('/data/fuentes/smn_alertas_local.json')]).then(function(r){P=r[0];L=r[1];A=r[2];asegurar();setInterval(asegurar,3000);});
 }catch(e){}})();
+
+/* Registro ciudadano: la observación de campo más reciente (últimas 36 h), titilante en la portada, con enlace a las fotos */
+(function(){try{
+  if(!/^\/(index\.html)?$/.test(location.pathname))return;
+  fetch('/data/registro_ciudadano.json?v='+Math.floor(Date.now()/600000),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(J){
+    var x=J&&J.entradas&&J.entradas[J.entradas.length-1];if(!x)return;var t=new Date(x.fecha+'T'+x.hora+':00-03:00');if(Date.now()-t>36*36e5)return;
+    var st=document.createElement('style');st.textContent='@keyframes tcRgB{0%,100%{box-shadow:0 0 0 3px #ffd27a}50%{box-shadow:0 0 0 3px transparent}}#tcRegC{animation:tcRgB 1.2s infinite}';document.head.appendChild(st);
+    var a=document.createElement('a');a.id='tcRegC';a.href='/registro/#'+x.id;a.style.cssText='display:flex;gap:12px;align-items:center;margin:12px 0;padding:10px 12px;border-radius:12px;background:#7a1010;color:#fff;text-decoration:none';
+    var p=x.fecha.split('-');a.innerHTML=(x.fotos&&x.fotos[0]?'<img src="'+x.fotos[0]+'" alt="" style="width:84px;height:84px;object-fit:cover;border-radius:8px;flex:none">':'')+'<span><b>📸 Registro ciudadano, '+p[2]+'/'+p[1]+', '+x.hora+' h</b><br>'+x.lugar.replace(/</g,'&lt;')+': '+x.nivel_texto.toLowerCase()+', con '+String(x.lluvia_hora_mm).replace('.',',')+' mm por hora y el Paraná en '+String(x.rio_m).replace('.',',')+' m.<br><u>Ver las fotos y el registro</u></span>';
+    (function put(n){var d=document.getElementById('tcDest');if(d&&d.parentNode){d.parentNode.insertBefore(a,d);return;}if(n<20)setTimeout(function(){put(n+1);},1000);})(0);
+  });
+}catch(e){}})();
