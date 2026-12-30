@@ -1,8 +1,8 @@
 {
- "actualizado": "30/12/2026, 07:17 h",
+ "actualizado": "30/12/2026, 07:50 h",
  "puertos": {
   "Ituzaingó": {
-   "actual": 4.38,
+   "actual": 4.34,
    "alerta": 3.5,
    "evacuacion": 4,
    "escenarios": [
@@ -13,19 +13,19 @@
      "pron": [
       [
        "2026-12-31",
-       4.38
+       4.34
       ],
       [
        "2027-01-01",
-       4.38
+       4.34
       ],
       [
        "2027-01-02",
-       4.38
+       4.34
       ],
       [
        "2027-01-03",
-       4.38
+       4.34
       ]
      ],
      "margen": 0.3,
@@ -42,9 +42,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 4.38,
+    "h": 4.34,
     "fecha": "2026-12-31",
-    "h_con_margen": 4.68
+    "h_con_margen": 4.64
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -184,7 +184,7 @@
    }
   },
   "Corrientes": {
-   "actual": 8.35,
+   "actual": 8.36,
    "alerta": 6.5,
    "evacuacion": 7,
    "escenarios": [
@@ -195,27 +195,27 @@
      "pron": [
       [
        "2026-12-31",
-       8.38
+       8.39
       ],
       [
        "2027-01-01",
-       8.37
+       8.39
       ],
       [
        "2027-01-02",
-       8.36
+       8.38
       ],
       [
        "2027-01-03",
-       8.33
+       8.35
       ],
       [
        "2027-01-04",
-       8.27
+       8.29
       ],
       [
        "2027-01-05",
-       8.21
+       8.23
       ]
      ],
      "margen": 0.23,
@@ -234,31 +234,31 @@
      "pron": [
       [
        "2026-12-31",
-       8.38
+       8.39
       ],
       [
        "2027-01-01",
-       8.37
+       8.39
       ],
       [
        "2027-01-02",
-       8.36
+       8.38
       ],
       [
        "2027-01-03",
-       8.33
+       8.35
       ],
       [
        "2027-01-04",
-       8.27
+       8.29
       ],
       [
        "2027-01-05",
-       8.21
+       8.23
       ]
      ],
      "margen": 0.25,
-     "resumen": "Yacyretá más el río Paraguay: pico de 8,38 m el 31/12.",
+     "resumen": "Yacyretá más el río Paraguay: pico de 8,39 m el 01/01.",
      "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 9 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
      "verificacion": {
       "n": 10,
@@ -353,6 +353,78 @@
     "escenario": "Escenario base",
     "cuadros": [],
     "h_referencia": 5.5,
+    "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
+   }
+  },
+  "Bella Vista": {
+   "actual": 7.2,
+   "alerta": 6,
+   "evacuacion": 6.4,
+   "escenarios": [
+    {
+     "id": "base",
+     "nombre": "Escenario base",
+     "motor": "Itaipú e Iguazú",
+     "pron": [
+      [
+       "2026-12-31",
+       7.23
+      ],
+      [
+       "2027-01-01",
+       7.25
+      ],
+      [
+       "2027-01-02",
+       7.27
+      ],
+      [
+       "2027-01-03",
+       7.29
+      ],
+      [
+       "2027-01-04",
+       7.29
+      ],
+      [
+       "2027-01-05",
+       7.23
+      ],
+      [
+       "2027-01-06",
+       7.19
+      ],
+      [
+       "2027-01-07",
+       7.13
+      ],
+      [
+       "2027-01-08",
+       7.08
+      ]
+     ],
+     "margen": 0.27,
+     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
+     "detalle": "Usa la descarga de Itaipú e Iguazú con 11 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "verificacion": {
+      "n": 10,
+      "aciertos_pct": 100,
+      "error_medio_cm": 7,
+      "sesgo_cm": 7
+     }
+    }
+   ],
+   "peor": {
+    "id": "base",
+    "nombre": "Escenario base",
+    "h": 7.29,
+    "fecha": "2027-01-03",
+    "h_con_margen": 7.56
+   },
+   "simulacion": {
+    "escenario": "Escenario base",
+    "cuadros": [],
+    "h_referencia": 5.0,
     "nota": "Simulación ilustrativa: el rojo crece desde el agua existente o se retira hacia el cauce en proporción a la altura proyectada. No es una imagen real. Cuando llega una pasada nueva del radar, la imagen real la reemplaza."
    }
   },
