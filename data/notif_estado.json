@@ -1346,7 +1346,12 @@
   "inicio|smn|alerta|naranja|tormentas|2026-12-30T13|2026-12-30T20|b24422b7|17": "2026-12-30T13:14-03:00",
   "peor|Goya|2026123014": "2026-12-30T13:14-03:00",
   "ll|Corrientes Capital|20261230-13": "2026-12-30T13:14-03:00",
-  "ll|Santo Tomé|20261230-13": "2026-12-30T13:14-03:00"
+  "ll|Santo Tomé|20261230-13": "2026-12-30T13:14-03:00",
+  "riesgo|Goya|2026123013": "2026-12-30T13:14-03:00",
+  "riesgo|Lavalle|2026123013": "2026-12-30T13:14-03:00",
+  "riesgo|Monte Caseros|2026123013": "2026-12-30T13:14-03:00",
+  "riesgo|San Roque|2026123013": "2026-12-30T13:14-03:00",
+  "riesgo|Santo Tomé|2026123013": "2026-12-30T13:14-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 2,
@@ -1684,11 +1689,11 @@
  "ultimo_envio": {
   "fecha": "30/12/2026, 13:14 h",
   "detalle": [
-   "⏰ Comienza la alerta amarilla por tormentas: 66 dispositivos",
-   "🌧️ Lluvia intensa en Corrientes Capital ahora: 54 dispositivos",
-   "⏰ Comienza la alerta naranja por tormentas: 24 dispositivos",
-   "🌧️ Lluvia intensa en Santo Tomé ahora: 5 dispositivos",
-   "🔴 URGENTE: en una hora, lo más intenso de la lluvia en Goya: 9 dispositivos"
+   "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h: 12 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Lavalle, de 13 a 15 h: 4 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Monte Caseros, de 13 a 15 h: 6 dispositivos",
+   "🏘️ Zonas que podrían anegarse en San Roque, de 13 a 21 h: 5 dispositivos",
+   "🏘️ Zonas que podrían anegarse en Santo Tomé, de 13 a 21 h: 5 dispositivos"
   ]
  },
  "pron": {
@@ -1957,7 +1962,7 @@
   },
   "202612301314|a": {
    "hora": "2026-12-30T13:14-03:00",
-   "dispositivos": 141
+   "dispositivos": 32
   }
  },
  "pend": {
@@ -2032,30 +2037,6 @@
      },
      "max": 3
     },
-    "3918cf82abb1fe91": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "3918cf82abb1fe91"
-     },
-     "max": 3
-    },
-    "05b2892bf12f10f1": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "05b2892bf12f10f1"
-     },
-     "max": 3
-    },
     "4f8086a8180362a7": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2089,31 +2070,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "b11183d09b222852"
-     },
-     "max": 3
-    },
-    "4fed04d8501ad783": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "4fed04d8501ad783"
-     },
-     "max": 3
-    },
-    "11dddce8f477af37": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 13:17 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-b8593b",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "11dddce8f477af37",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     },
@@ -2177,18 +2133,6 @@
      },
      "max": 3
     },
-    "222c33b6d6adc22c": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "222c33b6d6adc22c"
-     },
-     "max": 3
-    },
     "74456c2490de87eb": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2237,43 +2181,6 @@
      },
      "max": 3
     },
-    "05feb3c02feddf34": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "05feb3c02feddf34"
-     },
-     "max": 3
-    },
-    "267b021b637fd03d": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "267b021b637fd03d"
-     },
-     "max": 3
-    },
-    "88d7319b9a8199ba": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 13:17 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-b8593b",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "88d7319b9a8199ba",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "06a88c90b1ad699d": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2296,18 +2203,6 @@
       "envio": "202612301314|a",
       "dev": "4aac95389e15c63d",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "d6dcff051fe84d23": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "d6dcff051fe84d23"
      },
      "max": 3
     },
@@ -2336,18 +2231,6 @@
      },
      "max": 3
     },
-    "f40692cd5d896590": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "f40692cd5d896590"
-     },
-     "max": 3
-    },
     "af6dfde40be905b0": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2357,43 +2240,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "af6dfde40be905b0"
-     },
-     "max": 3
-    },
-    "f7eb62838885f084": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-b24422b7|17-addfc5",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "f7eb62838885f084",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "f470bbbe511838d4": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "f470bbbe511838d4"
-     },
-     "max": 3
-    },
-    "7aa46790206b6c47": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "7aa46790206b6c47"
      },
      "max": 3
     },
@@ -2409,30 +2255,6 @@
      },
      "max": 3
     },
-    "2437d1f9a15af4df": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "2437d1f9a15af4df"
-     },
-     "max": 3
-    },
-    "15d43873bf5765e8": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "15d43873bf5765e8"
-     },
-     "max": 3
-    },
     "8d50ac829c2e1bbc": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2442,19 +2264,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "8d50ac829c2e1bbc"
-     },
-     "max": 3
-    },
-    "ab38108d05f815b7": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 13:17 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-b8593b",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "ab38108d05f815b7",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     },
@@ -2495,30 +2304,6 @@
      },
      "max": 3
     },
-    "6293259f41452101": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "6293259f41452101"
-     },
-     "max": 3
-    },
-    "abb17a3934c4d3b2": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "abb17a3934c4d3b2"
-     },
-     "max": 3
-    },
     "a1130450701d860b": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2556,18 +2341,6 @@
      },
      "max": 3
     },
-    "9fb7ad3ac59d3d3a": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "9fb7ad3ac59d3d3a"
-     },
-     "max": 3
-    },
     "66695f43ea971ee3": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2577,19 +2350,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "66695f43ea971ee3"
-     },
-     "max": 3
-    },
-    "e809f4392b6d6e54": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta naranja por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 20:59 h. Concepción, Curuzú Cuatiá, General Alvear, Mercedes, Paso de los Libres, San Martín, San Roque, Santo Tomé, Sauce. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-b24422b7|17-addfc5",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "e809f4392b6d6e54",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     },
@@ -2614,31 +2374,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "ef59f882773f2f2c"
-     },
-     "max": 3
-    },
-    "4d2e9f814de78140": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "4d2e9f814de78140"
-     },
-     "max": 3
-    },
-    "1a7a0d962b26c89d": {
-     "d": {
-      "titulo": "⚠️ Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. ⏰ Comienza la alerta amarilla por tormentas: Rige desde las 13:17 h hasta las 14:59 h. Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-b8593b",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "1a7a0d962b26c89d",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     },
@@ -2679,30 +2414,6 @@
      },
      "max": 3
     },
-    "73bdd813a134a0fb": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "73bdd813a134a0fb"
-     },
-     "max": 3
-    },
-    "90b6aae18309b6d2": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "90b6aae18309b6d2"
-     },
-     "max": 3
-    },
     "dd52664cee3b9c7b": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2725,31 +2436,6 @@
       "envio": "202612301314|a",
       "dev": "028cb6836b25e92c",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "391407a5cb2d023f": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. 🔴 URGENTE: en una hora, lo más intenso de la lluvia en Goya: En una hora, cerca de las 14 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 5,8 mm en una hora). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-3fa2c4",
-      "grave": true,
-      "envio": "202612301314|a",
-      "dev": "391407a5cb2d023f",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "30d96a2851f9d1c2": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "30d96a2851f9d1c2"
      },
      "max": 3
     },
@@ -2776,18 +2462,6 @@
       "envio": "202612301314|a",
       "dev": "843eac8f788a98fc",
       "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
-    "32d5be32039f3556": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "32d5be32039f3556"
      },
      "max": 3
     },
@@ -2827,31 +2501,6 @@
      },
      "max": 3
     },
-    "f872baf63fd24aec": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "f872baf63fd24aec"
-     },
-     "max": 3
-    },
-    "ec95fbf75764154e": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. 🔴 URGENTE: en una hora, lo más intenso de la lluvia en Goya: En una hora, cerca de las 14 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 5,8 mm en una hora). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-3fa2c4",
-      "grave": true,
-      "envio": "202612301314|a",
-      "dev": "ec95fbf75764154e",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
-     },
-     "max": 3
-    },
     "38c3280cd1c1a1a9": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2861,19 +2510,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "38c3280cd1c1a1a9"
-     },
-     "max": 3
-    },
-    "94b4ac338b908ddf": {
-     "d": {
-      "titulo": "🚨 Alertas para tu zona: varias",
-      "cuerpo": "⏰ Comienza la alerta naranja por tormentas: Rige desde las 13:17 h hasta las 14:59 h. 🔴 URGENTE: en una hora, lo más intenso de la lluvia en Goya: En una hora, cerca de las 14 h, se prevé la lluvia más intensa en tu zona (lluvia de hasta 5,8 mm en una hora). Fuente oficial: SMN. Te llega por el Tablero Ciudadano de Corrientes: la información oficial tiene que llegar al ciudadano, sin que tenga que salir a buscarla.",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-grupo-202612301314-3fa2c4",
-      "grave": true,
-      "envio": "202612301314|a",
-      "dev": "94b4ac338b908ddf",
-      "imagen": "https://tablerocorrientes.github.io/icons/alerta-naranja.png"
      },
      "max": 3
     },
@@ -2898,18 +2534,6 @@
       "grave": false,
       "envio": "202612301314|a",
       "dev": "12db695a90b8785c"
-     },
-     "max": 3
-    },
-    "5fd1fc203d726267": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "5fd1fc203d726267"
      },
      "max": 3
     },
@@ -2939,18 +2563,6 @@
      },
      "max": 3
     },
-    "00d85773125011a0": {
-     "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
-      "envio": "202612301314|a",
-      "dev": "00d85773125011a0"
-     },
-     "max": 3
-    },
     "1e07a35bdb556a04": {
      "d": {
       "titulo": "⏰ Comienza la alerta amarilla por tormentas",
@@ -2976,15 +2588,99 @@
      },
      "max": 3
     },
-    "96e5811992de82a4": {
+    "11dddce8f477af37": {
      "d": {
-      "titulo": "⏰ Comienza la alerta amarilla por tormentas",
-      "cuerpo": "Rige desde las 13:17 h hasta las 14:59 h. Berón de Astrada, Capital, Empedrado, General Paz, Itatí, Ituzaingó, Mburucuyá, Saladas, San Cosme, San Luis del Palmar, San Miguel. Fuente oficial: Servicio Meteorológico Nacional (SMN).",
-      "url": "https://tablerocorrientes.github.io/#capAle",
-      "tag": "smn-ini-f072d99f|17-b7dcd0",
-      "grave": false,
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
       "envio": "202612301314|a",
-      "dev": "96e5811992de82a4"
+      "dev": "11dddce8f477af37"
+     },
+     "max": 3
+    },
+    "88d7319b9a8199ba": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "88d7319b9a8199ba"
+     },
+     "max": 3
+    },
+    "f7eb62838885f084": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en San Roque, de 13 a 21 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Costa del río Santa Lucía: campos deportivos. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-San Roque-6e9488",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "f7eb62838885f084"
+     },
+     "max": 3
+    },
+    "ab38108d05f815b7": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "ab38108d05f815b7"
+     },
+     "max": 3
+    },
+    "1a7a0d962b26c89d": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "1a7a0d962b26c89d"
+     },
+     "max": 3
+    },
+    "391407a5cb2d023f": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "391407a5cb2d023f"
+     },
+     "max": 3
+    },
+    "ec95fbf75764154e": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "ec95fbf75764154e"
+     },
+     "max": 3
+    },
+    "94b4ac338b908ddf": {
+     "d": {
+      "titulo": "🏘️ Zonas que podrían anegarse en Goya, de 13 a 15 h",
+      "cuerpo": "Con hasta 150 mm de lluvia ya se anegaron: Calles de distintas zonas de la ciudad, Parque Industrial. Defensa Civil 103 · Emergencias 911 · Bomberos 100.",
+      "url": "https://tablerocorrientes.github.io/provincia/",
+      "tag": "riesgo-Goya-5252c5",
+      "grave": true,
+      "envio": "202612301314|a",
+      "dev": "94b4ac338b908ddf"
      },
      "max": 3
     }
@@ -3392,19 +3088,19 @@
   "2026-12-30": {
    "Capital": 844,
    "San Luis del Palmar": 32,
-   "todos": 388,
+   "todos": 408,
    "San Cosme": 28,
    "General Paz": 8,
-   "Santo Tomé": 15,
+   "Santo Tomé": 16,
    "Mburucuyá": 45,
    "Itatí": 9,
    "Bella Vista": 14,
    "Saladas": 12,
-   "Goya": 166,
+   "Goya": 174,
    "Curuzú Cuatiá": 10,
-   "San Roque": 13,
+   "San Roque": 14,
    "Sauce": 8,
-   "Monte Caseros": 26
+   "Monte Caseros": 28
   }
  },
  "rio_hito": {
