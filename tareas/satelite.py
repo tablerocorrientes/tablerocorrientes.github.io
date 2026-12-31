@@ -48,7 +48,8 @@ ARCHIVO = "assets/sat/archivo"
 
 
 def archivar(origen, t):
-    """Con alerta o lluvia, cada cuadro se guarda además en el archivo permanente (un folder por día, hora de Argentina),
+    """Con alerta o lluvia, cada cuadro se guarda además en el archivo permanente (un folder por día, hora de Argentina);
+    sin alerta ni lluvia se guarda un cuadro por hora, para que todos los días queden registrados.
     para poder ver después la evolución de las tormentas de cualquier día con alerta."""
     import shutil
     loc = t.astimezone(ART)
@@ -93,7 +94,7 @@ def cuadros(nombres, actual):
                 img = Image.open(io.BytesIO(bajar(BASE + clave + "_GOES19-ABI-ssa-13-1800x1080.jpg", 60))).convert("RGB")
                 img.crop((560, 200, 1160, 580)).save(dest, "JPEG", quality=70, optimize=True)
                 nuevos += 1
-                if activo:
+                if activo or t.minute == 0:
                     archivar(dest, t)
             except Exception as e:
                 print("Satélite: cuadro %s sin respuesta (%s)" % (clave, e))
