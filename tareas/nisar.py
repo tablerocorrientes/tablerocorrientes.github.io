@@ -77,6 +77,11 @@ def resumen():
             if r:
                 filas.append(r)
     filas.sort(key=lambda f: (f['localidad'], f['fecha']))
+    ctl = {(f['fecha'], f['orbita']): f['senal_moderada_pct'] for f in filas if f['localidad'] == 'Corrientes Capital'}
+    for f in filas:  # si el control sin desborde marca más de 3 %, la pasada está alterada (lluvia, suelo mojado)
+        c = ctl.get((f['fecha'], f['orbita']))
+        f['control_capital_pct'] = c
+        f['confiable'] = c is not None and c <= 3
     json.dump({'actualizado': __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
                'fuente': 'NISAR (NASA-ISRO), radar banda L, producto GCOV de 20 m, ASF DAAC. Cálculo no oficial del Tablero Ciudadano.',
                'metodo': 'Aumento de la retrodispersión HH respecto de una pasada seca de la misma órbita (4/10/2026 o 30/9/2026), corregido por el cambio medio fuera de la zona urbana. Es un mínimo: el radar solo marca agua donde se produce doble rebote.',
