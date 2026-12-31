@@ -30,7 +30,7 @@ label{font-size:.9rem}#m2,#m3{height:62vh;min-height:360px;border-radius:14px;ov
 <div class="card"><details><summary>Cómo leer el mapa y sus límites</summary>
 <p class="s"><b>Sentinel-1</b> (Agencia Espacial Europea, procesado por la NASA): radar de onda corta, 5,6 cm. Ve el agua abierta: río, bañados y campos. No ve el agua debajo de los árboles ni entre las casas. Celeste: agua donde a comienzos de octubre no había.</p>
 <p class="s"><b>NISAR</b> (NASA e ISRO, India): radar de onda larga, 24 cm. Atraviesa el follaje: cuando hay agua al pie de paredes y árboles, la onda rebota dos veces y vuelve con más fuerza. Rojo y naranja: señal fuerte y moderada, comparada con la época seca. Es un mínimo: marca agua solo donde se produce el doble rebote. Si la ciudad de control, Corrientes Capital, marca señal en la misma pasada, esa pasada se descarta.</p>
-<p class="s"><b>3D</b>: el relieve está exagerado 3 veces para que se note, y los edificios provienen de OpenStreetMap, donde están cargados. No hay agua simulada: las capas son las que vio cada radar.</p>
+<p class="s"><b>3D</b>: el relieve está exagerado 1,5 veces para que se note, y los edificios provienen de OpenStreetMap, donde están cargados. No hay agua simulada: las capas son las que vio cada radar.</p>
 <p class="s">Cada satélite pasa en días distintos: el mapa muestra la última pasada de cada uno hasta la fecha elegida. Sentinel-1 pasa cada 6 a 12 días; NISAR, cada 6 días. Fuentes: NASA OPERA, ASF DAAC, Landsat (zona urbana), Esri (imagen de fondo), OpenStreetMap.</p></details></div>
 <div class="lnk"><a href="/#capSat">Ver todos los satélites del tablero</a><a href="https://whatsapp.com/channel/0029VbEak6FLikg6MmUR651l">Canal de WhatsApp</a></div>
 </main>
@@ -67,7 +67,7 @@ Promise.all([J('/data/nisar/resumen.json'),J('/data/nisar/sentinel_fechas.json')
        dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14,encoding:'terrarium',attribution:'Relieve: Mapzen, AWS'},
        osm:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap'}},
       layers:[{id:'fondo',type:'raster',source:'esri'},{id:'edif',type:'fill-extrusion',source:'osm','source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#e8e2d6','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}}],
-      terrain:{source:'dem',exaggeration:3},sky:{}}});
+      terrain:{source:'dem',exaggeration:1.5},sky:{}}});
    m3.addControl(new maplibregl.NavigationControl({visualizePitch:true}));m3.on('load',function(){listo3=true;pintar();});m3.on('error',function(e){console.log('mapa 3D',e&&e.error&&e.error.message);});}
   else{m3.jumpTo({center:[l[3],l[2]],zoom:13.7,pitch:60,bearing:-25});setTimeout(function(){m3.resize();pintar();},150);}}
  function modoSet(x){modo=x;$('b2').classList.toggle('on',x==='2');$('b3').classList.toggle('on',x==='3');$('m2').style.display=x==='2'?'':'none';$('m3').style.display=x==='3'?'':'none';if(x==='2')ver2();else ver3();}
