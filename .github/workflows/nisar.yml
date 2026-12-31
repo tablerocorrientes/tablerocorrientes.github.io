@@ -13,7 +13,7 @@ permissions:
 jobs:
   nisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Bajar y recortar NISAR
@@ -22,7 +22,7 @@ jobs:
           EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
           NISAR_FECHAS: ${{ inputs.fechas }}
         run: |
-          pip install -q h5py pyproj numpy pillow
+          pip install -q h5py pyproj numpy pillow scipy
           python3 tareas/nisar.py
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"

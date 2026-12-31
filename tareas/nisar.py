@@ -10,12 +10,12 @@ HH y HV en dB (data/nisar/<localidad>_<fecha>_<orbita>.npz). Borra el archivo gr
 import csv, io, json, os, subprocess, sys, tempfile, urllib.request
 import numpy as np
 
-LUG = {
-    'paso_de_la_patria': (-27.316, -58.572),
-    'itati': (-27.270, -58.243),
-    'corrientes_capital': (-27.470, -58.830),
-    'san_luis_del_palmar': (-27.508, -58.556),
-    'empedrado': (-27.951, -58.806),
+LUG = {  # localidades con evacuados o cerca de la cota de evacuación (31/12/2026); Corrientes Capital es además el control
+    'paso_de_la_patria': (-27.316, -58.572), 'itati': (-27.270, -58.243), 'corrientes_capital': (-27.470, -58.830),
+    'san_luis_del_palmar': (-27.508, -58.556), 'empedrado': (-27.951, -58.806), 'isla_apipe': (-27.500, -56.800),
+    'ituzaingo': (-27.590, -56.690), 'ita_ibate': (-27.430, -57.340), 'yahape': (-27.370, -57.650),
+    'bella_vista': (-28.510, -59.040), 'santa_lucia': (-28.990, -59.100), 'goya': (-29.140, -59.260),
+    'esquina': (-30.010, -59.530), 'paso_de_los_libres': (-29.710, -57.090), 'monte_caseros': (-30.250, -57.640),
 }
 MEDIO = 4000  # metros a cada lado
 API = 'https://api.daac.asf.alaska.edu/services/search/param'
@@ -23,7 +23,43 @@ SAL = 'data/nisar'
 FOT = 'assets/nisar'
 REF = {'A': '20261004', 'D': '20260930'}  # pasadas de referencia en época seca (río a 4,1 m)
 NOMBRE = {'paso_de_la_patria': 'Paso de la Patria', 'itati': 'Itatí', 'corrientes_capital': 'Corrientes Capital',
-          'san_luis_del_palmar': 'San Luis del Palmar', 'empedrado': 'Empedrado'}
+          'san_luis_del_palmar': 'San Luis del Palmar', 'empedrado': 'Empedrado', 'isla_apipe': 'Isla Apipé',
+          'ituzaingo': 'Ituzaingó', 'ita_ibate': 'Itá Ibaté', 'yahape': 'Yahapé', 'bella_vista': 'Bella Vista',
+          'santa_lucia': 'Santa Lucía', 'goya': 'Goya', 'esquina': 'Esquina', 'paso_de_los_libres': 'Paso de los Libres',
+          'monte_caseros': 'Monte Caseros'}
+
+
+def referencia(nom, orb):
+    """Pasada seca de referencia: la primera disponible de esa localidad y órbita (fines de septiembre o comienzos de octubre)."""
+    if nom in ('paso_de_la_patria', 'itati', 'corrientes_capital', 'san_luis_del_palmar', 'empedrado') and orb in REF:
+        return REF[orb]
+    fs = sorted(f[:-4].rsplit('_', 2)[1] for f in os.listdir(SAL) if f.startswith(nom + '_') and f.endswith(f'_{orb}.npz') and not f.startswith('mascara_'))
+    return fs[0] if fs else None
+
+
+def mascara(nom, x, y, epsg):
+    """Zona urbana (Landsat, NASA) en la grilla del radar, y el pueblo: la mancha urbana que contiene el centro de la localidad."""
+    from PIL import Image
+    from pyproj import Transformer
+    from scipy.ndimage import binary_closing, label
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import nasa_mapas as NM
+    X, Y = np.meshgrid(x, y)
+    lo, la = Transformer.from_crs(epsg, 4326, always_xy=True).transform(X, Y)
+    b = (la.min(), lo.min(), la.max(), lo.max()); n = 1000
+    q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=%.5f,%.5f,%.5f,%.5f&WIDTH=%d&HEIGHT=%d'
+         '&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=Landsat_Human_Built-up_And_Settlement_Extent' % (b + (n, n)))
+    im = np.array(Image.open(io.BytesIO(NM.bajar(NM.WMS + q))).convert('RGB'))
+    cx = np.clip(((lo - b[1]) / (b[3] - b[1]) * (n - 1)).round().astype(int), 0, n - 1)
+    cy = np.clip(((b[2] - la) / (b[2] - b[0]) * (n - 1)).round().astype(int), 0, n - 1)
+    p = im[cy, cx]; U = (p[..., 0] == 217) & (p[..., 1] == 95) & (p[..., 2] == 2)
+    la0, lo0 = LUG[nom]
+    tx, ty = Transformer.from_crs(4326, epsg, always_xy=True).transform(lo0, la0)
+    i = int(np.argmin(abs(y - ty))); j = int(np.argmin(abs(x - tx)))
+    L, _ = label(binary_closing(U, iterations=3))
+    k = L[max(i - 15, 0):i + 15, max(j - 15, 0):j + 15]
+    P = (L == np.bincount(k[k > 0]).argmax()) & U if (k > 0).any() else U
+    np.savez_compressed(f'{SAL}/mascara_{nom}.npz', urbano=U, pueblo=P)
 
 
 def suave(a, k=5):
@@ -40,11 +76,19 @@ def analizar(nom, fecha, orb):
     """Compara con la referencia seca. Señal de agua: HH sube 2 dB o más (moderada) o 3 dB o más (fuerte)
     respecto de la época seca, corregido por el cambio medio del campo. Devuelve porcentajes y guarda la foto."""
     from PIL import Image
-    r = f'{SAL}/{nom}_{REF[orb]}_{orb}.npz'
+    rf = referencia(nom, orb)
+    if not rf or rf == fecha:
+        return None
+    r = f'{SAL}/{nom}_{rf}_{orb}.npz'
     a = f'{SAL}/{nom}_{fecha}_{orb}.npz'
     m = f'{SAL}/mascara_{nom}.npz'
-    if not (os.path.exists(r) and os.path.exists(a) and os.path.exists(m)):
+    if not (os.path.exists(r) and os.path.exists(a)):
         return None
+    if not os.path.exists(m):
+        try:
+            z = np.load(a); mascara(nom, z['x'], z['y'], int(z['epsg']))
+        except Exception as e:
+            print('  máscara', nom, e); return None
     U = np.load(m)['urbano']; P = np.load(m)['pueblo']
     L0 = suave(np.load(r)['HH']); L1 = suave(np.load(a)['HH'])
     if L0.shape != P.shape or L1.shape != P.shape:
@@ -93,7 +137,8 @@ def capa_geo(nom, fecha, orb, x, y, epsg, d, P, bd):
 
 
 def fechas_sentinel():
-    """Días con pasada de Sentinel-1 (agua, NASA OPERA) sobre cada localidad, para el mapa. Solo consulta días nuevos."""
+    """Sentinel-1 (agua, NASA OPERA) sobre cada localidad, para el mapa: guarda una capa transparente por pasada
+    (azul: agua habitual, celeste: agua nueva respecto de la primera pasada seca). Solo consulta días nuevos."""
     import datetime
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from PIL import Image
@@ -103,21 +148,41 @@ def fechas_sentinel():
         F = json.load(open(ruta))
     except Exception:
         F = {}
-    hoy = datetime.date.today()
+    if F.get('_version') != 2:
+        F = {'_version': 2}
+    hoy = datetime.date.today(); W_, H_ = 500, 400; DLA, DLO = 0.04, 0.05
+    os.makedirs(FOT, exist_ok=True)
     for nom, (la, lo) in LUG.items():
-        k = NOMBRE[nom]; L = F.setdefault(k, {'fechas': [], 'revisado': '2026-09-25'})
+        k = NOMBRE[nom]
+        L = F.setdefault(k, {'fechas': [], 'revisado': '2026-09-24', 'caja': [la - DLA, lo - DLO, la + DLA, lo + DLO], 'ref': None})
         dd = datetime.date.fromisoformat(L['revisado']) + datetime.timedelta(days=1)
-        while dd <= hoy:
-            q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=%.4f,%.4f,%.4f,%.4f&WIDTH=90&HEIGHT=70'
-                 '&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=%s&TIME=%s' % (la - 0.04, lo - 0.05, la + 0.04, lo + 0.05, NM.RADAR, dd.isoformat()))
+        ref = None
+        if L['ref']:
             try:
-                A = np.array(Image.open(io.BytesIO(NM.bajar(NM.WMS + q))).convert('RGBA'))[..., 3]
-                if (A > 0).mean() > 0.3:
-                    L['fechas'].append(dd.isoformat())
-                if dd < hoy - datetime.timedelta(days=3):
-                    L['revisado'] = dd.isoformat()
+                ref = np.load(f'{SAL}/s1ref_{nom}.npy')
+            except Exception:
+                ref = None
+        while dd <= hoy:
+            q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=%.4f,%.4f,%.4f,%.4f&WIDTH=%d&HEIGHT=%d'
+                 '&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=%s&TIME=%s' % (la - DLA, lo - DLO, la + DLA, lo + DLO, W_, H_, NM.RADAR, dd.isoformat()))
+            try:
+                a = np.array(Image.open(io.BytesIO(NM.bajar(NM.WMS + q))).convert('RGBA'))
             except Exception:
                 break
+            A = a[..., 3] > 0
+            if A.mean() > 0.12:
+                w = A & (((a[..., 0] == 0) & (a[..., 1] == 0) & (a[..., 2] == 255)) | ((a[..., 0] == 0) & (a[..., 1] == 255) & (a[..., 2] == 0)))
+                if ref is None and dd <= datetime.date(2026, 10, 12):
+                    ref = w; np.save(f'{SAL}/s1ref_{nom}.npy', w); L['ref'] = dd.isoformat()
+                o = np.zeros((H_, W_, 4), 'uint8')
+                if ref is not None:
+                    o[w & ref] = (30, 100, 230, 150); o[w & ~ref] = (0, 220, 255, 230)
+                else:
+                    o[w] = (30, 100, 230, 150)
+                Image.fromarray(o, 'RGBA').save(f'{FOT}/s1_{nom}_{dd.isoformat()}.png', optimize=True)
+                L['fechas'].append(dd.isoformat())
+            if dd < hoy - datetime.timedelta(days=3):
+                L['revisado'] = dd.isoformat()
             dd += datetime.timedelta(days=1)
         L['fechas'] = sorted(set(L['fechas']))
     json.dump(F, open(ruta, 'w'), ensure_ascii=False, indent=0)
@@ -128,8 +193,6 @@ def resumen():
     for fn in sorted(os.listdir(SAL)):
         if fn.endswith('.npz') and not fn.startswith('mascara_'):
             nom, fecha, orb = fn[:-4].rsplit('_', 2)
-            if fecha == REF.get(orb):
-                continue
             r = analizar(nom, fecha, orb)
             if r:
                 filas.append(r)
@@ -138,7 +201,8 @@ def resumen():
     for f in filas:  # si el control sin desborde marca más de 3 %, la pasada está alterada (lluvia, suelo mojado)
         c = ctl.get((f['fecha'], f['orbita']))
         f['control_capital_pct'] = c
-        f['confiable'] = c is not None and c <= 3
+        f['confiable'] = c is None or c <= 3  # sin control (pasada que no cubre Capital): se publica igual, aclarado
+        f['referencia'] = referencia([k for k, v in NOMBRE.items() if v == f['localidad']][0], f['orbita'])
     json.dump({'actualizado': __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
                'fuente': 'NISAR (NASA-ISRO), radar banda L, producto GCOV de 20 m, ASF DAAC. Cálculo no oficial del Tablero Ciudadano.',
                'metodo': 'Aumento de la retrodispersión HH respecto de una pasada seca de la misma órbita (4/10/2026 o 30/9/2026), corregido por el cambio medio fuera de la zona urbana. Es un mínimo: el radar solo marca agua donde se produce doble rebote.',
@@ -148,21 +212,27 @@ def resumen():
 
 
 def pasadas():
-    q = API + '?platform=NISAR&intersectsWith=POINT(-58.57%20-27.31)&start=2026-09-25&output=csv&maxResults=500'
-    txt = urllib.request.urlopen(q, timeout=60).read().decode()
-    out = []
-    for r in csv.DictReader(io.StringIO(txt)):
-        u = r['URL']
-        if 'GCOV' in u and u.endswith('.h5') and '_DHDH_' in u:
-            n = u.split('/')[-1]
-            p = n.split('_')
-            out.append((p[11][:8], p[6], u))  # fecha, A/D, url
-    pedidas = os.environ.get('NISAR_FECHAS', '').split()
+    """Pasadas NISAR GCOV doble polarización sobre cada localidad. Devuelve (fecha, órbita, url, localidades que cubre)."""
     m = {}
-    for f_, o_, u_ in sorted(set(out)):
-        if (f_, o_) not in m or 'PROVISIONAL' in m[(f_, o_)]:
-            m[(f_, o_)] = u_
-    out = [(k[0], k[1], v) for k, v in sorted(m.items())]
+    for nom, (la, lo) in LUG.items():
+        q = API + f'?platform=NISAR&intersectsWith=POINT({lo}%20{la})&start=2026-09-20&output=csv&maxResults=500'
+        try:
+            txt = urllib.request.urlopen(q, timeout=90).read().decode()
+        except Exception as e:
+            print('  búsqueda', nom, e); continue
+        for r in csv.DictReader(io.StringIO(txt)):
+            u = r['URL']
+            if not ('GCOV' in u and u.endswith('.h5') and '_DHDH_' in u):
+                continue
+            pz = u.split('/')[-1].split('_')
+            k = (pz[11][:8], pz[6], pz[5], pz[7])  # fecha, órbita, trayectoria, cuadro
+            if k not in m:
+                m[k] = [u, set()]
+            elif 'PROVISIONAL' in m[k][0] and 'PROVISIONAL' not in u:
+                m[k][0] = u
+            m[k][1].add(nom)
+    pedidas = os.environ.get('NISAR_FECHAS', '').split()
+    out = [(k[0], k[1], v[0], sorted(v[1])) for k, v in sorted(m.items())]
     if pedidas:
         out = [o for o in out if o[0] in pedidas]
     return out
@@ -174,7 +244,7 @@ def bajar(url, dest, netrc):
     return r.returncode == 0
 
 
-def recortar(h5, fecha, orb):
+def recortar(h5, fecha, orb, noms=None):
     import h5py
     from pyproj import Transformer
     f = h5py.File(h5, 'r')
@@ -190,6 +260,8 @@ def recortar(h5, fecha, orb):
     tr = Transformer.from_crs(4326, epsg, always_xy=True)
     n = 0
     for nom, (la, lo) in LUG.items():
+        if noms is not None and nom not in noms:
+            continue
         cx, cy = tr.transform(lo, la)
         ix = np.where((x > cx - MEDIO) & (x < cx + MEDIO))[0]
         iy = np.where((y > cy - MEDIO) & (y < cy + MEDIO))[0]
@@ -223,15 +295,17 @@ def main():
     os.chmod(netrc, 0o600)
     hechas = set(os.listdir(SAL)) if os.path.isdir(SAL) else set()
     hechas_hoy = []
-    for fecha, orb, url in pasadas():
-        if any(h.endswith(f'_{fecha}_{orb}.npz') for h in hechas):
+    for fecha, orb, url, noms in pasadas():
+        noms = [n for n in noms if f'{n}_{fecha}_{orb}.npz' not in hechas]
+        if not noms:
             continue
         h5 = os.path.join(tmp, 'g.h5')
         print('NISAR', fecha, orb, flush=True)
         if not bajar(url, h5, netrc):
             print('  no se pudo bajar'); continue
         try:
-            n = recortar(h5, fecha, orb)
+            n = recortar(h5, fecha, orb, noms)
+            hechas |= {f'{x}_{fecha}_{orb}.npz' for x in noms}
         except Exception as e:
             print('  error', e); n = 0
         os.remove(h5)
