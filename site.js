@@ -2423,3 +2423,24 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     (function put(n){var d=document.getElementById('tcDest');if(d&&d.parentNode){d.parentNode.insertBefore(a,d);return;}if(n<20)setTimeout(function(){put(n+1);},1000);})(0);
   });
 }catch(e){}})();
+
+/* tcDMH: la otra orilla. Avisos, boletín, lluvia y ríos de la Dirección de Meteorología e Hidrología de Paraguay (DMH),
+   comparados con lo medido en las localidades correntinas cercanas. Fuente extranjera oficial; la lluvia es dato orientativo. */
+(function(){
+  var D=null,L=null;function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function medido(loc){if(!L)return null;var r=(L.estaciones||[]).filter(function(x){return x.localidad===loc&&x.total!=null;});if(!r.length)return null;r.sort(function(a,b){return b.total-a.total;});return r[0];}
+  function pintar(){var box=document.getElementById('tcDMH');if(!box||!D)return;var h='<b>🇵🇾 La otra orilla: lo que informa Paraguay (DMH)</b><div style="font-size:.85rem;opacity:.8;margin:2px 0 8px">Dirección de Meteorología e Hidrología de Paraguay, frente a Paso de la Patria, Itatí e Ituzaingó. Para comparar con el SMN.</div>';
+    var a=D.aviso;if(a&&a.fecha){h+='<div style="background:'+(a.afecta_sur?'#8a1c1c':'#1d4250')+';padding:8px;border-radius:8px;margin-bottom:6px"><b>Aviso DMH</b> del '+e(a.fecha)+', '+e((a.hora||'').slice(0,5))+' h (hora de Paraguay): '+e(a.fenomeno)+'<br><small>Departamentos: '+e(a.departamentos)+(a.afecta_sur?' <b>Incluye el sur, frente a Corrientes.</b>':' No incluye Ñeembucú, Misiones ni Itapúa.')+'</small></div>';}
+    var b=D.boletin;if(b&&b.evento)h+='<div style="padding:6px 8px;border-left:3px solid #f5c26b;margin-bottom:6px"><b>Boletín especial:</b> '+e(b.evento)+', '+e(b.fecha.replace(/\s*\|\s*/g,' ').replace(/\.$/,''))+'. '+e(b.comentario)+'</div>';
+    var ll=(D.lluvia||{}).estaciones||[];if(ll.length){h+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.9rem"><tr style="text-align:left;opacity:.8"><th>Estación DMH</th><th>Lluvia hoy</th><th>Localidad correntina cercana</th></tr>';
+      ll.slice().sort(function(x,y){return x.lon<y.lon?-1:1;}).forEach(function(s){var rf=(s.referencia||[]).map(function(r){var m=medido(r.localidad);return e(r.localidad)+' (≈ '+r.km+' km)'+(m?': '+String(m.total).replace('.',',')+' mm en 24 h':'');}).join('<br>');
+        h+='<tr style="border-top:1px solid #ffffff22"><td>'+e(s.estacion)+'<br><small style="opacity:.7">último dato '+e(s.ultimo_dato)+'</small></td><td><b style="font-size:1.1rem">'+(s.mm_dia==null?'–':String(s.mm_dia).replace('.',',')+' mm')+'</b></td><td><small>'+rf+'</small></td></tr>';});
+      h+='</table></div><small style="opacity:.75">La DMH aclara que la lluvia de sus estaciones automáticas es orientativa, no documentación oficial. Lluvia del día en Paraguay frente a las últimas 24 h en el tablero: no son el mismo período.</small>';}
+    var E=D.estaciones||{},rs=['Humaitá','Pilar','Alberdi','Ayolas','Encarnación'].filter(function(k){return E[k]&&E[k].nivel!=null;});
+    if(rs.length){h+='<div style="margin-top:8px"><b>Ríos en Paraguay</b> (niveles DMH):<br>'+rs.map(function(k){var o=E[k],v=o.variacion;return e(k)+' ('+e(o.rio)+'): <b>'+o.nivel.toFixed(2).replace('.',',')+' m</b>'+(v!=null?' ('+(v>=0?'+':'')+Math.round(v*100)+' cm)':'')+(o.record?' <b style="color:#ff6b6b">RÉCORD HISTÓRICO</b>':(o.max_hist?' <small style="opacity:.7">récord '+o.max_hist.toFixed(2).replace('.',',')+' m, '+e(o.max_hist_fecha)+'</small>':''));}).join('<br>')+'</div>';}
+    h+='<div style="margin-top:6px;font-size:.8rem;opacity:.75">Fuente: <a style="color:#9fd8ff" href="https://www.meteorologia.gov.py/avisos/" target="_blank" rel="noopener">meteorologia.gov.py</a>. Revisado '+e(D.revisado)+'.</div>';
+    box.innerHTML=h;}
+  function asegurar(){var ancla=document.getElementById('satTop');if(!ancla||document.getElementById('tcDMH'))return;var d=document.createElement('section');d.id='tcDMH';d.style.cssText='margin:12px auto;padding:12px;border-radius:12px;background:#0f2f3c;color:#fff;max-width:612px;box-sizing:border-box';ancla.parentNode.insertBefore(d,ancla);pintar();}
+  var v=Math.floor(Date.now()/6e5);Promise.all([fetch('/data/dmh_paraguay.json?v='+v).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),fetch('/data/lluvia.json?v='+v).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})]).then(function(z){D=z[0];L=z[1];asegurar();pintar();});
+  new MutationObserver(function(){if(D&&!document.getElementById('tcDMH'))asegurar();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
