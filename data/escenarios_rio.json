@@ -1,8 +1,8 @@
 {
- "actualizado": "30/12/2026, 20:34 h",
+ "actualizado": "30/12/2026, 21:08 h",
  "puertos": {
   "Ituzaingó": {
-   "actual": 4.33,
+   "actual": 4.3,
    "alerta": 3.5,
    "evacuacion": 4,
    "escenarios": [
@@ -13,26 +13,26 @@
      "pron": [
       [
        "2026-12-31",
-       4.23
+       4.2
       ]
      ],
      "margen": 0.2,
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Yacyretá con 0 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 3,
-      "aciertos_pct": 67,
-      "error_medio_cm": 26,
-      "sesgo_cm": 26
+      "n": 6,
+      "aciertos_pct": 50,
+      "error_medio_cm": 30,
+      "sesgo_cm": 30
      }
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 4.23,
+    "h": 4.2,
     "fecha": "2026-12-31",
-    "h_con_margen": 4.43
+    "h_con_margen": 4.4
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -68,10 +68,10 @@
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Yacyretá con 2 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 3,
-      "aciertos_pct": 100,
-      "error_medio_cm": 8,
-      "sesgo_cm": 8
+      "n": 6,
+      "aciertos_pct": 83,
+      "error_medio_cm": 15,
+      "sesgo_cm": 15
      }
     }
    ],
@@ -106,9 +106,9 @@
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Itaipú e Iguazú con 3 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 3,
+      "n": 6,
       "aciertos_pct": 100,
-      "error_medio_cm": 4,
+      "error_medio_cm": 5,
       "sesgo_cm": 4
      }
     }
@@ -162,10 +162,10 @@
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Yacyretá con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 6,
-      "aciertos_pct": 50,
-      "error_medio_cm": 14,
-      "sesgo_cm": -11
+      "n": 9,
+      "aciertos_pct": 67,
+      "error_medio_cm": 11,
+      "sesgo_cm": -7
      }
     }
    ],
@@ -222,10 +222,10 @@
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Yacyretá y río Paraguay con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 8,
+      "n": 11,
       "aciertos_pct": 100,
-      "error_medio_cm": 13,
-      "sesgo_cm": -12
+      "error_medio_cm": 12,
+      "sesgo_cm": -11
      }
     },
     {
@@ -261,9 +261,9 @@
      "resumen": "Yacyretá más el río Paraguay: pico de 8,41 m el 02/01.",
      "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 10 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
      "verificacion": {
-      "n": 10,
+      "n": 13,
       "aciertos_pct": 100,
-      "error_medio_cm": 11,
+      "error_medio_cm": 10,
       "sesgo_cm": -7
      }
     },
@@ -283,7 +283,13 @@
      "margen": 0.47,
      "datos_hasta": "2026-12-29",
      "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 8,26 m.",
-     "detalle": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días. Datos de las represas hasta el 29/12."
+     "detalle": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días. Datos de las represas hasta el 29/12.",
+     "verificacion": {
+      "n": 3,
+      "aciertos_pct": 0,
+      "error_medio_cm": 39,
+      "sesgo_cm": 39
+     }
     }
    ],
    "peor": {
@@ -339,10 +345,10 @@
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Itaipú e Iguazú con 7 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 10,
+      "n": 14,
       "aciertos_pct": 100,
       "error_medio_cm": 5,
-      "sesgo_cm": 2
+      "sesgo_cm": -1
      }
     }
    ],
@@ -361,7 +367,7 @@
    }
   },
   "Bella Vista": {
-   "actual": 7.21,
+   "actual": 7.24,
    "alerta": 6,
    "evacuacion": 6.4,
    "escenarios": [
@@ -372,62 +378,62 @@
      "pron": [
       [
        "2026-12-31",
-       7.25
-      ],
-      [
-       "2027-01-01",
-       7.26
-      ],
-      [
-       "2027-01-02",
        7.28
       ],
       [
-       "2027-01-03",
+       "2027-01-01",
        7.3
+      ],
+      [
+       "2027-01-02",
+       7.31
+      ],
+      [
+       "2027-01-03",
+       7.33
       ],
       [
        "2027-01-04",
-       7.3
+       7.33
       ],
       [
        "2027-01-05",
-       7.24
+       7.27
       ],
       [
        "2027-01-06",
-       7.2
+       7.23
       ],
       [
        "2027-01-07",
-       7.14
+       7.17
       ],
       [
        "2027-01-08",
-       7.09
+       7.12
       ],
       [
        "2027-01-09",
-       6.99
+       7.02
       ]
      ],
      "margen": 0.27,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Itaipú e Iguazú con 11 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 10,
+      "n": 15,
       "aciertos_pct": 100,
-      "error_medio_cm": 7,
-      "sesgo_cm": 7
+      "error_medio_cm": 9,
+      "sesgo_cm": 9
      }
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 7.3,
+    "h": 7.33,
     "fecha": "2027-01-03",
-    "h_con_margen": 7.57
+    "h_con_margen": 7.6
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -503,10 +509,10 @@
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Yacyretá con 12 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 10,
+      "n": 15,
       "aciertos_pct": 100,
-      "error_medio_cm": 5,
-      "sesgo_cm": 2
+      "error_medio_cm": 7,
+      "sesgo_cm": -1
      }
     }
    ],
@@ -525,7 +531,7 @@
    }
   },
   "Esquina": {
-   "actual": 6.14,
+   "actual": 6.15,
    "alerta": 5,
    "evacuacion": 5.4,
    "escenarios": [
@@ -536,58 +542,58 @@
      "pron": [
       [
        "2026-12-31",
-       6.2
+       6.21
       ],
       [
        "2027-01-01",
-       6.2
+       6.21
       ],
       [
        "2027-01-02",
-       6.15
+       6.16
       ],
       [
        "2027-01-03",
-       6.14
+       6.15
       ],
       [
        "2027-01-04",
-       6.09
+       6.1
       ],
       [
        "2027-01-05",
-       6.06
+       6.07
       ],
       [
        "2027-01-06",
-       6.01
+       6.02
       ],
       [
        "2027-01-07",
-       5.97
+       5.98
       ],
       [
        "2027-01-08",
-       5.87
+       5.88
       ]
      ],
      "margen": 0.2,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
      "detalle": "Usa la descarga de Itaipú e Iguazú con 10 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
-      "n": 10,
-      "aciertos_pct": 30,
-      "error_medio_cm": 21,
-      "sesgo_cm": -21
+      "n": 15,
+      "aciertos_pct": 33,
+      "error_medio_cm": 23,
+      "sesgo_cm": -23
      }
     }
    ],
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 6.2,
+    "h": 6.21,
     "fecha": "2026-12-31",
-    "h_con_margen": 6.4
+    "h_con_margen": 6.41
    },
    "simulacion": {
     "escenario": "Escenario base",
