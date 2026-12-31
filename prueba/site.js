@@ -2489,3 +2489,25 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
       n.querySelector('a').onclick=function(e){e.preventDefault();var t=document.querySelector('#temabar [data-t="todo"]');if(t)t.click();setTimeout(function(){var f=document.getElementById('tcLluFija');if(f){f.scrollIntoView({block:'start'});if(window.tcIrFijo)tcIrFijo('tcLluFija');}},300);};}}
   setInterval(fx,1500);
 })();
+
+/* Prueba de simplificación (31/12/2026): cada información en un solo lugar. Lo repetido se oculta y en su lugar queda
+   un aviso con enlace a donde está la versión completa. No se borra nada del código original. */
+(function(){
+  function abrir(id){var t=document.getElementById(id);if(!t)return;
+    if(t.offsetParent===null){var tb=document.querySelector('#temabar [data-t="todo"]');if(tb)tb.click();}
+    setTimeout(function(){var q=t;while(q){if(q.tagName==='DETAILS')q.open=true;q=q.parentElement;}t.scrollIntoView({block:'start'});if(window.tcIrFijo)tcIrFijo(id);},250);}
+  window.tcPrAbrir=abrir;
+  function nota(el,id,html){if(!el||el.dataset.prOk)return;el.dataset.prOk=1;el.style.display='none';var n=document.createElement('p');n.className='tcPrNota';
+    n.style.cssText='margin:10px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#12a594 12%,transparent);font-weight:700';
+    n.innerHTML=html+' <a href="#'+id+'" style="white-space:nowrap">Ir ›</a>';n.querySelector('a').onclick=function(e){e.preventDefault();abrir(id);};el.parentNode.insertBefore(n,el);}
+  function sec(root,re){var r=null;if(!root)return null;[].forEach.call(root.querySelectorAll('div.sec,details.tc-plg'),function(e){if(r)return;var h=e.querySelector('h2,summary');if(h&&re.test(h.textContent))r=e;});return r;}
+  function fx(){
+    var rie=document.getElementById('capRie');nota(sec(rie,/Zonas anegadas ahora/),'zonasAneg','🏘️ Las <b>zonas anegadas</b>, por lluvia y por crecida, están en Indicadores clave, en «Barrios y zonas anegadas».');
+    nota(document.getElementById('tcHastaSat'),'tcHastaEst','🌊 <b>¿Hasta dónde puede llegar el agua?</b> está en la proyección de los ríos, en El Niño.');
+    nota(document.getElementById('estRios2'),'estRios','📈 La <b>proyección por puerto</b> (cuánto va a subir o bajar el río) está en «¿Cuánto crece?».');
+    var res=document.getElementById('capRes');
+    nota(sec(res,/^\s*Evolución/),'histSec','📈 La <b>evolución del río</b> está en Ríos y la de los <b>evacuados</b>, en Evacuados.');
+    nota(sec(res,/Próximos días en la Capital/),'tc-hoy','🌤️ El <b>pronóstico de los próximos días</b> está en la portada, en «Clima hoy».');
+  }
+  setInterval(fx,1500);
+})();
