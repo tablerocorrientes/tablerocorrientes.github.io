@@ -2538,3 +2538,19 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   }
   setInterval(fx,1500);
 })();
+
+/* Diseño C también para el gráfico por días de Lluvia caída (copia de prueba, 31/12/2026). Solo cambia colores y formas. */
+(function(){
+  var st=document.createElement('style');st.textContent=
+    '#tcLluG{margin:12px 0;padding:14px 12px;border-radius:20px;background:linear-gradient(180deg,#0c3f52,#0a2c3a);color:#fff;--med:#4fc3f7;--prn:#ffa94d;--ink:#ffffff;--ink2:#a9cbd6;--line:#2b4a56;--soft:#a9cbd6;--card:#0c3f52;box-shadow:0 4px 18px rgba(12,63,82,.25)}'+
+    '#tcLluG h3,#tcLluG h4,#tcLluG b,#tcLluG strong,#tcLluG summary{color:#fff}#tcLluG p,#tcLluG small,#tcLluG .s{color:#a9cbd6}'+
+    '#tcLluG .tc-kt{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;border-radius:16px!important;color:#fff}#tcLluG .tc-kt *{color:inherit}'+
+    '#tcLluG .tc-kt-t{color:#a9cbd6!important}#tcLluG .tc-kt-v{font-weight:900}#tcLluG .tc-kt:nth-child(1) .tc-kt-v{color:#8fd6ff!important}#tcLluG .tc-kt:nth-child(2) .tc-kt-v{color:#ffc069!important}'+
+    '#tcLluG rect[fill^="var(--med"]{fill:url(#tcGdB);rx:3px}#tcLluG rect[fill^="var(--prn"][opacity]{fill:url(#tcGdO);rx:5px}#tcLluG rect[fill="none"]{stroke:#ffa94d}'+
+    '#tcLluG text[fill="#b38a00"]{fill:#ffd54f}#tcLluG text[fill="#ef7d12"]{fill:#ffb366}#tcLluG rect[fill="#ef7d12"]:not([opacity]),#tcLluG rect[fill="#e0b416"]:not([opacity]){rx:6px}'+
+    '#tcLluG .tc-amp{background:rgba(18,165,148,.25)!important;color:#bff3ea!important}#tcLluG .tcbit{background:rgba(255,255,255,.06)!important;border-radius:14px;color:#fff}#tcLluG .tcbit *{color:inherit}#tcLluG a{color:#9fd8ff}';
+  document.head.appendChild(st);
+  function grad(){var g=document.getElementById('tcLluG');if(!g)return;[].forEach.call(g.querySelectorAll('svg'),function(s){if(s.querySelector('#tcGdB')||s.getAttribute('data-gd'))return;s.setAttribute('data-gd','1');
+    var d=document.createElementNS('http://www.w3.org/2000/svg','defs');d.innerHTML='<linearGradient id="tcGdB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6ff"/><stop offset="1" stop-color="#2f8fe0"/></linearGradient><linearGradient id="tcGdO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd08a"/><stop offset="1" stop-color="#f08a1c"/></linearGradient>';s.insertBefore(d,s.firstChild);});}
+  setInterval(grad,1000);
+})();
