@@ -33,7 +33,11 @@ def pasadas():
             p = n.split('_')
             out.append((p[11][:8], p[6], u))  # fecha, A/D, url
     pedidas = os.environ.get('NISAR_FECHAS', '').split()
-    out = sorted(set(out))
+    m = {}
+    for f_, o_, u_ in sorted(set(out)):
+        if (f_, o_) not in m or 'PROVISIONAL' in m[(f_, o_)]:
+            m[(f_, o_)] = u_
+    out = [(k[0], k[1], v) for k, v in sorted(m.items())]
     if pedidas:
         out = [o for o in out if o[0] in pedidas]
     return out
