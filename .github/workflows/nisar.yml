@@ -1,5 +1,7 @@
-name: Radar NISAR banda L (manual)
+name: Radar NISAR banda L
 on:
+  schedule:
+    - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
       fechas:
@@ -24,6 +26,6 @@ jobs:
           python3 tareas/nisar.py
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"
-          git add data/nisar 2>/dev/null || true
+          git add data/nisar assets/nisar 2>/dev/null || true
           git commit -qm "Radar NISAR: recortes por localidad" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

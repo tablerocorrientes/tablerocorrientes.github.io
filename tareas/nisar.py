@@ -4,7 +4,7 @@ La banda L (24 cm) atraviesa el follaje: el agua debajo de los árboles y entre 
 (muy brillante en HH), mientras que el agua abierta queda oscura. Sentinel-1 (banda C) no ve esa agua.
 Datos abiertos del ASF DAAC; producto GCOV (geocodificado, 20 m). Necesita EARTHDATA_USER y EARTHDATA_PASS.
 
-Para cada pasada descarga el archivo, recorta un cuadro de 8 km alrededor de cada localidad y guarda
+Corre sola todos los días (vigila si hay pasada nueva; hay una cada 6 días, con dos órbitas). Para cada pasada descarga el archivo, recorta un cuadro de 8 km alrededor de cada localidad y guarda
 HH y HV en dB (data/nisar/<localidad>_<fecha>_<orbita>.npz). Borra el archivo grande al terminar.
 """
 import csv, io, json, os, subprocess, sys, tempfile, urllib.request
@@ -20,6 +20,69 @@ LUG = {
 MEDIO = 4000  # metros a cada lado
 API = 'https://api.daac.asf.alaska.edu/services/search/param'
 SAL = 'data/nisar'
+FOT = 'assets/nisar'
+REF = {'A': '20261004', 'D': '20260930'}  # pasadas de referencia en época seca (río a 4,1 m)
+NOMBRE = {'paso_de_la_patria': 'Paso de la Patria', 'itati': 'Itatí', 'corrientes_capital': 'Corrientes Capital',
+          'san_luis_del_palmar': 'San Luis del Palmar', 'empedrado': 'Empedrado'}
+
+
+def suave(a, k=5):
+    """Promedio móvil k x k en potencia lineal, devuelto en dB (reduce el moteado del radar)."""
+    p = np.nan_to_num(10 ** (a.astype('float64') / 10), nan=0.0)
+    c = np.pad(p, k // 2, mode='edge').cumsum(0).cumsum(1)
+    c = np.pad(c, ((1, 0), (1, 0)))
+    s = c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]
+    with np.errstate(divide='ignore'):
+        return 10 * np.log10(s / (k * k))
+
+
+def analizar(nom, fecha, orb):
+    """Compara con la referencia seca. Señal de agua: HH sube 2 dB o más (moderada) o 3 dB o más (fuerte)
+    respecto de la época seca, corregido por el cambio medio del campo. Devuelve porcentajes y guarda la foto."""
+    from PIL import Image
+    r = f'{SAL}/{nom}_{REF[orb]}_{orb}.npz'
+    a = f'{SAL}/{nom}_{fecha}_{orb}.npz'
+    m = f'{SAL}/mascara_{nom}.npz'
+    if not (os.path.exists(r) and os.path.exists(a) and os.path.exists(m)):
+        return None
+    U = np.load(m)['urbano']; P = np.load(m)['pueblo']
+    L0 = suave(np.load(r)['HH']); L1 = suave(np.load(a)['HH'])
+    if L0.shape != P.shape or L1.shape != P.shape:
+        return None
+    off = np.nanmedian((L1 - L0)[~U]); d = L1 - L0 - off
+    g = (np.clip((L1 + 24) / 22, 0, 1) * 255).astype('uint8')
+    rgb = np.dstack([g, g, g])
+    rgb[(d >= 2) & (d < 3) & P] = (255, 150, 40)
+    rgb[(d >= 3) & P] = (255, 40, 40)
+    bd = P.copy()
+    for _ in range(2):
+        bd = bd | np.roll(bd, 1, 0) | np.roll(bd, -1, 0) | np.roll(bd, 1, 1) | np.roll(bd, -1, 1)
+    rgb[bd & ~P] = (255, 230, 0)
+    os.makedirs(FOT, exist_ok=True)
+    Image.fromarray(rgb).resize((800, 800), Image.NEAREST).save(f'{FOT}/{nom}_{fecha}_{orb}.png', optimize=True)
+    return {'localidad': NOMBRE[nom], 'fecha': f'{fecha[:4]}-{fecha[4:6]}-{fecha[6:]}', 'orbita': orb,
+            'senal_fuerte_pct': round(float(100 * (d >= 3)[P].mean()), 1),
+            'senal_moderada_pct': round(float(100 * (d >= 2)[P].mean()), 1),
+            'pueblo_km2': round(float(P.sum() * 0.0004), 1), 'foto': f'{FOT}/{nom}_{fecha}_{orb}.png'}
+
+
+def resumen():
+    filas = []
+    for fn in sorted(os.listdir(SAL)):
+        if fn.endswith('.npz') and not fn.startswith('mascara_'):
+            nom, fecha, orb = fn[:-4].rsplit('_', 2)
+            if fecha == REF.get(orb):
+                continue
+            r = analizar(nom, fecha, orb)
+            if r:
+                filas.append(r)
+    filas.sort(key=lambda f: (f['localidad'], f['fecha']))
+    json.dump({'actualizado': __import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
+               'fuente': 'NISAR (NASA-ISRO), radar banda L, producto GCOV de 20 m, ASF DAAC. Cálculo no oficial del Tablero Ciudadano.',
+               'metodo': 'Aumento de la retrodispersión HH respecto de una pasada seca de la misma órbita (4/10/2026 o 30/9/2026), corregido por el cambio medio fuera de la zona urbana. Es un mínimo: el radar solo marca agua donde se produce doble rebote.',
+               'control': 'Corrientes Capital, sin desborde, sirve de control de falsas alarmas.',
+               'pasadas': filas}, open(f'{SAL}/resumen.json', 'w'), ensure_ascii=False, indent=1)
+    return filas
 
 
 def pasadas():
@@ -97,7 +160,7 @@ def main():
         fh.write(f'machine urs.earthdata.nasa.gov login {usr} password {pwd}\n')
     os.chmod(netrc, 0o600)
     hechas = set(os.listdir(SAL)) if os.path.isdir(SAL) else set()
-    resumen = []
+    hechas_hoy = []
     for fecha, orb, url in pasadas():
         if any(h.endswith(f'_{fecha}_{orb}.npz') for h in hechas):
             continue
@@ -110,12 +173,14 @@ def main():
         except Exception as e:
             print('  error', e); n = 0
         os.remove(h5)
-        resumen.append({'fecha': fecha, 'orbita': orb, 'recortes': n})
+        hechas_hoy.append({'fecha': fecha, 'orbita': orb, 'recortes': n})
         print('  recortes', n, flush=True)
     os.makedirs(SAL, exist_ok=True)
-    idx = sorted(x for x in os.listdir(SAL) if x.endswith('.npz'))
+    idx = sorted(x for x in os.listdir(SAL) if x.endswith('.npz') and not x.startswith('mascara_'))
     json.dump({'archivos': idx}, open(f'{SAL}/indice.json', 'w'), ensure_ascii=False, indent=0)
-    print(json.dumps(resumen))
+    print(json.dumps(hechas_hoy))
+    filas = resumen()
+    print('fotos', len(filas))
     return 0
 
 
