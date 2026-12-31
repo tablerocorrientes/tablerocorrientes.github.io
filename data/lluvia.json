@@ -1,10 +1,9 @@
 {
- "actualizado": "31/12/2026, 18:42 h",
+ "actualizado": "31/12/2026, 19:01 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "30/12 19 h",
-  "20 h",
+  "30/12 20 h",
   "21 h",
   "22 h",
   "23 h",
@@ -27,11 +26,12 @@
   "16 h",
   "17 h",
   "18 h",
-  "19 h (en curso)"
+  "19 h",
+  "20 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 19 h del 30/12 a 18 h del 31/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 20 h del 30/12 a 19 h del 31/12 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -61,7 +61,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -78,7 +78,6 @@
    "estacion": "Corrientes",
    "codigo": 13805,
    "valores": [
-    0.25,
     0,
     0,
     0,
@@ -102,9 +101,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 0.5,
+   "total": 0.25,
    "ultimo": "0 mm a las 18 h"
   },
   {
@@ -112,7 +112,6 @@
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     2.5,
     null,
     null,
@@ -136,6 +135,7 @@
     0,
     null,
     null,
+    null,
     null
    ],
    "total": 2.75,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     4.75,
     null,
     null,
@@ -168,6 +167,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -237,7 +237,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -248,7 +248,6 @@
    "estacion": "Estación La Palmira - Escuela N° 70",
    "codigo": 283902,
    "valores": [
-    2.6,
     0.6,
     0,
     0,
@@ -272,9 +271,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 3.4,
+   "total": 0.8,
    "ultimo": "0 mm a las 18 h"
   },
   {
@@ -311,9 +311,9 @@
    "total": null,
    "ultimo": "≈ 43,1 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 16.5,
+    "mm": 11.4,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 43.1,
@@ -360,7 +360,7 @@
    "sat_rango": {
     "mm": 0.7,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 34.7,
@@ -405,9 +405,9 @@
    "total": null,
    "ultimo": "≈ 25,3 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 10.0,
+    "mm": 5.2,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 25.3,
@@ -446,7 +446,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -478,18 +478,6 @@
     "desde": "30/12 04 h",
     "hasta": "31/12 03 h",
     "segunda": true
-   },
-   "sat_ajustado": {
-    "mm": 0.1,
-    "rango": [
-     0.1,
-     55.6
-    ],
-    "noaa_mm": 0.5,
-    "factor_dia": 0.2,
-    "estacion": "Santa Lucía",
-    "estacion_medido": 0.0,
-    "estacion_satelite": 2.9
    }
   },
   {
@@ -526,9 +514,9 @@
    "total": null,
    "ultimo": "≈ 32,6 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 14.8,
+    "mm": 11.9,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 32.6,
@@ -544,7 +532,6 @@
    "estacion": "Itati",
    "codigo": 13862,
    "valores": [
-    2.6,
     0.6,
     0,
     0,
@@ -568,10 +555,11 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 3.4,
-   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 3,4 mm en 24 h; 0 mm a las 18 h (referencia, no es medición en la localidad)",
+   "total": 0.8,
+   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0,8 mm en 24 h; 0 mm a las 18 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "La Palmira",
     "km": 20
@@ -592,16 +580,16 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 4.6,
+    "mm": 3.9,
     "rango": [
-     4.6,
+     3.9,
      27.6
     ],
-    "noaa_mm": 22.9,
+    "noaa_mm": 19.3,
     "factor_dia": 0.2,
     "estacion": "La Palmira",
-    "estacion_medido": 3.4,
-    "estacion_satelite": 22.9
+    "estacion_medido": 0.8,
+    "estacion_satelite": 19.3
    }
   },
   {
@@ -609,7 +597,6 @@
    "estacion": "La Cruz - Corrientes",
    "codigo": 283909,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -633,6 +620,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -666,7 +654,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -727,7 +715,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 18.2,
@@ -785,7 +773,6 @@
    "estacion": "Paso Cerrito",
    "codigo": 13849,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -807,6 +794,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -865,7 +853,6 @@
     0,
     0,
     0,
-    0,
     0.2,
     0,
     0,
@@ -885,6 +872,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -907,18 +895,6 @@
     "desde": "30/12 04 h",
     "hasta": "31/12 03 h",
     "segunda": true
-   },
-   "sat_ajustado": {
-    "mm": 1.0,
-    "rango": [
-     1.0,
-     32.7
-    ],
-    "noaa_mm": 5.1,
-    "factor_dia": 0.2,
-    "estacion": "Bonpland",
-    "estacion_medido": 0.2,
-    "estacion_satelite": 5.0
    }
   },
   {
@@ -926,7 +902,6 @@
    "estacion": "Paso Lucero",
    "codigo": 13803,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -948,6 +923,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -972,18 +948,6 @@
     "desde": "30/12 04 h",
     "hasta": "31/12 03 h",
     "segunda": true
-   },
-   "sat_ajustado": {
-    "mm": 1.2,
-    "rango": [
-     1.2,
-     14.0
-    ],
-    "noaa_mm": 6.1,
-    "factor_dia": 0.2,
-    "estacion": "Paso Cerrito",
-    "estacion_medido": 0.0,
-    "estacion_satelite": 2.0
    }
   },
   {
@@ -1020,9 +984,9 @@
    "total": null,
    "ultimo": "≈ 14,1 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 6.3,
-    "rango": "entre 5 y 20",
-    "horas": 24
+    "mm": 1.8,
+    "rango": "entre 0 y 5",
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 14.1,
@@ -1038,7 +1002,6 @@
    "estacion": "Portal Galarza",
    "codigo": 283904,
    "valores": [
-    null,
     1.6,
     null,
     null,
@@ -1060,6 +1023,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -1103,7 +1067,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 44.2,
@@ -1142,7 +1106,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1182,9 +1146,9 @@
    "total": null,
    "ultimo": "≈ 12,1 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 13.3,
+    "mm": 8.9,
     "rango": "entre 5 y 20",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 12.1,
@@ -1200,7 +1164,6 @@
    "estacion": "RMA08_BPL - Bonpland",
    "codigo": 220261,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1224,6 +1187,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -1234,7 +1198,6 @@
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1258,6 +1221,7 @@
     0,
     0,
     1.2,
+    null,
     null
    ],
    "total": 1.4,
@@ -1299,7 +1263,7 @@
    "sat_rango": {
     "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 50.0,
@@ -1328,7 +1292,6 @@
     0,
     0,
     0,
-    0,
     0.2,
     0,
     0,
@@ -1339,6 +1302,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -1361,18 +1325,6 @@
     "desde": "30/12 04 h",
     "hasta": "31/12 03 h",
     "segunda": true
-   },
-   "sat_ajustado": {
-    "mm": 1.2,
-    "rango": [
-     1.2,
-     16.8
-    ],
-    "noaa_mm": 6.0,
-    "factor_dia": 0.2,
-    "estacion": "Bella Vista",
-    "estacion_medido": 0.1,
-    "estacion_satelite": 4.8
    }
   },
   {
@@ -1380,7 +1332,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     1.25,
     null,
     null,
@@ -1402,6 +1353,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -1451,9 +1403,9 @@
     "enlace": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQS2hRa3liUVBUMnF6bVc1dldTNjAwMmtfZlBxcUN5UXAzc1ZZYTdnWTR3QmR5Q1lRODVzY0NibVBhYzZQNllEWTV2WjZqdFY2WkZmVWxWMWlOajlxMGNMZjRyYl9LSGNSbF9zbUVzQW5nX1kyejlrRGdWYWttSzFXblMyYTdHaTJZcUQzU25Uc3ZXcVluNFFHZjVBVHg2M2NkRGc?oc=5"
    },
    "sat_rango": {
-    "mm": 8.6,
-    "rango": "entre 5 y 20",
-    "horas": 24
+    "mm": 3.6,
+    "rango": "entre 0 y 5",
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 9.1,
@@ -1469,7 +1421,6 @@
    "estacion": "Santo Tomé –Corrientes",
    "codigo": 283907,
    "valores": [
-    0.2,
     0.4,
     0,
     0,
@@ -1493,9 +1444,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 0.6,
+   "total": 0.4,
    "ultimo": "0 mm a las 18 h"
   },
   {
@@ -1530,7 +1482,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 18 h",
+   "ultimo": "0 mm a las 19 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1602,7 +1554,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1628,16 +1580,16 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 2.9,
+    "mm": 2.0,
     "rango": [
-     2.9,
+     2.0,
      28.8
     ],
-    "noaa_mm": 14.3,
+    "noaa_mm": 9.9,
     "factor_dia": 0.2,
     "estacion": "Corrientes Capital",
-    "estacion_medido": 0.2,
-    "estacion_satelite": 12.1
+    "estacion_medido": 0.1,
+    "estacion_satelite": 7.7
    }
   },
   {
@@ -1667,7 +1619,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1693,16 +1645,16 @@
     "segunda": true
    },
    "sat_ajustado": {
-    "mm": 2.1,
+    "mm": 1.3,
     "rango": [
-     2.1,
+     1.3,
      25.4
     ],
-    "noaa_mm": 10.6,
+    "noaa_mm": 6.7,
     "factor_dia": 0.2,
     "estacion": "Corrientes Capital",
-    "estacion_medido": 0.2,
-    "estacion_satelite": 12.1
+    "estacion_medido": 0.1,
+    "estacion_satelite": 7.7
    }
   },
   {
@@ -1733,7 +1685,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1744,7 +1696,6 @@
    "estacion": "Predio Ferial Sociedad Rural de Gral. Paz - Caá Catï",
    "codigo": 283903,
    "valores": [
-    3.2,
     0,
     0,
     0,
@@ -1768,9 +1719,10 @@
     0,
     0,
     0,
+    null,
     null
    ],
-   "total": 3.4,
+   "total": 0.2,
    "ultimo": "0 mm a las 18 h"
   },
   {
@@ -1802,7 +1754,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 19 h",
@@ -1840,7 +1792,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 17 h",
+   "ultimo": "0 mm a las 18 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1848,7 +1800,6 @@
    "estacion": "RMA08_BVI - Bella Vista",
    "codigo": 220262,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1872,6 +1823,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -1907,7 +1859,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1920,7 +1872,7 @@
    "estacion": "Caa Cati - EEA Corrientes",
    "codigo": 111921,
    "valores": [
-    2.6,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1946,8 +1898,8 @@
     0.0,
     null
    ],
-   "total": 2.6,
-   "ultimo": "0 mm a las 18 h",
+   "total": 0.0,
+   "ultimo": "0 mm a las 19 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
    "secundaria": true
   },
@@ -1985,9 +1937,9 @@
    "total": null,
    "ultimo": "≈ 43,4 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 0.5,
+    "mm": 0.0,
     "rango": "entre 0 y 5",
-    "horas": 24
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 43.4,
@@ -2076,9 +2028,9 @@
    "total": null,
    "ultimo": "≈ 100,4 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 9.6,
-    "rango": "entre 5 y 20",
-    "horas": 24
+    "mm": 4.0,
+    "rango": "entre 0 y 5",
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 100.4,
@@ -2124,9 +2076,9 @@
    "total": null,
    "ultimo": "≈ 100,4 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 9.6,
-    "rango": "entre 5 y 20",
-    "horas": 24
+    "mm": 4.0,
+    "rango": "entre 0 y 5",
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 100.4,
@@ -2172,9 +2124,9 @@
    "total": null,
    "ultimo": "≈ 13,7 mm en 24 h hasta las 03 h del 31/12 (satélite NASA corregido ×1,22, estimación, no es medición)",
    "sat_rango": {
-    "mm": 8.6,
-    "rango": "entre 5 y 20",
-    "horas": 24
+    "mm": 3.6,
+    "rango": "entre 0 y 5",
+    "horas": 23
    },
    "sat_nasa": {
     "mm": 13.7,
@@ -2187,6 +2139,6 @@
    "secundaria": true
   }
  ],
- "consultado": "31/12/2026, 18:42 h",
+ "consultado": "31/12/2026, 19:01 h",
  "consulta_resultado": "datos nuevos"
 }
