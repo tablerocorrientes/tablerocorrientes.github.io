@@ -2432,9 +2432,9 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
         +'<div style="font-size:.74rem;color:#a9cbd6;margin-top:6px">Azul: lluvia medida'+(e&&e.estacion&&!/Sin estación/.test(e.estacion)?' (estación '+esc(e.estacion)+')':'')+'. Naranja: lo que esperan los modelos GFS, ICON y ECMWF, estimación no oficial. Tocá una barra para ver el dato.</div>';
     }catch(err){}}
   function asegurar(){var g=document.getElementById('tcLluG');if(!g)return;var f=null;try{f=localStorage.getItem('tc_llufija');}catch(e){}
-    var d=document.getElementById('tcLlH');if(d&&d.previousElementSibling===g&&(!f||f===loc))return;if(f&&f!==loc)loc=f;
+    var d=document.getElementById('tcLlH');if(d&&d.nextElementSibling===g&&(!f||f===loc))return;if(f&&f!==loc)loc=f;
     if(!d){d=document.createElement('section');d.id='tcLlH';d.style.cssText='margin:12px 0;padding:12px;border-radius:12px;background:#0f2f3c;color:#fff';}
-    g.parentNode.insertBefore(d,g.nextSibling);pintar();}
+    g.parentNode.insertBefore(d,g);pintar();}
   try{loc=localStorage.getItem('tc_llhloc');}catch(e){}
   if(!loc){try{var z=window.tcZonaElegida?tcZonaElegida():null;loc=z&&z.loc;}catch(e){}}loc=loc||'Corrientes Capital';
   var st=document.createElement('style');st.textContent='@keyframes tcLlB{50%{opacity:.35}}.tcLlPk{animation:tcLlB 1s infinite}';document.head.appendChild(st);
