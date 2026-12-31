@@ -1915,7 +1915,7 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
     '#tcMenu{margin:10px 0;padding:10px;border-radius:16px;background:var(--card);border:2px solid #12a594}#tcMenu h2{font-size:1.02rem;margin:0 0 8px;font-weight:900}#tcMenu .g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#tcMenu .g button{font:inherit;font-size:.78rem;font-weight:800;line-height:1.15;padding:8px 2px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}#tcMenu .g button i{font-style:normal;font-size:1.35rem}#tcMenu .g button[aria-pressed=true]{background:#12a594;color:#fff;border-color:#12a594}'+
     '#temas .tc-sel{outline:3px solid #12a594!important}#tcMenu .o{display:none;gap:6px;margin-top:8px;flex-wrap:wrap}#tcMenu .o.on{display:flex}#tcMenu .o button{flex:1 1 120px;font:inherit;font-weight:900;font-size:.9rem;padding:11px 8px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:#0c3f52}#tcMenu .o button.v{background:#f0a020;color:#0b2530}#tcMenu .o button.t{background:transparent;color:var(--ink);border:1px solid var(--line);flex-basis:100%;font-size:.82rem;padding:8px}#tcMenu .o p{flex-basis:100%;margin:0;font-size:.82rem;font-weight:800}';
   document.head.appendChild(st);
-  function irA(el){if(!el)return false;el.scrollIntoView({behavior:'smooth',block:'start'});el.animate&&el.animate([{boxShadow:'0 0 0 0 rgba(18,165,148,.9)'},{boxShadow:'0 0 0 10px rgba(18,165,148,0)'}],{duration:1200,iterations:2});return true;}
+  function irA(el){if(!el)return false;el.scrollIntoView({behavior:'smooth',block:'start'});if(el.id&&window.tcIrFijo)tcIrFijo(el.id);el.animate&&el.animate([{boxShadow:'0 0 0 0 rgba(18,165,148,.9)'},{boxShadow:'0 0 0 10px rgba(18,165,148,0)'}],{duration:1200,iterations:2});return true;}
   function vid(v){var t=document.querySelector('.tc-vtabs button[data-v="'+v+'"]');if(t)t.click();irA($('capVid'));}
   function tema(t){var b=document.querySelector('#temabar button[data-t="'+t+'"]');if(b)b.click();}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-t="alertasDet"],a[href$="#alertasDet"]');if(b)document.body.classList.add('tc-aldet');},true);
@@ -2177,7 +2177,7 @@ setInterval(function(){window.tcSonPinta&&window.tcSonPinta();},60000);
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#temas button[data-x]');if(!b)return;e.preventDefault();
   if(b.dataset.x==='proy'){if(window.tcIrEst)tcIrEst();return;}
   if(b.dataset.x==='viento'){var p=document.querySelector('#temabar [data-t="blkPrn"]')||document.querySelector('#temas button[data-t="blkPrn"]');window.__tcPasa=1;try{if(p)p.click();}finally{window.__tcPasa=0;}
-    var n=0,iv=setInterval(function(){var v=document.getElementById('tcViento');if(v&&v.offsetParent){clearInterval(iv);var nv=document.getElementById('tc-nav'),tb=document.getElementById('temabar'),off=(nv?nv.offsetHeight:0)+(tb&&!tb.hidden?tb.offsetHeight:0)+8;window.scrollTo({top:v.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});}else if(++n>20)clearInterval(iv);},250);}},true);
+    var n=0,iv=setInterval(function(){var v=document.getElementById('tcViento');if(v&&v.offsetParent){clearInterval(iv);var nv=document.getElementById('tc-nav'),tb=document.getElementById('temabar'),off=(nv?nv.offsetHeight:0)+(tb&&!tb.hidden?tb.offsetHeight:0)+8;window.scrollTo({top:v.getBoundingClientRect().top+scrollY-off,behavior:'smooth'});if(window.tcIrFijo)tcIrFijo('tcViento');}else if(++n>20)clearInterval(iv);},250);}},true);
 
 /* Escenarios de la crecida (25/12/2026): varios escenarios por puerto, resumen y detalle desplegable, simulación
    sobre el radar (el rojo crece o se retira según la proyección) y aciertos registrados. */
@@ -2453,4 +2453,22 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     if(b.parentNode!==t||t.lastElementChild!==b)t.appendChild(b);});}
   var v=Math.floor(Date.now()/6e5);Promise.all([fetch('/data/dmh_paraguay.json?v='+v).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),fetch('/data/lluvia.json?v='+v).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})]).then(function(z){D=z[0];L=z[1];ubicar();});
   var pend=0;new MutationObserver(function(){if(!D||pend)return;pend=1;setTimeout(function(){pend=0;ubicar();},300);}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+/* tcIrFijo: al tocar un botón que lleva a una sección del tablero, la página sigue cargando contenido arriba y la
+   sección se corre. Durante 4 segundos se vuelve a ubicar la sección bajo el menú, salvo que la persona haya movido
+   la pantalla. Corrige todos los botones (menú de temas, «¿Qué querés ver?», novedades, resumen, videos). */
+(function(){
+  var tok=0,mano=0;['wheel','touchmove','keydown'].forEach(function(ev){addEventListener(ev,function(){mano=Date.now();},{passive:true});});
+  function off(){var nv=document.getElementById('tc-nav'),tb=document.getElementById('temabar');return (nv?nv.offsetHeight:0)+(tb&&!tb.hidden&&tb.offsetParent!==null?tb.offsetHeight:0)+8;}
+  function fijar(id){var mi=++tok,t0=Date.now();
+    [450,900,1400,2000,2800,3800].forEach(function(ms){setTimeout(function(){if(mi!==tok||mano>t0)return;var el=document.getElementById(id);if(!el||el.offsetParent===null)return;
+      var d=el.getBoundingClientRect().top-off();if(Math.abs(d)>30)window.scrollTo({top:window.scrollY+d,behavior:'auto'});},ms);});}
+  window.tcIrFijo=fijar;
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tema[data-t],#temabar button[data-t],[data-ir],[data-ac^="ir:"],a[href^="#"],a[href^="/#"]');if(!b)return;
+    var id=b.getAttribute('data-t')||b.getAttribute('data-ir')||(b.getAttribute('data-ac')||'').replace(/^ir:/,'')||(b.getAttribute('href')||'').replace(/^\/?#/,'');
+    if(!id)return;var REN={capNin:'ninoDet'};if(REN[id])id=REN[id];
+    if(b.tagName==='A'&&/^(capAle|alertasDet|ninoDet)$/.test(id)){var tg=document.getElementById(id);if(tg){e.preventDefault();if(id!=='ninoDet')document.body.classList.add('tc-aldet');var q=tg;while(q){if(q.tagName==='DETAILS')q.open=true;q=q.parentElement;}tg.scrollIntoView({block:'start'});}}
+    if(b.closest('#temas')&&!window.__tcPasa&&/^(alertasDet|capRio|blkMed|blkPrn|capEva|capSat)$/.test(id))return;
+    if(id==='todo')id='capRio';if(!document.getElementById(id))return;fijar(id);},true);
 })();
