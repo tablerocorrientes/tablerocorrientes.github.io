@@ -1,0 +1,29 @@
+name: Radar NISAR banda L (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      fechas:
+        description: 'Fechas AAAAMMDD separadas por espacio (vacío = todas las pendientes)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  nisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar y recortar NISAR
+        env:
+          EARTHDATA_USER: ${{ secrets.EARTHDATA_USER }}
+          EARTHDATA_PASS: ${{ secrets.EARTHDATA_PASS }}
+          NISAR_FECHAS: ${{ inputs.fechas }}
+        run: |
+          pip install -q h5py pyproj numpy
+          python3 tareas/nisar.py
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@gmail.com"
+          git add data/nisar 2>/dev/null || true
+          git commit -qm "Radar NISAR: recortes por localidad" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
