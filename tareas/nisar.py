@@ -60,10 +60,67 @@ def analizar(nom, fecha, orb):
     rgb[bd & ~P] = (255, 230, 0)
     os.makedirs(FOT, exist_ok=True)
     Image.fromarray(rgb).resize((800, 800), Image.NEAREST).save(f'{FOT}/{nom}_{fecha}_{orb}.png', optimize=True)
+    caja = capa_geo(nom, fecha, orb, np.load(a)['x'], np.load(a)['y'], int(np.load(a)['epsg']), d, P, bd)
     return {'localidad': NOMBRE[nom], 'fecha': f'{fecha[:4]}-{fecha[4:6]}-{fecha[6:]}', 'orbita': orb,
             'senal_fuerte_pct': round(float(100 * (d >= 3)[P].mean()), 1),
             'senal_moderada_pct': round(float(100 * (d >= 2)[P].mean()), 1),
-            'pueblo_km2': round(float(P.sum() * 0.0004), 1), 'foto': f'{FOT}/{nom}_{fecha}_{orb}.png'}
+            'pueblo_km2': round(float(P.sum() * 0.0004), 1), 'foto': f'{FOT}/{nom}_{fecha}_{orb}.png',
+            'capa': f'{FOT}/capa_{nom}_{fecha}_{orb}.png', 'caja': caja}
+
+
+def capa_geo(nom, fecha, orb, x, y, epsg, d, P, bd):
+    """Capa transparente en latitud y longitud (para el mapa): señal fuerte, moderada y contorno del pueblo.
+    Devuelve la caja [sur, oeste, norte, este]."""
+    from PIL import Image
+    from pyproj import Transformer
+    tr = Transformer.from_crs(epsg, 4326, always_xy=True)
+    lo, la = tr.transform([x[0], x[-1], x[0], x[-1]], [y[0], y[0], y[-1], y[-1]])
+    S, N_, O, E = min(la), max(la), min(lo), max(lo)
+    n = 600
+    LO, LA = np.meshgrid(np.linspace(O, E, n), np.linspace(N_, S, n))
+    X, Y = Transformer.from_crs(4326, epsg, always_xy=True).transform(LO, LA)
+    dx = x[1] - x[0]; dy = y[1] - y[0]
+    j = np.round((X - x[0]) / dx).astype(int); i = np.round((Y - y[0]) / dy).astype(int)
+    ok = (i >= 0) & (i < len(y)) & (j >= 0) & (j < len(x))
+    i = np.clip(i, 0, len(y) - 1); j = np.clip(j, 0, len(x) - 1)
+    out = np.zeros((n, n, 4), 'uint8')
+    dd = d[i, j]; pp = P[i, j] & ok; bb = bd[i, j] & ~P[i, j] & ok
+    out[(dd >= 2) & (dd < 3) & pp] = (255, 150, 40, 220)
+    out[(dd >= 3) & pp] = (230, 20, 30, 235)
+    out[bb] = (255, 230, 0, 255)
+    Image.fromarray(out, 'RGBA').save(f'{FOT}/capa_{nom}_{fecha}_{orb}.png', optimize=True)
+    return [round(S, 5), round(O, 5), round(N_, 5), round(E, 5)]
+
+
+def fechas_sentinel():
+    """Días con pasada de Sentinel-1 (agua, NASA OPERA) sobre cada localidad, para el mapa. Solo consulta días nuevos."""
+    import datetime
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from PIL import Image
+    import nasa_mapas as NM
+    ruta = f'{SAL}/sentinel_fechas.json'
+    try:
+        F = json.load(open(ruta))
+    except Exception:
+        F = {}
+    hoy = datetime.date.today()
+    for nom, (la, lo) in LUG.items():
+        k = NOMBRE[nom]; L = F.setdefault(k, {'fechas': [], 'revisado': '2026-09-25'})
+        dd = datetime.date.fromisoformat(L['revisado']) + datetime.timedelta(days=1)
+        while dd <= hoy:
+            q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:4326&BBOX=%.4f,%.4f,%.4f,%.4f&WIDTH=90&HEIGHT=70'
+                 '&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=%s&TIME=%s' % (la - 0.04, lo - 0.05, la + 0.04, lo + 0.05, NM.RADAR, dd.isoformat()))
+            try:
+                A = np.array(Image.open(io.BytesIO(NM.bajar(NM.WMS + q))).convert('RGBA'))[..., 3]
+                if (A > 0).mean() > 0.3:
+                    L['fechas'].append(dd.isoformat())
+                if dd < hoy - datetime.timedelta(days=3):
+                    L['revisado'] = dd.isoformat()
+            except Exception:
+                break
+            dd += datetime.timedelta(days=1)
+        L['fechas'] = sorted(set(L['fechas']))
+    json.dump(F, open(ruta, 'w'), ensure_ascii=False, indent=0)
 
 
 def resumen():
@@ -186,6 +243,10 @@ def main():
     print(json.dumps(hechas_hoy))
     filas = resumen()
     print('fotos', len(filas))
+    try:
+        fechas_sentinel()
+    except Exception as e:
+        print('fechas Sentinel-1:', e)
     return 0
 
 
