@@ -2477,3 +2477,15 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     if(b.closest('#temas')&&!window.__tcPasa&&/^(alertasDet|capRio|blkMed|blkPrn|capEva|capSat)$/.test(id))return;
     if(id==='todo')id='capRio';if(!document.getElementById(id))return;fijar(id);},true);
 })();
+
+/* Prueba de simplificación: la sección Lluvia caída no repite el ranking ni el mapa de calor de la portada. */
+(function(){
+  function fx(){var B=document.getElementById('blkMed');if(!B)return;var ok=0;
+    [].forEach.call(B.querySelectorAll('details.mas2, div.sec'),function(e){var t=(e.querySelector('summary,h3,h2')||{}).textContent||'';
+      if(/ranking de lluvia por estaci|mapa de calor/i.test(t)){if(e.style.display!=='none')e.style.display='none';ok=1;}});
+    if(ok&&!document.getElementById('tcPrMed')){var n=document.createElement('p');n.id='tcPrMed';n.style.cssText='margin:10px 0;padding:10px;border-radius:10px;background:color-mix(in srgb,#12a594 12%,transparent);font-weight:700';
+      n.innerHTML='🏆 El <b>ranking de localidades</b> y el <b>mapa de calor</b> de las últimas 24 h están en la portada, en <a href="#tcLluFija" class="tcPrIr">Lluvia caída ›</a>';
+      var h=B.querySelector('#lhSec');if(h)h.parentNode.insertBefore(n,h);else B.appendChild(n);
+      n.querySelector('a').onclick=function(e){e.preventDefault();var t=document.querySelector('#temabar [data-t="todo"]');if(t)t.click();setTimeout(function(){var f=document.getElementById('tcLluFija');if(f){f.scrollIntoView({block:'start'});if(window.tcIrFijo)tcIrFijo('tcLluFija');}},300);};}}
+  setInterval(fx,1500);
+})();
