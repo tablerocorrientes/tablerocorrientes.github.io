@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T01:44:40Z",
+ "actualizado": "2026-12-31T03:56:47Z",
  "datos_hasta": "2026-12-31",
  "dias_de_registro": 98,
  "yacyreta_parte_eby": "2026-12-30",
@@ -8,39 +8,39 @@
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
   "puerto": "Corrientes",
-  "actual": 8.37,
+  "actual": 8.38,
   "anticipacion_dias": 6,
   "pronostico": [
    {
     "fecha": "2027-01-01",
-    "h": 8.4
+    "h": 8.42
    },
    {
     "fecha": "2027-01-02",
-    "h": 8.41
+    "h": 8.43
    },
    {
     "fecha": "2027-01-03",
-    "h": 8.39
+    "h": 8.41
    },
    {
     "fecha": "2027-01-04",
-    "h": 8.34
+    "h": 8.36
    },
    {
     "fecha": "2027-01-05",
-    "h": 8.29
+    "h": 8.31
    },
    {
     "fecha": "2027-01-06",
-    "h": 8.23
+    "h": 8.25
    }
   ],
   "pico": {
-   "h": 8.41,
+   "h": 8.43,
    "fecha": "2027-01-02",
-   "min": 8.14,
-   "max": 8.68
+   "min": 8.16,
+   "max": 8.7
   },
   "margen_m": 0.27,
   "error_validacion_m": 0.27,
@@ -76,7 +76,7 @@
   "control": {
    "metodo": "tendencia real y modelo",
    "metodo_id": "mezcla",
-   "tendencia_cm_dia": 3.5,
+   "tendencia_cm_dia": 4.0,
    "ventana_dias": 2,
    "apagado": 0.5,
    "error_prueba_30d_m": 0.252,
@@ -90,19 +90,19 @@
      "casos": 4
     },
     "tendencia": {
-     "error_m": 0.022,
+     "error_m": 0.028,
      "casos": 4
     },
     "mezcla": {
-     "error_m": 0.04,
+     "error_m": 0.05,
      "casos": 1
     },
     "modelo": {
-     "error_m": 0.08,
+     "error_m": 0.09,
      "casos": 1
     },
     "persistencia": {
-     "error_m": 0.08,
+     "error_m": 0.09,
      "casos": 1
     }
    },
@@ -114,13 +114,13 @@
     },
     "2": {
      "casos": 2,
-     "error_medio_cm": 4,
+     "error_medio_cm": 5,
      "sesgo_cm": 0
     },
     "3": {
      "casos": 1,
-     "error_medio_cm": 2,
-     "sesgo_cm": 2
+     "error_medio_cm": 1,
+     "sesgo_cm": 1
     }
    },
    "ultima_verificacion": {
@@ -154,8 +154,8 @@
      "casos": 1,
      "aciertos": 1,
      "pct_aciertos": 100,
-     "error_medio_cm": 2,
-     "error_medio_pct": 0.2,
+     "error_medio_cm": 1,
+     "error_medio_pct": 0.1,
      "criterio": "acierto: diferencia de 10 cm o menos con la altura medida por la Prefectura",
      "metodo_desde": "2026-12-27",
      "filas": [
@@ -163,9 +163,9 @@
        "fecha": "2026-12-30",
        "emitida": "2026-12-27",
        "proyectado": 8.39,
-       "real": 8.37,
-       "error_cm": 2,
-       "error_pct": 0.2,
+       "real": 8.38,
+       "error_cm": 1,
+       "error_pct": 0.1,
        "acierto": true
       }
      ]
@@ -293,19 +293,19 @@
      "casos": 4
     },
     "tendencia": {
-     "error_medio_cm": 2,
+     "error_medio_cm": 3,
      "casos": 4
     },
     "mezcla": {
-     "error_medio_cm": 4,
+     "error_medio_cm": 5,
      "casos": 1
     },
     "modelo": {
-     "error_medio_cm": 8,
+     "error_medio_cm": 9,
      "casos": 1
     },
     "persistencia": {
-     "error_medio_cm": 8,
+     "error_medio_cm": 9,
      "casos": 1
     }
    }
@@ -340,7 +340,7 @@
   "parana": [
    {
     "puerto": "Ituzaingó",
-    "actual": 4.3,
+    "actual": 4.27,
     "alerta": 3.5,
     "evacuacion": 4,
     "motor": "Yacyretá",
@@ -350,15 +350,15 @@
     "pronostico": [
      {
       "fecha": "2026-12-31",
-      "h": 4.2
+      "h": 4.17
      }
     ],
     "max": {
-     "h": 4.2,
+     "h": 4.17,
      "fecha": "2026-12-31"
     },
     "ultimo": {
-     "h": 4.2,
+     "h": 4.17,
      "fecha": "2026-12-31"
     },
     "tendencia": "estable"
@@ -427,48 +427,32 @@
    },
    {
     "puerto": "Paso de la Patria",
-    "actual": 8.85,
+    "actual": 8.87,
     "alerta": 6.5,
     "evacuacion": 7,
-    "motor": "Yacyretá",
-    "demora_dias": 4,
-    "margen_m": 0.27,
+    "motor": "Itaipú e Iguazú",
+    "demora_dias": 2,
+    "margen_m": 0.47,
     "confiable": true,
     "pronostico": [
      {
       "fecha": "2026-12-31",
-      "h": 8.84
-     },
-     {
-      "fecha": "2027-01-01",
-      "h": 8.8
-     },
-     {
-      "fecha": "2027-01-02",
-      "h": 8.7
-     },
-     {
-      "fecha": "2027-01-03",
-      "h": 8.62
-     },
-     {
-      "fecha": "2027-01-04",
-      "h": 8.52
+      "h": 8.79
      }
     ],
     "max": {
-     "h": 8.84,
+     "h": 8.79,
      "fecha": "2026-12-31"
     },
     "ultimo": {
-     "h": 8.52,
-     "fecha": "2027-01-04"
+     "h": 8.79,
+     "fecha": "2026-12-31"
     },
-    "tendencia": "baja"
+    "tendencia": "estable"
    },
    {
     "puerto": "Corrientes",
-    "actual": 8.37,
+    "actual": 8.38,
     "alerta": 6.5,
     "evacuacion": 7,
     "motor": "Yacyretá y río Paraguay",
@@ -478,36 +462,36 @@
     "pronostico": [
      {
       "fecha": "2027-01-01",
-      "h": 8.4
+      "h": 8.42
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.41
+      "h": 8.43
      },
      {
       "fecha": "2027-01-03",
-      "h": 8.39
+      "h": 8.41
      },
      {
       "fecha": "2027-01-04",
-      "h": 8.34
+      "h": 8.36
      },
      {
       "fecha": "2027-01-05",
-      "h": 8.29
+      "h": 8.31
      },
      {
       "fecha": "2027-01-06",
-      "h": 8.23
+      "h": 8.25
      }
     ],
     "max": {
      "fecha": "2027-01-02",
-     "h": 8.41
+     "h": 8.43
     },
     "ultimo": {
      "fecha": "2027-01-06",
-     "h": 8.23
+     "h": 8.25
     },
     "tendencia": "baja"
    },
@@ -558,7 +542,7 @@
    },
    {
     "puerto": "Bella Vista",
-    "actual": 7.24,
+    "actual": 7.25,
     "alerta": 6,
     "evacuacion": 6.4,
     "motor": "Itaipú e Iguazú",
@@ -568,51 +552,51 @@
     "pronostico": [
      {
       "fecha": "2026-12-31",
-      "h": 7.28
+      "h": 7.29
      },
      {
       "fecha": "2027-01-01",
-      "h": 7.3
-     },
-     {
-      "fecha": "2027-01-02",
       "h": 7.31
      },
      {
+      "fecha": "2027-01-02",
+      "h": 7.32
+     },
+     {
       "fecha": "2027-01-03",
-      "h": 7.33
+      "h": 7.34
      },
      {
       "fecha": "2027-01-04",
-      "h": 7.33
+      "h": 7.34
      },
      {
       "fecha": "2027-01-05",
-      "h": 7.27
+      "h": 7.28
      },
      {
       "fecha": "2027-01-06",
-      "h": 7.23
+      "h": 7.24
      },
      {
       "fecha": "2027-01-07",
-      "h": 7.17
+      "h": 7.18
      },
      {
       "fecha": "2027-01-08",
-      "h": 7.12
+      "h": 7.13
      },
      {
       "fecha": "2027-01-09",
-      "h": 7.02
+      "h": 7.03
      }
     ],
     "max": {
-     "h": 7.33,
+     "h": 7.34,
      "fecha": "2027-01-03"
     },
     "ultimo": {
-     "h": 7.02,
+     "h": 7.03,
      "fecha": "2027-01-09"
     },
     "tendencia": "baja"
@@ -692,7 +676,7 @@
    },
    {
     "puerto": "Esquina",
-    "actual": 6.15,
+    "actual": 6.16,
     "alerta": 5,
     "evacuacion": 5.4,
     "motor": "Itaipú e Iguazú",
@@ -702,47 +686,47 @@
     "pronostico": [
      {
       "fecha": "2026-12-31",
-      "h": 6.21
+      "h": 6.22
      },
      {
       "fecha": "2027-01-01",
-      "h": 6.21
+      "h": 6.23
      },
      {
       "fecha": "2027-01-02",
-      "h": 6.16
+      "h": 6.17
      },
      {
       "fecha": "2027-01-03",
-      "h": 6.15
+      "h": 6.16
      },
      {
       "fecha": "2027-01-04",
-      "h": 6.1
+      "h": 6.11
      },
      {
       "fecha": "2027-01-05",
-      "h": 6.07
+      "h": 6.08
      },
      {
       "fecha": "2027-01-06",
-      "h": 6.02
+      "h": 6.03
      },
      {
       "fecha": "2027-01-07",
-      "h": 5.98
+      "h": 5.99
      },
      {
       "fecha": "2027-01-08",
-      "h": 5.88
+      "h": 5.89
      }
     ],
     "max": {
-     "h": 6.21,
+     "h": 6.23,
      "fecha": "2027-01-01"
     },
     "ultimo": {
-     "h": 5.88,
+     "h": 5.89,
      "fecha": "2027-01-08"
     },
     "tendencia": "baja"
