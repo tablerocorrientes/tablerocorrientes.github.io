@@ -1,24 +1,36 @@
 {
- "actualizado": "31/12/2026, 19:25 h",
+ "actualizado": "31/12/2026, 19:57 h",
  "puertos": {
   "Ituzaingó": {
-   "actual": 4.1,
+   "actual": 4.0,
    "alerta": 3.5,
    "evacuacion": 4,
    "escenarios": [
     {
      "id": "base",
      "nombre": "Escenario base",
-     "motor": "Yacyretá",
+     "motor": "tendencia de los últimos días",
      "pron": [
       [
        "2027-01-01",
        4.0
+      ],
+      [
+       "2027-01-02",
+       4.0
+      ],
+      [
+       "2027-01-03",
+       4.0
+      ],
+      [
+       "2027-01-04",
+       4.0
       ]
      ],
-     "margen": 0.2,
-     "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 1 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "margen": 0.3,
+     "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
+     "detalle": "Usa la descarga de tendencia de los últimos días con 0 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 6,
       "aciertos_pct": 50,
@@ -32,7 +44,7 @@
     "nombre": "Escenario base",
     "h": 4.0,
     "fecha": "2027-01-01",
-    "h_con_margen": 4.2
+    "h_con_margen": 4.3
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -80,7 +92,7 @@
    }
   },
   "Itatí": {
-   "actual": 8.86,
+   "actual": 8.85,
    "alerta": 6.8,
    "evacuacion": 7.5,
    "escenarios": [
@@ -91,15 +103,15 @@
      "pron": [
       [
        "2027-01-01",
-       8.77
+       8.76
       ],
       [
        "2027-01-02",
-       8.67
+       8.66
       ],
       [
        "2027-01-03",
-       8.57
+       8.56
       ]
      ],
      "margen": 0.62,
@@ -116,9 +128,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 8.77,
+    "h": 8.76,
     "fecha": "2027-01-01",
-    "h_con_margen": 9.39
+    "h_con_margen": 9.38
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -128,7 +140,7 @@
    }
   },
   "Paso de la Patria": {
-   "actual": 8.84,
+   "actual": 8.83,
    "alerta": 6.5,
    "evacuacion": 7,
    "escenarios": [
@@ -139,11 +151,11 @@
      "pron": [
       [
        "2027-01-01",
-       8.74
+       8.73
       ],
       [
        "2027-01-02",
-       8.64
+       8.63
       ]
      ],
      "margen": 0.37,
@@ -160,9 +172,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 8.74,
+    "h": 8.73,
     "fecha": "2027-01-01",
-    "h_con_margen": 9.11
+    "h_con_margen": 9.1
    },
    "simulacion": {
     "escenario": "Escenario base",

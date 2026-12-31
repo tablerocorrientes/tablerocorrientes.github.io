@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T22:25:41Z",
+ "actualizado": "2026-12-31T22:57:27Z",
  "datos_hasta": "2026-12-31",
  "dias_de_registro": 98,
  "yacyreta_parte_eby": "2026-12-30",
@@ -369,34 +369,71 @@
      "casos": 3
     }
    }
+  },
+  "Ituzaingó": {
+   "vigente": "tendencia",
+   "comparacion": {
+    "publicada": {
+     "error_medio_cm": 35,
+     "casos": 9
+    },
+    "tendencia": {
+     "error_medio_cm": 35,
+     "casos": 9
+    },
+    "mezcla": {
+     "error_medio_cm": 35,
+     "casos": 6
+    },
+    "modelo": {
+     "error_medio_cm": 35,
+     "casos": 6
+    },
+    "persistencia": {
+     "error_medio_cm": 35,
+     "casos": 6
+    }
+   }
   }
  },
  "puertos": {
   "parana": [
    {
     "puerto": "Ituzaingó",
-    "actual": 4.1,
+    "actual": 4.0,
     "alerta": 3.5,
     "evacuacion": 4,
-    "motor": "Yacyretá",
-    "demora_dias": 1,
-    "margen_m": 0.2,
-    "confiable": true,
+    "motor": "tendencia de los últimos días",
+    "demora_dias": 0,
+    "margen_m": 0.3,
+    "confiable": false,
     "pronostico": [
      {
       "fecha": "2027-01-01",
       "h": 4.0
+     },
+     {
+      "fecha": "2027-01-02",
+      "h": 4.0
+     },
+     {
+      "fecha": "2027-01-03",
+      "h": 4.0
+     },
+     {
+      "fecha": "2027-01-04",
+      "h": 4.0
      }
     ],
     "max": {
-     "h": 4.0,
-     "fecha": "2027-01-01"
+     "fecha": "2027-01-01",
+     "h": 4.0
     },
     "ultimo": {
-     "h": 4.0,
-     "fecha": "2027-01-01"
+     "fecha": "2027-01-04",
+     "h": 4.0
     },
-    "tendencia": "baja"
+    "tendencia": "estable"
    },
    {
     "puerto": "Itá Ibaté",
@@ -429,7 +466,7 @@
    },
    {
     "puerto": "Itatí",
-    "actual": 8.86,
+    "actual": 8.85,
     "alerta": 6.8,
     "evacuacion": 7.5,
     "motor": "Itaipú e Iguazú",
@@ -439,30 +476,30 @@
     "pronostico": [
      {
       "fecha": "2027-01-01",
-      "h": 8.77
+      "h": 8.76
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.67
+      "h": 8.66
      },
      {
       "fecha": "2027-01-03",
-      "h": 8.57
+      "h": 8.56
      }
     ],
     "max": {
-     "h": 8.77,
+     "h": 8.76,
      "fecha": "2027-01-01"
     },
     "ultimo": {
-     "h": 8.57,
+     "h": 8.56,
      "fecha": "2027-01-03"
     },
     "tendencia": "baja"
    },
    {
     "puerto": "Paso de la Patria",
-    "actual": 8.84,
+    "actual": 8.83,
     "alerta": 6.5,
     "evacuacion": 7,
     "motor": "Itaipú e Iguazú",
@@ -472,19 +509,19 @@
     "pronostico": [
      {
       "fecha": "2027-01-01",
-      "h": 8.74
+      "h": 8.73
      },
      {
       "fecha": "2027-01-02",
-      "h": 8.64
+      "h": 8.63
      }
     ],
     "max": {
-     "h": 8.74,
+     "h": 8.73,
      "fecha": "2027-01-01"
     },
     "ultimo": {
-     "h": 8.64,
+     "h": 8.63,
      "fecha": "2027-01-02"
     },
     "tendencia": "baja"
