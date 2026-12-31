@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa del agua en 3D: dos radares, localidad por localidad · Tablero Ciudadano de Corrientes</title>
+<meta name="description" content="Lo que vieron los radares Sentinel-1 y NISAR sobre las localidades con evacuados de Corrientes, fecha por fecha, en 2D y 3D.">
+<meta property="og:title" content="Mapa del agua en 3D: dos radares, localidad por localidad"><meta property="og:description" content="Sentinel-1 y NISAR sobre las localidades con evacuados de Corrientes, fecha por fecha. Tablero Ciudadano."><meta property="og:image" content="https://tablerocorrientes.github.io/assets/publicaciones/2026-12-31-paso-dos-radares-1.jpg"><meta property="og:url" content="https://tablerocorrientes.github.io/mapa-agua/">
+<link rel="icon" type="image/png" href="/icons/favicon-48.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{--bg:#0b2530;--card:#10323f;--ink:#e8f4f8;--mut:#a9cbd6;--acc:#ffd54f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#0c3f52;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}header a{color:#fff;font-weight:900;text-decoration:none}header .n{background:#d50000;color:#fff;border-radius:6px;padding:1px 6px;font-size:.72rem;font-weight:900}
+main{max-width:900px;margin:0 auto;padding:10px}h1{font-size:1.25rem;margin:6px 0 4px}p.s{color:var(--mut);font-size:.9rem;margin:4px 0}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}select,button{font:inherit}select{font-weight:800;padding:7px 9px;border-radius:10px;border:0}
+.seg button{border:0;padding:7px 14px;font-weight:900;background:#1f6f8b;color:#fff;cursor:pointer}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}.seg button.on{background:var(--acc);color:#1a1a1a}
+label{font-size:.9rem}#m2,#m3{height:62vh;min-height:360px;border-radius:14px;overflow:hidden;background:#06161d}
+.bar{display:flex;align-items:center;gap:8px;margin-top:8px}.bar input{flex:1}.bar button{border:0;border-radius:10px;padding:7px 13px;font-weight:900;background:#1f6f8b;color:#fff}
+.ley{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;margin-top:6px}.ley i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-top:10px}a{color:var(--acc)}details summary{cursor:pointer;font-weight:800}
+.lnk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lnk a{background:#12a594;color:#fff;text-decoration:none;font-weight:900;padding:9px 12px;border-radius:10px}
+</style></head><body>
+<header><a href="/">← Tablero Ciudadano de Corrientes</a><span class="n">NUEVO</span></header>
+<main>
+<h1>🗺️ Mapa del agua en 3D: dos radares, localidad por localidad</h1>
+<p class="s">Lo que vieron los satélites, fecha por fecha, en las localidades con evacuados. <b>Sentinel-1</b> muestra el agua abierta alrededor del pueblo. <b>NISAR</b> muestra la señal de agua dentro del pueblo, entre casas y árboles. Es lo observado, no una simulación. Estimación propia, no oficial.</p>
+<div class="ctl"><select id="L"></select><span class="seg"><button id="b2">Mapa</button><button id="b3" class="on">3D</button></span>
+<label><input type="checkbox" id="cS" checked> Sentinel-1</label><label><input type="checkbox" id="cN" checked> NISAR</label></div>
+<div id="m3"></div><div id="m2" style="display:none"></div>
+<div class="bar"><button id="P">▶</button><input type="range" id="R" min="0" max="0" value="0"><b id="F" style="min-width:52px;text-align:right"></b></div>
+<div class="ley"><span><i style="background:#1e64e6;opacity:.7"></i>Agua habitual (Sentinel-1)</span><span><i style="background:#00dcff"></i>Agua nueva (Sentinel-1)</span><span><i style="background:#e6141e"></i>Señal fuerte (NISAR)</span><span><i style="background:#ff9628"></i>Señal moderada (NISAR)</span><span><i style="background:#ffe600"></i>Pueblo</span></div>
+<p class="s" id="T"></p>
+<div class="card"><details><summary>Cómo leer el mapa y sus límites</summary>
+<p class="s"><b>Sentinel-1</b> (Agencia Espacial Europea, procesado por la NASA): radar de onda corta, 5,6 cm. Ve el agua abierta: río, bañados y campos. No ve el agua debajo de los árboles ni entre las casas. Celeste: agua donde a comienzos de octubre no había.</p>
+<p class="s"><b>NISAR</b> (NASA e ISRO, India): radar de onda larga, 24 cm. Atraviesa el follaje: cuando hay agua al pie de paredes y árboles, la onda rebota dos veces y vuelve con más fuerza. Rojo y naranja: señal fuerte y moderada, comparada con la época seca. Es un mínimo: marca agua solo donde se produce el doble rebote. Si la ciudad de control, Corrientes Capital, marca señal en la misma pasada, esa pasada se descarta.</p>
+<p class="s"><b>3D</b>: el relieve está exagerado 3 veces para que se note, y los edificios provienen de OpenStreetMap, donde están cargados. No hay agua simulada: las capas son las que vio cada radar.</p>
+<p class="s">Cada satélite pasa en días distintos: el mapa muestra la última pasada de cada uno hasta la fecha elegida. Sentinel-1 pasa cada 6 a 12 días; NISAR, cada 6 días. Fuentes: NASA OPERA, ASF DAAC, Landsat (zona urbana), Esri (imagen de fondo), OpenStreetMap.</p></details></div>
+<div class="lnk"><a href="/#capSat">Ver todos los satélites del tablero</a><a href="https://whatsapp.com/channel/0029VbEak6FLikg6MmUR651l">Canal de WhatsApp</a></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(function(){
+var LOC=[['paso_de_la_patria','Paso de la Patria',-27.316,-58.572],['itati','Itatí',-27.270,-58.243],['corrientes_capital','Corrientes Capital',-27.470,-58.830],['san_luis_del_palmar','San Luis del Palmar',-27.508,-58.556],['goya','Goya',-29.140,-59.260],['isla_apipe','Isla Apipé',-27.500,-56.800],['esquina','Esquina',-30.010,-59.530],['ituzaingo','Ituzaingó',-27.590,-56.690],['paso_de_los_libres','Paso de los Libres',-29.710,-57.090],['monte_caseros','Monte Caseros',-30.250,-57.640],['santa_lucia','Santa Lucía',-28.990,-59.100],['bella_vista','Bella Vista',-28.510,-59.040],['ita_ibate','Itá Ibaté',-27.430,-57.340],['yahape','Yahapé',-27.370,-57.650],['empedrado','Empedrado',-27.951,-58.806]];
+var $=function(i){return document.getElementById(i);};
+function J(u){return fetch(u+'?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+function fd(f){var p=String(f).split('-');return (+p[2])+'/'+(+p[1]);}
+function nf(v){return String(v).replace('.',',');}
+var qs=new URLSearchParams(location.search),modo=qs.get('v')==='2d'?'2':'3';
+LOC.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];$('L').appendChild(o);});
+if(qs.get('l'))$('L').value=qs.get('l');
+Promise.all([J('/data/nisar/resumen.json'),J('/data/nisar/sentinel_fechas.json')]).then(function(R){
+ var NI=((R[0]||{}).pasadas||[]).filter(function(x){return x.confiable;}),SF=R[1]||{},F=[],k=0,tm=null,m2=null,m3=null,o2s=null,o2n=null,listo3=false;
+ function L(){var v=$('L').value;return LOC.filter(function(x){return x[0]===v;})[0];}
+ function ult(a,f){var r=null;a.forEach(function(x){if(x<=f)r=x;});return r;}
+ function capas(){var l=L(),f=F[k],sf=SF[l[1]]||{},cob=sf.cobertura||{},buenas=(sf.fechas||[]).filter(function(x){return (cob[x]||0)>=0.5;}),fs=f?(ult(buenas,f)||ult(sf.fechas||[],f)):null,ni=NI.filter(function(x){return x.localidad===l[1]&&x.fecha<=f;}).pop();
+   return {fs:fs,sc:sf.caja,ni:ni,su:fs?'/assets/nisar/s1_'+l[0]+'_'+fs+'.png':null,nu:ni?'/'+ni.capa+'?v='+ni.fecha:null};}
+ function texto(c){var l=L();$('F').textContent=F[k]?fd(F[k]):'';
+   $('T').innerHTML='<b>'+l[1]+'</b>. <b>Sentinel-1:</b> '+(c.fs?'pasada del '+fd(c.fs):'sin pasada registrada')+'. <b>NISAR:</b> '+(c.ni?'pasada del '+fd(c.ni.fecha)+', señal de agua en el '+nf(c.ni.senal_fuerte_pct)+' % a '+nf(c.ni.senal_moderada_pct)+' % del área urbana'+(c.ni.control_capital_pct==null&&l[0]!=='corrientes_capital'?' (pasada sin ciudad de control)':''):'sin pasada válida todavía')+(l[0]==='corrientes_capital'?'. Es la ciudad de control.':'.');}
+ function q4(b){return [[b[1],b[2]],[b[3],b[2]],[b[3],b[0]],[b[1],b[0]]];}
+ function pintar(){var c=capas();texto(c);
+  if(modo==='2'&&m2){if(o2s){m2.removeLayer(o2s);o2s=null;}if(o2n){m2.removeLayer(o2n);o2n=null;}
+    if(c.su&&$('cS').checked)o2s=L_.imageOverlay(c.su,[[c.sc[0],c.sc[1]],[c.sc[2],c.sc[3]]],{interactive:false}).addTo(m2);
+    if(c.nu&&$('cN').checked)o2n=L_.imageOverlay(c.nu,[[c.ni.caja[0],c.ni.caja[1]],[c.ni.caja[2],c.ni.caja[3]]],{interactive:false}).addTo(m2);}
+  if(modo==='3'&&m3&&listo3){[['s1',c.su,c.sc,'cS'],['ni',c.nu,c.ni&&c.ni.caja,'cN']].forEach(function(z){var id=z[0];if(m3.getLayer(id))m3.removeLayer(id);if(m3.getSource(id))m3.removeSource(id);
+     if(z[1]&&$(z[3]).checked){m3.addSource(id,{type:'image',url:z[1],coordinates:q4(z[2])});m3.addLayer({id:id,type:'raster',source:id,paint:{'raster-opacity':id==='ni'?.8:.85,'raster-fade-duration':0}},m3.getLayer('edif')?'edif':undefined);}});}}
+ var L_=window.L;
+ function ver2(){if(!m2){m2=L_.map('m2');L_.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Imagen: Esri'}).addTo(m2);}var l=L();m2.setView([l[2],l[3]],14);setTimeout(function(){m2.invalidateSize();pintar();},200);}
+ function ver3(){var l=L();if(!m3){m3=new maplibregl.Map({container:'m3',center:[l[3],l[2]],zoom:13.7,pitch:60,bearing:-25,maxPitch:80,attributionControl:{compact:true},
+     style:{version:8,sources:{esri:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Imagen: Esri'},
+       dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,maxzoom:14,encoding:'terrarium',attribution:'Relieve: Mapzen, AWS'},
+       osm:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap'}},
+      layers:[{id:'fondo',type:'raster',source:'esri'},{id:'edif',type:'fill-extrusion',source:'osm','source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#e8e2d6','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}}],
+      terrain:{source:'dem',exaggeration:3},sky:{}}});
+   m3.addControl(new maplibregl.NavigationControl({visualizePitch:true}));m3.on('load',function(){listo3=true;pintar();});m3.on('error',function(e){console.log('mapa 3D',e&&e.error&&e.error.message);});}
+  else{m3.jumpTo({center:[l[3],l[2]],zoom:13.7,pitch:60,bearing:-25});setTimeout(function(){m3.resize();pintar();},150);}}
+ function modoSet(x){modo=x;$('b2').classList.toggle('on',x==='2');$('b3').classList.toggle('on',x==='3');$('m2').style.display=x==='2'?'':'none';$('m3').style.display=x==='3'?'':'none';if(x==='2')ver2();else ver3();}
+ function lugar(){var l=L(),sf=SF[l[1]]||{};F=[].concat(sf.fechas||[],NI.filter(function(x){return x.localidad===l[1];}).map(function(x){return x.fecha;})).filter(function(x){return x>='2026-10-01';});
+   F=F.filter(function(x,i){return F.indexOf(x)===i;}).sort();$('R').max=Math.max(0,F.length-1);k=Math.max(0,F.length-1);$('R').value=k;
+   history.replaceState(null,'','?l='+l[0]+(modo==='2'?'&v=2d':''));modoSet(modo);}
+ $('L').onchange=lugar;$('R').oninput=function(){k=+this.value;pintar();};$('cS').onchange=pintar;$('cN').onchange=pintar;
+ $('b2').onclick=function(){modo='2';lugar();};$('b3').onclick=function(){modo='3';lugar();};
+ $('P').onclick=function(){var b=this;if(tm){clearInterval(tm);tm=null;b.textContent='▶';return;}b.textContent='⏸';if(k>=F.length-1)k=0;tm=setInterval(function(){k++;if(k>=F.length){clearInterval(tm);tm=null;b.textContent='▶';k=F.length-1;}$('R').value=k;pintar();},1800);};
+ lugar();
+});
+})();
+</script></body></html>

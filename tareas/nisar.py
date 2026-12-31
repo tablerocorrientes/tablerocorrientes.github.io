@@ -148,8 +148,8 @@ def fechas_sentinel():
         F = json.load(open(ruta))
     except Exception:
         F = {}
-    if F.get('_version') != 2:
-        F = {'_version': 2}
+    if F.get('_version') != 3:
+        F = {'_version': 3}
     hoy = datetime.date.today(); W_, H_ = 500, 400; DLA, DLO = 0.04, 0.05
     os.makedirs(FOT, exist_ok=True)
     for nom, (la, lo) in LUG.items():
@@ -174,13 +174,13 @@ def fechas_sentinel():
                 w = A & (((a[..., 0] == 0) & (a[..., 1] == 0) & (a[..., 2] == 255)) | ((a[..., 0] == 0) & (a[..., 1] == 255) & (a[..., 2] == 0)))
                 if ref is None and dd <= datetime.date(2026, 10, 12):
                     ref = w; np.save(f'{SAL}/s1ref_{nom}.npy', w); L['ref'] = dd.isoformat()
-                o = np.zeros((H_, W_, 4), 'uint8')
+                o = np.zeros((H_, W_, 4), 'uint8'); o[~A] = (90, 90, 90, 110)  # gris: esa pasada no cubrió la zona
                 if ref is not None:
                     o[w & ref] = (30, 100, 230, 150); o[w & ~ref] = (0, 220, 255, 230)
                 else:
                     o[w] = (30, 100, 230, 150)
                 Image.fromarray(o, 'RGBA').save(f'{FOT}/s1_{nom}_{dd.isoformat()}.png', optimize=True)
-                L['fechas'].append(dd.isoformat())
+                L['fechas'].append(dd.isoformat()); L.setdefault('cobertura', {})[dd.isoformat()] = round(float(A.mean()), 2)
             if dd < hoy - datetime.timedelta(days=3):
                 L['revisado'] = dd.isoformat()
             dd += datetime.timedelta(days=1)
