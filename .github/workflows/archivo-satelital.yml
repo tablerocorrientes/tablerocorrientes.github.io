@@ -1,0 +1,35 @@
+name: Archivo satelital diario
+# Todas las noches guarda las imágenes del día de todos los satélites en los Releases de GitHub (no pesan en el sitio).
+on:
+  schedule:
+    - cron: '47 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dia:
+        description: 'Día AAAA-MM-DD (vacío = hoy)'
+        required: false
+        default: ''
+      todo:
+        description: 'todo = incluir toda la historia de NISAR'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  archivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar y subir el paquete del día
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D="${{ inputs.dia }}"
+          if [ -z "$D" ]; then D=$(TZ=America/Argentina/Buenos_Aires date -d '-1 hour' +%F); fi
+          python3 tareas/archivo_satelital.py "$D" ${{ inputs.todo }}
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@gmail.com"
+          git add data/archivo_satelital.json
+          git commit -qm "Archivo satelital del $D" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done
