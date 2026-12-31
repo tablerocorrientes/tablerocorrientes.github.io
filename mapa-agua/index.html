@@ -68,7 +68,7 @@ Promise.all([J('/data/nisar/resumen.json'),J('/data/nisar/sentinel_fechas.json')
        osm:{type:'vector',url:'https://tiles.openfreemap.org/planet',attribution:'© OpenStreetMap'}},
       layers:[{id:'fondo',type:'raster',source:'esri'},{id:'edif',type:'fill-extrusion',source:'osm','source-layer':'building',minzoom:13,paint:{'fill-extrusion-color':'#e8e2d6','fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.85}}],
       terrain:{source:'dem',exaggeration:1.5},sky:{}}});
-   m3.addControl(new maplibregl.NavigationControl({visualizePitch:true}));m3.on('load',function(){listo3=true;pintar();});m3.on('error',function(e){console.log('mapa 3D',e&&e.error&&e.error.message);});}
+   window.__m3=m3;m3.addControl(new maplibregl.NavigationControl({visualizePitch:true}));m3.on('load',function(){listo3=true;pintar();});m3.on('error',function(e){console.log('mapa 3D',e&&e.error&&e.error.message);});}
   else{m3.jumpTo({center:[l[3],l[2]],zoom:13.7,pitch:60,bearing:-25});setTimeout(function(){m3.resize();pintar();},150);}}
  function modoSet(x){modo=x;$('b2').classList.toggle('on',x==='2');$('b3').classList.toggle('on',x==='3');$('m2').style.display=x==='2'?'':'none';$('m3').style.display=x==='3'?'':'none';if(x==='2')ver2();else ver3();}
  function lugar(){var l=L(),sf=SF[l[1]]||{};F=[].concat(sf.fechas||[],NI.filter(function(x){return x.localidad===l[1];}).map(function(x){return x.fecha;})).filter(function(x){return x>='2026-10-01';});
