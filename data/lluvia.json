@@ -1,10 +1,9 @@
 {
- "actualizado": "01/01/2027, 10:26 h",
+ "actualizado": "01/01/2027, 11:10 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "31/12 11 h",
-  "12 h",
+  "31/12 12 h",
   "13 h",
   "14 h",
   "15 h",
@@ -27,11 +26,12 @@
   "08 h",
   "09 h",
   "10 h",
-  "11 h (en curso)"
+  "11 h",
+  "12 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 11 h del 31/12 a 10 h del 01/01 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 12 h del 31/12 a 11 h del 01/01 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -65,7 +65,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 10 h",
+   "ultimo": "0 mm a las 11 h",
    "smn": {
     "mm": 0.0,
     "horas": 24,
@@ -80,8 +80,8 @@
    "valores": [
     0,
     0,
-    0,
     0.25,
+    0,
     0,
     0,
     0,
@@ -105,14 +105,13 @@
     null
    ],
    "total": 0.25,
-   "ultimo": "0 mm a las 10 h"
+   "ultimo": "0 mm a las 11 h"
   },
   {
    "localidad": "Garruchos",
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -134,6 +133,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -168,6 +167,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -237,7 +237,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -248,7 +248,7 @@
    "estacion": "Estación La Palmira - Escuela N° 70",
    "codigo": 283902,
    "valores": [
-    0.2,
+    0,
     0,
     0,
     0,
@@ -274,8 +274,8 @@
     0,
     null
    ],
-   "total": 0.2,
-   "ultimo": "0 mm a las 10 h"
+   "total": 0,
+   "ultimo": "0 mm a las 11 h"
   },
   {
    "localidad": "Caá Caraí",
@@ -431,7 +431,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -511,7 +511,7 @@
    "estacion": "Itati",
    "codigo": 13862,
    "valores": [
-    0.2,
+    0,
     0,
     0,
     0,
@@ -537,8 +537,8 @@
     0,
     null
    ],
-   "total": 0.2,
-   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0,2 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad)",
+   "total": 0,
+   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 11 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "La Palmira",
     "km": 20
@@ -591,7 +591,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 10 h"
+   "ultimo": "0 mm a las 11 h"
   },
   {
    "localidad": "Gobernador Virasoro",
@@ -621,7 +621,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -739,7 +739,6 @@
     null,
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -753,6 +752,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -834,7 +834,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -869,19 +869,19 @@
     null,
     null,
     null,
-    0,
     null,
     null,
     null,
-    0,
     null,
     null,
     null,
-    0,
     null,
     null,
     null,
-    0,
+    null,
+    null,
+    null,
+    null,
     null,
     null,
     null,
@@ -890,26 +890,19 @@
     null,
     null
    ],
-   "total": 0,
-   "ultimo": "Sin estación propia. En Paso Cerrito, a 23 km: 0 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad)",
+   "total": null,
+   "ultimo": "≈ sin lluvia en 24 h hasta las 20 h del 31/12 (satélite NASA corregido ×1,29, estimación, no es medición)",
    "referencia": {
     "estacion": "Paso Cerrito",
     "km": 23
    },
-   "aproximado": {
-    "de": "Paso Cerrito",
-    "km": 23
-   },
-   "sat_version": 2,
-   "fuente_respaldo": "Dato aproximado: lluvia de Paso Cerrito, la localidad con dato más cercana (23 km)",
    "sat_nasa": {
     "mm": 0.1,
     "mm_sin_corregir": 0.1,
     "factor": 1.29,
     "casos_factor": 15,
     "desde": "30/12 21 h",
-    "hasta": "31/12 20 h",
-    "segunda": true
+    "hasta": "31/12 20 h"
    }
   },
   {
@@ -959,7 +952,6 @@
    "estacion": "Portal Galarza",
    "codigo": 283904,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -981,6 +973,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null
@@ -1062,7 +1055,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 10 h"
+   "ultimo": "0 mm a las 11 h"
   },
   {
    "localidad": "Mburucuyá",
@@ -1092,7 +1085,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1126,7 +1119,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1137,7 +1130,6 @@
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1161,6 +1153,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 1.4,
@@ -1236,7 +1229,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1266,7 +1259,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    null,
     0,
     null,
     null,
@@ -1288,6 +1280,7 @@
     null,
     null,
     0.25,
+    null,
     null,
     null,
     null
@@ -1377,7 +1370,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 10 h"
+   "ultimo": "0 mm a las 11 h"
   },
   {
    "localidad": "El Sombrerito",
@@ -1408,7 +1401,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 11 h",
@@ -1487,7 +1480,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 0 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 0 mm en 24 h; 0 mm a las 11 h (referencia, no es medición en la localidad)",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1540,7 +1533,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 0 mm en 24 h; 0 mm a las 10 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 0 mm en 24 h; 0 mm a las 11 h (referencia, no es medición en la localidad)",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1590,7 +1583,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1628,7 +1621,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 10 h"
+   "ultimo": "0 mm a las 11 h"
   },
   {
    "localidad": "Bella Vista",
@@ -1662,7 +1655,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 10 h",
+   "ultimo": "0 mm a las 11 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1697,7 +1690,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 10 h",
+   "ultimo": "0 mm a las 11 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1732,7 +1725,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 10 h",
+   "ultimo": "0 mm a las 11 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1764,7 +1757,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1804,7 +1797,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 10 h",
+   "ultimo": "0 mm a las 11 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
    "secundaria": true
   },
@@ -2024,6 +2017,6 @@
    "secundaria": true
   }
  ],
- "consultado": "01/01/2027, 10:26 h",
+ "consultado": "01/01/2027, 11:10 h",
  "consulta_resultado": "datos nuevos"
 }
