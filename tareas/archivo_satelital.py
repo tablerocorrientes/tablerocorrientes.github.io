@@ -16,12 +16,18 @@ grupos = {
     'nasa_del_dia': sorted(glob.glob('assets/nasa_*.jpg') + glob.glob('assets/sat_lluvia_*.jpg')),
     'nisar': sorted(glob.glob(f'assets/nisar/*_{d8}_*.png')),
     'sentinel1': sorted(glob.glob(f'assets/nisar/s1_*_{dia}.png')),
-    'basurales': sorted(glob.glob('assets/basurales/**/*.*', recursive=True)),  # satélite de basurales a cielo abierto, cuando se sume al tablero
+    'basurales': [],  # se completa abajo: solo las imágenes de basurales que todavía no entraron en ningún paquete
     'datos': [f for f in ('data/nasa_mapas.json', 'data/nisar/resumen.json', 'data/nisar/sentinel_fechas.json', 'data/sat.json') if os.path.exists(f)],
 }
 if len(sys.argv) > 2 and sys.argv[2] == 'todo':  # primer paquete: toda la historia de NISAR y Sentinel-1
     grupos['nisar'] = sorted(glob.glob('assets/nisar/*.png'))
     grupos['sentinel1'] = []
+try:
+    _idx0 = json.load(open('data/archivo_satelital.json'))
+except Exception:
+    _idx0 = {}
+_ya = set(_idx0.get('basurales_archivados', []))
+grupos['basurales'] = [f for f in sorted(glob.glob('assets/basurales/**/*.*', recursive=True)) if f not in _ya]
 n = sum(len(v) for v in grupos.values())
 tmp = tempfile.mkdtemp(); nombre = f'satelites_{dia}.tar.gz'; ruta = os.path.join(tmp, nombre)
 with tarfile.open(ruta, 'w:gz') as t:
@@ -45,6 +51,7 @@ except Exception:
     idx = {'nota': 'Paquetes diarios en los Releases de GitHub del repositorio.', 'dias': {}}
 idx['dias'][dia] = {'archivo': f'https://github.com/{os.environ.get("GITHUB_REPOSITORY", "tablerocorrientes/tablerocorrientes.github.io")}/releases/download/{tag}/{nombre}',
                     'imagenes': n, 'mb': round(mb, 1), 'por_satelite': {g: len(v) for g, v in grupos.items()}}
+idx['basurales_archivados'] = sorted(_ya | set(grupos['basurales']))
 json.dump(idx, open(idx_p, 'w'), ensure_ascii=False, indent=1)
 print('archivo', dia, n, 'imágenes', round(mb, 1), 'MB')
 
