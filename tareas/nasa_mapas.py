@@ -211,10 +211,11 @@ def agua():
     fechas = []
     # En esta capa, el suelo seco y despejado viene TRANSPARENTE y las nubes en gris: transparente cuenta como observado.
     # Se arranca por la imagen de ayer: la de hoy puede estar a medio procesar y su parte sin procesar también es transparente.
-    for k in range(1, 16):
+    # Para cada día, primero la imagen de 1 día (lo más nuevo de cada punto) y después la de 3 días (indicación del 01/01/2027).
+    for k, capa_v in [(k, c) for k in range(1, 16) for c in ('VIIRS_Combined_Flood_1-Day', 'VIIRS_Combined_Flood_3-Day')]:
         f_ = (hoy - datetime.timedelta(days=k)).isoformat()
         try:
-            im = mapa(['VIIRS_Combined_Flood_3-Day'], f_)
+            im = mapa([capa_v], f_)
         except Exception:
             continue
         d = list(im.get_flattened_data())
@@ -231,7 +232,7 @@ def agua():
                     nube_px[i] = p
                 continue
             mos[i] = p if p[3] else (0, 0, 0, 0); dia_px[i] = k; usado = True
-        if usado:
+        if usado and f_ not in fechas:
             fechas.append(f_)
         if all(x is not None for x in mos):
             break
@@ -462,6 +463,69 @@ LST_LEY = 'https://gibs.earthdata.nasa.gov/legends/MODIS_Land_Surface_Temp_H.png
 LST_DIA = ['VIIRS_NOAA21_Land_Surface_Temp_Day', 'VIIRS_NOAA20_Land_Surface_Temp_Day', 'MODIS_Terra_Land_Surface_Temp_Day']
 LST_NOC = ['VIIRS_NOAA21_Land_Surface_Temp_Night', 'VIIRS_NOAA20_Land_Surface_Temp_Night', 'MODIS_Terra_Land_Surface_Temp_Night', 'MODIS_Aqua_Land_Surface_Temp_Night']
 
+
+
+def radar_provincia():
+    """Agua por radar (Sentinel-1, NASA OPERA, 30 m) en toda la provincia: mosaico con la pasada más reciente de cada
+    punto en los últimos 12 días. El radar atraviesa las nubes: complementa a VIIRS cuando está nublado (01/01/2027).
+    Rojo: agua donde a comienzos de octubre (época seca) no había. Azul: agua habitual. Gris: sin pasada en 12 días."""
+    from PIL import Image
+    hoy = datetime.datetime.now(AR).date()
+    def mosaico(fechas):
+        mos, dia = None, None
+        for f_ in fechas:
+            try:
+                d = list(mapa([RADAR], f_).get_flattened_data())
+            except Exception:
+                continue
+            if mos is None:
+                mos, dia = [None] * len(d), [None] * len(d)
+            for i, p in enumerate(d):
+                if mos[i] is None and p[3]:
+                    mos[i] = 2 if p[:3] == AZUL else (1 if p[:3] == VERDE else 0)   # 2 agua abierta, 1 vegetación anegada
+                    dia[i] = f_
+        return mos, dia
+    ref_p = os.path.join(RAIZ, 'data', 'nasa_radar_prov_ref.json')
+    try:
+        ref = json.load(open(ref_p))['agua']
+    except Exception:
+        ref, _ = mosaico([(datetime.date(2026, 10, 12) - datetime.timedelta(days=k)).isoformat() for k in range(0, 18)])
+        if ref is None:
+            return None
+        json.dump({'nota': 'Referencia de época seca (25/09 al 12/10/2026), radar Sentinel-1: 2 agua abierta, 1 vegetación anegada, 0 sin agua', 'agua': ref}, open(ref_p, 'w'))
+    mos, dia = mosaico([(hoy - datetime.timedelta(days=k)).isoformat() for k in range(0, 13)])
+    if mos is None:
+        return None
+    capa = Image.new('RGBA', (N, N)); px_ = []
+    nueva = 0; cub = 0
+    for i, v in enumerate(mos):
+        if v is None:
+            px_.append((150, 150, 150, 90)); continue
+        cub += 1
+        r0 = ref[i] or 0
+        if v == 2 and r0 < 2:
+            px_.append((235, 30, 40, 230)); nueva += 1
+        elif v == 2:
+            px_.append((40, 110, 230, 210))
+        elif v == 1 and r0 == 0:
+            px_.append((255, 160, 40, 150))
+        else:
+            px_.append((0, 0, 0, 0))
+    capa.putdata(px_)
+    img = fondo(); img.alpha_composite(capa)
+    fs = sorted({x for x in dia if x})
+    franja(referencias(img), [((235, 30, 40), 'Agua nueva: donde a comienzos de octubre no había'), ((40, 110, 230), 'Agua habitual: ríos, lagunas y esteros'),
+                              ((255, 160, 40), 'Vegetación anegada o suelo muy mojado (nuevo)'),
+                              ((150, 150, 150), 'Sin pasada del radar en los últimos 12 días'),
+                              (None, 'Radar Sentinel-1 (NASA OPERA), 30 m: ve a través de las nubes. En cada zona, la pasada más reciente.')]).save(os.path.join(RAIZ, 'assets', 'nasa_radar_prov.jpg'), quality=82)
+    km2 = round(nueva * ((LON1 - LON0) / N * 111 * 0.88) * ((LAT1 - LAT0) / N * 111))
+    def fecha_zona(la, lo, r=12):
+        x0, y0 = px(la, lo)
+        v = sorted(dia[y * N + x] for x in range(x0 - r, x0 + r + 1) for y in range(y0 - r, y0 + r + 1) if 0 <= x < N and 0 <= y < N and dia[y * N + x])
+        return v[len(v) // 2] if v else None
+    return {'fecha': fs[-1] if fs else None, 'fecha_mas_vieja': fs[0] if fs else None, 'cobertura_pct': round(100 * cub / len(mos)),
+            'km2_agua_nueva': km2, 'imagen': '/assets/nasa_radar_prov.jpg',
+            'fechas_por_localidad': {l.strip(): fecha_zona(la, lo) for l, (la, lo) in PUNTOS.items()}}
 
 def escala_lst():
     from PIL import Image
@@ -720,7 +784,7 @@ def main():
         print('NASA mapas: ya revisado hoy'); return 0
     out = {'aviso': 'Estimaciones satelitales de la NASA (GIBS: VIIRS y SMAP). No son datos oficiales ni mediciones del tablero.',
            'revisado_dia': hoy, 'actualizado': datetime.datetime.now(AR).strftime('%d/%m/%Y, %H:%M h')}
-    for k, fn in (('agua', agua), ('suelo', suelo), ('calor', calor), ('lluvia_sat', lluvia_sat)):
+    for k, fn in (('agua', agua), ('radar_prov', radar_provincia), ('suelo', suelo), ('calor', calor), ('lluvia_sat', lluvia_sat)):
         try:
             out[k] = fn() or prev.get(k)
         except Exception as e:

@@ -63,6 +63,7 @@ def control_satelites():
         pass
     item('Mapas de la NASA', 'proceso de los mapas', horas(_ult_commit('data/nasa_mapas.json')), 'horas', 12, 'vigilancia.yml (nasa_mapas.py)')
     item('VIIRS, agua', 'última imagen despejada', dias((nm.get('agua') or {}).get('fecha')), 'días', 15, 'vigilancia.yml (nasa_mapas.py); con nubes se conserva la última despejada')
+    item('Sentinel-1, provincia', 'agua por radar en toda la provincia', dias((nm.get('radar_prov') or {}).get('fecha')), 'días', 4, 'vigilancia.yml (nasa_mapas.py)')
     item('VIIRS, calor', 'temperatura de la superficie', dias(((nm.get('calor') or {}).get('dia') or {}).get('hasta')), 'días', 4, 'vigilancia.yml (nasa_mapas.py)')
     item('SMAP', 'humedad del suelo', dias((nm.get('suelo') or {}).get('fecha')), 'días', 7, 'vigilancia.yml (nasa_mapas.py)')
     item('CMORPH e IMERG', 'lluvia estimada', dias((nm.get('lluvia_sat') or {}).get('dia')), 'días', 3, 'vigilancia.yml (nasa_mapas.py)')
