@@ -1,5 +1,5 @@
 {
- "consultado": "01/01/2027, 20:00 h",
+ "consultado": "01/01/2027, 20:02 h",
  "satelites": [
   {
    "satelite": "GOES-19",
@@ -65,11 +65,11 @@
    "proceso": "nisar.yml (capas por localidad)"
   },
   {
-   "satelite": "NISAR",
-   "dato": "tarea diaria",
-   "antiguedad": 4.1,
+   "satelite": "NISAR y Sentinel-1 (mapa 3D)",
+   "dato": "tarea cada 3 horas",
+   "antiguedad": 4.2,
    "unidad": "horas",
-   "maximo": 36,
+   "maximo": 8,
    "ok": true,
    "proceso": "nisar.yml"
   },
@@ -83,9 +83,18 @@
    "proceso": "nisar.yml"
   },
   {
+   "satelite": "NISAR",
+   "dato": "pasadas publicadas sin procesar",
+   "antiguedad": 0,
+   "unidad": "pasadas",
+   "maximo": 0,
+   "ok": true,
+   "proceso": "nisar.yml"
+  },
+  {
    "satelite": "Sentinel-2, CBERS-4A y WorldView",
    "dato": "tarea diaria de basurales",
-   "antiguedad": 20.7,
+   "antiguedad": 20.8,
    "unidad": "horas",
    "maximo": 36,
    "ok": true,
