@@ -1,5 +1,5 @@
 """Archivo permanente de las imágenes de todos los satélites del tablero (GOES-19, Sentinel-1, NISAR, VIIRS agua y calor,
-SMAP, CMORPH, IMERG). Cada noche arma un paquete del día y lo guarda en los "Releases" de GitHub (un release por mes),
+SMAP, CMORPH, IMERG y, cuando se sume, el de basurales en assets/basurales). Cada noche arma un paquete del día y lo guarda en los "Releases" de GitHub (un release por mes),
 que no suman peso al repositorio ni al sitio. Deja el índice en data/archivo_satelital.json.
 
 Uso: python3 tareas/archivo_satelital.py [AAAA-MM-DD]  (por defecto, el día de hoy en hora de Argentina)."""
@@ -16,6 +16,7 @@ grupos = {
     'nasa_del_dia': sorted(glob.glob('assets/nasa_*.jpg') + glob.glob('assets/sat_lluvia_*.jpg')),
     'nisar': sorted(glob.glob(f'assets/nisar/*_{d8}_*.png')),
     'sentinel1': sorted(glob.glob(f'assets/nisar/s1_*_{dia}.png')),
+    'basurales': sorted(glob.glob('assets/basurales/**/*.*', recursive=True)),  # satélite de basurales a cielo abierto, cuando se sume al tablero
     'datos': [f for f in ('data/nasa_mapas.json', 'data/nisar/resumen.json', 'data/nisar/sentinel_fechas.json', 'data/sat.json') if os.path.exists(f)],
 }
 if len(sys.argv) > 2 and sys.argv[2] == 'todo':  # primer paquete: toda la historia de NISAR y Sentinel-1
