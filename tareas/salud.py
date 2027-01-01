@@ -14,11 +14,74 @@ from datetime import datetime, timedelta, timezone
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = timezone(timedelta(hours=-3))
-FLUJOS = ['vigilancia.yml', 'lluvia-snih.yml', 'extendido.yml', 'imerg.yml', 'rios.yml', 'fuentes-oficiales.yml']
+FLUJOS = ['vigilancia.yml', 'lluvia-snih.yml', 'extendido.yml', 'imerg.yml', 'rios.yml', 'fuentes-oficiales.yml',
+          'nisar.yml', 'basurales.yml', 'archivo-satelital.yml', 'capturas.yml']
 
 
 def sh(c):
     return subprocess.run(c, shell=True, capture_output=True, text=True, timeout=240).stdout
+
+
+def _ult_commit(path):
+    r = sh('gh api "repos/tablerocorrientes/tablerocorrientes.github.io/commits?path=%s&per_page=1" --jq ".[0].commit.committer.date"' % path).strip()
+    return datetime.fromisoformat(r.replace('Z', '+00:00')) if r else None
+
+
+def _ult_flujo(wf):
+    r = sh('gh api "repos/tablerocorrientes/tablerocorrientes.github.io/actions/workflows/%s/runs?per_page=5&status=success" --jq ".workflow_runs[0].created_at"' % wf).strip()
+    return datetime.fromisoformat(r.replace('Z', '+00:00')) if r else None
+
+
+def control_satelites():
+    """Los 11 satélites: que el proceso que los toma corra y que el dato no esté viejo. Devuelve (estado, avisos).
+    Los márgenes contemplan lo normal de cada satélite (nubes, demora de publicación, frecuencia de pasada)."""
+    from datetime import timezone as _tz
+    ahora = datetime.now(_tz.utc)
+    hoy = datetime.now(AR).date()
+    est, av = [], []
+
+    def horas(t):
+        return None if t is None else round((ahora - t).total_seconds() / 3600, 1)
+
+    def dias(f):
+        try:
+            return (hoy - datetime.strptime(str(f)[:10], '%Y-%m-%d').date()).days
+        except Exception:
+            return None
+
+    def item(nombre, que, valor, unidad, maximo, proceso):
+        ok = valor is not None and valor <= maximo
+        est.append({'satelite': nombre, 'dato': que, 'antiguedad': valor, 'unidad': unidad, 'maximo': maximo, 'ok': ok, 'proceso': proceso})
+        if not ok:
+            av.append('Satélite %s: %s sin actualizar (%s %s; máximo %s). Revisar el proceso que lo actualiza: %s' % (nombre, que, valor, unidad, maximo, proceso))
+
+    item('GOES-19', 'imagen de nubes y tormentas', horas(_ult_commit('assets/sat.jpg')), 'horas', 2, 'vigilancia.yml y satelite.yml')
+    nm = {}
+    try:
+        nm = json.load(open(os.path.join(RAIZ, 'data', 'nasa_mapas.json'), encoding='utf-8'))
+    except Exception:
+        pass
+    item('Mapas de la NASA', 'proceso de los mapas', horas(_ult_commit('data/nasa_mapas.json')), 'horas', 12, 'vigilancia.yml (nasa_mapas.py)')
+    item('VIIRS, agua', 'última imagen despejada', dias((nm.get('agua') or {}).get('fecha')), 'días', 15, 'vigilancia.yml (nasa_mapas.py); con nubes se conserva la última despejada')
+    item('VIIRS, calor', 'temperatura de la superficie', dias(((nm.get('calor') or {}).get('dia') or {}).get('hasta')), 'días', 4, 'vigilancia.yml (nasa_mapas.py)')
+    item('SMAP', 'humedad del suelo', dias((nm.get('suelo') or {}).get('fecha')), 'días', 7, 'vigilancia.yml (nasa_mapas.py)')
+    item('CMORPH e IMERG', 'lluvia estimada', dias((nm.get('lluvia_sat') or {}).get('dia')), 'días', 3, 'vigilancia.yml (nasa_mapas.py)')
+    try:
+        sf = json.load(open(os.path.join(RAIZ, 'data', 'nisar', 'sentinel_fechas.json'), encoding='utf-8'))
+        ult = max((max(v['fechas']) for k, v in sf.items() if isinstance(v, dict) and v.get('fechas')), default=None)
+    except Exception:
+        ult = None
+    item('Sentinel-1', 'última pasada de radar', dias(ult), 'días', 14, 'nisar.yml (capas por localidad)')
+    item('NISAR', 'tarea diaria', horas(_ult_flujo('nisar.yml')), 'horas', 36, 'nisar.yml')
+    try:
+        rn = json.load(open(os.path.join(RAIZ, 'data', 'nisar', 'resumen.json'), encoding='utf-8'))
+        ultn = max((x['fecha'] for x in rn.get('pasadas', [])), default=None)
+    except Exception:
+        ultn = None
+    item('NISAR', 'última pasada', dias(ultn), 'días', 20, 'nisar.yml')
+    item('Sentinel-2, CBERS-4A y WorldView', 'tarea diaria de basurales', horas(_ult_flujo('basurales.yml')), 'horas', 36, 'basurales.yml')
+    item('Archivo satelital', 'paquete nocturno', horas(_ult_flujo('archivo-satelital.yml')), 'horas', 36, 'archivo-satelital.yml')
+    return est, av
 
 
 def main():
@@ -63,6 +126,15 @@ def main():
         aviso = [a for a in cc.get('avisos') or [] if re.search(r'proceso que lo actualiza|último dato de las estaciones|no informó|todavía no se envió|fallaron por más', a)]
     except Exception:
         pass
+    # 4) satélites (indicación del autor del 01/01/2027: que exista un control de que todas las imágenes estén al día)
+    sat_estado = []
+    try:
+        sat_estado, sat_aviso = control_satelites()
+        aviso += sat_aviso
+    except Exception as e:
+        aviso.append('Control de satélites: no se pudo completar (%s)' % str(e)[:120])
+    json.dump({'consultado': datetime.now(AR).strftime('%d/%m/%Y, %H:%M h'), 'satelites': sat_estado},
+              open(os.path.join(RAIZ, 'data', 'satelites_estado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     out = {'consultado': datetime.now(AR).strftime('%d/%m/%Y, %H:%M h'), 'errores_de_programa': prob, 'datos_detenidos': aviso,
            'estado': 'con errores' if prob else ('con datos detenidos' if aviso else 'en orden')}
     json.dump(out, open(os.path.join(RAIZ, 'data', 'salud.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

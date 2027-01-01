@@ -31,6 +31,6 @@ jobs:
           python3 tareas/canal_whatsapp.py
           python3 tareas/salud.py; R=$?
           git config user.name "Tablero Ciudadano"; git config user.email "tablerocorrientes@gmail.com"
-          git add data/salud.json data/canal.json
+          git add data/salud.json data/canal.json data/satelites_estado.json
           if ! git diff --cached --quiet; then git commit -q -m "Salud del tablero: $(python3 -c "import json;print(json.load(open('data/salud.json'))['estado'])")"; for i in 1 2 3; do git pull -q --rebase --autostash -X theirs origin main && git push -q && break; sleep 10; done; fi
           exit $R

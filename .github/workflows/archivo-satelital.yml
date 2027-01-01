@@ -26,7 +26,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           D="${{ inputs.dia }}"
-          if [ -z "$D" ]; then D=$(TZ=America/Argentina/Buenos_Aires date -d '-1 hour' +%F); fi
+          if [ -z "$D" ]; then D=$(TZ=America/Argentina/Buenos_Aires date -d '-6 hours' +%F); fi  # con demora de GitHub, igual archiva el día que terminó
           if [[ "$D" == *:* ]]; then
             a=${D%%:*}; b=${D##*:}; x=$a
             while [[ "$x" < "$b" || "$x" == "$b" ]]; do python3 tareas/archivo_satelital.py "$x"; x=$(date -d "$x +1 day" +%F); done
