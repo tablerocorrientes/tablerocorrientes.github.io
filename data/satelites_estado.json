@@ -1,10 +1,10 @@
 {
- "consultado": "01/01/2027, 20:02 h",
+ "consultado": "01/01/2027, 20:17 h",
  "satelites": [
   {
    "satelite": "GOES-19",
    "dato": "imagen de nubes y tormentas",
-   "antiguedad": 0.3,
+   "antiguedad": 0.0,
    "unidad": "horas",
    "maximo": 2,
    "ok": true,
@@ -13,7 +13,7 @@
   {
    "satelite": "Mapas de la NASA",
    "dato": "proceso de los mapas",
-   "antiguedad": 1.1,
+   "antiguedad": 1.4,
    "unidad": "horas",
    "maximo": 12,
    "ok": true,
@@ -27,6 +27,15 @@
    "maximo": 15,
    "ok": true,
    "proceso": "vigilancia.yml (nasa_mapas.py); con nubes se conserva la última despejada"
+  },
+  {
+   "satelite": "Sentinel-1, provincia",
+   "dato": "agua por radar en toda la provincia",
+   "antiguedad": null,
+   "unidad": "días",
+   "maximo": 4,
+   "ok": false,
+   "proceso": "vigilancia.yml (nasa_mapas.py)"
   },
   {
    "satelite": "VIIRS, calor",
@@ -67,7 +76,7 @@
   {
    "satelite": "NISAR y Sentinel-1 (mapa 3D)",
    "dato": "tarea cada 3 horas",
-   "antiguedad": 4.2,
+   "antiguedad": 4.4,
    "unidad": "horas",
    "maximo": 8,
    "ok": true,
@@ -94,7 +103,7 @@
   {
    "satelite": "Sentinel-2, CBERS-4A y WorldView",
    "dato": "tarea diaria de basurales",
-   "antiguedad": 20.8,
+   "antiguedad": 21.0,
    "unidad": "horas",
    "maximo": 36,
    "ok": true,
@@ -103,7 +112,7 @@
   {
    "satelite": "Archivo satelital",
    "dato": "paquete nocturno",
-   "antiguedad": 12.8,
+   "antiguedad": 13.1,
    "unidad": "horas",
    "maximo": 36,
    "ok": true,
