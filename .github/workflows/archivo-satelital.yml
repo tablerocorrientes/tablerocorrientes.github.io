@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dia:
-        description: 'Día AAAA-MM-DD (vacío = hoy)'
+        description: 'Día AAAA-MM-DD, o rango AAAA-MM-DD:AAAA-MM-DD (vacío = hoy)'
         required: false
         default: ''
       todo:
@@ -27,9 +27,14 @@ jobs:
         run: |
           D="${{ inputs.dia }}"
           if [ -z "$D" ]; then D=$(TZ=America/Argentina/Buenos_Aires date -d '-1 hour' +%F); fi
-          python3 tareas/archivo_satelital.py "$D" ${{ inputs.todo }}
+          if [[ "$D" == *:* ]]; then
+            a=${D%%:*}; b=${D##*:}; x=$a
+            while [[ "$x" < "$b" || "$x" == "$b" ]]; do python3 tareas/archivo_satelital.py "$x"; x=$(date -d "$x +1 day" +%F); done
+          else
+            python3 tareas/archivo_satelital.py "$D" ${{ inputs.todo }}
+          fi
           git config user.name "Tablero Ciudadano"
           git config user.email "tablerocorrientes@gmail.com"
-          git add data/archivo_satelital.json
+          git add -A data/archivo_satelital.json assets/sat/archivo
           git commit -qm "Archivo satelital del $D" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

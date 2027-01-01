@@ -46,3 +46,28 @@ idx['dias'][dia] = {'archivo': f'https://github.com/{os.environ.get("GITHUB_REPO
                     'imagenes': n, 'mb': round(mb, 1), 'por_satelite': {g: len(v) for g, v in grupos.items()}}
 json.dump(idx, open(idx_p, 'w'), ensure_ascii=False, indent=1)
 print('archivo', dia, n, 'imágenes', round(mb, 1), 'MB')
+
+
+# Retención en el sitio: quedan 30 días de fotos del GOES-19; los días más viejos se quitan del sitio SOLO si su paquete
+# ya está en los Releases y contiene esas fotos (verificado contra la lista real de archivos del release). Nada se pierde.
+DIAS_SITIO = 30
+limite = (datetime.strptime(dia, '%Y-%m-%d') - timedelta(days=DIAS_SITIO)).strftime('%Y-%m-%d')
+quitados = []
+for carp in sorted(glob.glob('assets/sat/archivo/2*')):
+    d = os.path.basename(carp)
+    if d >= limite:
+        continue
+    info = idx['dias'].get(d)
+    if not info or info['por_satelite'].get('goes19', 0) < len(glob.glob(carp + '/*.jpg')):
+        print('  no se quita', d, ': falta su paquete completo en el archivo'); continue
+    t2 = 'archivo-satelital-' + d[:7]
+    r = subprocess.run(['gh', 'release', 'view', t2, '--json', 'assets', '-q', '.assets[].name'], capture_output=True, text=True, env=env)
+    if f'satelites_{d}.tar.gz' not in r.stdout.split():
+        print('  no se quita', d, ': el paquete no figura en el release'); continue
+    subprocess.run(['git', 'rm', '-rq', carp], check=True)
+    quitados.append(d)
+if quitados:
+    sys.path.insert(0, os.path.join(RAIZ, 'tareas'))
+    import satelite
+    satelite.indice_archivo()
+    print('quitados del sitio (quedan en el archivo):', ', '.join(quitados))
