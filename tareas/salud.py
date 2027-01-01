@@ -72,13 +72,30 @@ def control_satelites():
     except Exception:
         ult = None
     item('Sentinel-1', 'última pasada de radar', dias(ult), 'días', 14, 'nisar.yml (capas por localidad)')
-    item('NISAR', 'tarea diaria', horas(_ult_flujo('nisar.yml')), 'horas', 36, 'nisar.yml')
+    item('NISAR y Sentinel-1 (mapa 3D)', 'tarea cada 3 horas', horas(_ult_flujo('nisar.yml')), 'horas', 8, 'nisar.yml')
     try:
         rn = json.load(open(os.path.join(RAIZ, 'data', 'nisar', 'resumen.json'), encoding='utf-8'))
         ultn = max((x['fecha'] for x in rn.get('pasadas', [])), default=None)
     except Exception:
         ultn = None
     item('NISAR', 'última pasada', dias(ultn), 'días', 20, 'nisar.yml')
+    # Pasadas de NISAR ya publicadas por la NASA que el tablero todavía no procesó (el mapa 3D no debe quedar atrasado)
+    try:
+        import urllib.request, csv as _csv, io as _io
+        q = ('https://api.daac.asf.alaska.edu/services/search/param?platform=NISAR&intersectsWith=POINT(-58.57%20-27.31)'
+             '&start=' + str(ultn or '2026-12-01') + '&output=csv&maxResults=200')
+        nuevas = sorted({u.split('/')[-1].split('_')[11][:8] for u in (r['URL'] for r in _csv.DictReader(_io.StringIO(urllib.request.urlopen(q, timeout=60).read().decode())))
+                         if 'GCOV' in u and u.endswith('.h5') and '_DHDH_' in u})
+        hechas = {f[:-4].rsplit('_', 2)[1] for f in os.listdir(os.path.join(RAIZ, 'data', 'nisar')) if f.startswith('paso_de_la_patria_') and f.endswith('.npz')}
+        falta = [d for d in nuevas if d not in hechas]
+        atraso = None
+        if falta:
+            atraso = (hoy - datetime.strptime(falta[0], '%Y%m%d').date()).days
+        est.append({'satelite': 'NISAR', 'dato': 'pasadas publicadas sin procesar', 'antiguedad': len(falta), 'unidad': 'pasadas', 'maximo': 0, 'ok': not falta or (atraso or 0) <= 1, 'proceso': 'nisar.yml'})
+        if falta and (atraso or 0) > 1:
+            av.append('Satélite NISAR: hay %d pasadas publicadas por la NASA sin procesar (la más vieja, %s). Revisar el proceso que lo actualiza: nisar.yml' % (len(falta), falta[0]))
+    except Exception as e:
+        est.append({'satelite': 'NISAR', 'dato': 'consulta a la NASA', 'antiguedad': None, 'unidad': '', 'maximo': None, 'ok': True, 'proceso': 'sin respuesta: %s' % str(e)[:60]})
     item('Sentinel-2, CBERS-4A y WorldView', 'tarea diaria de basurales', horas(_ult_flujo('basurales.yml')), 'horas', 36, 'basurales.yml')
     item('Archivo satelital', 'paquete nocturno', horas(_ult_flujo('archivo-satelital.yml')), 'horas', 36, 'archivo-satelital.yml')
     return est, av

@@ -1,7 +1,7 @@
 name: Radar NISAR banda L
 on:
   schedule:
-    - cron: '17 11 * * *'
+    - cron: '17 */3 * * *'   # cada 3 horas: el mapa 3D nunca debe quedar atrasado (indicación del autor del 01/01/2027)
   workflow_dispatch:
     inputs:
       fechas:
@@ -10,6 +10,9 @@ on:
         default: ''
 permissions:
   contents: write
+concurrency:
+  group: nisar
+  cancel-in-progress: false
 jobs:
   nisar:
     runs-on: ubuntu-latest
