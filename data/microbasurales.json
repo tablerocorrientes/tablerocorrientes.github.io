@@ -1,0 +1,346 @@
+{
+ "nota": "Posibles microbasurales detectados por satélite (Sentinel-2, 10 m) en Corrientes Capital. Un candidato muestra un cambio del terreno (vegetación que pasó a suelo desnudo o material claro) y NO prueba por sí solo que haya residuos: se confirma con los vecinos (Vecino 24) o en el lugar. Estimación propia, no oficial.",
+ "estados_posibles": [
+  "candidato",
+  "confirmado por vecinos",
+  "descartado",
+  "reclamado a la Municipalidad",
+  "retirado"
+ ],
+ "procesadas": [
+  "S2C_21JUK_20260907_0_L2A",
+  "S2A_21JUK_20260909_1_L2A",
+  "S2C_21JUK_20260917_0_L2A",
+  "S2C_21JUK_20260927_0_L2A",
+  "S2B_21JUK_20261002_0_L2A",
+  "S2B_21JUK_20261101_0_L2A",
+  "S2C_21JUK_20261106_0_L2A",
+  "S2B_21JUK_20261111_0_L2A",
+  "S2B_21JUK_20261121_0_L2A",
+  "S2C_21JUK_20261216_0_L2A",
+  "S2B_21JUK_20261221_0_L2A"
+ ],
+ "descartadas": [
+  {
+   "id": "S2A_21JUK_20261019_1_L2A",
+   "fecha": "2026-10-19",
+   "motivo": "nubes sobre la ciudad (69 % útil)"
+  },
+  {
+   "id": "S2A_21JUK_20261108_1_L2A",
+   "fecha": "2026-11-08",
+   "motivo": "nubes sobre la ciudad (61 % útil)"
+  },
+  {
+   "id": "S2C_21JUK_20261116_1_L2A",
+   "fecha": "2026-11-16",
+   "motivo": "nubes sobre la ciudad (21 % útil)"
+  },
+  {
+   "id": "S2C_21JUK_20261126_0_L2A",
+   "fecha": "2026-11-26",
+   "motivo": "nubes sobre la ciudad (57 % útil)"
+  },
+  {
+   "id": "S2A_21JUK_20261128_1_L2A",
+   "fecha": "2026-11-28",
+   "motivo": "nubes sobre la ciudad (12 % útil)"
+  }
+ ],
+ "candidatos": [
+  {
+   "id": "MB-0001",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.46391,
+   "lon": -58.76379,
+   "area_m2": 5600,
+   "vegetacion_antes": 0.65,
+   "vegetacion_despues": 0.18,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 1,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0001_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0001_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.46391,-58.76379"
+  },
+  {
+   "id": "MB-0002",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.46915,
+   "lon": -58.80611,
+   "area_m2": 1500,
+   "vegetacion_antes": 0.72,
+   "vegetacion_despues": 0.21,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 2,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0002_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0002_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.46915,-58.80611",
+   "visto_de_nuevo": "2026-12-16"
+  },
+  {
+   "id": "MB-0003",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.48707,
+   "lon": -58.80817,
+   "area_m2": 1700,
+   "vegetacion_antes": 0.61,
+   "vegetacion_despues": 0.17,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 2,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0003_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0003_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.48707,-58.80817",
+   "visto_de_nuevo": "2026-12-21"
+  },
+  {
+   "id": "MB-0004",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.46315,
+   "lon": -58.76915,
+   "area_m2": 700,
+   "vegetacion_antes": 0.55,
+   "vegetacion_despues": 0.11,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 2,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0004_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0004_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.46315,-58.76915",
+   "visto_de_nuevo": "2026-12-21"
+  },
+  {
+   "id": "MB-0005",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.52481,
+   "lon": -58.79773,
+   "area_m2": 500,
+   "vegetacion_antes": 0.41,
+   "vegetacion_despues": -0.19,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 1,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0005_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0005_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.52481,-58.79773"
+  },
+  {
+   "id": "MB-0006",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.52952,
+   "lon": -58.81924,
+   "area_m2": 400,
+   "vegetacion_antes": 0.7,
+   "vegetacion_despues": 0.16,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 2,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0006_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0006_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.52952,-58.81924",
+   "visto_de_nuevo": "2026-12-21"
+  },
+  {
+   "id": "MB-0007",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-16",
+   "fecha_antes": "2026-11-21",
+   "lat": -27.48752,
+   "lon": -58.71876,
+   "area_m2": 300,
+   "vegetacion_antes": 0.79,
+   "vegetacion_despues": 0.12,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-16",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 2,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0007_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0007_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.48752,-58.71876",
+   "visto_de_nuevo": "2026-12-21"
+  },
+  {
+   "id": "MB-0008",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-21",
+   "fecha_antes": "2026-12-16",
+   "lat": -27.48544,
+   "lon": -58.719,
+   "area_m2": 600,
+   "vegetacion_antes": 0.36,
+   "vegetacion_despues": -0.14,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-21",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 1,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0008_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0008_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.48544,-58.71900"
+  },
+  {
+   "id": "MB-0009",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-21",
+   "fecha_antes": "2026-12-16",
+   "lat": -27.46429,
+   "lon": -58.76026,
+   "area_m2": 600,
+   "vegetacion_antes": 0.46,
+   "vegetacion_despues": 0.14,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-21",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 1,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0009_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0009_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.46429,-58.76026"
+  },
+  {
+   "id": "MB-0010",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-21",
+   "fecha_antes": "2026-12-16",
+   "lat": -27.47367,
+   "lon": -58.8016,
+   "area_m2": 500,
+   "vegetacion_antes": 0.52,
+   "vegetacion_despues": 0.17,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-21",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 1,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0010_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0010_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.47367,-58.80160"
+  },
+  {
+   "id": "MB-0011",
+   "fecha_deteccion": "2027-01-01",
+   "fecha_imagen": "2026-12-21",
+   "fecha_antes": "2026-12-16",
+   "lat": -27.44788,
+   "lon": -58.75157,
+   "area_m2": 300,
+   "vegetacion_antes": 0.63,
+   "vegetacion_despues": 0.14,
+   "estado": "candidato",
+   "historial": [
+    {
+     "fecha": "2026-12-21",
+     "estado": "candidato",
+     "nota": "detectado por satélite"
+    }
+   ],
+   "confirmaciones": 0,
+   "veces": 1,
+   "fotos": {
+    "antes": "/assets/microbasurales/MB-0011_antes.jpg",
+    "despues": "/assets/microbasurales/MB-0011_despues.jpg"
+   },
+   "mapa": "https://www.google.com/maps?q=-27.44788,-58.75157"
+  }
+ ],
+ "iniciado": true,
+ "actualizado": "01/01/2027, 20:29 h",
+ "ultima_imagen": "2026-12-21"
+}
