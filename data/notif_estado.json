@@ -1452,7 +1452,7 @@
   "rio-ev|Paraná|Esquina|20261231|t": "2026-12-31T18:03-03:00",
   "smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00": "2026-12-31T19:18-03:00",
   "rio-baja|Paraná|Ituzaingó|1|2027010101": "2027-01-01T01:50-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00": "2027-01-01T06:57-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00": "2027-01-01T07:31-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -1473,7 +1473,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "01/01/2027, 07:14 h",
+ "actualizado": "01/01/2027, 07:31 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1677,9 +1677,9 @@
  ],
  "vig": {},
  "ultimo_envio": {
-  "fecha": "01/01/2027, 01:50 h",
+  "fecha": "01/01/2027, 07:31 h",
   "detalle": [
-   "✅ Paraná en Ituzaingó bajó de la cota de evacuación: 4 dispositivos"
+   "✅ Tu zona ya no tiene alerta: se levantó la alerta amarilla por tormentas: 20 dispositivos"
   ]
  },
  "pron": {
@@ -1701,7 +1701,7 @@
  },
  "informe_usuarios": "2026-12-31",
  "diario": "2026-12-31",
- "subs_ok": "2027-01-01T07:14-03:00",
+ "subs_ok": "2027-01-01T07:31-03:00",
  "subs_n": 86,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1710,10 +1710,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612300707|a": {
-   "hora": "2026-12-30T07:07-03:00",
-   "dispositivos": 53
-  },
   "202612300711|a": {
    "hora": "2026-12-30T07:11-03:00",
    "dispositivos": 86
@@ -1949,6 +1945,10 @@
   "202701010150|a": {
    "hora": "2027-01-01T01:50-03:00",
    "dispositivos": 4
+  },
+  "202701010731|a": {
+   "hora": "2027-01-01T07:31-03:00",
+   "dispositivos": 20
   }
  },
  "pend": {},
@@ -2111,36 +2111,7 @@
  "diario_noche": "2026-12-31",
  "peor_hechos": {},
  "peor_todos": "2026-12-30T20:28-03:00",
- "cola_menor": [
-  {
-   "clave": "fin|smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00",
-   "tipo": "alertas",
-   "deps": [
-    "Bella Vista",
-    "Concepción",
-    "Curuzú Cuatiá",
-    "Esquina",
-    "General Alvear",
-    "Goya",
-    "Lavalle",
-    "Mercedes",
-    "Monte Caseros",
-    "Paso de los Libres",
-    "San Martín",
-    "San Roque",
-    "Santo Tomé",
-    "Sauce"
-   ],
-   "titulo": "✅ Tu zona ya no tiene alerta: se levantó la alerta amarilla por tormentas",
-   "solo_deps": false,
-   "cuerpo": "El SMN ya no la incluye entre sus alertas vigentes. Departamentos: Bella Vista, Concepción, Curuzú Cuatiá, Esquina, General Alvear, Goya, Lavalle, Mercedes, Monte Caseros, Paso de los Libres, San Martín, San Roque y otros. No queda ninguna alerta vigente en la provincia.",
-   "url": "https://tablerocorrientes.github.io/#capAle",
-   "tag": "smn-fin-2027-01-03T15",
-   "urgente": false,
-   "ttl": 10800,
-   "_t": "2027-01-01T06:57-03:00"
-  }
- ],
+ "cola_menor": [],
  "informe_intento": "2026-12-31 08",
  "lluvia_epis": {},
  "zona_dia": {
@@ -2260,7 +2231,14 @@
    "Sauce": 1
   },
   "2027-01-01": {
-   "todos": 4
+   "todos": 8,
+   "Goya": 9,
+   "Santo Tomé": 1,
+   "San Roque": 1,
+   "Sauce": 1,
+   "Monte Caseros": 2,
+   "Curuzú Cuatiá": 1,
+   "Bella Vista": 1
   }
  },
  "rio_hito": {
