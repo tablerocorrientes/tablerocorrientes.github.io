@@ -1,0 +1,104 @@
+{
+ "consultado": "01/01/2027, 19:52 h",
+ "satelites": [
+  {
+   "satelite": "GOES-19",
+   "dato": "imagen de nubes y tormentas",
+   "antiguedad": 0.1,
+   "unidad": "horas",
+   "maximo": 2,
+   "ok": true,
+   "proceso": "vigilancia.yml y satelite.yml"
+  },
+  {
+   "satelite": "Mapas de la NASA",
+   "dato": "proceso de los mapas",
+   "antiguedad": 0.9,
+   "unidad": "horas",
+   "maximo": 12,
+   "ok": true,
+   "proceso": "vigilancia.yml (nasa_mapas.py)"
+  },
+  {
+   "satelite": "VIIRS, agua",
+   "dato": "última imagen despejada",
+   "antiguedad": 7,
+   "unidad": "días",
+   "maximo": 15,
+   "ok": true,
+   "proceso": "vigilancia.yml (nasa_mapas.py); con nubes se conserva la última despejada"
+  },
+  {
+   "satelite": "VIIRS, calor",
+   "dato": "temperatura de la superficie",
+   "antiguedad": 1,
+   "unidad": "días",
+   "maximo": 4,
+   "ok": true,
+   "proceso": "vigilancia.yml (nasa_mapas.py)"
+  },
+  {
+   "satelite": "SMAP",
+   "dato": "humedad del suelo",
+   "antiguedad": 3,
+   "unidad": "días",
+   "maximo": 7,
+   "ok": true,
+   "proceso": "vigilancia.yml (nasa_mapas.py)"
+  },
+  {
+   "satelite": "CMORPH e IMERG",
+   "dato": "lluvia estimada",
+   "antiguedad": 1,
+   "unidad": "días",
+   "maximo": 3,
+   "ok": true,
+   "proceso": "vigilancia.yml (nasa_mapas.py)"
+  },
+  {
+   "satelite": "Sentinel-1",
+   "dato": "última pasada de radar",
+   "antiguedad": 1,
+   "unidad": "días",
+   "maximo": 14,
+   "ok": true,
+   "proceso": "nisar.yml (capas por localidad)"
+  },
+  {
+   "satelite": "NISAR",
+   "dato": "tarea diaria",
+   "antiguedad": 4.0,
+   "unidad": "horas",
+   "maximo": 36,
+   "ok": true,
+   "proceso": "nisar.yml"
+  },
+  {
+   "satelite": "NISAR",
+   "dato": "última pasada",
+   "antiguedad": 2,
+   "unidad": "días",
+   "maximo": 20,
+   "ok": true,
+   "proceso": "nisar.yml"
+  },
+  {
+   "satelite": "Sentinel-2, CBERS-4A y WorldView",
+   "dato": "tarea diaria de basurales",
+   "antiguedad": 20.6,
+   "unidad": "horas",
+   "maximo": 36,
+   "ok": true,
+   "proceso": "basurales.yml"
+  },
+  {
+   "satelite": "Archivo satelital",
+   "dato": "paquete nocturno",
+   "antiguedad": 12.7,
+   "unidad": "horas",
+   "maximo": 36,
+   "ok": true,
+   "proceso": "archivo-satelital.yml"
+  }
+ ]
+}
