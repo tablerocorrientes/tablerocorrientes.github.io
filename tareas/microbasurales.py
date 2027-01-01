@@ -173,7 +173,7 @@ def main():
                 if cerca:
                     c = cerca[0]; c['visto_de_nuevo'] = fecha; c['veces'] = c.get('veces', 1) + 1
                     continue
-                nid = 'MB-%04d' % (len(reg['candidatos']) + 1)
+                nid = 'MB-%04d' % (max([int(x['id'][3:]) for x in reg['candidatos'] if x['id'][3:].isdigit()] + [0]) + 1)
                 try:
                     foto(base[-1][0], la, lo, f'{FOT}/{nid}_antes.jpg')
                     foto(f, la, lo, f'{FOT}/{nid}_despues.jpg')
