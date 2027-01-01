@@ -132,9 +132,18 @@ def wayback():
         return
     fechas = {}
     for n, (_, la, lo, _, _) in LUGARES.items():
-        a = requests.get(c[k]['metadataLayerUrl'] + '/5/query', timeout=60, params={
-            'geometry': f'{lo},{la}', 'geometryType': 'esriGeometryPoint', 'inSR': 4326, 'outFields': 'SRC_DATE,SRC_RES,SRC_DESC',
-            'returnGeometry': 'false', 'f': 'json'}).json()['features'][0]['attributes']
+        a = None
+        for capa in (4, 5, 4):  # la capa 5 a veces no responde
+            try:
+                r = requests.get(c[k]['metadataLayerUrl'] + f'/{capa}/query', timeout=40, params={
+                    'geometry': f'{lo},{la}', 'geometryType': 'esriGeometryPoint', 'inSR': 4326, 'outFields': 'SRC_DATE,SRC_RES,SRC_DESC',
+                    'returnGeometry': 'false', 'f': 'json'}).json()
+                if r.get('features'):
+                    a = r['features'][0]['attributes']; break
+            except (requests.RequestException, ValueError):
+                continue
+        if not a:
+            raise RuntimeError(f'sin respuesta para {n}')
         fechas[n] = {'fecha': str(a['SRC_DATE']), 'satelite': a['SRC_DESC'], 'resolucion_m': a['SRC_RES']}
     if w.get('fecha_imagen') and w['fecha_imagen'] != fechas:
         print('ATENCIÓN: Esri cambió la imagen de alta resolución de alguno de los lugares')
