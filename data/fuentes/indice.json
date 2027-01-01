@@ -1,6 +1,6 @@
 {
- "consultado": "31/12/2026, 23:36 h",
- "consultado_iso": "2026-12-31T23:36-03:00",
+ "consultado": "01/01/2027, 00:10 h",
+ "consultado_iso": "2027-01-01T00:10-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -75,19 +75,19 @@
    "detalle": "HTTP Error 503: Service Unavailable"
   },
   "smn_datos_horarios_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261230.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=observaciones/datohorario20261231.txt",
    "estado": 200,
-   "caracteres": 10301,
+   "caracteres": 58,
    "archivo": "data/fuentes/smn_datos_horarios_ayer.txt"
   },
   "smn_pronostico_5_dias": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261231.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20270101.txt",
    "estado": 200,
-   "caracteres": 17711,
+   "caracteres": 44,
    "archivo": "data/fuentes/smn_pronostico_5_dias.txt"
   },
   "smn_pronostico_5_dias_ayer": {
-   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261230.txt",
+   "url": "https://ssl.smn.gob.ar/dpd/descarga_opendata.php?file=pron5d/pron20261231.txt",
    "estado": 200,
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
@@ -127,6 +127,26 @@
    "estado": 200,
    "caracteres": 2325,
    "archivo": "data/fuentes/coe_a_2026_0168_AT.txt"
+  }
+ },
+ "pedidas": {
+  "https://www.examedia.com.ar/portada/post/88522862": {
+   "url": "https://www.examedia.com.ar/portada/post/88522862",
+   "estado": 200,
+   "caracteres": 8309,
+   "archivo": "data/fuentes/web/examedia_com_ar_portada_post_88522862.txt"
+  },
+  "https://www.tiempopopular.com.ar/2026/12/29/inundaciones-en-corrientes-paso-de-la-patria-tiene-al-80-de-su-poblacion-afectada-por-la-crecida-del-rio-parana/": {
+   "url": "https://www.tiempopopular.com.ar/2026/12/29/inundaciones-en-corrientes-paso-de-la-patria-tiene-al-80-de-su-poblacion-afectada-por-la-crecida-del-rio-parana/",
+   "estado": 200,
+   "caracteres": 4595,
+   "archivo": "data/fuentes/web/tiempopopular_com_ar_2026_12_29_inundaciones_en_corrientes_paso_de_la_patria_tiene_al_80_d.txt"
+  },
+  "https://www.13maxnoticias.com/45080-crecida-del-parana-ya-son-2660-los-evacuados-y-autoevacuados-en-la-provincia": {
+   "url": "https://www.13maxnoticias.com/45080-crecida-del-parana-ya-son-2660-los-evacuados-y-autoevacuados-en-la-provincia",
+   "estado": 200,
+   "caracteres": 5609,
+   "archivo": "data/fuentes/web/13maxnoticias_com_45080_crecida_del_parana_ya_son_2660_los_evacuados_y_autoevacuados_en_la.txt"
   }
  },
  "portales": {
@@ -189,31 +209,5 @@
    "archivo": "data/fuentes/portales/eby_noticias.txt"
   }
  },
- "pedidas": {
-  "https://www.ambito.com/informacion-general/inundaciones-corrientes-mas-1100-personas-tuvieron-que-dejar-sus-hogares-n6361450": {
-   "url": "https://www.ambito.com/informacion-general/inundaciones-corrientes-mas-1100-personas-tuvieron-que-dejar-sus-hogares-n6361450",
-   "estado": 200,
-   "caracteres": 8841,
-   "archivo": "data/fuentes/web/ambito_com_informacion_general_inundaciones_corrientes_mas_1100_personas_tuvieron_que_deja.txt"
-  },
-  "https://www.paralelo32.com.ar/itaipu-y-yacyreta-redujeron-el-caudal-de-agua-liberado-que-impacto-puede-tener-aguas-abajo": {
-   "url": "https://www.paralelo32.com.ar/itaipu-y-yacyreta-redujeron-el-caudal-de-agua-liberado-que-impacto-puede-tener-aguas-abajo",
-   "estado": 200,
-   "caracteres": 7163,
-   "archivo": "data/fuentes/web/paralelo32_com_ar_itaipu_y_yacyreta_redujeron_el_caudal_de_agua_liberado_que_impacto_puede.txt"
-  },
-  "https://www.examedia.com.ar/portada/post/88529501": {
-   "url": "https://www.examedia.com.ar/portada/post/88529501",
-   "estado": 200,
-   "caracteres": 8404,
-   "archivo": "data/fuentes/web/examedia_com_ar_portada_post_88529501.txt"
-  },
-  "https://virasorovirtual.com/2026-12-30-corrientes-230-agentes-custodian-las-zonas-inundadas-y-hay-mas-de-diez-demorados": {
-   "url": "https://virasorovirtual.com/2026-12-30-corrientes-230-agentes-custodian-las-zonas-inundadas-y-hay-mas-de-diez-demorados",
-   "estado": 200,
-   "caracteres": 6471,
-   "archivo": "data/fuentes/web/virasorovirtual_com_2026_12_30_corrientes_230_agentes_custodian_las_zonas_inundadas_y_hay_.txt"
-  }
- },
- "pedidas_consultado": "31/12/2026, 21:10 h"
+ "pedidas_consultado": "01/01/2027, 00:10 h"
 }
