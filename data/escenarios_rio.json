@@ -1,8 +1,8 @@
 {
- "actualizado": "01/01/2027, 01:32 h",
+ "actualizado": "01/01/2027, 02:03 h",
  "puertos": {
   "Ituzaingó": {
-   "actual": 3.98,
+   "actual": 3.85,
    "alerta": 3.5,
    "evacuacion": 4,
    "escenarios": [
@@ -13,24 +13,24 @@
      "pron": [
       [
        "2027-01-02",
-       3.98
+       3.74
       ],
       [
        "2027-01-03",
-       3.98
+       3.74
       ],
       [
        "2027-01-04",
-       3.98
+       3.74
       ],
       [
        "2027-01-05",
-       3.98
+       3.74
       ]
      ],
      "margen": 0.3,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de tendencia de los últimos días con 0 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "detalle": "Usa la descarga de tendencia de los últimos días con 1 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 10,
       "aciertos_pct": 50,
@@ -42,9 +42,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 3.98,
+    "h": 3.74,
     "fecha": "2027-01-02",
-    "h_con_margen": 4.28
+    "h_con_margen": 4.04
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -54,7 +54,7 @@
    }
   },
   "Itá Ibaté": {
-   "actual": 6.7,
+   "actual": 6.6,
    "alerta": 7,
    "evacuacion": 7.5,
    "escenarios": [
@@ -65,12 +65,16 @@
      "pron": [
       [
        "2027-01-02",
-       6.5
+       6.52
+      ],
+      [
+       "2027-01-03",
+       6.42
       ]
      ],
-     "margen": 0.2,
+     "margen": 0.24,
      "resumen": "Con lo que Yacyretá ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá con 2 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "detalle": "Usa la descarga de Yacyretá con 3 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 10,
       "aciertos_pct": 80,
@@ -82,9 +86,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 6.6,
-    "fecha": "2027-01-01",
-    "h_con_margen": 6.8
+    "h": 6.52,
+    "fecha": "2027-01-02",
+    "h_con_margen": 6.76
    }
   },
   "Itatí": {
@@ -143,7 +147,7 @@
      "pron": [
       [
        "2027-01-02",
-       8.62
+       8.72
       ]
      ],
      "margen": 0.37,
@@ -161,7 +165,7 @@
     "id": "base",
     "nombre": "Escenario base",
     "h": 8.72,
-    "fecha": "2027-01-01",
+    "fecha": "2027-01-02",
     "h_con_margen": 9.09
    },
    "simulacion": {
@@ -350,39 +354,39 @@
      "pron": [
       [
        "2027-01-02",
-       7.3
+       7.27
       ],
       [
        "2027-01-03",
-       7.31
+       7.29
       ],
       [
        "2027-01-04",
-       7.31
+       7.29
       ],
       [
        "2027-01-05",
-       7.24
+       7.23
       ],
       [
        "2027-01-06",
-       7.2
+       7.19
       ],
       [
        "2027-01-07",
-       7.15
+       7.14
       ],
       [
        "2027-01-08",
-       7.1
+       7.09
       ],
       [
        "2027-01-09",
-       7.0
+       6.99
       ],
       [
        "2027-01-10",
-       6.9
+       6.89
       ]
      ],
      "margen": 0.27,
@@ -399,9 +403,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 7.31,
+    "h": 7.29,
     "fecha": "2027-01-03",
-    "h_con_margen": 7.58
+    "h_con_margen": 7.56
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -498,15 +502,15 @@
      "pron": [
       [
        "2027-01-02",
-       6.23
+       6.22
       ],
       [
        "2027-01-03",
-       6.2
+       6.23
       ],
       [
        "2027-01-04",
-       6.19
+       6.2
       ],
       [
        "2027-01-05",
@@ -518,7 +522,7 @@
       ],
       [
        "2027-01-07",
-       6.05
+       6.06
       ],
       [
        "2027-01-08",
@@ -548,7 +552,7 @@
     "id": "base",
     "nombre": "Escenario base",
     "h": 6.23,
-    "fecha": "2027-01-01",
+    "fecha": "2027-01-03",
     "h_con_margen": 6.43
    },
    "simulacion": {
