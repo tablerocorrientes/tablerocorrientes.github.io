@@ -1,10 +1,10 @@
 {
- "consultado": "01/01/2027, 20:27 h",
+ "consultado": "01/01/2027, 20:31 h",
  "satelites": [
   {
    "satelite": "GOES-19",
    "dato": "imagen de nubes y tormentas",
-   "antiguedad": 0.2,
+   "antiguedad": 0.3,
    "unidad": "horas",
    "maximo": 2,
    "ok": true,
@@ -13,7 +13,7 @@
   {
    "satelite": "Mapas de la NASA",
    "dato": "proceso de los mapas",
-   "antiguedad": 1.5,
+   "antiguedad": 1.6,
    "unidad": "horas",
    "maximo": 12,
    "ok": true,
@@ -110,9 +110,18 @@
    "proceso": "basurales.yml"
   },
   {
+   "satelite": "Sentinel-2, microbasurales",
+   "dato": "revisión dos veces por día",
+   "antiguedad": 0.1,
+   "unidad": "horas",
+   "maximo": 18,
+   "ok": true,
+   "proceso": "microbasurales.yml"
+  },
+  {
    "satelite": "Archivo satelital",
    "dato": "paquete nocturno",
-   "antiguedad": 13.2,
+   "antiguedad": 13.3,
    "unidad": "horas",
    "maximo": 36,
    "ok": true,
