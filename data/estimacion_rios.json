@@ -1,9 +1,9 @@
 {
- "actualizado": "2027-01-01T18:58:38Z",
- "datos_hasta": "2026-12-31",
- "dias_de_registro": 98,
+ "actualizado": "2027-01-01T20:03:30Z",
+ "datos_hasta": "2027-01-01",
+ "dias_de_registro": 99,
  "yacyreta_parte_eby": "2026-12-30",
- "paraguay_dmh_hasta": "2026-12-31",
+ "paraguay_dmh_hasta": "2027-01-01",
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
@@ -30,33 +30,33 @@
    {
     "fecha": "2027-01-06",
     "h": 8.33
+   },
+   {
+    "fecha": "2027-01-07",
+    "h": 8.33
    }
   ],
   "pico": {
    "h": 8.35,
    "fecha": "2027-01-02",
-   "min": 8.08,
-   "max": 8.62
+   "min": 8.07,
+   "max": 8.63
   },
-  "margen_m": 0.27,
-  "error_validacion_m": 0.27,
+  "margen_m": 0.28,
+  "error_validacion_m": 0.28,
   "error_ajuste_m": 0.2,
   "insumos": {
    "yacyreta_efluente_m3s": 29500,
    "itaipu_m3s": 22600,
-   "pilcomayo_m": 9.73,
-   "cambio_yacyreta_3dias_m3s": -4700
+   "pilcomayo_m": 9.75,
+   "cambio_yacyreta_3dias_m3s": -3899
   },
   "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 10 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
   "brasil": {
    "pronostico": [
     {
-     "fecha": "2027-01-07",
-     "h": 7.77
-    },
-    {
      "fecha": "2027-01-08",
-     "h": 7.55
+     "h": 7.54
     }
    ],
    "margen_m": 0.47,
@@ -215,20 +215,24 @@
    {
     "fecha": "2027-01-02",
     "h": 6.4
+   },
+   {
+    "fecha": "2027-01-03",
+    "h": 6.43
    }
   ],
   "pico": {
-   "h": 6.4,
-   "fecha": "2027-01-02",
-   "min": 5.56,
-   "max": 7.24
+   "h": 6.43,
+   "fecha": "2027-01-03",
+   "min": 5.55,
+   "max": 7.31
   },
-  "margen_m": 0.84,
-  "error_validacion_m": 0.84,
+  "margen_m": 0.88,
+  "error_validacion_m": 0.88,
   "insumos": {
    "santo_tome_m": 4.64
   },
-  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 61 cm en Paso de los Libres.",
+  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 60 cm en Paso de los Libres.",
   "brasil": {
    "foz_chapeco_m3s": 4245,
    "max_3dias_m3s": 4245,
@@ -503,40 +507,40 @@
    },
    {
     "puerto": "Itatí",
-    "actual": 8.75,
+    "actual": 8.73,
     "alerta": 6.8,
     "evacuacion": 7.5,
     "motor": "Itaipú e Iguazú",
     "demora_dias": 4,
-    "margen_m": 0.59,
+    "margen_m": 0.58,
     "confiable": true,
     "pronostico": [
      {
       "fecha": "2027-01-02",
-      "h": 8.65
+      "h": 8.63
      },
      {
       "fecha": "2027-01-03",
-      "h": 8.55
+      "h": 8.53
      },
      {
       "fecha": "2027-01-04",
-      "h": 8.45
+      "h": 8.43
      }
     ],
     "max": {
-     "h": 8.65,
+     "h": 8.63,
      "fecha": "2027-01-02"
     },
     "ultimo": {
-     "h": 8.45,
+     "h": 8.43,
      "fecha": "2027-01-04"
     },
     "tendencia": "baja"
    },
    {
     "puerto": "Paso de la Patria",
-    "actual": 8.78,
+    "actual": 8.77,
     "alerta": 6.5,
     "evacuacion": 7,
     "motor": "Itaipú e Iguazú",
@@ -546,19 +550,19 @@
     "pronostico": [
      {
       "fecha": "2027-01-02",
-      "h": 8.68
+      "h": 8.67
      },
      {
       "fecha": "2027-01-03",
-      "h": 8.58
+      "h": 8.57
      }
     ],
     "max": {
-     "h": 8.68,
+     "h": 8.67,
      "fecha": "2027-01-02"
     },
     "ultimo": {
-     "h": 8.58,
+     "h": 8.57,
      "fecha": "2027-01-03"
     },
     "tendencia": "baja"
@@ -592,6 +596,10 @@
      {
       "fecha": "2027-01-06",
       "h": 8.33
+     },
+     {
+      "fecha": "2027-01-07",
+      "h": 8.33
      }
     ],
     "max": {
@@ -599,7 +607,7 @@
      "h": 8.35
     },
     "ultimo": {
-     "fecha": "2027-01-06",
+     "fecha": "2027-01-07",
      "h": 8.33
     },
     "tendencia": "baja"
@@ -773,7 +781,7 @@
    },
    {
     "puerto": "Esquina",
-    "actual": 6.2,
+    "actual": 6.21,
     "alerta": 5,
     "evacuacion": 5.4,
     "motor": "Itaipú e Iguazú",
@@ -783,51 +791,51 @@
     "pronostico": [
      {
       "fecha": "2027-01-02",
-      "h": 6.24
-     },
-     {
-      "fecha": "2027-01-03",
       "h": 6.25
      },
      {
+      "fecha": "2027-01-03",
+      "h": 6.26
+     },
+     {
       "fecha": "2027-01-04",
-      "h": 6.22
+      "h": 6.23
      },
      {
       "fecha": "2027-01-05",
-      "h": 6.16
+      "h": 6.17
      },
      {
       "fecha": "2027-01-06",
-      "h": 6.12
+      "h": 6.13
      },
      {
       "fecha": "2027-01-07",
-      "h": 6.08
+      "h": 6.09
      },
      {
       "fecha": "2027-01-08",
-      "h": 6.03
+      "h": 6.04
      },
      {
       "fecha": "2027-01-09",
-      "h": 5.93
+      "h": 5.94
      },
      {
       "fecha": "2027-01-10",
-      "h": 5.83
+      "h": 5.84
      },
      {
       "fecha": "2027-01-11",
-      "h": 5.73
+      "h": 5.74
      }
     ],
     "max": {
-     "h": 6.25,
+     "h": 6.26,
      "fecha": "2027-01-03"
     },
     "ultimo": {
-     "h": 5.73,
+     "h": 5.74,
      "fecha": "2027-01-11"
     },
     "tendencia": "baja"
