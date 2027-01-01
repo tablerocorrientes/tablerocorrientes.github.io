@@ -2480,3 +2480,36 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 /* Basurales (31/12/2026): ir a su ficha dentro de Satélites, desde novedades o con el enlace /#satBasural */
 (function(){window.tcIrBasural=function(){if(window.tcIrNasa)tcIrNasa();[700,1600,3000].forEach(function(ms){setTimeout(function(){var e=document.getElementById('satBasural');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});},ms);});};
  function chk(){if(location.hash==='#satBasural')tcIrBasural();}window.addEventListener('hashchange',chk);if(location.hash==='#satBasural')setTimeout(chk,2500);})();
+
+/* Microbasurales (01/01/2027): candidatos detectados por satélite en Corrientes Capital, dentro de la ficha Basurales.
+   Cada candidato muestra antes y después (Sentinel-2, 10 m), su estado y un botón para que los vecinos lo confirmen o
+   descarten por Vecino 24. Un candidato NO prueba que haya basura: es un cambio del terreno a verificar. */
+(function(){
+  var EST={'candidato':['#ffb300','Candidato, a verificar'],'confirmado por vecinos':['#e53935','Confirmado por vecinos'],'descartado':['#78909c','Descartado'],'reclamado a la Municipalidad':['#8e24aa','Reclamado a la Municipalidad'],'retirado':['#43a047','Retirado']};
+  function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fd(f){var p=String(f).split('-');return p.length===3?(+p[2])+'/'+(+p[1])+'/'+p[0]:f;}
+  window.tcMBConfirmar=function(id,la,lo){var t=document.getElementById('tc-de');
+    setTimeout(function(){var t=document.getElementById('tc-de');if(t&&!t.value)t.value='Posible basural '+id+' detectado por satélite ('+la+', '+lo+', Corrientes Capital). Vivo cerca y confirmo / descarto que haya basura: ';
+      var l=document.getElementById('tc-lu');if(l){for(var i=0;i<l.options.length;i++){if(/capital/i.test(l.options[i].text)){l.selectedIndex=i;break;}}}
+      var ti=document.getElementById('tc-ti');if(ti){for(var j=0;j<ti.options.length;j++){if(/basur|residuo/i.test(ti.options[j].text)){ti.selectedIndex=j;break;}}}},400);};
+  function armar(){var b=document.getElementById('satBasural');if(!b||document.getElementById('tcMB'))return;
+    fetch('/data/microbasurales.json?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(D){
+      if(!D||!(D.candidatos||[]).length||document.getElementById('tcMB'))return;
+      var C=D.candidatos.slice().sort(function(a,b){return a.fecha_imagen<b.fecha_imagen?1:-1;}),cnt={};C.forEach(function(c){cnt[c.estado]=(cnt[c.estado]||0)+1;});
+      var h='<div id="tcMB" class="sec" style="margin-top:12px"><h3 style="margin:0 0 4px">🛰️ <b style="background:#d50000;color:#fff;padding:1px 6px;border-radius:6px;font-size:.75rem">NUEVO</b> Posibles microbasurales detectados por satélite</h3>'+
+        '<p style="margin:0 0 6px;font-size:.9rem;opacity:.9">Dos veces por día el tablero revisa si llegó una imagen nueva y despejada de Sentinel-2 sobre Corrientes Capital y marca los terrenos que pasaron de tener vegetación a suelo desnudo o material claro. <b>Un candidato no prueba que haya basura</b>: también puede ser una obra, un desmonte o una quema. Por eso se confirma con los vecinos. ¿Vivís cerca de alguno? Contanos por <b>Vecino 24</b> si hay basura o no, de forma anónima.</p>'+
+        '<p style="margin:0 0 8px;font-size:.85rem">'+Object.keys(EST).filter(function(k){return cnt[k];}).map(function(k){return '<span style="display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;border-radius:10px;background:'+EST[k][0]+';color:#fff;font-weight:800">'+cnt[k]+' '+e(EST[k][1].toLowerCase())+'</span>';}).join('')+'</p>'+
+        '<div style="display:grid;gap:10px">';
+      C.forEach(function(c){var s=EST[c.estado]||['#999',c.estado];
+        h+='<div style="border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px">'+
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b>'+e(c.id)+'</b><span style="padding:2px 8px;border-radius:10px;background:'+s[0]+';color:#fff;font-weight:800;font-size:.8rem">'+e(s[1])+'</span></div>'+
+          '<div style="display:flex;gap:6px;margin:6px 0"><figure style="margin:0;flex:1"><img src="'+e(c.fotos.antes)+'" alt="Antes" loading="lazy" style="width:100%;border-radius:8px;display:block"><figcaption style="font-size:.75rem;text-align:center">Antes, '+fd(c.fecha_antes)+'</figcaption></figure>'+
+          '<figure style="margin:0;flex:1"><img src="'+e(c.fotos.despues)+'" alt="Después" loading="lazy" style="width:100%;border-radius:8px;display:block"><figcaption style="font-size:.75rem;text-align:center">Después, '+fd(c.fecha_imagen)+'</figcaption></figure></div>'+
+          '<p style="margin:0 0 6px;font-size:.85rem">Cambio de unos '+e(Number(c.area_m2).toLocaleString('es-AR'))+' m², detectado en la imagen del '+fd(c.fecha_imagen)+(c.veces>1?', visto '+c.veces+' veces':'')+(c.confirmaciones?'. Confirmaciones de vecinos: '+c.confirmaciones:'')+'.</p>'+
+          '<div style="display:flex;gap:6px;flex-wrap:wrap"><a href="'+e(c.mapa)+'" target="_blank" rel="noopener" style="font-size:.85rem;font-weight:800;padding:6px 10px;border-radius:9px;background:#1f6f8b;color:#fff;text-decoration:none">📍 Ver en el mapa</a>'+
+          (c.estado==='candidato'||c.estado==='confirmado por vecinos'?'<a href="#" class="tc-go-rep" onclick="tcMBConfirmar(\''+e(c.id)+'\',\''+c.lat+'\',\''+c.lon+'\')" style="font-size:.85rem;font-weight:800;padding:6px 10px;border-radius:9px;background:#12a594;color:#fff;text-decoration:none">📣 ¿Vivís cerca? Confirmalo o descartalo</a>':'')+'</div></div>';});
+      h+='</div><p style="margin:8px 0 0;font-size:.78rem;opacity:.8">Estados: candidato, confirmado por vecinos, descartado, reclamado a la Municipalidad y retirado. Los confirmados se reclaman a la Municipalidad y se sigue su retiro. Última imagen útil: '+fd(D.ultima_imagen)+'. Estimación propia, no oficial.</p></div>';
+      b.insertAdjacentHTML('afterend',h);});}
+  [1500,4000,9000,16000].forEach(function(t){setTimeout(armar,t);});
+  document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.tema,[data-t]'))setTimeout(armar,1200);});
+})();

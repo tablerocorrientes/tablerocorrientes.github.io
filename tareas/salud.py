@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AR = timezone(timedelta(hours=-3))
 FLUJOS = ['vigilancia.yml', 'lluvia-snih.yml', 'extendido.yml', 'imerg.yml', 'rios.yml', 'fuentes-oficiales.yml',
-          'nisar.yml', 'basurales.yml', 'archivo-satelital.yml', 'capturas.yml']
+          'nisar.yml', 'basurales.yml', 'archivo-satelital.yml', 'capturas.yml', 'microbasurales.yml']
 
 
 def sh(c):
@@ -98,6 +98,7 @@ def control_satelites():
     except Exception as e:
         est.append({'satelite': 'NISAR', 'dato': 'consulta a la NASA', 'antiguedad': None, 'unidad': '', 'maximo': None, 'ok': True, 'proceso': 'sin respuesta: %s' % str(e)[:60]})
     item('Sentinel-2, CBERS-4A y WorldView', 'tarea diaria de basurales', horas(_ult_flujo('basurales.yml')), 'horas', 36, 'basurales.yml')
+    item('Sentinel-2, microbasurales', 'revisión dos veces por día', horas(_ult_flujo('microbasurales.yml')), 'horas', 18, 'microbasurales.yml')
     item('Archivo satelital', 'paquete nocturno', horas(_ult_flujo('archivo-satelital.yml')), 'horas', 36, 'archivo-satelital.yml')
     return est, av
 

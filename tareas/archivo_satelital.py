@@ -27,7 +27,7 @@ try:
 except Exception:
     _idx0 = {}
 _ya = set(_idx0.get('basurales_archivados', []))
-grupos['basurales'] = [f for f in sorted(glob.glob('assets/basurales/**/*.*', recursive=True)) if f not in _ya]
+grupos['basurales'] = [f for f in sorted(glob.glob('assets/basurales/**/*.*', recursive=True) + glob.glob('assets/microbasurales/*.jpg')) if f not in _ya]
 n = sum(len(v) for v in grupos.values())
 tmp = tempfile.mkdtemp(); nombre = f'satelites_{dia}.tar.gz'; ruta = os.path.join(tmp, nombre)
 with tarfile.open(ruta, 'w:gz') as t:
