@@ -1,9 +1,5 @@
 {
  "enviados": {
-  "rio-ev|Paraná|Ituzaingó|20261217|m": "2026-12-17T09:00-03:00",
-  "rio-ev|Paraná|Itatí|20261217|m": "2026-12-17T09:00-03:00",
-  "rio-ev|Paraná|Paso de la Patria|20261217|m": "2026-12-17T09:00-03:00",
-  "rio-ev|Paraná|Corrientes|20261217|m": "2026-12-17T09:00-03:00",
   "zr|San Luis del Palmar|16/12/2026|Creciente del Riachuelo por unos 200 mm ": "2026-12-17T09:15-03:00",
   "rio|Paraná|Bella Vista|1|20261217": "2026-12-17T13:46-03:00",
   "rio-baja|Uruguay|Garruchos|0|2026121713": "2026-12-17T13:46-03:00",
@@ -1451,7 +1447,13 @@
   "rio-ev|Paraná|Esquina|20261231|t": "2026-12-31T18:03-03:00",
   "smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00": "2026-12-31T19:18-03:00",
   "rio-baja|Paraná|Ituzaingó|1|2027010101": "2027-01-01T01:50-03:00",
-  "fin|smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00": "2027-01-01T07:31-03:00"
+  "fin|smn|alerta|amarilla|tormentas|2027-01-03T15|2027-01-03T20|2b37229a|00": "2027-01-01T07:31-03:00",
+  "rio-ev|Paraná|Itatí|20270101|m": "2027-01-01T09:07-03:00",
+  "rio-ev|Paraná|Paso de la Patria|20270101|m": "2027-01-01T09:07-03:00",
+  "rio-ev|Paraná|Corrientes|20270101|m": "2027-01-01T09:07-03:00",
+  "rio-ev|Paraná|Empedrado|20270101|m": "2027-01-01T09:07-03:00",
+  "rio-ev|Paraná|Bella Vista|20270101|m": "2027-01-01T09:07-03:00",
+  "rio-ev|Paraná|Goya|20270101|m": "2027-01-01T09:07-03:00"
  },
  "rio": {
   "Paraná|Ituzaingó": 1,
@@ -1472,7 +1474,7 @@
   "Uruguay|Bonpland": 0,
   "Uruguay|Monte Caseros": 0
  },
- "actualizado": "01/01/2027, 08:51 h",
+ "actualizado": "01/01/2027, 09:07 h",
  "conocidas": [
   "01cbe7ca7c062472",
   "021fdaa858b0495d",
@@ -1676,9 +1678,15 @@
  ],
  "vig": {},
  "ultimo_envio": {
-  "fecha": "01/01/2027, 07:31 h",
+  "fecha": "01/01/2027, 09:07 h",
   "detalle": [
-   "✅ Tu zona ya no tiene alerta: se levantó la alerta amarilla por tormentas: 20 dispositivos"
+   "🌊 Paraná en Corrientes Capital sigue sobre la evacuación: 8,37 m: 54 dispositivos",
+   "🌊 Paraná en Itatí sigue sobre la evacuación: 8,79 m: 6 dispositivos",
+   "🌊 Paraná en Paso de la Patria sigue sobre la evacuación: 8,80 m: 6 dispositivos",
+   "🌊 Paraná en Empedrado sigue sobre la evacuación: 6,92 m: 4 dispositivos",
+   "🌊 Paraná en Bella Vista sigue sobre la evacuación: 7,25 m: 5 dispositivos",
+   "🌊 Paraná en Goya sigue sobre la evacuación: 6,85 m: 13 dispositivos",
+   "Resumen diario del tiempo: 86 dispositivos"
   ]
  },
  "pron": {
@@ -1699,8 +1707,8 @@
   "20261218-101121-229||-27.45570, -58.77140 (estimada por la descripción: calle Aguapey, barrio Jardín, entre Río Chico y Los Malvones; precisión de unos 300 m)": "2026-12-20 09:10 {\"ubicacion\": \"cargada\"}"
  },
  "informe_usuarios": "2027-01-01",
- "diario": "2026-12-31",
- "subs_ok": "2027-01-01T08:51-03:00",
+ "diario": "2027-01-01",
+ "subs_ok": "2027-01-01T09:07-03:00",
  "subs_n": 86,
  "pruebas": {
   "0d535c099192e786": 1797873045947,
@@ -1709,14 +1717,6 @@
   "6d79a624fe2f7ca0": 1797874262724
  },
  "envios": {
-  "202612300711|a": {
-   "hora": "2026-12-30T07:11-03:00",
-   "dispositivos": 86
-  },
-  "202612300722|a": {
-   "hora": "2026-12-30T07:22-03:00",
-   "dispositivos": 85
-  },
   "202612300729|a": {
    "hora": "2026-12-30T07:29-03:00",
    "dispositivos": 30
@@ -1948,6 +1948,14 @@
   "202701010731|a": {
    "hora": "2027-01-01T07:31-03:00",
    "dispositivos": 20
+  },
+  "202701010907|a": {
+   "hora": "2027-01-01T09:07-03:00",
+   "dispositivos": 88
+  },
+  "202701010907|d": {
+   "hora": "2027-01-01T09:07-03:00",
+   "dispositivos": 86
   }
  },
  "pend": {},
@@ -2230,14 +2238,17 @@
    "Sauce": 1
   },
   "2027-01-01": {
-   "todos": 8,
-   "Goya": 9,
+   "todos": 32,
+   "Goya": 18,
    "Santo Tomé": 1,
    "San Roque": 1,
    "Sauce": 1,
    "Monte Caseros": 2,
    "Curuzú Cuatiá": 1,
-   "Bella Vista": 1
+   "Bella Vista": 2,
+   "Capital": 50,
+   "San Cosme": 2,
+   "Itatí": 2
   }
  },
  "rio_hito": {
