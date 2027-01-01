@@ -1,14 +1,23 @@
 {
- "generado": "31/12/2026, 21:09 h",
+ "generado": "01/01/2027, 00:09 h",
  "items": [
   {
    "tipo": "pronostico",
+   "dato": "Pronóstico de hoy, Capital",
+   "detalle": "El pronóstico de \"hoy\" corresponde a otra fecha: 2026-12-31.",
+   "verificar_con": "SMN, Open-Meteo",
+   "estado": "sin fuente alternativa",
+   "fuente": "Cambio de día a las 00:00; se renueva en la siguiente vuelta del ciclo automático",
+   "valor_fuente": ""
+  },
+  {
+   "tipo": "pronostico",
    "dato": "Pronóstico de Paso de los Libres, 2027-01-03",
-   "detalle": "El SMN anuncia alerta amarillo por tormentas, pero el pronóstico por modelos da 0.4 mm y 37 % de probabilidad.",
+   "detalle": "El SMN anuncia alerta amarillo por tormentas, pero el pronóstico por modelos da 0.2 mm y 37 % de probabilidad.",
    "verificar_con": "SMN (pronóstico por localidad), Open-Meteo, prensa con el parte del SMN",
    "estado": "confirmado",
-   "fuente": "SMN, canal oficial de alertas (emisión 31/12/2026, 20:15 h)",
-   "valor_fuente": "Alerta amarilla por tormentas el 03/01/2027, de 15:00 a 20:59 h, con 30 a 60 mm; los modelos están aún lejos del evento y pueden diferir"
+   "fuente": "SMN, canal oficial de alertas (CAP), emisión 31/12/2026 20:15 h: alerta amarilla por tormentas el 03/01 de 15:00 a 20:59 h, 30 a 60 mm",
+   "valor_fuente": "30 a 60 mm"
   },
   {
    "tipo": "evacuados",
@@ -16,17 +25,17 @@
    "detalle": "El último total es del 28/12/2026: buscar un parte más nuevo, con detalle por localidad.",
    "verificar_con": "Defensa Civil de Corrientes (Lovinson), municipios, prensa que cite el parte",
    "estado": "sin fuente alternativa",
-   "fuente": "Diario Época vía Examedia, 31/12/2026; Ámbito, 31/12/2026",
-   "valor_fuente": "Sin parte de Defensa Civil más nuevo que el del 28/12 (2.773). El ministro de Desarrollo Social estimó unas 3.500 personas (declaración a verificar); la Capital figura con 1.115 personas"
+   "fuente": "Búsqueda web 01/01/2027: sin parte de Defensa Civil posterior al del 28/12; Lovinson (29/12) y cifras de prensa ya cargadas",
+   "valor_fuente": "2.773 (28/12)"
   },
   {
    "tipo": "yacyreta",
    "dato": "Informe de Yacyretá",
    "detalle": "Sin un informe con caudales en los últimos 3 días.",
    "verificar_con": "EBY (eby.gov.py), prensa que cite el informe hidrológico",
-   "estado": "confirmado",
-   "fuente": "Paralelo32, 31/12/2026, con datos de Copernicus Argentina",
-   "valor_fuente": "Yacyretá descargó 32.800 m³/s el 30/12, 11 % menos que la semana anterior (36.800 m³/s); Itaipú 24.901 m³/s el 29/12"
+   "estado": "sin fuente alternativa",
+   "fuente": "Búsqueda web 01/01/2027: sin informe con caudales posterior hallado",
+   "valor_fuente": ""
   }
  ]
 }
