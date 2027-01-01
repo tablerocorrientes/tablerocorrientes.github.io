@@ -201,22 +201,64 @@ def evacuados():
 
 def agua():
     hay = lambda i: sum(1 for p in i.get_flattened_data() if p[:3] in ((250, 30, 36), (50, 210, 245))) > 50
-    def despejada(i):   # 28/12/2026: con más de 40 % de nubes la imagen no sirve (marca 0 km2 donde hay agua); se busca la última despejada
-        d = list(i.get_flattened_data())
-        return hay(i) and sum(1 for p in d if p[:3] == (175, 175, 175)) <= 0.4 * len(d)
-    f0, _ = ultima('VIIRS_Combined_Flood_3-Day', 0, 5, hay)
-    f, fl = ultima('VIIRS_Combined_Flood_3-Day', 0, 15, despejada)
-    if not f:
-        f, fl = ultima('VIIRS_Combined_Flood_3-Day', 0, 5, hay)
-    if not f:
+    """Agua (VIIRS, compuesto de 3 días) en MOSAICO: indicación del autor del 01/01/2027, "lo que está despejado, actualizarlo
+    al máximo". En cada punto se usa la imagen despejada más reciente de los últimos 15 días; donde hoy hay nubes queda la última
+    limpia. Así una zona despejada (por ejemplo Capital) se actualiza aunque el resto de la provincia siga nublado."""
+    from PIL import Image
+    hoy = datetime.datetime.now(AR).date()
+    NUBE = (175, 175, 175)
+    mos, dia_px, nube_px = None, None, None
+    fechas = []
+    # En esta capa, el suelo seco y despejado viene TRANSPARENTE y las nubes en gris: transparente cuenta como observado.
+    # Se arranca por la imagen de ayer: la de hoy puede estar a medio procesar y su parte sin procesar también es transparente.
+    for k in range(1, 16):
+        f_ = (hoy - datetime.timedelta(days=k)).isoformat()
+        try:
+            im = mapa(['VIIRS_Combined_Flood_3-Day'], f_)
+        except Exception:
+            continue
+        d = list(im.get_flattened_data())
+        if not hay(im):   # sin agua visible: imagen vacía o no publicada todavía
+            continue
+        if mos is None:
+            mos = [None] * len(d); dia_px = [None] * len(d); nube_px = [None] * len(d)
+        usado = False
+        for i, p in enumerate(d):
+            if mos[i] is not None:
+                continue
+            if p[3] and p[:3] == NUBE:
+                if nube_px[i] is None:
+                    nube_px[i] = p
+                continue
+            mos[i] = p if p[3] else (0, 0, 0, 0); dia_px[i] = k; usado = True
+        if usado:
+            fechas.append(f_)
+        if all(x is not None for x in mos):
+            break
+    if mos is None:
         return None
+    for i in range(len(mos)):
+        if mos[i] is None:
+            mos[i] = nube_px[i] or (0, 0, 0, 0)
+    fl = Image.new('RGBA', (N, N)); fl.putdata(mos)
+    f = fechas[0] if fechas else hoy.isoformat()
+    f_vieja = fechas[-1] if fechas else f
+    def fecha_zona(la, lo, r=17):
+        x0, y0 = px(la, lo)
+        ks = [dia_px[y * N + x] for x in range(x0 - r, x0 + r + 1) for y in range(y0 - r, y0 + r + 1)
+              if 0 <= x < N and 0 <= y < N and dia_px[y * N + x] is not None]
+        if not ks:
+            return None
+        ks.sort()
+        return (hoy - datetime.timedelta(days=ks[len(ks) // 2])).isoformat()
+    f0 = None
     img = fondo()
     capa = fl.copy()
     capa.putdata([(175, 175, 175, 70) if p[:3] == (175, 175, 175) and p[3] else p for p in fl.get_flattened_data()])
     img.alpha_composite(capa)
     franja(referencias(img), [((250, 30, 36), 'Inundación: agua donde normalmente no hay'), ((50, 210, 245), 'Agua habitual: ríos, lagunas y esteros'),
                               ((255, 255, 0), 'Zona que se inunda seguido'), ((175, 175, 175), 'Sin datos: nubes, el satélite no ve el suelo'),
-                              (None, 'Satélite VIIRS (NASA), compuesto de 3 días, detalle de unos 375 m.'),
+                              (None, 'VIIRS (NASA), 3 días, 375 m. Mosaico: en cada zona, la imagen despejada más reciente.'),
                               (None, 'No ve anegamientos dentro de las ciudades: para eso, el radar.')]).save(os.path.join(RAIZ, 'assets', 'nasa_agua.jpg'), quality=82)
     datos = list(fl.get_flattened_data())
     roja = sum(1 for p in datos if p[:3] == (250, 30, 36))
@@ -235,10 +277,12 @@ def agua():
         cel = [datos[y * N + x][:3] for x in range(x0 - 17, x0 + 18) for y in range(y0 - 17, y0 + 18) if 0 <= x < N and 0 <= y < N]
         rojo, gr = sum(1 for c in cel if c == (250, 30, 36)), sum(1 for c in cel if c == (175, 175, 175))
         vig[nloc] = {'motivos': motivos, 'evacuados': evacuados().get(nloc, 0), 'km2_agua_fuera_de_lo_normal': round(rojo * 0.76), 'nubes_pct': round(100 * gr / max(1, len(cel))),
+                     'fecha_imagen': fecha_zona(*coord(nloc)),
                      'lectura': ('se ve agua fuera de lo normal' if rojo >= 5 else 'las nubes no dejan ver el suelo' if gr > len(cel) * 0.5 else 'no se ve agua fuera de lo normal')}
     return {'fecha': f, 'vigilar': dict(sorted(vig.items(), key=lambda x: (-x[1]['evacuados'], -x[1]['km2_agua_fuera_de_lo_normal']))), 'km2_inundados': km2, 'sin_datos_pct': round(100 * gris / len(datos)),
             'localidades_km2': dict(sorted(locs.items(), key=lambda x: -x[1])), 'imagen': '/assets/nasa_agua.jpg',
-            'nublado_desde': f0 if f0 and f0 != f else None}
+            'nublado_desde': f0 if f0 and f0 != f else None, 'mosaico': True, 'fecha_mas_vieja': f_vieja,
+            'fechas_por_localidad': {l.strip(): fecha_zona(la, lo) for l, (la, lo) in PUNTOS.items()}}
 
 
 def escala():
