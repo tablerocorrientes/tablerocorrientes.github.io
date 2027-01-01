@@ -2,7 +2,8 @@
 
 Cuando llega una imagen nueva y despejada de Sentinel-2 (10 m) sobre la ciudad, se compara con la mediana de las tres
 imágenes despejadas anteriores. Un punto es candidato si antes tenía vegetación (terreno baldío, banquina, borde de camino)
-y ahora quedó como suelo desnudo o material claro: el NDVI cae y el índice de suelo desnudo (BSI) sube. Se agrupan los
+y ahora quedó como suelo desnudo o material claro: el NDVI cae y el índice de suelo desnudo (BSI) sube. Se excluyen el río,
+las islas y 300 m de costa (la crecida deja barro que parece suelo desnudo). Se agrupan los
 puntos vecinos y se guardan las manchas de 300 a 6.000 m² (de 3 a 60 píxeles).
 
 IMPORTANTE: un candidato NO prueba que haya basura. También puede ser una obra, un desmonte, una quema o un campo arado.
@@ -74,7 +75,7 @@ def indices(f):
     with np.errstate(divide='ignore', invalid='ignore'):
         ndvi = (nir - red) / (nir + red)
         bsi = ((swir + red) - (nir + blue)) / ((swir + red) + (nir + blue))
-    return ndvi, bsi, ok
+    return ndvi, bsi, ok, (scl == 6)
 
 
 def foto(f, la, lo, ruta, m=250, px=240):
@@ -106,7 +107,7 @@ def main():
     nuevos = 0
     for f in todas:
         try:
-            nd, bs, ok = indices(f)
+            nd, bs, ok, agua = indices(f)
         except Exception as e:
             print('  no se pudo leer', f['id'], e); continue
         if ok.mean() < 0.7:
@@ -119,13 +120,16 @@ def main():
                 nd_b = np.nanmedian(np.stack([b[1] for b in base]), axis=0)
                 bs_b = np.nanmedian(np.stack([b[2] for b in base]), axis=0)
             ok_b = np.logical_and.reduce([b[3] for b in base])
-            comun = ok & ok_b
+            # Se excluye el río, las islas y las costas que la crecida cubrió: 300 m alrededor de cualquier agua de estas imágenes
+            agua_u = agua | np.logical_or.reduce([b[4] for b in base])
+            lejos = ~ndimage.binary_dilation(agua_u, iterations=30)
+            comun = ok & ok_b & lejos
             # Bruma o humedad en toda la escena: si la vegetación de toda la ciudad cambió mucho, la imagen no es comparable
             delta = float(np.nanmedian((nd - nd_b)[comun])) if comun.any() else 1
             if abs(delta) > 0.06:
                 reg['descartadas'].append({'id': f['id'], 'fecha': f['properties']['datetime'][:10], 'motivo': 'bruma o cambio general de la escena (%.2f)' % delta})
                 hechas.add(f['id'])
-                validas.append((f, nd, bs, ok)); validas = validas[-4:]
+                validas.append((f, nd, bs, ok, agua)); validas = validas[-4:]
                 continue
             # Candidato: antes con vegetación y ahora suelo desnudo o material claro (no pasto seco)
             m = comun & (nd_b > 0.35) & (nd < 0.22) & (nd < nd_b - 0.25) & (bs > bs_b + 0.10) & (bs > 0.0)
@@ -168,7 +172,7 @@ def main():
                 print('  candidato', nid, fecha, t * 100, 'm2', round(la, 5), round(lo, 5), flush=True)
         if f['id'] not in hechas:
             reg['procesadas'].append(f['id'])
-        validas.append((f, nd, bs, ok))
+        validas.append((f, nd, bs, ok, agua))
         validas = validas[-4:]
     reg['actualizado'] = datetime.now(timezone(timedelta(hours=-3))).strftime('%d/%m/%Y, %H:%M h')
     reg['ultima_imagen'] = validas[-1][0]['properties']['datetime'][:10] if validas else None
