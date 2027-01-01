@@ -52,6 +52,18 @@ def leer(url, rs=Resampling.bilinear, bandas=1, caja=None, px=None):
                           window=from_bounds(x0, y0, x1, y1, v.transform)).astype(float)
 
 
+def zona_urbana():
+    """Corrientes Capital y su periferia: zona construida (Landsat, NASA) más 1 km alrededor. Deja afuera islas y humedales."""
+    import io
+    sys.path.insert(0, os.path.join(os.getcwd(), 'tareas'))
+    import nasa_mapas as NM
+    q = ('?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&STYLES=&CRS=EPSG:3857&BBOX=%.1f,%.1f,%.1f,%.1f&WIDTH=%d&HEIGHT=%d'
+         '&FORMAT=image/png&TRANSPARENT=TRUE&LAYERS=Landsat_Human_Built-up_And_Settlement_Extent' % (X0, Y0, X1, Y1, W, H))
+    a = np.array(Image.open(io.BytesIO(NM.bajar(NM.WMS.replace('epsg4326', 'epsg3857') + q))).convert('RGB'))
+    u = (a[..., 0] == 217) & (a[..., 1] == 95) & (a[..., 2] == 2)
+    return ndimage.binary_dilation(u, iterations=100) if u.any() else np.ones((H, W), bool)
+
+
 def escenas(dias=120):
     fin = datetime.now(timezone.utc)
     r = requests.post(STAC, json={'collections': ['sentinel-2-l2a'], 'bbox': [LO0, LA0, LO1, LA1],
@@ -103,6 +115,8 @@ def main():
                'procesadas': [], 'descartadas': [], 'candidatos': []}
     hechas = set(reg['procesadas']) | {d['id'] for d in reg['descartadas']}
     todas = escenas()
+    zona = zona_urbana()
+    print('zona urbana y periurbana: %d %% del recuadro' % round(100 * zona.mean()))
     validas = []   # escenas despejadas sobre la ciudad, en orden (se vuelven a leer de la nube, no se guardan)
     nuevos = 0
     for f in todas:
@@ -123,7 +137,13 @@ def main():
             # Se excluye el río, las islas y las costas que la crecida cubrió: 300 m alrededor de cualquier agua de estas imágenes
             agua_u = agua | np.logical_or.reduce([b[4] for b in base])
             lejos = ~ndimage.binary_dilation(agua_u, iterations=30)
-            comun = ok & ok_b & lejos
+            tierra = lejos & zona
+            lt, _ = ndimage.label(tierra)
+            cxm, cym = merc(-27.47, -58.83)
+            ci, cj = int((Y1 - cym) * ESC / RES), int((cxm - X0) * ESC / RES)
+            k0 = lt[ci, cj] if lt[ci, cj] else np.bincount(lt[max(ci-40,0):ci+40, max(cj-40,0):cj+40].ravel())[1:].argmax() + 1
+            tierra = lt == k0   # solo la costa correntina: quedan afuera la otra orilla (Chaco) y las islas
+            comun = ok & ok_b & tierra
             # Bruma o humedad en toda la escena: si la vegetación de toda la ciudad cambió mucho, la imagen no es comparable
             delta = float(np.nanmedian((nd - nd_b)[comun])) if comun.any() else 1
             if abs(delta) > 0.06:
