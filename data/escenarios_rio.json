@@ -1,8 +1,8 @@
 {
- "actualizado": "01/01/2027, 08:12 h",
+ "actualizado": "01/01/2027, 10:23 h",
  "puertos": {
   "Ituzaingó": {
-   "actual": 3.8,
+   "actual": 3.75,
    "alerta": 3.5,
    "evacuacion": 4,
    "escenarios": [
@@ -13,19 +13,19 @@
      "pron": [
       [
        "2027-01-02",
-       3.69
+       3.63
       ],
       [
        "2027-01-03",
-       3.69
+       3.63
       ],
       [
        "2027-01-04",
-       3.69
+       3.63
       ],
       [
        "2027-01-05",
-       3.69
+       3.63
       ]
      ],
      "margen": 0.3,
@@ -42,9 +42,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 3.69,
+    "h": 3.63,
     "fecha": "2027-01-02",
-    "h_con_margen": 3.99
+    "h_con_margen": 3.93
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -92,7 +92,7 @@
    }
   },
   "Itatí": {
-   "actual": 8.8,
+   "actual": 8.79,
    "alerta": 6.8,
    "evacuacion": 7.5,
    "escenarios": [
@@ -103,11 +103,15 @@
      "pron": [
       [
        "2027-01-02",
-       8.7
+       8.69
       ],
       [
        "2027-01-03",
-       8.6
+       8.59
+      ],
+      [
+       "2027-01-04",
+       8.49
       ]
      ],
      "margen": 0.59,
@@ -124,9 +128,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 8.7,
+    "h": 8.69,
     "fecha": "2027-01-02",
-    "h_con_margen": 9.29
+    "h_con_margen": 9.28
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -136,7 +140,7 @@
    }
   },
   "Paso de la Patria": {
-   "actual": 8.82,
+   "actual": 8.8,
    "alerta": 6.5,
    "evacuacion": 7,
    "escenarios": [
@@ -147,7 +151,11 @@
      "pron": [
       [
        "2027-01-02",
-       8.72
+       8.7
+      ],
+      [
+       "2027-01-03",
+       8.6
       ]
      ],
      "margen": 0.37,
@@ -164,9 +172,9 @@
    "peor": {
     "id": "base",
     "nombre": "Escenario base",
-    "h": 8.72,
+    "h": 8.7,
     "fecha": "2027-01-02",
-    "h_con_margen": 9.09
+    "h_con_margen": 9.07
    },
    "simulacion": {
     "escenario": "Escenario base",
@@ -176,7 +184,7 @@
    }
   },
   "Corrientes": {
-   "actual": 8.38,
+   "actual": 8.37,
    "alerta": 6.5,
    "evacuacion": 7,
    "escenarios": [
@@ -187,28 +195,28 @@
      "pron": [
       [
        "2027-01-02",
-       8.41
+       8.36
       ],
       [
        "2027-01-03",
-       8.42
+       8.36
       ],
       [
        "2027-01-04",
-       8.39
+       8.36
       ],
       [
        "2027-01-05",
-       8.35
+       8.36
       ],
       [
        "2027-01-06",
-       8.29
+       8.35
       ]
      ],
-     "margen": 0.23,
+     "margen": 0.22,
      "resumen": "Con lo que sueltan Itaipú y el Iguazú ya soltó: el método que mejor acertó en los últimos 15 días.",
-     "detalle": "Usa la descarga de Yacyretá y río Paraguay con 4 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
+     "detalle": "Usa la descarga de Yacyretá y río Paraguay con 5 días de demora y corrige por la altura real de hoy. Es el más confiable para los próximos días porque se elige comparando con lo que realmente pasó.",
      "verificacion": {
       "n": 15,
       "aciertos_pct": 100,
@@ -222,27 +230,27 @@
      "pron": [
       [
        "2027-01-02",
-       8.41
+       8.36
       ],
       [
        "2027-01-03",
-       8.42
+       8.36
       ],
       [
        "2027-01-04",
-       8.39
+       8.36
       ],
       [
        "2027-01-05",
-       8.35
+       8.36
       ],
       [
        "2027-01-06",
-       8.29
+       8.35
       ]
      ],
      "margen": 0.27,
-     "resumen": "Yacyretá más el río Paraguay: pico de 8,42 m el 03/01.",
+     "resumen": "Yacyretá más el río Paraguay: pico de 8,36 m el 02/01.",
      "detalle": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 10 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
      "verificacion": {
       "n": 17,
@@ -258,12 +266,16 @@
       [
        "2027-01-07",
        7.77
+      ],
+      [
+       "2027-01-08",
+       7.55
       ]
      ],
      "margen": 0.47,
-     "datos_hasta": "2026-12-30",
+     "datos_hasta": "2026-12-31",
      "resumen": "Si llega lo que hoy sueltan Itaipú y el Iguazú: hasta 7,77 m.",
-     "detalle": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días. Datos de las represas hasta el 30/12.",
+     "detalle": "Lo que sale de Itaipú y del Iguazú (represa Baixo Iguaçu) llega a Yacyretá en 1 a 3 días y a Corrientes en unos 8 días. Datos de las represas hasta el 31/12.",
      "verificacion": {
       "n": 6,
       "aciertos_pct": 50,
@@ -275,9 +287,9 @@
    "peor": {
     "id": "regla",
     "nombre": "Regla del Paraná",
-    "h": 8.42,
-    "fecha": "2027-01-03",
-    "h_con_margen": 8.69
+    "h": 8.36,
+    "fecha": "2027-01-02",
+    "h_con_margen": 8.63
    },
    "simulacion": {
     "escenario": "Regla del Paraná",
@@ -315,6 +327,10 @@
       [
        "2027-01-06",
        6.55
+      ],
+      [
+       "2027-01-07",
+       6.45
       ]
      ],
      "margen": 0.2,
@@ -387,6 +403,10 @@
       [
        "2027-01-10",
        6.89
+      ],
+      [
+       "2027-01-11",
+       6.79
       ]
      ],
      "margen": 0.27,
@@ -535,6 +555,10 @@
       [
        "2027-01-10",
        5.82
+      ],
+      [
+       "2027-01-11",
+       5.72
       ]
      ],
      "margen": 0.21,
