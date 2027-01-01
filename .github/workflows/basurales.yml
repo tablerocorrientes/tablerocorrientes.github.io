@@ -1,0 +1,38 @@
+name: Seguimiento satelital de basurales
+# Una vez por día busca imágenes nuevas de los tres centros de transferencia (Sentinel-2 y CBERS-4A) y las registra.
+# Corre antes del archivo satelital nocturno, que las incluye en el paquete del día. No se muestra en el tablero.
+on:
+  schedule:
+    - cron: '37 22 * * *'
+  workflow_dispatch:
+    inputs:
+      dias:
+        description: 'Días hacia atrás a revisar (vacío = 45)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: basurales
+jobs:
+  basurales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Buscar y registrar imágenes nuevas
+        env:
+          DIAS: ${{ inputs.dias }}
+        run: |
+          pip install -q rasterio numpy pillow requests
+          python3 tareas/basurales.py "$DIAS"
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@gmail.com"
+          git add data/basurales.json
+          git add assets/basurales 2>/dev/null || true
+          git commit -qm "Basurales: registro satelital de los centros de transferencia" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
+          exit 1
