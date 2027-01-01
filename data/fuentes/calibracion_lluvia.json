@@ -1,23 +1,23 @@
 {
- "actualizado": "2026-12-31 23:42",
+ "actualizado": "2027-01-01 00:16",
  "ventana_dias": 30,
  "minimo_pares": 15,
  "nota": "Factor = lluvia medida por estaciones / lluvia estimada por satélite. Solo se aplica en localidades sin estación.",
  "cmorph": {
-  "pares": 81,
+  "pares": 82,
   "activo": true,
-  "factor_general": 0.676,
+  "factor_general": 0.674,
   "factor_zona": {
    "parana": 0.694,
-   "centro": 0.506,
+   "centro": 0.5,
    "uruguay": 0.722
   },
   "factor_intensidad": {
-   "debil": 1.313,
+   "debil": 1.291,
    "fuerte": 0.583
   },
-  "error_sin_corregir_pct": 106,
-  "error_corregido_pct": 91,
+  "error_sin_corregir_pct": 109,
+  "error_corregido_pct": 89,
   "mejora": true
  },
  "imerg": {
@@ -25,111 +25,106 @@
   "activo": false
  },
  "combinada": {
-  "pares": 83,
+  "pares": 85,
   "pares_con_ambas": 0,
-  "peso_cmorph": 0.55,
-  "peso_imerg": 0.45,
-  "error_pct": 89,
+  "peso_cmorph": 0.56,
+  "peso_imerg": 0.44,
+  "error_pct": 99,
   "activo": false
  },
  "en_uso": "cmorph",
- "estado": "Corrección activa: cmorph, con un error típico del 91 %.",
- "ultimo_dia": "2026-12-30",
+ "estado": "Corrección activa: cmorph, con un error típico del 89 %.",
+ "ultimo_dia": "2026-12-31",
  "sin_estacion": {
   "Caá Caraí": {
-   "cmorph_mm": 40.5,
+   "cmorph_mm": 3.8,
    "imerg_mm": null,
-   "corregida_mm": 25.2
+   "corregida_mm": 5.3
   },
   "Esquina": {
-   "cmorph_mm": 55.9,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 33.5
+   "corregida_mm": 0.0
   },
   "Estación Torrent": {
-   "cmorph_mm": 36.4,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 22.7
+   "corregida_mm": 0.0
   },
   "Gobernador Virasoro": {
-   "cmorph_mm": 48.2,
+   "cmorph_mm": 6.2,
    "imerg_mm": null,
-   "corregida_mm": 30.0
+   "corregida_mm": 8.6
   },
   "Goya": {
-   "cmorph_mm": 71.7,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 42.9
+   "corregida_mm": 0.0
   },
   "Herlitzka": {
-   "cmorph_mm": 17.2,
+   "cmorph_mm": 0.1,
    "imerg_mm": null,
-   "corregida_mm": 23.2
+   "corregida_mm": 0.1
   },
   "Itatí": {
-   "cmorph_mm": 31.9,
+   "cmorph_mm": 0.1,
    "imerg_mm": null,
-   "corregida_mm": 19.1
+   "corregida_mm": 0.1
   },
   "Los Laureles": {
-   "cmorph_mm": 71.4,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 42.8
-  },
-  "Mburucuyá": {
-   "cmorph_mm": 34.7,
-   "imerg_mm": null,
-   "corregida_mm": 15.1
+   "corregida_mm": 0.0
   },
   "Paso Ledesma": {
-   "cmorph_mm": 69.9,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 43.5
+   "corregida_mm": 0.0
   },
   "Paso Lucero": {
-   "cmorph_mm": 41.9,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 25.1
+   "corregida_mm": 0.0
   },
   "Paso Mesa": {
-   "cmorph_mm": 59.8,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 37.2
+   "corregida_mm": 0.0
   },
   "Paso de la Patria": {
-   "cmorph_mm": 18.3,
+   "cmorph_mm": 0.1,
    "imerg_mm": null,
-   "corregida_mm": 24.7
+   "corregida_mm": 0.1
   },
   "Pueblo Libertador": {
-   "cmorph_mm": 77.6,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 46.5
+   "corregida_mm": 0.0
   },
   "Saladas": {
-   "cmorph_mm": 54.9,
+   "cmorph_mm": 0.1,
    "imerg_mm": null,
-   "corregida_mm": 32.9
+   "corregida_mm": 0.1
   },
   "San Isidro": {
-   "cmorph_mm": 76.8,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 46.0
+   "corregida_mm": 0.0
   },
   "San Luis del Palmar": {
-   "cmorph_mm": 18.2,
+   "cmorph_mm": 0.2,
    "imerg_mm": null,
-   "corregida_mm": 24.5
+   "corregida_mm": 0.3
   },
   "San Roque": {
-   "cmorph_mm": 48.9,
+   "cmorph_mm": 0.0,
    "imerg_mm": null,
-   "corregida_mm": 29.3
+   "corregida_mm": 0.0
   },
   "Santa Rosa": {
-   "cmorph_mm": 48.9,
+   "cmorph_mm": 0.2,
    "imerg_mm": null,
-   "corregida_mm": 21.3
+   "corregida_mm": 0.2
   }
  }
 }
