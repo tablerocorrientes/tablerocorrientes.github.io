@@ -1,0 +1,26 @@
+name: Microbasurales (satélite, Corrientes Capital)
+# Dos veces por día busca si llegó una imagen nueva y despejada de Sentinel-2 y marca los candidatos (indicación del 01/01/2027).
+on:
+  schedule:
+    - cron: '23 11,23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: microbasurales
+  cancel-in-progress: false
+jobs:
+  detectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar candidatos
+        run: |
+          pip install -q rasterio numpy scipy requests pillow
+          python3 tareas/microbasurales.py
+          git config user.name "Tablero Ciudadano"
+          git config user.email "tablerocorrientes@gmail.com"
+          git add data/microbasurales.json assets/microbasurales 2>/dev/null || true
+          git commit -qm "Microbasurales: revisión satelital" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash -X theirs && git push -q && break; sleep 5; done
