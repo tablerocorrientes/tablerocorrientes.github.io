@@ -1,7 +1,7 @@
 """Seguimiento satelital de los tres centros de transferencia de residuos de Corrientes Capital.
 Registra cada imagen nueva sin nubes sobre el lugar: Sentinel-2 (Copernicus, 10 m) y CBERS-4A WPM (INPE, 2 m).
 Además controla si Esri publicó una versión nueva de su archivo de alta resolución (Wayback); en ese caso solo la anota.
-Es un registro: no se muestra en el tablero. Muestra cambios del terreno, no identifica residuos por sí solo.
+Se muestra en Satélites, ficha Basurales (index.html). Muestra cambios del terreno, no identifica residuos por sí solo.
 Guarda recortes en assets/basurales/<lugar>/ y el índice en data/basurales.json.
 
 Uso: python3 tareas/basurales.py [días hacia atrás, por defecto 45]"""

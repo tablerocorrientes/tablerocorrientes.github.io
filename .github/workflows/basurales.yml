@@ -1,6 +1,6 @@
 name: Seguimiento satelital de basurales
 # Una vez por día busca imágenes nuevas de los tres centros de transferencia (Sentinel-2 y CBERS-4A) y las registra.
-# Corre antes del archivo satelital nocturno, que las incluye en el paquete del día. No se muestra en el tablero.
+# Corre antes del archivo satelital nocturno, que las incluye en el paquete del día. Se muestran en Satélites, ficha Basurales.
 on:
   schedule:
     - cron: '37 22 * * *'
