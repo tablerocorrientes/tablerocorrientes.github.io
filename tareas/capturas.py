@@ -15,7 +15,7 @@ PARTES = [  # (archivo, página, botón a tocar antes, selector, título, alto m
     ('lluvia', '/', '#temas .tema[data-t=blkMed]', '#blkMed', 'Lluvia caída', 1500),
     ('pronostico', '/', '#temas .tema[data-t=blkPrn]', '#blkPrn', 'Pronóstico', 1500),
     ('riesgo', '/', '#temas .tema[data-t=capRie]', '#capRie', '¿Se anega mi barrio?', 1500),
-    ('satelite', '/', '#temas .tema[data-t=satTop]', '#satTop', 'Satélite', 1500),
+    ('satelite', '/', '#temas .tema[data-t=capSat]', '#satTop', 'Satélite', 1500),
     ('temas', '/', None, '#temas', 'Todo en un solo lugar', 1500),
     ('registro', '/', None, '#tc-rep', 'Registro Vecinal', 1500),
     ('vecino24', '/reclamo/', None, 'main', 'Seguí tu caso', 1500),
