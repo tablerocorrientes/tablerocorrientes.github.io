@@ -3,7 +3,7 @@
 Cuando llega una imagen nueva y despejada de Sentinel-2 (10 m) sobre la ciudad, se compara con la mediana de las tres
 imágenes despejadas anteriores. Un punto es candidato si antes tenía vegetación (terreno baldío, banquina, borde de camino)
 y ahora quedó como suelo desnudo o material claro: el NDVI cae y el índice de suelo desnudo (BSI) sube. Se agrupan los
-puntos vecinos y se guardan las manchas de 300 m² a 1,5 ha (de 3 a 150 píxeles).
+puntos vecinos y se guardan las manchas de 300 a 6.000 m² (de 3 a 60 píxeles).
 
 IMPORTANTE: un candidato NO prueba que haya basura. También puede ser una obra, un desmonte, una quema o un campo arado.
 Por eso cada candidato queda en estado "candidato" hasta que un vecino lo confirma por Vecino 24 o se verifica en el lugar.
@@ -70,7 +70,7 @@ def indices(f):
     a = f['assets']
     red, nir, swir, blue = leer(a['red']['href']), leer(a['nir']['href']), leer(a['swir16']['href']), leer(a['blue']['href'])
     scl = leer(a['scl']['href'], Resampling.nearest)
-    ok = np.isin(scl, list(VALIDO))
+    ok = np.isin(scl, list(VALIDO)) & (blue < 1400)   # el SCL a veces deja pasar nubes finas: se excluye lo muy brillante en azul
     with np.errstate(divide='ignore', invalid='ignore'):
         ndvi = (nir - red) / (nir + red)
         bsi = ((swir + red) - (nir + blue)) / ((swir + red) + (nir + blue))
@@ -119,12 +119,21 @@ def main():
                 nd_b = np.nanmedian(np.stack([b[1] for b in base]), axis=0)
                 bs_b = np.nanmedian(np.stack([b[2] for b in base]), axis=0)
             ok_b = np.logical_and.reduce([b[3] for b in base])
-            m = ok & ok_b & (nd_b > 0.35) & (nd < nd_b - 0.25) & (bs > bs_b + 0.10)
+            comun = ok & ok_b
+            # Bruma o humedad en toda la escena: si la vegetación de toda la ciudad cambió mucho, la imagen no es comparable
+            delta = float(np.nanmedian((nd - nd_b)[comun])) if comun.any() else 1
+            if abs(delta) > 0.06:
+                reg['descartadas'].append({'id': f['id'], 'fecha': f['properties']['datetime'][:10], 'motivo': 'bruma o cambio general de la escena (%.2f)' % delta})
+                hechas.add(f['id'])
+                validas.append((f, nd, bs, ok)); validas = validas[-4:]
+                continue
+            # Candidato: antes con vegetación y ahora suelo desnudo o material claro (no pasto seco)
+            m = comun & (nd_b > 0.35) & (nd < 0.22) & (nd < nd_b - 0.25) & (bs > bs_b + 0.10) & (bs > 0.0)
             lab, n = ndimage.label(m)
             tam = ndimage.sum(m, lab, range(1, n + 1))
             cand = []
             for k, t in enumerate(tam, start=1):
-                if 3 <= t <= 150:
+                if 3 <= t <= 60:
                     yy, xx = np.where(lab == k)
                     cy, cx = yy.mean(), xx.mean()
                     yM = Y1 - (cy + .5) * RES / ESC; xM = X0 + (cx + .5) * RES / ESC
@@ -135,7 +144,7 @@ def main():
                     cand.append((t * caida, int(t), la, lo, float(np.nanmean(nd_b[lab == k])), float(np.nanmean(nd[lab == k]))))
             cand.sort(reverse=True)
             fecha = f['properties']['datetime'][:10]
-            for _, t, la, lo, n0, n1 in cand[:12]:   # como máximo 12 por imagen, los de cambio más fuerte
+            for _, t, la, lo, n0, n1 in cand[:8]:   # como máximo 8 por imagen, los de cambio más fuerte
                 cerca = [c for c in reg['candidatos'] if dist((la, lo), (c['lat'], c['lon'])) < 60]
                 if cerca:
                     c = cerca[0]; c['visto_de_nuevo'] = fecha; c['veces'] = c.get('veces', 1) + 1
