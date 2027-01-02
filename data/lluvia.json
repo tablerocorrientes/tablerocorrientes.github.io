@@ -1,10 +1,9 @@
 {
- "actualizado": "01/01/2027, 20:51 h",
+ "actualizado": "01/01/2027, 21:09 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "31/12 21 h",
-  "22 h",
+  "31/12 22 h",
   "23 h",
   "01/01 00 h",
   "01 h",
@@ -27,11 +26,12 @@
   "18 h",
   "19 h",
   "20 h",
-  "21 h (en curso)"
+  "21 h",
+  "22 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 21 h del 31/12 a 20 h del 01/01 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 22 h del 31/12 a 21 h del 01/01 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -65,7 +65,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h",
+   "ultimo": "0 mm a las 21 h",
    "smn": {
     "mm": 0.0,
     "horas": 24,
@@ -96,12 +96,12 @@
     0,
     0,
     0,
-    0,
     0.25,
     0,
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.25,
@@ -114,7 +114,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -135,18 +134,18 @@
     null,
     null,
     null,
+    0,
     null,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 16 h"
+   "ultimo": "0 mm a las 20 h"
   },
   {
    "localidad": "Colonia Carlos Pellegrini",
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    null,
     null,
     null,
     0,
@@ -169,11 +168,12 @@
     null,
     null,
     null,
+    0,
     null,
     null
    ],
    "total": 0.25,
-   "ultimo": "0 mm a las 16 h"
+   "ultimo": "0 mm a las 20 h"
   },
   {
    "localidad": "San Carlos",
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -237,7 +237,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -275,7 +275,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "Caá Caraí",
@@ -431,7 +431,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -538,7 +538,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 21 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "La Palmira",
     "km": 20
@@ -591,7 +591,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "Gobernador Virasoro",
@@ -621,7 +621,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -737,7 +737,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -755,6 +754,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -796,12 +796,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 01/01 (parte oficial del SMN, Paso de los Libres Aero (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 01/01 (parte oficial del SMN, Paso de los Libres Aero (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Paso de los Libres Aero (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "01/01 15 h",
     "estacion": "Paso de los Libres Aero (SMN)"
    }
@@ -834,7 +834,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -866,7 +866,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -884,6 +883,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -961,7 +961,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -983,6 +982,7 @@
     null,
     null,
     0,
+    null,
     null
    ],
    "total": 0,
@@ -1062,7 +1062,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "Mburucuyá",
@@ -1096,7 +1096,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "Bonpland",
@@ -1126,7 +1126,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -1137,7 +1137,6 @@
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0,
     0,
     0,
     0,
@@ -1161,6 +1160,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.2,
@@ -1240,7 +1240,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 0 mm en 24 h; 0 mm a las 21 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "Bella Vista",
     "km": 33
@@ -1268,7 +1268,6 @@
    "valores": [
     null,
     null,
-    null,
     0,
     null,
     null,
@@ -1290,6 +1289,7 @@
     null,
     null,
     0,
+    null,
     null
    ],
    "total": 0.25,
@@ -1377,7 +1377,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "El Sombrerito",
@@ -1408,7 +1408,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -1446,12 +1446,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 01/01 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 01/01 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "01/01 15 h",
     "estacion": "Ituzaingó (SMN)"
    }
@@ -1487,7 +1487,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 0 mm en 24 h; 0 mm a las 21 h (referencia, no es medición en la localidad)",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1540,7 +1540,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 0 mm en 24 h; 0 mm a las 20 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 0 mm en 24 h; 0 mm a las 21 h (referencia, no es medición en la localidad)",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1594,7 +1594,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "Caá Catí",
@@ -1628,7 +1628,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h"
+   "ultimo": "0 mm a las 21 h"
   },
   {
    "localidad": "Bella Vista",
@@ -1657,12 +1657,12 @@
     0.0,
     0.0,
     0.0,
-    null,
-    null,
+    0.0,
+    0.0,
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 18 h",
+   "ultimo": "0 mm a las 21 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1694,7 +1694,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -1732,7 +1732,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h",
+   "ultimo": "0 mm a las 21 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1768,7 +1768,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 20 h",
+   "ultimo": "0 mm a las 21 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1801,7 +1801,7 @@
     0.0,
     0.0,
     0.0,
-    0.0
+    null
    ],
    "total": 0.0,
    "ultimo": "0 mm a las 21 h",
@@ -1883,12 +1883,12 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 15 h del 01/01 (parte oficial del SMN, Ituzaingó (SMN))",
+   "ultimo": "0 mm en 18 h hasta las 15 h del 01/01 (parte oficial del SMN, Ituzaingó (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Ituzaingó (SMN)",
    "smn": {
     "mm": 0.0,
-    "horas": 24,
+    "horas": 18,
     "hasta": "01/01 15 h",
     "estacion": "Ituzaingó (SMN)"
    },
@@ -2024,6 +2024,6 @@
    "secundaria": true
   }
  ],
- "consultado": "01/01/2027, 20:51 h",
+ "consultado": "01/01/2027, 21:09 h",
  "consulta_resultado": "datos nuevos"
 }
