@@ -1,10 +1,9 @@
 {
- "actualizado": "02/01/2027, 03:12 h",
+ "actualizado": "02/01/2027, 04:06 h",
  "hasta": null,
  "parametro": 20,
  "columnas": [
-  "01/01 04 h",
-  "05 h",
+  "01/01 05 h",
   "06 h",
   "07 h",
   "08 h",
@@ -27,11 +26,12 @@
   "01 h",
   "02 h",
   "03 h",
-  "04 h (en curso)"
+  "04 h",
+  "05 h (en curso)"
  ],
  "fuente": "Sistema Nacional de Información Hídrica (SNIH), Secretaría de Infraestructura y Política Hídrica; estaciones de la Red Hidrológica Nacional y redes asociadas (ICAA, INTA, Red Iberá). Datos crudos del sensor, sin validar.",
  "enlace": "https://snih.hidricosargentina.gob.ar/Filtros.aspx",
- "nota": "Ventana de 24 horas completas, de 04 h del 01/01 a 03 h del 02/01 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
+ "nota": "Ventana de 24 horas completas, de 05 h del 01/01 a 04 h del 02/01 (hora de Argentina), más la hora en curso como última columna, con los datos recibidos hasta el momento. El total suma solo las 24 horas completas. Las horas sin transmisión figuran como null, no como cero.",
  "estaciones": [
   {
    "localidad": "Corrientes Capital",
@@ -65,11 +65,11 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "smn": {
     "mm": 0.0,
     "horas": 24,
-    "hasta": "01/01 21 h",
+    "hasta": "02/01 03 h",
     "estacion": "Corrientes Aero (SMN)"
    }
   },
@@ -89,7 +89,6 @@
     0,
     0,
     0,
-    0,
     0.25,
     0,
     0,
@@ -102,6 +101,7 @@
     0,
     0,
     0,
+    null,
     null
    ],
    "total": 0.25,
@@ -112,7 +112,6 @@
    "estacion": "Garruchos",
    "codigo": 13857,
    "valores": [
-    0,
     null,
     null,
     null,
@@ -133,6 +132,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -146,7 +146,6 @@
    "estacion": "Carlos Pellegrini",
    "codigo": 13826,
    "valores": [
-    0,
     null,
     null,
     null,
@@ -167,6 +166,7 @@
     null,
     null,
     0.25,
+    null,
     null,
     null,
     null,
@@ -203,7 +203,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -241,7 +241,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 02 h"
+   "ultimo": "0 mm a las 03 h"
   },
   {
    "localidad": "La Palmira",
@@ -275,7 +275,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Caá Caraí",
@@ -309,14 +309,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -351,14 +351,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -393,14 +393,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ 0,7 mm en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
-    "mm": 0.7,
-    "mm_sin_corregir": 0.6,
-    "factor": 1.33,
+    "mm": 0.4,
+    "mm_sin_corregir": 0.3,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -435,7 +435,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Santa Lucía, a 23 km: 0 mm en 24 h; 0 mm a las 02 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Santa Lucía, a 23 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "Santa Lucía",
     "km": 23
@@ -457,10 +457,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h",
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h",
     "segunda": true
    }
   },
@@ -496,14 +496,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -538,7 +538,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En La Palmira, a 20 km: 0 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "La Palmira",
     "km": 20
@@ -552,10 +552,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 23 h",
-    "hasta": "01/01 22 h",
+    "desde": "01/01 00 h",
+    "hasta": "01/01 23 h",
     "segunda": true
    }
   },
@@ -587,7 +587,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -621,7 +621,7 @@
     0,
     0,
     0,
-    0,
+    null,
     null
    ],
    "total": 0,
@@ -639,10 +639,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h",
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h",
     "segunda": true
    }
   },
@@ -678,14 +678,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -720,13 +720,13 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm en 24 h hasta las 21 h del 01/01 (parte oficial del SMN, Monte Caseros Aero (SMN))",
+   "ultimo": "0 mm en 24 h hasta las 03 h del 02/01 (parte oficial del SMN, Monte Caseros Aero (SMN))",
    "sat_version": 2,
    "fuente_respaldo": "Servicio Meteorológico Nacional, parte oficial de Monte Caseros Aero (SMN)",
    "smn": {
     "mm": 0.0,
     "horas": 24,
-    "hasta": "01/01 21 h",
+    "hasta": "02/01 03 h",
     "estacion": "Monte Caseros Aero (SMN)"
    }
   },
@@ -735,7 +735,6 @@
    "estacion": "Paso Cerrito",
    "codigo": 13849,
    "valores": [
-    0,
     null,
     null,
     null,
@@ -752,6 +751,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -838,7 +838,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Bonpland, a 24 km: 0 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "Bonpland",
     "km": 24
@@ -852,10 +852,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h",
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h",
     "segunda": true
    }
   },
@@ -891,7 +891,7 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "referencia": {
     "estacion": "Paso Cerrito",
     "km": 23
@@ -899,10 +899,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -937,14 +937,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -952,7 +952,6 @@
    "estacion": "Portal Galarza",
    "codigo": 283904,
    "valores": [
-    0,
     null,
     null,
     null,
@@ -973,6 +972,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -1013,14 +1013,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -1055,7 +1055,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Mburucuyá",
@@ -1084,12 +1084,12 @@
     0,
     0,
     0,
-    null,
-    null,
+    0,
+    0,
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 01 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Bonpland",
@@ -1123,14 +1123,13 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Parque Nacional Iberá",
    "estacion": "RMA08_PNI - Parque Nacional Iberá",
    "codigo": 220226,
    "valores": [
-    0,
     0.2,
     null,
     0,
@@ -1153,11 +1152,12 @@
     0,
     0,
     0,
+    0,
     null,
     null
    ],
    "total": 0.2,
-   "ultimo": "0 mm a las 02 h"
+   "ultimo": "0 mm a las 03 h"
   },
   {
    "localidad": "San Isidro",
@@ -1191,14 +1191,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -1233,7 +1233,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Bella Vista, a 33 km: 0 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad)",
    "referencia": {
     "estacion": "Bella Vista",
     "km": 33
@@ -1247,10 +1247,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h",
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h",
     "segunda": true
    }
   },
@@ -1259,7 +1259,6 @@
    "estacion": "San Roquito",
    "codigo": 13832,
    "valores": [
-    0,
     null,
     null,
     null,
@@ -1280,6 +1279,7 @@
     null,
     null,
     0,
+    null,
     null,
     null,
     null,
@@ -1320,7 +1320,7 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "prensa": {
     "mm": 30.0,
     "medios": [
@@ -1332,10 +1332,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    }
   },
   {
@@ -1370,7 +1370,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "El Sombrerito",
@@ -1404,7 +1404,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1480,7 +1480,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 32 km: 0 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad)",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1495,10 +1495,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 23 h",
-    "hasta": "01/01 22 h",
+    "desde": "01/01 00 h",
+    "hasta": "01/01 23 h",
     "segunda": true
    }
   },
@@ -1533,7 +1533,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 0 mm en 24 h; 0 mm a las 03 h (referencia, no es medición en la localidad)",
+   "ultimo": "Sin estación propia. En Corrientes Capital, a 26 km: 0 mm en 24 h; 0 mm a las 04 h (referencia, no es medición en la localidad)",
    "prioritaria": true,
    "referencia": {
     "estacion": "Corrientes Capital",
@@ -1548,10 +1548,10 @@
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 23 h",
-    "hasta": "01/01 22 h",
+    "desde": "01/01 00 h",
+    "hasta": "01/01 23 h",
     "segunda": true
    }
   },
@@ -1587,7 +1587,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Caá Catí",
@@ -1621,7 +1621,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h"
+   "ultimo": "0 mm a las 04 h"
   },
   {
    "localidad": "Bella Vista",
@@ -1655,7 +1655,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1690,7 +1690,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)"
   },
   {
@@ -1725,7 +1725,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1761,7 +1761,7 @@
     null
    ],
    "total": 0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "sospechosa": true,
    "secundaria": true
   },
@@ -1797,7 +1797,7 @@
     null
    ],
    "total": 0.0,
-   "ultimo": "0 mm a las 03 h",
+   "ultimo": "0 mm a las 04 h",
    "fuente_respaldo": "INTA, estaciones automáticas (SIGA)",
    "secundaria": true
   },
@@ -1833,14 +1833,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.0,
     "mm_sin_corregir": 0.0,
-    "factor": 1.33,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    },
    "secundaria": true
   },
@@ -1919,14 +1919,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.2,
-    "mm_sin_corregir": 0.2,
-    "factor": 1.33,
+    "mm_sin_corregir": 0.1,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    },
    "secundaria": true
   },
@@ -1962,14 +1962,14 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
     "mm": 0.2,
-    "mm_sin_corregir": 0.2,
-    "factor": 1.33,
+    "mm_sin_corregir": 0.1,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    },
    "secundaria": true
   },
@@ -2005,18 +2005,18 @@
     null
    ],
    "total": null,
-   "ultimo": "≈ sin lluvia en 24 h hasta las 12 h del 01/01 (satélite NASA corregido ×1,33, estimación, no es medición)",
+   "ultimo": "≈ sin lluvia en 24 h hasta las 13 h del 01/01 (satélite NASA corregido ×1,36, estimación, no es medición)",
    "sat_nasa": {
-    "mm": 0.4,
-    "mm_sin_corregir": 0.3,
-    "factor": 1.33,
+    "mm": 0.0,
+    "mm_sin_corregir": 0.0,
+    "factor": 1.36,
     "casos_factor": 15,
-    "desde": "31/12 13 h",
-    "hasta": "01/01 12 h"
+    "desde": "31/12 14 h",
+    "hasta": "01/01 13 h"
    },
    "secundaria": true
   }
  ],
- "consultado": "02/01/2027, 03:12 h",
+ "consultado": "02/01/2027, 04:06 h",
  "consulta_resultado": "datos nuevos"
 }
