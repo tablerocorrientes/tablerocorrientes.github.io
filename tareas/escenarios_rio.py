@@ -37,6 +37,55 @@ def obs_rios():
     except Exception: pass
     return R
 
+def elegir_base(S, O, f):
+    """Criterio adaptado de Nivel de los Ríos NEA: una cuenta más complicada se usa solo si gana.
+    Para cada puerto se prueba, en los mismos casos ya registrados, el cálculo con represas contra dos métodos simples
+    ("igual que hoy" y "ritmo de los últimos 3 días"). Si un método simple erró menos (al menos 1 cm, con 10 casos o más),
+    pasa a ser el escenario base, con un margen que cubre 8 de cada 10 de sus errores. El cálculo con represas sigue
+    publicado y verificado como escenario aparte. No se ajustan márgenes para que den mejor."""
+    try: filas = list(csv.DictReader(open(f, encoding='utf-8')))
+    except Exception: return
+    hoy = dt.date.today().isoformat()
+    for pto, o in S.items():
+        b = next((x for x in o['escenarios'] if x['id'] == 'base'), None)
+        if not b or not b.get('pron'): continue
+        rep = [r for r in filas if r['puerto'] == pto and r['escenario'] == 'represas']
+        desde = min((r['emitido'] for r in rep), default='9999')
+        casos = rep + [r for r in filas if r['puerto'] == pto and r['escenario'] == 'base' and r['emitido'] < desde]
+        em, ep, et = [], [], []
+        for r in casos:
+            fo = r['fecha_objetivo']
+            if fo >= hoy or (pto, fo) not in O: continue
+            d0 = dt.date.fromisoformat(r['emitido']) - dt.timedelta(days=1); d3 = d0 - dt.timedelta(days=3)
+            a0, a3 = O.get((pto, d0.isoformat())), O.get((pto, d3.isoformat()))
+            if a0 is None or a3 is None: continue
+            n = (dt.date.fromisoformat(fo) - d0).days; real = O[(pto, fo)]
+            em.append(abs(float(r['h_estimada']) - real)); ep.append(a0 - real); et.append(a0 + (a0 - a3) / 3 * n - real)
+        em, ep, et = em[-60:], ep[-60:], et[-60:]
+        if len(em) < 10: continue
+        mae = lambda L: sum(abs(x) for x in L) / len(L)
+        cand = [('ritmo', mae(et), et), ('igual', mae(ep), ep)]
+        mejor = min(cand, key=lambda c: c[1])
+        if mejor[1] > mae(em) - 0.01: continue
+        # nuevo base con el método simple, desde la última altura medida
+        ult = max((k[1] for k in O if k[0] == pto), default=None)
+        if not ult: continue
+        d3 = (dt.date.fromisoformat(ult) - dt.timedelta(days=3)).isoformat()
+        if (pto, d3) not in O: continue
+        h0 = O[(pto, ult)]; r3 = (h0 - O[(pto, d3)]) / 3 if mejor[0] == 'ritmo' else 0.0
+        err = sorted(abs(x) for x in mejor[2]); mg = round(max(0.1, err[int(0.8 * (len(err) - 1))]), 2)
+        pron = [[fe, round(h0 + r3 * (dt.date.fromisoformat(fe) - dt.date.fromisoformat(ult)).days, 2)] for fe, _ in b['pron']]
+        viejo = dict(b); viejo['id'] = 'represas'; viejo['nombre'] = 'Con lo que sueltan las represas'
+        nom = 'ritmo de los últimos 3 días' if mejor[0] == 'ritmo' else 'igual que hoy'
+        b.update({'motor': nom, 'pron': pron, 'margen': mg,
+                  'resumen': 'Se usa el método simple "%s" porque, en los mismos %d casos, erró menos: %d cm contra %d cm del cálculo con las represas.' % (nom, len(em), round(mejor[1] * 100), round(mae(em) * 100)),
+                  'detalle': 'Sigue la altura medida en %s con el ritmo de los últimos 3 días. El margen cubre 8 de cada 10 errores de este método en esos casos. El cálculo con las represas se sigue publicando y verificando: si vuelve a acertar más, vuelve a ser el principal.' % pto if mejor[0] == 'ritmo' else 'Supone que el río se mantiene en la última altura medida en %s. El margen cubre 8 de cada 10 errores de este método en esos casos.' % pto})
+        b.pop('verificacion', None)
+        ac = sum(1 for x in mejor[2] if abs(x) <= mg)
+        b['_simple'] = {'n': len(mejor[2]), 'aciertos_pct': round(100 * ac / len(mejor[2])), 'error_medio_cm': round(mejor[1] * 100), 'sesgo_cm': round(100 * sum(mejor[2]) / len(mejor[2])), 'nota': 'prueba en los casos ya registrados'}
+        viejo['_de_base'] = True
+        o['escenarios'].insert(1, viejo)
+
 def escenarios(E, ina):
     out = {}
     par = E.get('parana') or {}; br = par.get('brasil') or {}
@@ -161,6 +210,7 @@ def main():
     E = leer('data/estimacion_rios.json') or {}; N = leer('data/nasa_mapas.json') or {}
     hoy = dt.date.today().isoformat(); O = obs_rios()
     S = escenarios(E, ina_pron())
+    elegir_base(S, O, P('data', 'registro', 'escenarios_rio.csv'))
     # registro de estimaciones (una por día, puerto, escenario y fecha objetivo)
     f = P('data', 'registro', 'escenarios_rio.csv'); nuevo = not os.path.exists(f)
     ya = set()
@@ -184,7 +234,12 @@ def main():
         v['n'] += 1; v['aciertos'] += 1 if abs(e) <= mg else 0; v['err'] += abs(e); v['sesgo'] += e
     for pto, o in S.items():
         for s in o['escenarios']:
-            v = ver.get((pto, s['id']))
+            if '_simple' in s: s['verificacion'] = s.pop('_simple'); continue
+            if s.pop('_de_base', False):
+                vb, vr = ver.get((pto, 'base')) or {'n': 0, 'aciertos': 0, 'err': 0.0, 'sesgo': 0.0}, ver.get((pto, 'represas')) or {'n': 0, 'aciertos': 0, 'err': 0.0, 'sesgo': 0.0}
+                v = {k: vb[k] + vr[k] for k in vb}
+            else:
+                v = ver.get((pto, s['id']))
             if v and v['n']:
                 s['verificacion'] = {'n': v['n'], 'aciertos_pct': round(100 * v['aciertos'] / v['n']), 'error_medio_cm': round(100 * v['err'] / v['n']), 'sesgo_cm': round(100 * v['sesgo'] / v['n'])}
     # simulación sobre el radar
