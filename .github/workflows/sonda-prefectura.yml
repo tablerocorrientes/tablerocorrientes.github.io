@@ -1,0 +1,14 @@
+name: Sonda Prefectura (alturas)
+on: workflow_dispatch
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          mkdir s && cd s
+          curl -sSL -m 60 -A "Mozilla/5.0 (TableroCiudadano/1.0)" -o alturas.html -w "%{http_code} %{size_download} %{url_effective}\n" "https://contenidosweb.prefecturanaval.gob.ar/alturas/" || true
+          curl -sSL -m 60 -A "Mozilla/5.0 (TableroCiudadano/1.0)" -o alturas2.html -w "%{http_code} %{size_download} %{url_effective}\n" "https://contenidosweb.prefecturanaval.gob.ar/alturas/index.php" || true
+          ls -la
+      - uses: actions/upload-artifact@v4
+        with: {name: sonda, path: s}
