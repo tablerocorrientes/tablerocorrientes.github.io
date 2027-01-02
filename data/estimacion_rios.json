@@ -1,9 +1,9 @@
 {
- "actualizado": "2027-01-02T10:12:47Z",
- "datos_hasta": "2027-01-01",
- "dias_de_registro": 99,
+ "actualizado": "2027-01-02T10:46:25Z",
+ "datos_hasta": "2027-01-02",
+ "dias_de_registro": 100,
  "yacyreta_parte_eby": "2026-12-30",
- "paraguay_dmh_hasta": "2027-01-01",
+ "paraguay_dmh_hasta": "2027-01-02",
  "aclaracion": "Estimación estadística del tablero con el patrón de las crecidas de octubre y diciembre de 2026. No es un pronóstico oficial: el pronóstico oficial es el del INA.",
  "fuente_datos": "Reporte hidrometeorológico diario del INA (caudal de Yacyretá, altura del río Paraguay en Puerto Pilcomayo, Santo Tomé y Paso de los Libres).",
  "parana": {
@@ -30,33 +30,41 @@
    {
     "fecha": "2027-01-07",
     "h": 8.28
+   },
+   {
+    "fecha": "2027-01-08",
+    "h": 8.27
    }
   ],
   "pico": {
    "h": 8.32,
    "fecha": "2027-01-03",
-   "min": 8.04,
-   "max": 8.6
+   "min": 8.02,
+   "max": 8.62
   },
-  "margen_m": 0.28,
-  "error_validacion_m": 0.28,
+  "margen_m": 0.3,
+  "error_validacion_m": 0.3,
   "error_ajuste_m": 0.2,
   "insumos": {
    "yacyreta_efluente_m3s": 29500,
    "itaipu_m3s": 22600,
-   "pilcomayo_m": 9.75,
-   "cambio_yacyreta_3dias_m3s": -3899
+   "pilcomayo_m": 9.78,
+   "cambio_yacyreta_3dias_m3s": -3299
   },
   "regla": "Con unos 6 días de demora, cada 1.000 m³/s más que descarga Yacyretá suben el Paraná en Corrientes unos 10 cm, y cada metro que sube el río Paraguay en Puerto Pilcomayo lo sube unos 8 cm (a los caudales actuales).",
   "brasil": {
    "pronostico": [
     {
+     "fecha": "2027-01-07",
+     "h": 7.75
+    },
+    {
      "fecha": "2027-01-08",
      "h": 7.54
     }
    ],
-   "margen_m": 0.47,
-   "error_validacion_m": 0.47,
+   "margen_m": 0.46,
+   "error_validacion_m": 0.46,
    "anticipacion_dias": 8,
    "datos_hasta": "2026-12-31",
    "itaipu_m3s": 20942,
@@ -211,20 +219,24 @@
    {
     "fecha": "2027-01-03",
     "h": 6.4
+   },
+   {
+    "fecha": "2027-01-04",
+    "h": 6.43
    }
   ],
   "pico": {
-   "h": 6.4,
-   "fecha": "2027-01-03",
-   "min": 5.52,
-   "max": 7.28
+   "h": 6.43,
+   "fecha": "2027-01-04",
+   "min": 5.51,
+   "max": 7.35
   },
-  "margen_m": 0.88,
-  "error_validacion_m": 0.88,
+  "margen_m": 0.92,
+  "error_validacion_m": 0.92,
   "insumos": {
    "santo_tome_m": 4.64
   },
-  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 60 cm en Paso de los Libres.",
+  "regla": "Paso de los Libres repite lo que pasa en Santo Tomé unos 2 días después: cada metro que sube Santo Tomé suma unos 59 cm en Paso de los Libres.",
   "brasil": {
    "foz_chapeco_m3s": 4245,
    "max_3dias_m3s": 4245,
@@ -588,6 +600,10 @@
      {
       "fecha": "2027-01-07",
       "h": 8.28
+     },
+     {
+      "fecha": "2027-01-08",
+      "h": 8.27
      }
     ],
     "max": {
@@ -595,8 +611,8 @@
      "h": 8.32
     },
     "ultimo": {
-     "fecha": "2027-01-07",
-     "h": 8.28
+     "fecha": "2027-01-08",
+     "h": 8.27
     },
     "tendencia": "baja"
    },
