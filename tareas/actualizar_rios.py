@@ -121,7 +121,7 @@ def uruguay_respaldo(p,h,v):
         except Exception as exc:
             print('Uruguay respaldo: sin respuesta para',pu,exc,file=sys.stderr);continue
         tx=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',tx))
-        m=re.search(r'mide\s*(\d{1,2},\d{2})\s*m\s*\((?:\w+\s+)?(\d{1,2})/(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*h,\s*Prefectura',tx)
+        m=re.search(r'mide\s*(\d{1,2},\d{2})\s*m\s*\((?:\w+\s+)?(\d{1,2})/(\d{1,2}),\s*(\d{1,2}):(\d{2})\s*h,\s*(Prefectura|sensor horario del SNIH)',tx)
         if not m: print('Uruguay respaldo: formato no reconocido para',pu,file=sys.stderr);continue
         val=float(m.group(1).replace(',','.'));d,mo,hh,mi=int(m.group(2)),int(m.group(3)),int(m.group(4)),int(m.group(5))
         an=ahora.year-(1 if mo>ahora.month+1 else 0)
@@ -135,7 +135,8 @@ def uruguay_respaldo(p,h,v):
         elif isinstance(ant,(int,float)) and previo and (obs-previo).total_seconds()<=48*3600: it['variacion']=round(val-ant,2)
         else: it['variacion']=None
         it['registro']=obs.strftime('%d/%m/%Y, %H:%M h')
-        it['fuente']='Prefectura Naval Argentina, lectura del '+obs.strftime('%d/%m/%Y a las %H:%M h')+', publicada por copernicus.com.ar'
+        org='Prefectura Naval Argentina' if m.group(6)=='Prefectura' else 'Sistema Nacional de Información Hídrica (sensor horario, escala de Prefectura)'
+        it['fuente']=org+', lectura del '+obs.strftime('%d/%m/%Y a las %H:%M h')+', publicada por copernicus.com.ar'
         for serie in h['series']:
             if serie.get('rio')==rio and serie.get('puerto')==pu:
                 marca=obs.strftime('%Y-%m-%dT%H:%M:%S')
@@ -143,7 +144,7 @@ def uruguay_respaldo(p,h,v):
                     serie.setdefault('lecturas',[]).append([marca,val,'verificado']);serie['lecturas'].sort(key=lambda le:le[0])
         for loc in v.get('localidades',[]):
             if loc.get('rio')==rio and loc.get('n')==pu:
-                loc['altura']=val;loc['reg']=it['registro']+' (Prefectura Naval, vía copernicus.com.ar)'
+                loc['altura']=val;loc['reg']=it['registro']+(' (Prefectura Naval, vía copernicus.com.ar)' if m.group(6)=='Prefectura' else ' (SNIH, vía copernicus.com.ar)')
         hechos.append(pu)
     print('Ríos (respaldo Prefectura, plan B):',', '.join(hechos) or 'sin lecturas nuevas')
     return hechos
@@ -212,7 +213,12 @@ def ejecutar(dry_run=False,archivo=None):
             b['rio']['altura']=valor
             b['rio']['actualizado']=obs.strftime('%d/%m/%Y, %H:%M h')+', Prefectura Naval Argentina (vía rioparana.com.ar)'
         novedades+=uruguay(p,h,v)
-        novedades+=uruguay_respaldo(p,h,v)
+        _rb=uruguay_respaldo(p,h,v); novedades+=_rb
+        if 'Corrientes' in _rb:
+            _c=next(i for i in p['puertos'] if i['puerto']=='Corrientes')
+            b['rio']['altura']=_c['altura']; b['rio']['actualizado']=_c['registro']+', '+_c['fuente'].split(', lectura')[0]+' (vía copernicus.com.ar)'
+            for loc in v['localidades']:
+                if loc.get('n')=='Corrientes Capital': loc['altura']=_c['altura']; loc['reg']=_c['registro']+' (vía copernicus.com.ar)'
         p['consultado']=consulta
         p['ultimo_intento']=consulta
         p['consulta_resultado']='datos nuevos' if novedades else ('fuente sin respuesta' if errores else 'sin cambios')
