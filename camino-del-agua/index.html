@@ -93,7 +93,7 @@ function dibujar(){
   if(n.tipo==='represa'){var eb=D.y&&D.y.partes&&D.y.partes[D.y.ultimo_parte];c='#2d8fd5';lin1=eb?Math.round(eb.afluente_hoy_m3s).toLocaleString('es-AR')+' m³/s':'s/d';lin2=eb?'parte EBY '+eb.fecha.split('-').reverse().slice(0,2).join('/'):''}
   else if(n.tipo==='py'){var st=D.g&&D.g.estaciones&&D.g.estaciones[n.id];c=st?'#4f7fa8':'var(--gr)';lin1=st?f2(st.nivel)+' m '+flecha(st.variacion):'s/d';lin2=st?'DMH '+st.ultimo.split('-').reverse().slice(0,2).join('/'):''}
   else{var p=puerto(n.id),es=estado(p);c=es[0];lin1=p?f2(p.altura)+' m '+flecha(p.variacion):'s/d';lin2=p?p.registro.slice(0,5)+' '+p.registro.slice(12,17):'';var dm=demora(n.id);if(dm!=null)t='<text class="dem" x="'+n.x+'" y="'+(n.y>480?n.y+28:n.y-22)+'" text-anchor="middle">'+dm+' d</text>'}
-  var ty=n.y>480?n.y-34:n.y+34;
+  var ty=n.y>480?n.y-62:n.y+34;
   h+='<g class="nodo" tabindex="0" role="button" data-id="'+e(n.id)+'" aria-label="'+e(n.id)+'">'+t+'<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.tipo?11:15)+'" fill="'+c+'"/>'+
    '<text class="lbl" x="'+n.x+'" y="'+ty+'" text-anchor="middle">'+e(n.id)+'</text><text class="sub" x="'+n.x+'" y="'+(ty+15)+'" text-anchor="middle">'+e(lin1)+'</text><text class="sub" x="'+n.x+'" y="'+(ty+29)+'" text-anchor="middle">'+e(lin2)+'</text></g>';
  });
