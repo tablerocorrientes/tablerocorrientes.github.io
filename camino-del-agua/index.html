@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El camino del agua, río Paraná en Corrientes | Tablero Ciudadano</title>
+<meta name="description" content="Gráfico interactivo del río Paraná desde Yacyretá hasta Esquina: altura de cada puerto, cuánto tarda el agua, proyección del tablero y cuánto acertó.">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--f:#0f1a24;--c:#16242f;--l:#e8eef2;--m:#9fb3c2;--az:#2d8fd5;--ok:#2e9d57;--al:#e0a400;--ev:#d23b3b;--gr:#6b7c88}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--l);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:14px 16px 6px;max-width:1100px;margin:auto}h1{font-size:1.35rem;margin:0 0 4px}header p{margin:0;color:var(--m);font-size:.92rem}
+a{color:#7cc4ff}main{max-width:1100px;margin:auto;padding:8px 12px 40px;display:grid;gap:14px}
+.card{background:var(--c);border-radius:14px;padding:12px}
+.card h2{font-size:1.05rem;margin:0 0 8px}
+#rio{width:100%;height:auto;display:block}
+.nodo{cursor:pointer}.nodo:focus{outline:none}.nodo circle{stroke:#0f1a24;stroke-width:3}
+.nodo.sel circle{stroke:#fff;stroke-width:4}
+.lbl{fill:var(--l);font-size:13px;font-weight:700}.sub{fill:var(--m);font-size:11.5px}
+.dem{fill:#7cc4ff;font-size:11px;font-weight:700}
+.agua{stroke:var(--az);stroke-width:9;fill:none;stroke-linecap:round;opacity:.55}
+.flujo{stroke:#bfe3ff;stroke-width:3;fill:none;stroke-dasharray:6 14;animation:fl 1.6s linear infinite;stroke-linecap:round}
+@keyframes fl{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.flujo{animation:none}}
+.ley{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--m);margin-top:6px}.ley i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#det h2{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chip{font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:10px;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:6px 0 10px}
+.kpi{background:#0f1a24;border-radius:10px;padding:8px}.kpi b{display:block;font-size:1.25rem}.kpi span{color:var(--m);font-size:.8rem}
+#graf{width:100%;height:auto;display:block}
+.nota{color:var(--m);font-size:.84rem;margin:6px 0 0}
+.viejo{background:#5a3b00;color:#ffd9a0;border-radius:8px;padding:6px 8px;font-size:.85rem;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{padding:6px 5px;border-bottom:1px solid #26384a;text-align:left}th{color:var(--m);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.barra{height:8px;border-radius:4px;background:#26384a;position:relative;min-width:60px}.barra i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.scroll{overflow-x:auto}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--m);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+<h1>El camino del agua</h1>
+<p>El río Paraná de Yacyretá a Esquina, puerto por puerto: cuánto mide, cuánto tarda el agua en llegar, qué proyecta el tablero y cuánto acertó. Tocá un puerto.</p>
+</header>
+<main>
+<section class="card">
+<svg id="rio" viewBox="0 0 1000 560" role="img" aria-label="Esquema del río Paraná con los puertos de Corrientes"></svg>
+<div class="ley"><span><i style="background:var(--ok)"></i>Normal</span><span><i style="background:var(--al)"></i>Alerta</span><span><i style="background:var(--ev)"></i>Evacuación</span><span><i style="background:var(--gr)"></i>Sin dato reciente</span><span>▲ sube, ▼ baja, ● estable</span><span style="color:#7cc4ff">Los días en azul: cuánto tarda en notarse el agua que viene de arriba</span></div>
+</section>
+<section class="card" id="det"><h2>Elegí un puerto</h2></section>
+<section class="card">
+<h2>Cuánto acertó el tablero, puerto por puerto</h2>
+<div class="scroll"><table id="tab"><thead><tr><th>Puerto</th><th>Qué mira</th><th class="n">Demora</th><th class="n">Días probados</th><th>Aciertos</th><th class="n">Error medio</th><th>Tiende a</th></tr></thead><tbody></tbody></table></div>
+<p class="nota">Un acierto es un día en que la altura real cayó dentro del margen que mostró el tablero. Se mide con lo que pasó después, sin corregir hacia atrás. Es una estimación estadística del tablero y no reemplaza el pronóstico oficial del INA.</p>
+</section>
+</main>
+<footer>Datos: Prefectura Naval Argentina, Sistema Nacional de Información Hídrica, Entidad Binacional Yacyretá y Dirección de Meteorología e Hidrología del Paraguay. Cada puerto mide desde su propio cero: los metros de un puerto no se comparan con los de otro. <a href="/">Volver al tablero</a></footer>
+<script>
+(function(){
+var NODOS=[
+ {id:'Yacyretá',x:90,y:60,tipo:'represa'},
+ {id:'Ituzaingó',x:220,y:60},
+ {id:'Itá Ibaté',x:380,y:60},
+ {id:'Itatí',x:540,y:60},
+ {id:'Paso de la Patria',x:700,y:60},
+ {id:'Asunción',x:900,y:20,tipo:'py',rio:'Paraguay'},
+ {id:'Humaitá',x:900,y:110,tipo:'py',rio:'Paraguay'},
+ {id:'Corrientes',x:820,y:230},
+ {id:'Empedrado',x:700,y:330},
+ {id:'Bella Vista',x:540,y:400},
+ {id:'Goya',x:380,y:460},
+ {id:'Esquina',x:220,y:520}
+];
+var TRAMOS=[['Yacyretá','Ituzaingó'],['Ituzaingó','Itá Ibaté'],['Itá Ibaté','Itatí'],['Itatí','Paso de la Patria'],['Paso de la Patria','Corrientes'],['Asunción','Humaitá'],['Humaitá','Corrientes'],['Corrientes','Empedrado'],['Empedrado','Bella Vista'],['Bella Vista','Goya'],['Goya','Esquina']];
+var D={},sel=null;
+function j(u){return fetch(u+'?v='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f2(x){return (x==null||isNaN(x))?'s/d':Number(x).toFixed(2).replace('.',',')}
+function pReg(s){var m=/(\d{2})\/(\d{2})\/(\d{4}),?\s*(\d{2}):(\d{2})/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]):null}
+function horas(s){var d=pReg(s);return d?(Date.now()-d)/36e5:null}
+function estado(p){if(!p||p.altura==null)return['var(--gr)','Sin dato'];var h=horas(p.registro);if(h!=null&&h>30)return['var(--gr)','Dato atrasado'];if(p.altura>=p.evacuacion)return['var(--ev)','Evacuación'];if(p.altura>=p.alerta)return['var(--al)','Alerta'];return['var(--ok)','Normal']}
+function flecha(v){if(v==null)return'';return v>0.005?'▲':(v<-0.005?'▼':'●')}
+function puerto(id){return (D.p&&D.p.puertos||[]).find(function(x){return x.puerto===id})}
+function esc(id){return D.e&&D.e.puertos&&D.e.puertos[id]}
+function base(id){var s=esc(id);return s&&(s.escenarios||[]).find(function(x){return x.id==='base'})||(s&&s.escenarios&&s.escenarios[0])}
+function demora(id){var b=base(id);var m=b&&/(\d+)\s*d[ií]as? de demora/.exec(b.detalle||'');return m?+m[1]:null}
+function dibujar(){
+ var s=document.getElementById('rio'),h='',pos={};NODOS.forEach(function(n){pos[n.id]=n});
+ TRAMOS.forEach(function(t){var a=pos[t[0]],b=pos[t[1]];var d='M'+a.x+' '+a.y+' L'+b.x+' '+b.y;h+='<path class="agua" d="'+d+'"/><path class="flujo" d="'+d+'"/>'});
+ h+='<text class="sub" x="905" y="160" text-anchor="middle">río Paraguay</text><text class="sub" x="380" y="30" text-anchor="middle">río Paraná</text>';
+ NODOS.forEach(function(n){
+  var c,lin1='',lin2='',t='';
+  if(n.tipo==='represa'){var eb=D.y&&D.y.partes&&D.y.partes[D.y.ultimo_parte];c='#2d8fd5';lin1=eb?Math.round(eb.afluente_hoy_m3s).toLocaleString('es-AR')+' m³/s':'s/d';lin2=eb?'parte EBY '+eb.fecha.split('-').reverse().slice(0,2).join('/'):''}
+  else if(n.tipo==='py'){var st=D.g&&D.g.estaciones&&D.g.estaciones[n.id];c=st?'#4f7fa8':'var(--gr)';lin1=st?f2(st.nivel)+' m '+flecha(st.variacion):'s/d';lin2=st?'DMH '+st.ultimo.split('-').reverse().slice(0,2).join('/'):''}
+  else{var p=puerto(n.id),es=estado(p);c=es[0];lin1=p?f2(p.altura)+' m '+flecha(p.variacion):'s/d';lin2=p?p.registro.slice(0,5)+' '+p.registro.slice(12,17):'';var dm=demora(n.id);if(dm!=null)t='<text class="dem" x="'+n.x+'" y="'+(n.y-22)+'" text-anchor="middle">'+dm+' d</text>'}
+  var ty=n.y>480?n.y-34:n.y+34;
+  h+='<g class="nodo" tabindex="0" role="button" data-id="'+e(n.id)+'" aria-label="'+e(n.id)+'">'+t+'<circle cx="'+n.x+'" cy="'+n.y+'" r="'+(n.tipo?11:15)+'" fill="'+c+'"/>'+
+   '<text class="lbl" x="'+n.x+'" y="'+ty+'" text-anchor="middle">'+e(n.id)+'</text><text class="sub" x="'+n.x+'" y="'+(ty+15)+'" text-anchor="middle">'+e(lin1)+'</text><text class="sub" x="'+n.x+'" y="'+(ty+29)+'" text-anchor="middle">'+e(lin2)+'</text></g>';
+ });
+ s.innerHTML=h;
+ Array.prototype.forEach.call(s.querySelectorAll('.nodo'),function(g){g.addEventListener('click',function(){elegir(g.getAttribute('data-id'))});g.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();elegir(g.getAttribute('data-id'))}})});
+}
+function serie(id){var s=(D.h&&D.h.series||[]).find(function(x){return x.rio==='Paraná'&&x.puerto===id});if(!s)return[];var por={};(s.lecturas||[]).forEach(function(l){if(Array.isArray(l)&&l.length>1&&typeof l[1]==='number'){var d=l[0].slice(0,10);if(!por[d]||l[0]>por[d][0])por[d]=[l[0],l[1]]}});return Object.keys(por).sort().map(function(d){return[d,por[d][1]]}).slice(-35)}
+function grafico(id,p){
+ var obs=serie(id),b=base(id),pr=(b&&b.pron)||[],mg=(b&&b.margen)||0;
+ var W=900,H=300,L=44,R=12,T=14,B=30;if(!obs.length)return'<p class="nota">Sin serie registrada para este puerto.</p>';
+ var dias=obs.map(function(o){return o[0]}).concat(pr.map(function(o){return o[0]}));
+ var t0=new Date(dias[0]+'T12:00').getTime(),t1=new Date(dias[dias.length-1]+'T12:00').getTime();if(t1===t0)t1=t0+864e5;
+ var vals=obs.map(function(o){return o[1]}).concat(pr.map(function(o){return o[1]+mg}),pr.map(function(o){return o[1]-mg}),[p.alerta,p.evacuacion]);
+ var y0=Math.floor(Math.min.apply(null,vals)*2)/2-0.25,y1=Math.ceil(Math.max.apply(null,vals)*2)/2+0.25;
+ function X(d){return L+(new Date(d+'T12:00').getTime()-t0)/(t1-t0)*(W-L-R)}function Y(v){return T+(y1-v)/(y1-y0)*(H-T-B)}
+ var g='<svg id="graf" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Altura de '+e(id)+' y proyección">';
+ for(var v=Math.ceil(y0);v<=y1;v+=0.5){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#26384a"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" fill="#9fb3c2" font-size="11" text-anchor="end">'+f2(v).replace(',00','')+'</text>'}
+ [['alerta','#e0a400'],['evacuacion','#d23b3b']].forEach(function(u){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(p[u[0]])+'" y2="'+Y(p[u[0]])+'" stroke="'+u[1]+'" stroke-dasharray="5 4"/><text x="'+(W-R-2)+'" y="'+(Y(p[u[0]])-4)+'" fill="'+u[1]+'" font-size="11" text-anchor="end">'+(u[0]==='alerta'?'alerta':'evacuación')+' '+f2(p[u[0]])+' m</text>'});
+ if(pr.length){var last=obs[obs.length-1];var up=[[last[0],last[1]]].concat(pr.map(function(o){return[o[0],o[1]+mg]})),dn=pr.map(function(o){return[o[0],o[1]-mg]}).reverse().concat([[last[0],last[1]]]);
+  g+='<path d="M'+up.concat(dn).map(function(o){return X(o[0])+' '+Y(o[1])}).join(' L')+' Z" fill="#2d8fd5" opacity=".18"/>';
+  g+='<path d="M'+X(last[0])+' '+Y(last[1])+' L'+pr.map(function(o){return X(o[0])+' '+Y(o[1])}).join(' L')+'" stroke="#7cc4ff" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>'}
+ g+='<path d="M'+obs.map(function(o){return X(o[0])+' '+Y(o[1])}).join(' L')+'" stroke="#e8eef2" stroke-width="2.5" fill="none"/>';
+ obs.forEach(function(o,i){if(i%7===0||i===obs.length-1)g+='<text x="'+X(o[0])+'" y="'+(H-10)+'" fill="#9fb3c2" font-size="11" text-anchor="middle">'+o[0].slice(8,10)+'/'+o[0].slice(5,7)+'</text>'});
+ g+='<circle cx="'+X(obs[obs.length-1][0])+'" cy="'+Y(obs[obs.length-1][1])+'" r="4" fill="#fff"/></svg>';
+ return g+'<p class="nota">Línea blanca: lo medido (última lectura de cada día). Línea azul punteada y franja: proyección del tablero con su margen.</p>';
+}
+function elegir(id){
+ sel=id;Array.prototype.forEach.call(document.querySelectorAll('.nodo'),function(g){g.classList.toggle('sel',g.getAttribute('data-id')===id)});
+ var d=document.getElementById('det'),n=NODOS.find(function(x){return x.id===id}),h='';
+ if(n.tipo==='represa'){var eb=D.y&&D.y.partes&&D.y.partes[D.y.ultimo_parte];h='<h2>Represa de Yacyretá</h2>'+(eb?'<div class="kpis"><div class="kpi"><b>'+Math.round(eb.afluente_hoy_m3s).toLocaleString('es-AR')+'</b><span>m³/s que llegan al embalse</span></div><div class="kpi"><b>'+Math.round(eb.afluente_manana_m3s).toLocaleString('es-AR')+'</b><span>m³/s previstos para el día siguiente</span></div><div class="kpi"><b>'+Math.round(eb.vertederos_m3s).toLocaleString('es-AR')+'</b><span>m³/s por los vertederos</span></div></div><p class="nota">Parte ejecutivo N.° '+e(eb.numero)+' de la EBY, del '+e(eb.fecha.split('-').reverse().join('/'))+'. <a href="'+e(eb.url)+'" target="_blank" rel="noopener">Ver el parte</a>. La represa no fabrica agua: deja pasar la que le llega de Itaipú, el Iguazú y la cuenca propia.</p>':'<p>Sin parte reciente de la EBY.</p>')}
+ else if(n.tipo==='py'){var st=D.g.estaciones[id];h='<h2>'+e(id)+', río Paraguay</h2><div class="kpis"><div class="kpi"><b>'+f2(st.nivel)+' m</b><span>altura del '+e(st.ultimo.split('-').reverse().join('/'))+'</span></div><div class="kpi"><b>'+(st.variacion>0?'+':'')+f2(st.variacion)+' m</b><span>cambio en el día</span></div><div class="kpi"><b>'+f2(st.max_hist)+' m</b><span>máximo histórico ('+e(st.max_hist_fecha)+')</span></div></div><p class="nota">El río Paraguay se junta con el Paraná frente a Corrientes: cuando está alto, frena la salida del agua y sostiene la altura en la Capital. Fuente: DMH del Paraguay.</p>'}
+ else{var p=puerto(id),es=estado(p),b=base(id),vf=b&&b.verificacion,hr=horas(p.registro);
+  h='<h2><span>'+e(id)+'</span><span class="chip" style="background:'+es[0]+'">'+e(es[1])+'</span></h2>';
+  if(hr!=null&&hr>30)h+='<div class="viejo">La última lectura tiene '+Math.round(hr)+' horas. La fuente no publicó datos nuevos para este puerto: el valor puede no reflejar la altura de hoy.</div>';
+  h+='<div class="kpis"><div class="kpi"><b>'+f2(p.altura)+' m</b><span>'+e(p.registro)+'</span></div><div class="kpi"><b>'+f2(p.altura-p.evacuacion)+' m</b><span>sobre la evacuación ('+f2(p.evacuacion)+' m)</span></div>';
+  if(b&&b.pron&&b.pron.length){var u=b.pron[b.pron.length-1];h+='<div class="kpi"><b>'+f2(u[1])+' m</b><span>proyección al '+e(u[0].slice(8,10)+'/'+u[0].slice(5,7))+', ± '+f2(b.margen)+' m</span></div>'}
+  if(vf)h+='<div class="kpi"><b>'+Math.round(vf.aciertos_pct/10)+' de 10</b><span>días acertados, de '+vf.n+' probados</span></div>';
+  h+='</div>'+grafico(id,p);
+  if(b)h+='<p class="nota"><b>Qué mira:</b> '+e(b.motor||'')+'. '+e(b.resumen||'')+' '+e(b.detalle||'')+'</p>';
+ }
+ d.innerHTML=h;
+}
+function tabla(){
+ var tb=document.querySelector('#tab tbody'),h='';
+ NODOS.filter(function(n){return !n.tipo}).forEach(function(n){var b=base(n.id),v=b&&b.verificacion;if(!v){h+='<tr><td>'+e(n.id)+'</td><td colspan="6">Sin verificación todavía</td></tr>';return}
+  var c=v.aciertos_pct>=80?'var(--ok)':(v.aciertos_pct>=50?'var(--al)':'var(--ev)'),ses=Math.abs(v.sesgo_cm)<5?'sin desvío':(v.sesgo_cm>0?'quedarse alto (+'+v.sesgo_cm+' cm)':'quedarse corto ('+v.sesgo_cm+' cm)');
+  h+='<tr><td>'+e(n.id)+'</td><td>'+e(b.motor||'')+'</td><td class="n">'+(demora(n.id)!=null?demora(n.id)+' d':'')+'</td><td class="n">'+v.n+'</td><td><div class="barra"><i style="width:'+v.aciertos_pct+'%;background:'+c+'"></i></div><small>'+v.aciertos_pct+' %</small></td><td class="n">'+v.error_medio_cm+' cm</td><td>'+e(ses)+'</td></tr>'});
+ tb.innerHTML=h;
+}
+Promise.all([j('/data/puertos.json'),j('/data/hist.json'),j('/data/escenarios_rio.json'),j('/data/eby.json'),j('/data/dmh_paraguay.json')]).then(function(r){
+ D={p:r[0],h:r[1],e:r[2],y:r[3],g:r[4]};if(!D.p){document.getElementById('det').innerHTML='<p>No se pudieron cargar los datos.</p>';return}
+ dibujar();tabla();var q=new URLSearchParams(location.search).get('p');elegir(NODOS.some(function(n){return n.id===q})?q:'Corrientes');
+});
+})();
+</script>
+</body>
+</html>
