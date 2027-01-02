@@ -2129,6 +2129,20 @@
    "min": 50,
    "max": 150,
    "texto": "Alerta NARANJA por tormentas del Servicio Meteorológico Nacional que incluye a la Capital el miércoles 30/12/2026 de 15:00 a 20:59 h, con 50 a 150 mm posibles, ráfagas de hasta 90 km/h y granizo ocasional (canal oficial del SMN, emitida el 30/12/2026 a las 06:15 h, consultada a las 08:50 h). Hasta las 14:59 h rige además una alerta amarilla por tormentas (30 a 70 mm posibles)."
+  },
+  "2027-01-03": {
+   "nivel": "amarillo",
+   "incluye_capital": true,
+   "zonas": "Berón de Astrada, Capital, Empedrado, General Alvear, General Paz, Itatí, Ituzaingó, Mburucuyá, Paso de los Libres, Saladas, San Cosme, San Luis del Palmar, San Martín, San Miguel, Santo Tomé",
+   "desde": "03/01/2027, 15:00 h",
+   "hasta": "04/01/2027, 02:59 h",
+   "desde_iso": "2027-01-03T15:00:00-03:00",
+   "hasta_iso": "2027-01-04T02:59:59-03:00",
+   "emision": "02/01/2027, 06:11 h",
+   "emision_iso": "2027-01-02T06:11:00-03:00",
+   "min": 30,
+   "max": 60,
+   "texto": "Alerta amarilla por tormentas del Servicio Meteorológico Nacional que incluye a la Capital el domingo 03/01/2027 desde las 15:00 h hasta las 02:59 h del lunes 04/01, con 30 a 60 mm posibles, ráfagas que pueden superar los 70 km/h y granizo ocasional (canal oficial del SMN, emitida el 02/01/2027 a las 06:11 h). Todavía no rige."
   }
  },
  "rio": {
@@ -3033,7 +3047,7 @@
    "criterio": "El SMN prevé tormentas fuertes con 70 %: se usa el modelo más alto (ECMWF, 25,4 mm; el promedio de los modelos es 17,7 mm). La distribución horaria se escaló en proporción. El rango de la alerta (20 a 70 mm) se guarda aparte como escenario severo."
   }
  },
- "estado_alertas": "VERIFICADO_SIN_ALERTAS",
+ "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "nota_alertas": "El SMN no tiene alertas vigentes para Corrientes: las alertas amarilla y naranja por tormentas del 30/12 fueron levantadas o vencieron (su canal oficial no las lista desde las 19:33 h; última lectura 30/12/2026, 21:11 h). El COE de Corrientes mantiene hasta las 22:00 h del 30/12 dos alertas naranjas por tormentas para toda la provincia (lectura de las 21:10 h).",
  "estado_verificado": {
   "fecha": "30/12/2026, 21:11 h",

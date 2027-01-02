@@ -1,5 +1,5 @@
 {
- "estado_alertas": "VERIFICADO_SIN_ALERTAS",
+ "estado_alertas": "VERIFICADO_CON_ALERTAS",
  "estado_verificado": {
   "fecha": "30/12/2026, 21:11 h",
   "fuente": "SMN (canal oficial CAP) y COE de Corrientes"
@@ -1368,6 +1368,51 @@
   ]
  },
  "pron_actualizado": "02/01/2027, 08:56 h",
- "smn": [],
+ "smn": [
+  {
+   "id_oficial": "",
+   "tipo": "alerta",
+   "aviso": "Alerta amarilla por tormentas",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    30,
+    60
+   ],
+   "zonas": "Berón de Astrada - Capital - Empedrado - General Alvear - General Paz - Itatí - Ituzaingó - Mburucuyá - Paso de los Libres - Saladas - San Cosme - San Luis del Palmar - San Martín - San Miguel - Santo Tomé",
+   "desde": "03/01/2027, 15:00 h",
+   "hasta": "04/01/2027, 02:59 h",
+   "desde_iso": "2027-01-03T15:00:00-03:00",
+   "hasta_iso": "2027-01-04T02:59:59-03:00",
+   "emision": "02/01/2027, 06:11 h",
+   "incluye_corrientes": true,
+   "incluye_capital": true,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 02/01/2027, 09:01 h",
+   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 60 mm, que pueden ser superados en forma puntual."
+  },
+  {
+   "id_oficial": "",
+   "tipo": "alerta",
+   "aviso": "Alerta amarilla por tormentas",
+   "nivel": "amarillo",
+   "fenomeno": "tormentas",
+   "rango_mm": [
+    30,
+    60
+   ],
+   "zonas": "Bella Vista - Concepción - Curuzú Cuatiá - Esquina - Goya - Lavalle - Mercedes - San Roque - Sauce",
+   "desde": "03/01/2027, 15:00 h",
+   "hasta": "03/01/2027, 20:59 h",
+   "desde_iso": "2027-01-03T15:00:00-03:00",
+   "hasta_iso": "2027-01-03T20:59:59-03:00",
+   "emision": "02/01/2027, 06:11 h",
+   "incluye_corrientes": true,
+   "incluye_capital": false,
+   "url": "https://www.smn.gob.ar/alertas",
+   "origen": "SMN, canal oficial de alertas (CAP), consultado 02/01/2027, 09:01 h",
+   "texto": "Tormentas. El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas que pueden superar los 70 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 60 mm, que pueden ser superados en forma puntual."
+  }
+ ],
  "nota_alertas": "El SMN no tiene alertas vigentes para Corrientes: las alertas amarilla y naranja por tormentas del 30/12 fueron levantadas o vencieron (su canal oficial no las lista desde las 19:33 h; última lectura 30/12/2026, 21:11 h). El COE de Corrientes mantiene hasta las 22:00 h del 30/12 dos alertas naranjas por tormentas para toda la provincia (lectura de las 21:10 h)."
 }
