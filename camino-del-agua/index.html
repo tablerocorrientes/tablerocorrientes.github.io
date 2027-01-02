@@ -132,7 +132,7 @@ function elegir(id){
  else{var p=puerto(id),es=estado(p),b=base(id),vf=b&&b.verificacion,hr=horas(p.registro);
   h='<h2><span>'+e(id)+'</span><span class="chip" style="background:'+es[0]+'">'+e(es[1])+'</span></h2>';
   if(hr!=null&&hr>30)h+='<div class="viejo">La última lectura tiene '+Math.round(hr)+' horas. La fuente no publicó datos nuevos para este puerto: el valor puede no reflejar la altura de hoy.</div>';
-  h+='<div class="kpis"><div class="kpi"><b>'+f2(p.altura)+' m</b><span>'+e(p.registro)+'</span></div><div class="kpi"><b>'+f2(p.altura-p.evacuacion)+' m</b><span>sobre la evacuación ('+f2(p.evacuacion)+' m)</span></div>';
+  h+='<div class="kpis"><div class="kpi"><b>'+f2(p.altura)+' m</b><span>'+e(p.registro)+'</span></div><div class="kpi"><b>'+f2(Math.abs(p.altura-p.evacuacion))+' m</b><span>'+(p.altura>=p.evacuacion?'sobre':'debajo de')+' la evacuación ('+f2(p.evacuacion)+' m)</span></div>';
   if(b&&b.pron&&b.pron.length){var u=b.pron[b.pron.length-1];h+='<div class="kpi"><b>'+f2(u[1])+' m</b><span>proyección al '+e(u[0].slice(8,10)+'/'+u[0].slice(5,7))+', ± '+f2(b.margen)+' m</span></div>'}
   if(vf)h+='<div class="kpi"><b>'+Math.round(vf.aciertos_pct/10)+' de 10</b><span>días acertados, de '+vf.n+' probados</span></div>';
   h+='</div>'+grafico(id,p);
