@@ -1,10 +1,10 @@
 {
- "consultado": "01/01/2027, 20:52 h",
+ "consultado": "02/01/2027, 03:47 h",
  "satelites": [
   {
    "satelite": "GOES-19",
    "dato": "imagen de nubes y tormentas",
-   "antiguedad": 0.2,
+   "antiguedad": 0.1,
    "unidad": "horas",
    "maximo": 2,
    "ok": true,
@@ -13,7 +13,7 @@
   {
    "satelite": "Mapas de la NASA",
    "dato": "proceso de los mapas",
-   "antiguedad": 1.9,
+   "antiguedad": 3.2,
    "unidad": "horas",
    "maximo": 12,
    "ok": true,
@@ -22,7 +22,7 @@
   {
    "satelite": "VIIRS, agua",
    "dato": "última imagen despejada",
-   "antiguedad": 7,
+   "antiguedad": 1,
    "unidad": "días",
    "maximo": 15,
    "ok": true,
@@ -31,16 +31,16 @@
   {
    "satelite": "Sentinel-1, provincia",
    "dato": "agua por radar en toda la provincia",
-   "antiguedad": null,
+   "antiguedad": 1,
    "unidad": "días",
    "maximo": 4,
-   "ok": false,
+   "ok": true,
    "proceso": "vigilancia.yml (nasa_mapas.py)"
   },
   {
    "satelite": "VIIRS, calor",
    "dato": "temperatura de la superficie",
-   "antiguedad": 1,
+   "antiguedad": 2,
    "unidad": "días",
    "maximo": 4,
    "ok": true,
@@ -49,7 +49,7 @@
   {
    "satelite": "SMAP",
    "dato": "humedad del suelo",
-   "antiguedad": 3,
+   "antiguedad": 4,
    "unidad": "días",
    "maximo": 7,
    "ok": true,
@@ -58,7 +58,7 @@
   {
    "satelite": "CMORPH e IMERG",
    "dato": "lluvia estimada",
-   "antiguedad": 1,
+   "antiguedad": 0,
    "unidad": "días",
    "maximo": 3,
    "ok": true,
@@ -67,7 +67,7 @@
   {
    "satelite": "Sentinel-1",
    "dato": "última pasada de radar",
-   "antiguedad": 1,
+   "antiguedad": 2,
    "unidad": "días",
    "maximo": 14,
    "ok": true,
@@ -76,7 +76,7 @@
   {
    "satelite": "NISAR y Sentinel-1 (mapa 3D)",
    "dato": "tarea cada 3 horas",
-   "antiguedad": 5.0,
+   "antiguedad": 0.4,
    "unidad": "horas",
    "maximo": 8,
    "ok": true,
@@ -85,7 +85,7 @@
   {
    "satelite": "NISAR",
    "dato": "última pasada",
-   "antiguedad": 2,
+   "antiguedad": 3,
    "unidad": "días",
    "maximo": 20,
    "ok": true,
@@ -103,7 +103,7 @@
   {
    "satelite": "Sentinel-2, CBERS-4A y WorldView",
    "dato": "tarea diaria de basurales",
-   "antiguedad": 21.6,
+   "antiguedad": 3.9,
    "unidad": "horas",
    "maximo": 36,
    "ok": true,
@@ -112,7 +112,7 @@
   {
    "satelite": "Sentinel-2, microbasurales",
    "dato": "revisión dos veces por día",
-   "antiguedad": 0.4,
+   "antiguedad": 3.2,
    "unidad": "horas",
    "maximo": 18,
    "ok": true,
@@ -121,7 +121,7 @@
   {
    "satelite": "Archivo satelital",
    "dato": "paquete nocturno",
-   "antiguedad": 13.7,
+   "antiguedad": 20.6,
    "unidad": "horas",
    "maximo": 36,
    "ok": true,
