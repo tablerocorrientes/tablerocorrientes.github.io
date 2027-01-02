@@ -1,6 +1,6 @@
 {
- "consultado": "02/01/2027, 06:35 h",
- "consultado_iso": "2027-01-02T06:35-03:00",
+ "consultado": "02/01/2027, 07:07 h",
+ "consultado_iso": "2027-01-02T07:07-03:00",
  "paginas": {
   "smn_alertas": {
    "url": "https://www.smn.gob.ar/alertas",
@@ -15,6 +15,7 @@
   "coe_inicio": {
    "url": "https://coe.corrientes.gob.ar/",
    "enlaces": [
+    "https://coe.corrientes.gob.ar/a/2027-0001-AT",
     "https://coe.corrientes.gob.ar/a/2026-0256-CP",
     "https://coe.corrientes.gob.ar/a/2026-0255-CP",
     "https://coe.corrientes.gob.ar/a/2026-0254-CP",
@@ -27,7 +28,7 @@
     "https://coe.corrientes.gob.ar/a/2026-0054-NT"
    ],
    "estado": 200,
-   "caracteres": 3408,
+   "caracteres": 3731,
    "archivo": "data/fuentes/coe_inicio.txt"
   },
   "ina_reporte_diario": {
@@ -50,7 +51,7 @@
   "lanacion_clima_corrientes": {
    "url": "https://www.lanacion.com.ar/clima/corrientes/",
    "estado": 200,
-   "caracteres": 8308,
+   "caracteres": 8216,
    "archivo": "data/fuentes/lanacion_clima_corrientes.txt"
   },
   "noaa_enso": {
@@ -92,6 +93,12 @@
    "caracteres": 17711,
    "archivo": "data/fuentes/smn_pronostico_5_dias_ayer.txt"
   },
+  "coe_a_2027_0001_AT": {
+   "url": "https://coe.corrientes.gob.ar/a/2027-0001-AT",
+   "estado": 200,
+   "caracteres": 2687,
+   "archivo": "data/fuentes/coe_a_2027_0001_AT.txt"
+  },
   "coe_a_2026_0256_CP": {
    "url": "https://coe.corrientes.gob.ar/a/2026-0256-CP",
    "estado": 200,
@@ -121,12 +128,6 @@
    "estado": 200,
    "caracteres": 2776,
    "archivo": "data/fuentes/coe_a_2026_0252_CP.txt"
-  },
-  "coe_a_2026_0168_AT": {
-   "url": "https://coe.corrientes.gob.ar/a/2026-0168-AT",
-   "estado": 200,
-   "caracteres": 2325,
-   "archivo": "data/fuentes/coe_a_2026_0168_AT.txt"
   }
  },
  "portales": {
@@ -149,7 +150,7 @@
   "epoca_claudio_polich": {
    "url": "https://www.diarioepoca.com/t41116-claudio-polich",
    "estado": 200,
-   "notas": 23,
+   "notas": 0,
    "archivo": "data/fuentes/portales/epoca_claudio_polich.txt"
   },
   "epoca_jp_valdes": {
